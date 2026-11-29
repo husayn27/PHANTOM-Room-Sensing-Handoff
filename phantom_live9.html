@@ -1,0 +1,528 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHANTOM · Environmental intelligence</title>
+<style>
+:root{font-family:system-ui;color-scheme:dark;background:#111923;color:#ecf2fa}
+body{max-width:1320px;margin:auto;padding:20px}section,article,figure{background:#1c2836;border:1px solid #6e8097;border-radius:10px;padding:14px;margin:12px 0}
+article{margin:0}figure{margin:0;min-width:0}figcaption{font-size:14px;color:#c3cfdd;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.wide{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,2fr);gap:12px}@media (max-width:900px){.wide{grid-template-columns:1fr}}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}
+h1{font-size:26px;margin:4px 0}h2{font-size:20px;margin:4px 0 10px}h3{font-size:16px;margin:2px 0 8px}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin:8px 0}nav a{color:#9cc8ff}
+a:focus,button:focus,input:focus,select:focus{outline:3px solid #ffd27a;outline-offset:2px}
+label{display:inline-block;margin:6px 10px 6px 0}input,select,button{font:inherit;padding:8px;border:1px solid #8ea0b7;background:#24364a;color:inherit;border-radius:5px}
+input[type=number]{width:5.5em}button{margin:6px 8px 6px 0;cursor:pointer}button:disabled{opacity:.55;cursor:default}p{line-height:1.5;margin:6px 0}
+canvas{display:block;width:100%;max-width:100%;min-width:0;height:150px;border-radius:6px}#timeline{height:110px}#room{height:360px}#historyTimeline{height:70px}
+.muted{color:#c3cfdd}.warn{color:#ffd27a;font-weight:600}.bad{color:#ffb6ab;font-weight:600}.good{color:#4cc38a;font-weight:600}
+.big{font-size:32px;font-weight:800;margin:2px 0}.mid{font-size:22px;font-weight:700;margin:2px 0}
+.VACANT{color:#7fb7ff}.ENTERING{color:#ffd27a}.OCCUPIED{color:#4cc38a}.EXITING{color:#d6b0ff}.UNKNOWN{color:#c3cfdd}
+.HIGH,.NOMINAL{color:#4cc38a}.MEDIUM,.DEGRADED{color:#ffd27a}.LOW,.NONE,.ATTENTION,.FAULT{color:#ffb6ab}
+.critical{color:#ffb6ab;font-weight:700}.warning{color:#ffd27a;font-weight:600}.info{color:#c3cfdd}
+.tag{display:inline-block;border:1px solid #ff9e5e;color:#ffe2cc;border-radius:4px;padding:0 5px;font-size:12px;margin-left:6px}
+#simBanner{background:#5a2a12;border:2px solid #ff9e5e;color:#ffe2cc;padding:10px 14px;border-radius:8px;font-weight:700}
+.estimated{background:#20324a;border:1px dashed #9cc8ff;border-radius:6px;padding:6px 10px}
+progress{width:100%;height:12px;accent-color:#7fb7ff}.bars label{display:block;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #3c4f66;padding:6px;text-align:left;vertical-align:top}
+th{color:#c3cfdd}dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}dt{color:#c3cfdd}dd{margin:0}
+.key{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px -1px 10px}
+ul,ol{margin:6px 0;padding-left:22px}li{margin:3px 0}fieldset{border:1px solid #6e8097;border-radius:8px;padding:8px 12px;min-width:0}
+select{max-width:100%}.block{display:block;margin-right:0}.block select{display:block;width:100%;margin-top:4px}#sourceHealth{white-space:pre-line}
+.scroll{max-height:360px;overflow:auto}
+</style></head><body>
+<header><h1>PHANTOM · Environmental intelligence (phase 9)</h1>
+<p id="status" role="status">Connecting…</p><p id="sourceHealth" class="muted"></p>
+<p id="caveat" class="warn">EXPLORATORY WITHIN-SESSION · not independently validated.</p>
+<p id="simBanner" role="alert" hidden></p><p id="error" class="bad" role="alert"></p>
+<nav aria-label="Dashboard sections"><ul>
+<li><a href="#liveHeading">Live state</a></li><li><a href="#spatialHeading">Room view</a></li><li><a href="#eventsHeading">Events</a></li>
+<li><a href="#analyticsHeading">Analytics</a></li><li><a href="#healthHeading">Health</a></li><li><a href="#supervisorHeading">Supervisor</a></li>
+<li><a href="#calibrationHeading">Calibration</a></li><li><a href="#automationHeading">Automation</a></li><li><a href="#controlsHeading">Replay and simulation</a></li>
+<li><a href="#historyHeading">Acquisition history</a></li><li><a href="#graphsHeading">Sensor graphs</a></li></ul></nav></header>
+<main>
+
+<section aria-labelledby="liveHeading"><h2 id="liveHeading">Live state</h2>
+<div class="grid">
+<article><h3>Room (phase 9 tracker)</h3><p id="trackState" class="big UNKNOWN" aria-live="polite">UNKNOWN</p><p id="trackSince" class="muted"></p><p id="trackBasis"></p></article>
+<article><h3>Supervisor</h3><p id="supStatus" class="mid UNKNOWN">–</p><p id="supHeadline"></p><p id="supReliability"></p></article>
+<article><h3>Phase 8 decision (per 4 s window)</h3><p id="p8" class="mid UNKNOWN">UNKNOWN</p><p id="p8Info" class="muted"></p></article>
+<article id="referenceCard"><h3>Replay reference (this instant)</h3><p id="reference" class="mid UNKNOWN">–</p><p id="referenceInfo" class="muted"></p><p id="tally"></p></article>
+</div>
+<p id="partial" class="warn" hidden></p>
+<h3>Radars as seen by the tracker</h3><div id="radars" class="grid"></div>
+<figure><canvas id="timeline" role="img" aria-label="State timeline"></canvas>
+<figcaption><span id="timelineSpan">States over the last 150 s.</span><span class="key" style="background:#4d78a8"></span>Vacant<span class="key" style="background:#b8902c"></span>Entering<span class="key" style="background:#3aa873"></span>Occupied<span class="key" style="background:#9a6cc4"></span>Exiting<span class="key" style="background:#3a4656"></span>Unknown<span class="key" style="background:#ecf2fa"></span>Entry or exit confirmed</figcaption></figure>
+<fieldset><legend>Tracker setting</legend>
+<label><input type="checkbox" id="boundaryRule"> Boundary rule: discount a motionless radar return inside a calibrated empty-room band once the other radar has released</label>
+<button id="applyTracker">Apply tracker setting</button>
+<p class="muted">Off by default. It confirmed vacancy about 1.5 s sooner in the recorded walk-outs, but a person who stands still inside such a band would be missed. Entry and exit times are estimates, not measured crossings, and nothing here counts people.</p></fieldset>
+</section>
+
+<section aria-labelledby="spatialHeading"><h2 id="spatialHeading">Room view <span class="tag">ESTIMATED</span><span class="tag">ILLUSTRATIVE LAYOUT</span></h2>
+<div class="wide">
+<figure><canvas id="room" role="img" aria-label="Room coverage map"></canvas>
+<figcaption id="roomCaption"><span class="key" style="background:#3f8f6c"></span>Both radars<span class="key" style="background:#46668f"></span>One radar<span class="key" style="background:#8a4a44"></span>Blind spot<span class="key" style="background:#3a4250"></span>Coverage beyond the walls<span class="key" style="background:#d9874f"></span>Estimated zone of the detected person</figcaption></figure>
+<div><p id="estimate" class="estimated" aria-live="polite">No one detected.</p><dl id="coverage"></dl><ul id="roomDescription"></ul><p id="roomCaveat" class="muted"></p></div>
+</div>
+<fieldset><legend>Room layout (metres; x east, y north; heading 0 = east, 90 = north)</legend>
+<label>Width <input type="number" id="roomWidth" step="0.1" min="1" max="20"></label><label>Depth <input type="number" id="roomDepth" step="0.1" min="1" max="20"></label>
+<label>Radar 1 x <input type="number" id="r1x" step="0.1"></label><label>y <input type="number" id="r1y" step="0.1"></label><label>heading <input type="number" id="r1h" step="5"></label>
+<label>Radar 2 x <input type="number" id="r2x" step="0.1"></label><label>y <input type="number" id="r2y" step="0.1"></label><label>heading <input type="number" id="r2h" step="5"></label>
+<label>Door wall <select id="doorWall"><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option></select></label>
+<label>Door centre <input type="number" id="doorCenter" step="0.1"></label><label>Door width <input type="number" id="doorWidth" step="0.1"></label>
+<br><button id="applyRoom">Apply layout</button><button id="defaultRoom">Restore illustrative layout</button>
+<p class="muted">Coverage uses the LD2410C datasheet envelope (0.75–6 m, ±60°) and ignores walls, furniture and mounting height. The person estimate uses radar range only with 0.75 m gates: a coarse zone, never a precise location or a count.</p></fieldset>
+</section>
+
+<section aria-labelledby="eventsHeading"><h2 id="eventsHeading">Events</h2>
+<label>Show <select id="eventFilter"><option value="">All events</option><option value="tracker">Occupancy (entry, exit, gaps)</option><option value="anomaly">Health and tamper</option><option value="supervisor">Supervisor actions</option><option value="automation">Automation (SIMULATED)</option><option value="calibration">Calibration</option><option value="simulation">Simulation</option></select></label>
+<p id="eventLog" class="muted"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Event list"><table><thead><tr><th scope="col">Time</th><th scope="col">Type</th><th scope="col">Event</th><th scope="col">Detail</th></tr></thead><tbody id="events"></tbody></table></div>
+</section>
+
+<section aria-labelledby="analyticsHeading"><h2 id="analyticsHeading">Occupancy analytics</h2>
+<div class="grid" id="analyticsCards"></div>
+<div class="grid"><article><h3>Time in each state</h3><div id="stateBars" class="bars"></div></article>
+<article><h3>Recent sessions</h3><table><thead><tr><th scope="col">Start</th><th scope="col">Duration</th><th scope="col">Started by</th><th scope="col">Ended by</th></tr></thead><tbody id="sessions"></tbody></table></article></div>
+<h3>By hour</h3><table><thead><tr><th scope="col">Hour</th><th scope="col">Occupied</th><th scope="col">Vacant</th><th scope="col">Unknown</th><th scope="col">Utilization</th></tr></thead><tbody id="hours"></tbody></table>
+<p id="analyticsBasis" class="muted"></p><button id="resetAnalytics">Reset analytics</button>
+</section>
+
+<section aria-labelledby="healthHeading"><h2 id="healthHeading">Sensor health and tamper checks</h2>
+<p id="healthSummary"></p>
+<table><thead><tr><th scope="col">Severity</th><th scope="col">Condition</th><th scope="col">Active for</th><th scope="col">What to do</th></tr></thead><tbody id="anomalies"></tbody></table>
+<p id="healthBasis" class="muted"></p>
+<dl id="streams"></dl>
+</section>
+
+<section aria-labelledby="supervisorHeading"><h2 id="supervisorHeading">Supervisor: diagnosis and fallback</h2>
+<div class="grid">
+<article><h3>Reliability</h3><p id="supRel" class="mid">–</p><ul id="supReasons"></ul></article>
+<article><h3>Fallback in use</h3><dl id="fallback"></dl>
+<label><input type="checkbox" id="autoFallback"> Allow the supervisor to exclude Wi-Fi CSI from the activity vote while CSI is severely shifted</label><button id="applyFallback">Apply</button></article>
+<article><h3>Recommendations</h3><ol id="recommendations"></ol></article>
+</div>
+<h3>Diagnoses</h3><table><thead><tr><th scope="col">Severity</th><th scope="col">Finding</th><th scope="col">Impact</th><th scope="col">Action</th></tr></thead><tbody id="diagnoses"></tbody></table>
+<h3>Why the room is in this state</h3><ul id="explanation"></ul>
+<p id="supBasis" class="muted"></p>
+</section>
+
+<section aria-labelledby="calibrationHeading"><h2 id="calibrationHeading">Guided calibration</h2>
+<div class="grid">
+<fieldset><legend>Start a calibration</legend>
+<ol><li>Put the sensors in their final positions.</li><li>Everyone leaves the room and closes the door.</li><li>Tick both boxes and press Start. In live mode you get 15 s to leave, then a 30 s capture.</li></ol>
+<label><input type="checkbox" id="calEmpty"> The room is empty</label><br><label><input type="checkbox" id="calPlaced"> The sensors are in their final positions</label><br>
+<label>Note (optional) <input id="calNote" maxlength="200"></label><br><button id="calStart">Start calibration</button></fieldset>
+<article><h3>Progress</h3><p id="calState" class="mid" aria-live="polite">IDLE</p><p id="calDetail" class="muted"></p><p id="calCandidate"></p>
+<button id="calAccept">Accept new baseline</button><button id="calDiscard">Discard</button><button id="calCancel">Cancel</button></article>
+</div>
+<table><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody id="calChecks"></tbody></table>
+<h3>Baselines</h3>
+<table><thead><tr><th scope="col">Baseline</th><th scope="col">Source</th><th scope="col">RX tilt from training</th><th scope="col">Empty-room check</th><th scope="col">Radar boundary bands</th><th scope="col">RSSI</th><th scope="col">Status</th></tr></thead><tbody id="baselines"></tbody></table>
+<p id="calRule" class="muted"></p>
+</section>
+
+<section aria-labelledby="automationHeading"><h2 id="automationHeading">Building automation <span class="tag">SIMULATED</span></h2>
+<p class="warn">SIMULATED devices only: nothing in the building is controlled.</p>
+<div class="grid" id="devices"></div>
+<div class="grid"><article><h3>Energy (illustrative)</h3><dl id="energy"></dl></article>
+<article><h3>Rules</h3><dl id="delays"></dl><label>Delays <select id="timescale"><option value="live">Live (minutes)</option><option value="demo">Demo (seconds)</option></select></label><button id="applyTimescale">Apply and restart simulation</button></article></div>
+<h3>Commands</h3><div class="scroll" tabindex="0" role="region" aria-label="Simulated automation commands"><table><thead><tr><th scope="col">When</th><th scope="col">Device</th><th scope="col">Change</th><th scope="col">Reason</th></tr></thead><tbody id="commands"></tbody></table></div>
+</section>
+
+<section aria-labelledby="controlsHeading"><h2 id="controlsHeading">Replay and simulation</h2>
+<div class="grid">
+<fieldset><legend>Data source</legend>
+<label>Mode <select id="mode"><option value="LIVE">Live sensors</option><option value="REPLAY">Replay a recorded trial</option></select></label>
+<label class="block">Trial <select id="trial"></select></label>
+<label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<br><button id="applyMode">Apply source</button><button id="pause" disabled>Pause replay</button>
+<p id="replayInfo" class="muted"></p></fieldset>
+<fieldset><legend>Simulate sensor failures (SIMULATED, in memory only)</legend>
+<label><input type="checkbox" id="sim_radar1"> Radar 1 missing</label><label><input type="checkbox" id="sim_radar2"> Radar 2 missing</label>
+<label><input type="checkbox" id="sim_csi1"> Wi-Fi CSI missing</label><label><input type="checkbox" id="sim_accelerometer1"> Accelerometer missing</label>
+<label><input type="checkbox" id="sim_light1"> Light missing</label>
+<label>CSI packet drop <select id="csiDrop"><option value="0">None</option><option value="0.3">30%</option><option value="0.5">50%</option></select></label>
+<label>Blind radar (replay only) <select id="blind"><option value="">None</option><option value="radar1">Radar 1 sees empty room</option><option value="radar2">Radar 2 sees empty room</option></select></label>
+<br><button id="applySim">Apply simulation</button><button id="clearSim">Clear simulation</button></fieldset>
+<fieldset><legend>Simulate tampering (SIMULATED, in memory only)</legend>
+<label class="block">Condition <select id="tamper"><option value="">None</option></select></label>
+<button id="applyTamper">Start tamper simulation</button><button id="clearTamper">Stop</button>
+<p id="tamperInfo" class="muted">Changes copies of the accelerometer or CSI samples from now on, so the health checks, supervisor and automation respond as they would to the real condition.</p></fieldset>
+</div></section>
+
+<section aria-labelledby="historyHeading"><h2 id="historyHeading">Acquisition history (real, unlabeled)</h2>
+<p id="historyInfo" class="muted">No acquisition history loaded.</p>
+<ul id="historyNotes"></ul>
+<figure id="historyFigure" hidden><canvas id="historyTimeline" role="img" aria-label="Acquisition history timeline"></canvas><figcaption id="historyCaption"></figcaption></figure>
+<div class="grid"><article><h3>Board links</h3><table><thead><tr><th scope="col">Board</th><th scope="col">Connected</th><th scope="col">Reconnects</th><th scope="col">Longest gap</th><th scope="col">At end</th></tr></thead><tbody id="historyLinks"></tbody></table></article>
+<article><h3>System estimates</h3><dl id="historyAnalytics"></dl></article></div>
+<h3>Health findings over the acquisition</h3><table><thead><tr><th scope="col">Condition</th><th scope="col">Times raised</th><th scope="col">Total active</th><th scope="col">First</th></tr></thead><tbody id="historyAnomalies"></tbody></table>
+<h3>Guided trials inside the acquisition</h3><table><thead><tr><th scope="col">Trial</th><th scope="col">Instants</th><th scope="col">Phase 9 tracker</th><th scope="col">Phase 8</th><th scope="col">Note</th></tr></thead><tbody id="historyTrials"></tbody></table>
+<p id="historyCaveat" class="warn"></p>
+</section>
+
+<section aria-labelledby="graphsHeading"><h2 id="graphsHeading">Sensor graphs (last 30 s)</h2>
+<div class="charts">
+<figure><canvas id="chart_radar1" role="img" aria-label="Radar 1 energy"></canvas><figcaption id="cap_radar1">Radar 1</figcaption></figure>
+<figure><canvas id="chart_radar2" role="img" aria-label="Radar 2 energy"></canvas><figcaption id="cap_radar2">Radar 2</figcaption></figure>
+<figure><canvas id="chart_rssi" role="img" aria-label="Wi-Fi RSSI"></canvas><figcaption id="cap_rssi">Wi-Fi RSSI</figcaption></figure>
+<figure><canvas id="chart_tilt" role="img" aria-label="RX board tilt"></canvas><figcaption id="cap_tilt">RX board tilt</figcaption></figure>
+</div>
+<h3>Performance</h3><dl id="performance"></dl></section>
+</main>
+<script nonce="__TOKEN__">
+"use strict";
+const $=id=>document.getElementById(id),token="__TOKEN__";
+const NAMES={radar1:"Radar 1",radar2:"Radar 2",csi1:"Wi-Fi CSI",accelerometer1:"Accelerometer",light1:"Light"};
+const FILL={VACANT:"#4d78a8",ENTERING:"#b8902c",OCCUPIED:"#3aa873",EXITING:"#9a6cc4",UNKNOWN:"#3a4656"};
+const SIMS=["radar1","radar2","csi1","accelerometer1","light1"];
+const SOURCES={tracker:"Occupancy",anomaly:"Health",supervisor:"Supervisor",automation:"Automation (SIMULATED)",calibration:"Calibration",simulation:"Simulation"};
+const DEVICES={lighting:"Lighting",hvac:"HVAC",security:"Security"};
+let current=null,pollBusy=false,actionBusy=false,actionError="",generation=0,synced=-1,trialSignature="",roomRevision=-1,historySignature="",tamperSignature="";
+function pct(v){return v===null||v===undefined?"–":Math.round(100*v)+"%";}
+function num(v,d=0){return v===null||v===undefined||Number.isNaN(v)?"–":Number(v).toFixed(d);}
+function dur(s){if(s===null||s===undefined)return "–";s=Math.max(0,Number(s));if(s<60)return num(s,s<10?1:0)+" s";
+ if(s<3600)return Math.floor(s/60)+" min "+String(Math.floor(s%60)).padStart(2,"0")+" s";return Math.floor(s/3600)+" h "+String(Math.floor(s%3600/60)).padStart(2,"0")+" min";}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined&&text!==null)e.textContent=text;if(cls)e.className=cls;return e;}
+function present(a){return (a||[]).filter(x=>x!==null&&x!==undefined);}
+function last(a){const v=present(a);return v.length?v[v.length-1]:null;}
+function median(a){const v=present(a).slice().sort((x,y)=>x-y);return v.length?v[Math.floor(v.length/2)]:null;}
+function axis(v){const a=Math.abs(v);return a>=100?v.toFixed(0):a>=10?v.toFixed(1):a>=1?v.toFixed(2):v.toFixed(3);}
+function words(s){return String(s||"").replaceAll("_"," ");}
+function context2d(c){try{return c&&c.getContext?c.getContext("2d"):null;}catch(e){return null;}}
+function size(c,height){
+ const ctx=context2d(c);if(!ctx)return null;
+ const dpr=(typeof window!=="undefined"&&window.devicePixelRatio)||1,W=c.clientWidth||600;
+ c.width=Math.round(W*dpr);c.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ return {ctx,W,H:height};
+}
+function setLabel(id,text){const c=$(id);if(c&&c.setAttribute)c.setAttribute("aria-label",text);}
+function row(cells,cls){const tr=el("tr");if(cls)tr.className=cls;for(const c of cells)tr.append(typeof c==="object"&&c?c:el("td",c));return tr;}
+function dl(id,pairs){$(id).replaceChildren();for(const [k,v] of pairs)$(id).append(el("dt",k),el("dd",v));}
+function list(id,items,ordered){$(id).replaceChildren();for(const x of items)$(id).append(el("li",x));}
+function chart(id,lines,o={}){
+ const s=size($(id),150);if(!s)return;
+ const {ctx,W,H}=s,L=50,R=8,T=8,B=20,pw=W-L-R,ph=H-T-B,span=o.span||30;
+ const ys=[];for(const l of lines)for(const y of present(l.y))ys.push(y);
+ let lo=o.min!==undefined?o.min:ys.length?Math.min(...ys):0,hi=o.max!==undefined?o.max:ys.length?Math.max(...ys):1;
+ if(o.threshold!==undefined){lo=Math.min(lo,o.threshold);hi=Math.max(hi,o.threshold);}
+ if(hi-lo<(o.minRange||1e-6)){const m=(hi+lo)/2,r=o.minRange||1;lo=o.min!==undefined?o.min:m-r/2;hi=lo+r;}
+ if(o.min===undefined){const p=(hi-lo)*.08;lo-=p;hi+=p;}
+ const X=t=>L+(Math.max(-span,t)+span)/span*pw,Y=v=>T+(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo))*ph;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle="#142030";ctx.fillRect(L,T,pw,ph);
+ ctx.font="11px system-ui";ctx.lineWidth=1;ctx.strokeStyle="#33475e";ctx.fillStyle="#c3cfdd";
+ for(let i=0;i<=2;i++){const v=lo+(hi-lo)*i/2,y=Y(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.fillText(axis(v),2,y+4);}
+ for(let k=0;k<=span;k+=10){const x=X(-k);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,T+ph);ctx.stroke();ctx.fillText(k?`-${k} s`:"now",Math.min(Math.max(x-14,L),W-28),H-5);}
+ if(o.threshold!==undefined){ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle="#ffd27a";ctx.beginPath();ctx.moveTo(L,Y(o.threshold));ctx.lineTo(L+pw,Y(o.threshold));ctx.stroke();ctx.restore();}
+ for(const l of lines){
+  ctx.strokeStyle=l.color;ctx.lineWidth=1.8;ctx.beginPath();let pen=false;
+  for(let i=0;i<l.t.length;i++){
+   const y=l.y[i];if(y===null||y===undefined||l.t[i]<-span){pen=false;continue;}
+   if(pen&&l.t[i]-l.t[i-1]>(o.gap||1))pen=false;
+   if(pen)ctx.lineTo(X(l.t[i]),Y(y));else{ctx.moveTo(X(l.t[i]),Y(y));pen=true;}
+  }
+  ctx.stroke();
+ }
+ if(!ys.length){ctx.fillStyle="#ffd27a";ctx.fillText(o.empty||"No data in the last 30 s",L+10,T+20);}
+}
+function timeline(h,interval,span,replay){
+ const s=size($("timeline"),110);if(!s)return;
+ const {ctx,W}=s,L=120,R=8,rh=22,rows=(replay?[["Reference","reference"]]:[]).concat([["Phase 9 tracker","state"],["Phase 8 decision","phase8"]]);
+ const X=t=>L+(Math.max(-span,t)+span)/span*(W-L-R);
+ ctx.clearRect(0,0,W,110);ctx.font="12px system-ui";
+ rows.forEach(([name,key],r)=>{
+  const y=6+r*(rh+10);ctx.fillStyle="#142030";ctx.fillRect(L,y,W-L-R,rh);ctx.fillStyle="#c3cfdd";ctx.fillText(name,4,y+15);
+  for(const e of h){const v=e[key];if(!v||e.t<-span)continue;const x0=X(e.t-interval),x1=X(e.t);ctx.fillStyle=FILL[v]||FILL.UNKNOWN;ctx.fillRect(x0,y,Math.max(1,x1-x0+.5),rh);}
+  if(key==="state")for(const e of h)if(e.t>=-span&&(e.events||[]).some(k=>k==="ENTRY"||k==="EXIT")){ctx.fillStyle="#ecf2fa";ctx.fillRect(X(e.t)-1,y-4,3,rh+8);}
+ });
+}
+function drawRoom(sp){
+ const cov=sp&&sp.coverage;if(!cov)return;
+ const r=cov.room,m=.6,c=$("room"),W0=c.clientWidth||600,scale=Math.max(20,Math.min((W0-20)/(r.width_m+2*m),330/(r.depth_m+2*m))),H=Math.round((r.depth_m+2*m)*scale+20);
+ const s=size(c,H);if(!s)return;const {ctx,W}=s,cm=cov.cell_m;
+ const X=x=>10+(x+m)*scale,Y=y=>10+(r.depth_m+m-y)*scale;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle="#142030";ctx.fillRect(0,0,W,H);
+ for(const [x,y,n,inside] of cov.cells){if(x<-m-1e-6||y<-m-1e-6||x>r.width_m+m||y>r.depth_m+m)continue;
+  ctx.fillStyle=inside?(n===2?"#3f8f6c":n===1?"#46668f":"#8a4a44"):"#3a4250";ctx.fillRect(X(x),Y(y+cm),cm*scale+.6,cm*scale+.6);}
+ const est=sp.estimate;
+ if(est&&est.cells){ctx.fillStyle="rgba(240,150,80,.8)";for(const [x,y] of est.cells)if(x>=-m&&y>=-m&&x<=r.width_m+m&&y<=r.depth_m+m)ctx.fillRect(X(x),Y(y+cm),cm*scale+.6,cm*scale+.6);}
+ const zc=r.zones.columns,zr=r.zones.rows;ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle="#c3cfdd";ctx.lineWidth=1;
+ for(let i=1;i<zc;i++){ctx.beginPath();ctx.moveTo(X(r.width_m*i/zc),Y(0));ctx.lineTo(X(r.width_m*i/zc),Y(r.depth_m));ctx.stroke();}
+ for(let j=1;j<zr;j++){ctx.beginPath();ctx.moveTo(X(0),Y(r.depth_m*j/zr));ctx.lineTo(X(r.width_m),Y(r.depth_m*j/zr));ctx.stroke();}
+ ctx.restore();ctx.font="11px system-ui";ctx.fillStyle="#ecf2fa";
+ (cov.zones||[]).forEach((name,k)=>{const i=k%zc,j=Math.floor(k/zc);ctx.fillText(name,X(r.width_m*(i+.5)/zc)-22,Y(r.depth_m*(j+.5)/zr)+4);});
+ ctx.lineWidth=3;ctx.strokeStyle="#ecf2fa";ctx.strokeRect(X(0),Y(r.depth_m),r.width_m*scale,r.depth_m*scale);
+ const d=r.door;
+ if(d){ctx.strokeStyle="#ffd27a";ctx.lineWidth=5;ctx.beginPath();const a=d.center_m-d.width_m/2,b=d.center_m+d.width_m/2;
+  if(d.wall==="north"){ctx.moveTo(X(a),Y(r.depth_m));ctx.lineTo(X(b),Y(r.depth_m));}else if(d.wall==="south"){ctx.moveTo(X(a),Y(0));ctx.lineTo(X(b),Y(0));}
+  else if(d.wall==="east"){ctx.moveTo(X(r.width_m),Y(a));ctx.lineTo(X(r.width_m),Y(b));}else{ctx.moveTo(X(0),Y(a));ctx.lineTo(X(0),Y(b));}
+  ctx.stroke();ctx.fillStyle="#ffd27a";ctx.fillText("door",d.wall==="east"?X(r.width_m)+4:d.wall==="west"?X(0)-30:X(d.center_m)-12,d.wall==="north"?Y(r.depth_m)-8:d.wall==="south"?Y(0)+16:Y(d.center_m));}
+ for(const [id,sn] of Object.entries(r.sensors)){
+  const x=X(sn.x_m),y=Y(sn.y_m),h=sn.heading_deg*Math.PI/180,f=60*Math.PI/180,len=1.2*scale;
+  ctx.strokeStyle="#ffd27a";ctx.lineWidth=1.5;ctx.beginPath();
+  for(const a of [h-f,h+f]){ctx.moveTo(x,y);ctx.lineTo(x+len*Math.cos(a),y-len*Math.sin(a));}ctx.stroke();
+  ctx.fillStyle="#ffd27a";ctx.beginPath();ctx.arc(x,y,7,0,2*Math.PI);ctx.fill();ctx.fillStyle="#111923";ctx.font="bold 10px system-ui";ctx.fillText(id==="radar1"?"1":"2",x-3,y+4);
+  ctx.fillStyle="#ecf2fa";ctx.font="12px system-ui";ctx.fillText(sn.label,Math.min(x+10,W-150),y+(sn.y_m<.5?-10:18));
+ }
+}
+function renderSpatial(s){
+ const sp=s.spatial,cov=sp.coverage,f=cov.fractions,est=sp.estimate;
+ drawRoom(sp);
+ $("estimate").textContent=est?`ESTIMATED: ${est.summary} (${est.basis})${est.outside_fraction?` · ${pct(est.outside_fraction)} of the candidate area lies outside the modelled room`:""}`:
+  (s.track&&["ENTERING","OCCUPIED","EXITING"].includes(s.track.state)?"Occupied, but no radar holds a person right now (CSI only or between detections): no zone estimate.":"No one detected, so no zone is estimated.");
+ dl("coverage",[["Both radars",pct(f.both)+" of the floor"],["One radar",pct(f.one)],["Blind spots",pct(f.blind)],["Coverage beyond the walls",`${num(cov.outside_covered_m2,1)} m² (returns from outside the room are possible)`],
+  ["Board spacing",`${num(sp.board_distance_m,1)} m`],["Layout",`${words(cov.room.status)} · ${cov.room.basis}`]]);
+ list("roomDescription",sp.description);
+ $("roomCaveat").textContent=cov.caveat+(est?" "+est.caveat:"");
+ const text=`Room map, ${num(cov.room.width_m,1)} by ${num(cov.room.depth_m,1)} m (${words(cov.room.status)}): both radars cover ${pct(f.both)} of the floor, one radar ${pct(f.one)}, blind ${pct(f.blind)}. ${est?"Estimated zone: "+est.summary:"No zone estimate."}`;
+ setLabel("room",text);
+ if(cov.revision!==roomRevision){roomRevision=cov.revision;const r=cov.room,r1=r.sensors.radar1,r2=r.sensors.radar2;
+  $("roomWidth").value=r.width_m;$("roomDepth").value=r.depth_m;$("r1x").value=r1.x_m;$("r1y").value=r1.y_m;$("r1h").value=r1.heading_deg;
+  $("r2x").value=r2.x_m;$("r2y").value=r2.y_m;$("r2h").value=r2.heading_deg;
+  if(r.door){$("doorWall").value=r.door.wall;$("doorCenter").value=r.door.center_m;$("doorWidth").value=r.door.width_m;}}
+}
+function roomBody(){
+ const r=JSON.parse(JSON.stringify(current.spatial.coverage.room)),n=id=>Number($(id).value);
+ r.width_m=n("roomWidth");r.depth_m=n("roomDepth");
+ Object.assign(r.sensors.radar1,{x_m:n("r1x"),y_m:n("r1y"),heading_deg:n("r1h")});Object.assign(r.sensors.radar2,{x_m:n("r2x"),y_m:n("r2y"),heading_deg:n("r2h")});
+ r.door={wall:$("doorWall").value,center_m:n("doorCenter"),width_m:n("doorWidth")};return {room:r};
+}
+function radarCard(id,d,track){
+ const a=el("article");a.append(el("h3",NAMES[id]));
+ if(!d){a.append(el("p",(current.simulation.missing||[]).includes(id)?"SIMULATED unavailable":"No fresh data: excluded","warn"));return a;}
+ const what=d.boundary?"Motionless return inside a calibrated boundary band (discounted)":d.engaged?"Holding a person":d.released?"Released after holding a person":"Clear";
+ a.append(el("p",what,d.engaged?"OCCUPIED":d.boundary||d.released?"warn":"VACANT"));
+ a.append(el("p",`Motion ${num(d.motion)} · stationary energy ${num(d.energy)} · range ${num(d.distance_m,1)} m · motionless for ${num(d.still_s,1)} s`,"muted"));
+ return a;
+}
+function eventText(e){
+ if(e.source==="tracker"){const est=(e.kind==="ENTRY"||e.kind==="EXIT")?` · estimated time, confirmed ${num(e.latency_s,1)} s later`:"";
+  return [words(e.kind),`${e.basis}${est} · reliability ${e.reliability}${e.csi_only?" · CSI only":""}`];}
+ if(e.source==="anomaly")return [`${e.kind==="RAISED"?"Raised":"Cleared"}: ${words(e.code)}`,`${e.severity} · ${e.message}`];
+ if(e.source==="supervisor")return [words(e.kind),e.reason||""];
+ if(e.source==="automation")return [`${DEVICES[e.device]||e.device}: ${words(e.from_state)} → ${words(e.state)}`,`${e.reason} · SIMULATED device`];
+ if(e.source==="calibration")return [words(e.kind),e.id?`Baseline ${e.id}`:e.passed===false?"Checks failed; nothing was saved":""];
+ return [words(e.kind),e.tamper?`Tamper simulation: ${words(e.tamper)}`:""];
+}
+function renderEvents(s){
+ const f=$("eventFilter").value,es=(s.events||[]).filter(e=>!f||e.source===f).slice(-60).reverse();
+ $("events").replaceChildren();
+ for(const e of es){const [k,d]=eventText(e),flags=[e.simulated?"SIMULATED":"",e.replay?"replay":"",e.persisted?"saved":""].filter(Boolean);
+  const td=el("td",d);if(flags.length)td.append(el("span",flags.join(" · "),"tag"));
+  $("events").append(row([e.at||(e.t_rel_s!==undefined&&e.t_rel_s!==null?`${num(-e.t_rel_s,1)} s ago`:"–"),SOURCES[e.source]||e.source,el("td",k,e.severity==="critical"?"critical":e.severity==="warning"?"warning":""),td]));}
+ if(!es.length)$("events").append(row(["–","–","No events yet",""]));
+ const lg=s.event_log;$("eventLog").textContent=lg.path?`${lg.persisted_entries} entries saved to ${lg.path} (append-only, hash-chained). ${lg.rule}.`:`Events are kept in memory only. ${lg.rule}.`;
+}
+function renderAnalytics(s){
+ const a=s.analytics,cards=[["Utilization",pct(a.utilization),"share of known time entering, occupied or exiting"],["Observed",dur(a.observed_s),`unknown ${pct(a.unknown_fraction)}`],
+  ["Sessions",String(a.sessions),`${a.entries} entries · ${a.exits} exits`],["Median session",dur(a.median_session_s),`longest ${dur(a.longest_session_s)}`],
+  ["Current session",a.current_session?dur(a.current_session.duration_s):"none",a.current_session?`started by ${words(a.current_session.start)}`:""]];
+ $("analyticsCards").replaceChildren();
+ for(const [k,v,d] of cards){const c=el("article");c.append(el("h3",k),el("p",v,"mid"),el("p",d,"muted"));$("analyticsCards").append(c);}
+ $("stateBars").replaceChildren();const tot=Math.max(1e-9,a.observed_s);
+ for(const st of s.states){const l=el("label",`${st} ${dur(a.seconds[st])} (${pct(a.seconds[st]/tot)}) `),b=el("progress");b.max=1;b.value=a.seconds[st]/tot;l.append(b);$("stateBars").append(l);}
+ $("sessions").replaceChildren();
+ for(const x of (a.recent_sessions||[]).slice(-8).reverse())$("sessions").append(row([x.at||x.start_wall||"–",dur(x.duration_s),words(x.start),words(x.end)]));
+ if(!(a.recent_sessions||[]).length)$("sessions").append(row(["–","–","No completed session yet",""]));
+ $("hours").replaceChildren();
+ for(const h of (a.hours||[]).slice(-12))$("hours").append(row([typeof h.hour==="number"?`Hour ${h.hour+1} since the start`:String(h.hour),dur(h.OCCUPIED+h.ENTERING+h.EXITING),dur(h.VACANT),dur(h.UNKNOWN),pct(h.utilization)]));
+ $("analyticsBasis").textContent=`${a.basis}. Clock: ${a.wall_clock}. Replay and LIVE keep separate analytics; switching source restarts them.`;
+}
+function renderHealth(s){
+ const an=s.anomalies,act=an?an.active:[];
+ $("healthSummary").textContent=!an?"Waiting for the first decision.":an.warming_up?"Warming up: checks start after 4 s of data.":act.length?`${act.length} active condition${act.length>1?"s":""}; worst ${act[0].severity}.`:"All checks passing.";
+ $("healthSummary").className=act.some(a=>a.severity==="critical")?"bad":act.some(a=>a.severity==="warning")?"warn":"good";
+ $("anomalies").replaceChildren();
+ for(const a of act){const c=el("td",a.message);if(a.simulated)c.append(el("span","SIMULATED","tag"));if(a.clearing)c.append(el("span","clearing","tag"));
+  $("anomalies").append(row([el("td",a.severity,a.severity),c,dur(a.age_s),a.recommendation]));}
+ if(!act.length)$("anomalies").append(row(["–","No active conditions","",""]));
+ $("healthBasis").textContent=an?an.basis:"";
+ const src=s.source||{},pairs=[];
+ if(s.mode==="LIVE"){
+  for(const [k,v] of Object.entries(src.streams||{}))pairs.push([NAMES[k],`${num(v.rate_hz,1)} of ${num(v.expected_hz,0)} Hz · last sample ${v.age_s===null?"none in the buffer":num(v.age_s,1)+" s ago"}`]);
+  for(const l of Object.values(src.links||{}))pairs.push([l.board,`collector link ${l.state||"unknown"}${l.last_fault?` · last fault: ${l.last_fault}`:""}`]);
+ }else{
+  pairs.push(["Streams","Replay: streams come from the recorded trial"]);
+  const lk=Object.values(src.links||{});if(lk.length)pairs.push(["Live source (not used now)",lk.map(l=>`${l.board}: ${l.state||"unknown"}`).join(" · ")]);
+ }
+ if(!pairs.length)pairs.push(["Streams","No live source configured"]);
+ dl("streams",pairs);
+}
+function renderSupervisor(s){
+ const v=s.supervisor;
+ $("supStatus").textContent=v?v.status:"–";$("supStatus").className="mid "+(v?v.status:"UNKNOWN");$("supHeadline").textContent=v?v.headline:"Waiting for the first decision.";
+ $("supReliability").textContent=v?`Reliability ${v.reliability}`:"";$("supReliability").className=v?v.reliability:"";
+ $("supRel").textContent=v?v.reliability:"–";$("supRel").className="mid "+(v?v.reliability:"NONE");list("supReasons",v?v.reliability_reasons:[]);
+ const fb=v?v.fallback:null;
+ dl("fallback",fb?[["Mode",words(fb.mode)],["Occupancy from",fb.occupancy_sensors.map(x=>NAMES[x]).join(", ")||"nothing"],["Activity from",fb.activity_sensors.map(x=>NAMES[x]).join(", ")||"nothing"],
+  ["Excluded",fb.excluded.length?fb.excluded.map(x=>`${NAMES[x.sensor]}: ${x.reason}`).join("; "):"none"],["Unavailable",fb.missing.map(x=>NAMES[x]).join(", ")||"none"],["Rule",fb.rule]]:[]);
+ list("recommendations",v&&v.recommendations.length?v.recommendations:["No action needed."]);
+ $("diagnoses").replaceChildren();
+ for(const d of v?v.diagnoses:[]){const f=el("td",d.finding);if(d.simulated)f.append(el("span","SIMULATED","tag"));$("diagnoses").append(row([el("td",d.severity,d.severity),f,d.impact,d.action]));}
+ if(!v||!v.diagnoses.length)$("diagnoses").append(row(["–","Nothing to diagnose","",""]));
+ list("explanation",v?v.explanation:[s.stale_reason||"No decision yet"]);
+ $("supBasis").textContent=v?v.basis+". Actions taken: "+(v.actions.length?v.actions.map(x=>words(x.action)).join(", "):"none"):"";
+}
+function renderCalibration(s){
+ const c=s.calibration,g=c.guide,busy=g.state!=="IDLE";
+ $("calState").textContent=g.state;$("calState").className="mid "+(g.state==="FAILED"?"FAULT":g.state==="REVIEW"?"NOMINAL":"UNKNOWN");
+ $("calDetail").textContent=g.state==="WAITING"?`Leave the room now. Capture starts in ${num(g.remaining_s,0)} s.`:g.state==="CAPTURING"?`Capturing the empty room: ${num(g.remaining_s,0)} s left. Stay outside.`:
+  g.state==="REVIEW"?"All blocking checks passed. Accept to make this the active baseline, or discard.":g.state==="FAILED"?"A blocking check failed. Nothing was saved; fix the cause and start again.":
+  (g.reason?g.reason+". ":"")+(s.mode==="REPLAY"?"Replay: the capture uses the recorded trial (choose an empty-room trial); nothing is saved to disk.":c.persisted?"Live: accepted baselines are saved as new files.":"Live without --data: baselines stay in memory.");
+ const k=g.candidate;
+ $("calCandidate").textContent=k?`Candidate: RX tilt ${num(k.training_tilt_deg,1)}° from training · Phase 8 VACANT ${pct(k.phase8_vacant_fraction)} of the capture · RSSI ${num(k.rssi,1)} dBm · bands ${Object.entries(k.bands).map(([r,b])=>`${NAMES[r]} ${b.length?b.map(x=>x[0]+"–"+x[1]+" m").join(", "):"none"}`).join("; ")}`:"";
+ $("calAccept").disabled=actionBusy||g.state!=="REVIEW";$("calDiscard").disabled=actionBusy||!["REVIEW","FAILED"].includes(g.state);$("calCancel").disabled=actionBusy||!["WAITING","CAPTURING"].includes(g.state);
+ $("calStart").disabled=actionBusy||busy||s.simulation.active;
+ $("calChecks").replaceChildren();
+ for(const x of g.checks||[])$("calChecks").append(row([x.name,el("td",x.passed?"pass":x.blocking?"FAIL":"warning",x.passed?"good":x.blocking?"bad":"warn"),x.detail+(x.blocking?"":" (advisory)")]));
+ if(!(g.checks||[]).length)$("calChecks").append(row(["–","","Checks appear after a capture"]));
+ $("baselines").replaceChildren();
+ for(const b of c.baselines){let st;
+  if(b.active)st=el("td","active","good");else{st=el("td");const btn=el("button",`Activate ${b.id}`);btn.disabled=actionBusy||busy;btn.onclick=()=>request("activate_baseline",{id:b.id});st.append(btn);}
+  $("baselines").append(row([b.id,`${b.source.kind}: ${b.source.detail}`,num(b.training_tilt_deg,1)+"°",pct(b.phase8_vacant_fraction),
+   Object.entries(b.bands).map(([r,v])=>`${NAMES[r]} ${v.length?v.map(x=>x[0]+"–"+x[1]+" m").join(", "):"none"}`).join("; "),num(b.rssi,1)+" dBm",st]));}
+ $("calRule").textContent=g.rule+". Calibration updates the references for health checks and the boundary rule; it does not make the occupancy models valid at a new placement.";
+}
+function renderAutomation(s){
+ const a=s.automation,now=s.track?s.track.t_ns:null;
+ $("devices").replaceChildren();
+ for(const [k,name] of Object.entries(DEVICES)){const d=a?a.devices[k]:null,c=el("article");
+  c.append(el("h3",name+" (SIMULATED)"),el("p",d?words(d.state):"–","mid "+(d&&["OFF","SETBACK","ARMED_AWAY"].includes(d.state)?"VACANT":d&&d.state==="ALERT"?"FAULT":"OCCUPIED")),
+   el("p",d?`${d.reason}${d.age_s!==null?` · ${dur(d.age_s)} ago`:""}`:"","muted"));$("devices").append(c);}
+ const e=a?a.energy:null;
+ dl("energy",e?[["Simulated use",`${num(e.actual_wh,1)} Wh`],["If always on",`${num(e.always_on_wh,1)} Wh`],["Saved",pct(e.saved_fraction)],["Assumed loads",`lights ${e.loads_w.light_on} W, HVAC ${e.loads_w.hvac_comfort} W comfort / ${e.loads_w.hvac_setback} W setback`],["Basis",e.basis]]:[]);
+ dl("delays",a?[["Lights dim, then off",`after ${dur(a.delays_s.light_off_s)} vacant`],["HVAC setback",`after ${dur(a.delays_s.hvac_setback_s)} vacant`],["Security arms",`after ${dur(a.delays_s.arm_s)} vacant`],
+  ["Low reliability",a.reliability_scale>1?"delays doubled now":"delays normal"],["Rule",a.rule],["Simulated alerts",String(a.alerts)]]:[]);
+ $("commands").replaceChildren();
+ for(const c of (a?a.commands:[]).slice(-20).reverse())$("commands").append(row([now?`${dur((now-c.t_ns)/1e9)} ago`:"–",DEVICES[c.device]||c.device,`${words(c.from_state)} → ${words(c.state)}`,c.reason]));
+ if(!a||!a.commands.length)$("commands").append(row(["–","","No commands yet",""]));
+}
+function renderHistory(h){
+ const sig=JSON.stringify(h?[h.span,h.notes]:null);if(sig===historySignature)return;historySignature=sig;
+ for(const id of ["historyNotes","historyLinks","historyAnomalies","historyTrials"])$(id).replaceChildren();
+ $("historyFigure").hidden=!h||!h.timeline;
+ if(!h){$("historyInfo").textContent="No acquisition history loaded. Start with --history to show the analysis of the whole collector acquisition.";$("historyCaveat").textContent="";dl("historyAnalytics",[]);return;}
+ $("historyInfo").textContent=`${h.span.start} to ${h.span.end} (${num(h.span.hours,2)} h) · ${h.source.path} · hash chain ${h.source.hash_chain_verified?"verified":"not verified"} · read-only`;
+ list("historyNotes",h.notes&&h.notes.length?h.notes:["No link, stream or orientation incidents found."]);
+ for(const [b,v] of Object.entries(h.links||{}))$("historyLinks").append(row([b==="radar1"?"TX board (radar 1)":"RX board (radar 2, CSI, accelerometer, light)",pct(v.connected_fraction),String(v.reconnects),dur(v.longest_gap_s),
+  v.disconnected_at_end?el("td",`disconnected since ${v.disconnected_since}`,"bad"):el("td","connected","good")]));
+ const a=h.analytics;
+ dl("historyAnalytics",[["Utilization (estimated)",pct(a.utilization)],["Unknown time",pct(a.unknown_fraction)],["Sessions",`${a.sessions} (${a.entries} entries, ${a.exits} exits)`],
+  ["Median session",dur(a.median_session_s)],["Occupied",dur(a.seconds.OCCUPIED+a.seconds.ENTERING+a.seconds.EXITING)],["Vacant",dur(a.seconds.VACANT)],["Unknown",dur(a.seconds.UNKNOWN)],
+  ["Pipeline",h.performance?`${h.performance.decisions} decisions · ${num(h.performance.decision_ms.median,1)} ms median`:"–"]]);
+ for(const [code,v] of Object.entries(h.anomalies||{}).sort((x,y)=>y[1].active_s-x[1].active_s).slice(0,14))$("historyAnomalies").append(row([el("td",words(code),v.severity),String(v.raised),dur(v.active_s),v.first]));
+ for(const t of h.trials||[])$("historyTrials").append(row([t.recording_id,String(t.instants),pct(t.tracker_agreement),pct(t.phase8_agreement),t.in_sample_engine?"Static trial: in-sample for the final experts":"Event trial: never trained on"]));
+ $("historyCaveat").textContent=`${words(h.status)}: ${h.caveat} ${h.trials_basis||""}`;
+ if(h.timeline){const s=size($("historyTimeline"),70);if(s){const {ctx,W}=s,end=h.timeline.length?h.timeline[h.timeline.length-1][1]:1,X=t=>8+t/Math.max(end,1)*(W-16);
+  ctx.clearRect(0,0,W,70);ctx.fillStyle="#142030";ctx.fillRect(8,8,W-16,40);
+  for(const [a0,b0,st] of h.timeline){ctx.fillStyle=FILL[st]||FILL.UNKNOWN;ctx.fillRect(X(a0),8,Math.max(1,X(b0)-X(a0)+.5),40);}
+  ctx.fillStyle="#c3cfdd";ctx.font="11px system-ui";ctx.fillText(h.span.start,8,64);ctx.fillText(h.span.end,W-120,64);}
+  const known=a.seconds,text=`Acquisition timeline ${h.span.start} to ${h.span.end}: occupied-like ${dur(known.OCCUPIED+known.ENTERING+known.EXITING)}, vacant ${dur(known.VACANT)}, unknown ${dur(known.UNKNOWN)} (system estimates)`;
+  $("historyCaption").textContent=text+". Same colours as the live timeline.";setLabel("historyTimeline",text);}
+}
+function drawCharts(s){
+ const g=s.series||{},sim=s.simulation||{missing:[]},gone=id=>(sim.missing||[]).includes(id)?"SIMULATED: stream removed":"No data in the last 30 s";
+ for(const r of ["radar1","radar2"]){const d=g[r]||{t:[],moving:[],stationary:[]};
+  chart("chart_"+r,[{t:d.t,y:d.moving,color:"#7fb7ff"},{t:d.t,y:d.stationary,color:"#ffb86b"}],{min:0,max:100,empty:gone(r)});
+  const text=d.t.length?`${NAMES[r]} energy, last 30 s: latest moving ${num(last(d.moving))}, stationary ${num(last(d.stationary))}`:`${NAMES[r]}: ${gone(r)}`;
+  $("cap_"+r).textContent=text+" · blue moving, orange stationary";setLabel("chart_"+r,text);}
+ const c=g.csi1||{t:[],rssi:[]};chart("chart_rssi",[{t:c.t,y:c.rssi,color:"#6fd3a8"}],{minRange:4,gap:1.5,empty:gone("csi1")});
+ const rt=c.t.length?`Wi-Fi RSSI: latest ${num(last(c.rssi))} dBm, 30 s median ${num(median(c.rssi))} dBm`:`Wi-Fi RSSI: ${gone("csi1")}`;$("cap_rssi").textContent=rt;setLabel("chart_rssi",rt);
+ const a=g.accelerometer1||{t:[],tilt_deg:[]};chart("chart_tilt",[{t:a.t,y:a.tilt_deg,color:"#ff8fa3"}],{min:0,minRange:3,threshold:2,empty:gone("accelerometer1")});
+ const at=a.t.length?`RX board tilt from the training placement: latest ${num(last(a.tilt_deg),1)}°; dashed line is the 2° placement check`:`Accelerometer: ${gone("accelerometer1")}`;$("cap_tilt").textContent=at;setLabel("chart_tilt",at);
+}
+function ms(x){return x?`${num(x.last,1)} ms last · ${num(x.median,1)} median · ${num(x.p95,1)} p95 (n=${x.n})`:"–";}
+function syncControls(s){
+ const sig=JSON.stringify(s.trials||[]);
+ if(sig!==trialSignature){trialSignature=sig;$("trial").replaceChildren();
+  for(const t of s.trials||[]){const o=el("option",`${t.recording_id} · ${t.kind==="static"?"held-out block "+t.block+" experts":"final experts (event)"}`);o.value=t.recording_id;$("trial").append(o);}}
+ const ts=JSON.stringify(s.tamper.options);
+ if(ts!==tamperSignature){tamperSignature=ts;$("tamper").replaceChildren(el("option","None"));$("tamper").children[0].value="";
+  for(const [k,v] of Object.entries(s.tamper.options)){const o=el("option",v.replace("SIMULATED: ",""));o.value=k;$("tamper").append(o);}}
+ if(synced===s.generation)return;synced=s.generation;
+ $("mode").value=s.mode;if(s.replay){$("trial").value=s.replay.recording_id;$("speed").value=String(s.replay.speed);}
+ for(const id of SIMS)$("sim_"+id).checked=(s.simulation.missing||[]).includes(id);
+ $("csiDrop").value=String(s.simulation.csi_drop||0);$("blind").value=s.simulation.blind||"";$("tamper").value=s.tamper.kind||"";
+ $("boundaryRule").checked=!!s.tracker_config.boundary_rule;$("autoFallback").checked=!!(s.supervisor?s.supervisor.fallback.auto_fallback:true);
+ $("timescale").value=s.automation?s.automation.timescale:"demo";
+}
+function render(s){
+ current=s;syncControls(s);
+ const src=s.source||{},tails=Object.values(src.tails||{}),rp=s.replay,tr=s.track;
+ $("status").textContent=s.mode==="LIVE"?`LIVE · read-only tail of ${src.path} · ${tails.length&&tails.every(t=>t.caught_up)?"caught up":"catching up"}`:
+  `REPLAY · ${rp.recording_id} · ${num(rp.position_s,1)} / ${num(rp.duration_s,0)} s · ${rp.speed}×${rp.paused?" · PAUSED":""}`;
+ $("caveat").textContent=`${words(s.status9)}: ${s.caveat9}`;
+ const sim=s.simulation;$("simBanner").hidden=!sim.active;$("simBanner").textContent=sim.active?sim.descriptions.join(" · "):"";
+ const links=Object.values(src.links||{}),down=l=>l.state!=="connected"||l.packet_age_s===null||l.packet_age_s>2;
+ $("sourceHealth").textContent=s.mode!=="LIVE"?"":links.map(l=>down(l)?`${l.board}: NO LIVE DATA${l.packet_age_s!==null?` for ${dur(l.packet_age_s)}`:""} · collector link ${l.state||"unknown"}`:`${l.board}: receiving`).join("\n")+(links.some(down)?"\nThe room state is UNKNOWN while no sensor is fresh. Check the USB cables; the collector reconnects automatically.":"");
+ $("sourceHealth").className=links.some(down)?"warn":"muted";
+ const errs=Object.entries(src.errors||{}).map(([k,v])=>`${k}: ${v}`);if(s.error)errs.push("Engine: "+s.error);
+ $("error").textContent=[actionError,...errs].filter(Boolean).join(" · ");
+ const st=tr?tr.state:"UNKNOWN";
+ $("trackState").textContent=st+(tr&&tr.activity?" · "+tr.activity:"");$("trackState").className="big "+st;
+ $("trackSince").textContent=tr?`${tr.since_s!==null?"for "+dur(tr.since_s)+" · ":""}reliability ${tr.reliability}${tr.csi_only?" · CSI only (low trust)":""}${tr.boundary_rule?" · boundary rule on":""}`:"Waiting for the first decision";
+ $("trackBasis").textContent=tr?tr.basis:"";
+ $("partial").hidden=!(tr&&tr.partial_exit);$("partial").textContent=tr&&tr.partial_exit?"Exit in progress: one radar lost the person while the other still detects a target. Vacancy is confirmed only when every radar clears.":"";
+ const d=s.decision;$("p8").textContent=d?d.occupancy+(d.label!=="UNKNOWN"&&d.label!=="EMPTY"?" · "+d.label:""):"UNKNOWN";$("p8").className="mid "+(d?d.occupancy:"UNKNOWN");
+ $("p8Info").textContent=d?`Reliability ${d.reliability} · mode ${words(d.mode)} · ${num(d.compute_ms,1)} ms${d.missing.length?" · unavailable: "+d.missing.map(x=>NAMES[x]).join(", "):""}`:(s.stale_reason||"");
+ $("referenceCard").hidden=s.mode!=="REPLAY";const ref=s.instant_reference;
+ $("reference").textContent=ref?ref.occupancy:"–";$("reference").className="mid "+(ref?ref.occupancy:"UNKNOWN");
+ $("referenceInfo").textContent=ref?ref.basis:"No reference at this instant (start or end guard, or a transition between planned cues)";
+ const t9=s.tally9;$("tally").textContent=rp?(t9.instants?`Agreement this pass: tracker ${t9.tracker}/${t9.instants} · Phase 8 ${t9.phase8}/${t9.instants} instants. A demonstration, not the evaluation.`:"No scored instants yet."):"";
+ $("radars").replaceChildren();for(const r of ["radar1","radar2"])$("radars").append(radarCard(r,tr&&tr.radars?tr.radars[r]:null,tr));
+ const span=rp?Math.max(30,Math.ceil(rp.duration_s)):150;
+ timeline(s.history9||[],s.performance.decision_interval_s,span,!!rp);
+ $("timelineSpan").textContent=rp?`States during this replay pass (${span} s trial).`:`States over the last ${span} s.`;
+ const h=s.history9||[],lh=h[h.length-1];
+ setLabel("timeline",`State timeline, last ${span} s: ${h.length} decisions${lh?`, latest tracker ${lh.state}, Phase 8 ${lh.phase8}`+(lh.reference?`, reference ${lh.reference}`:""):""}`);
+ renderSpatial(s);renderEvents(s);renderAnalytics(s);renderHealth(s);renderSupervisor(s);renderCalibration(s);renderAutomation(s);renderHistory(s.acquisition_history);drawCharts(s);
+ $("mode").disabled=actionBusy;if($("mode").options)$("mode").options[0].disabled=!s.live_available;
+ $("trial").disabled=actionBusy||$("mode").value!=="REPLAY";$("speed").disabled=$("trial").disabled;
+ $("pause").disabled=actionBusy||s.mode!=="REPLAY";$("pause").textContent=rp&&rp.paused?"Resume replay":"Pause replay";
+ $("blind").disabled=actionBusy||!sim.blind_available;
+ for(const id of ["applyMode","applySim","clearSim","applyTamper","clearTamper","applyRoom","defaultRoom","applyTracker","applyFallback","applyTimescale","resetAnalytics"])$(id).disabled=actionBusy;
+ $("replayInfo").textContent=rp?`${rp.activity} · block ${rp.block} · ${rp.experts_basis} (${rp.model_set})${rp.notes?" · notes: "+rp.notes:""}`:(s.live_available?"Live decisions use the final experts trained on all accepted static trials.":"No live source configured.");
+ $("tamperInfo").textContent=s.tamper.kind?`${s.tamper.description} · running for ${dur(s.tamper.elapsed_s)}`:"Changes copies of the accelerometer or CSI samples from now on, so the health checks, supervisor and automation respond as they would to the real condition.";
+ const p=s.performance,p9=s.performance9;
+ dl("performance",[["Phase 8 engine",ms(p.engine_ms)],["Phase 9 tracker, checks, supervisor, automation",ms(p9.pipeline_ms)],["Whole decision step",ms(p.tick_ms)],["Decision interval",`${num(p.decision_interval_s,1)} s of data`],
+  ["Process CPU",p.cpu_percent===null?"–":`${num(p.cpu_percent,1)}% of one core`],["Memory",`${num(p.memory.mb,0)} MB ${p.memory.kind}`],["Host",`Python ${p.host.python} · numpy ${p.host.numpy} · scikit-learn ${p.host.sklearn} · ${p.host.machine}`]]);
+}
+async function request(action,body={}){
+ if(action?actionBusy:(pollBusy||actionBusy))return;
+ if(action){actionBusy=true;generation++;}else pollBusy=true;
+ const version=generation;
+ try{
+  const r=await fetch(action?"/api/"+action:"/api/state",action?{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":token},body:JSON.stringify(body)}:{});
+  const s=await r.json();if(!r.ok)throw Error(s.error||"Request failed");
+  if(!action&&version!==generation)return;
+  if(action){actionError="";actionBusy=false;synced=-1;}render(s);
+ }catch(e){
+  if(!action&&version!==generation)return;
+  if(action){actionError=e.message;actionBusy=false;synced=-1;if(current)render(current);return;}
+  $("status").textContent="Disconnected · room state UNKNOWN";$("error").textContent=e.message;
+  $("trackState").textContent="UNKNOWN";$("trackState").className="big UNKNOWN";$("trackBasis").textContent="Dashboard disconnected from the service";
+  $("supStatus").textContent="–";$("p8").textContent="UNKNOWN";$("p8").className="mid UNKNOWN";
+  for(const id of ["radars","explanation","diagnoses","recommendations"])$(id).replaceChildren();
+ }finally{if(action)actionBusy=false;else pollBusy=false;}
+}
+function simBody(){return {missing:SIMS.filter(id=>$("sim_"+id).checked),csi_drop:Number($("csiDrop").value),blind:$("blind").value||null};}
+$("applyMode").onclick=()=>request("mode",$("mode").value==="LIVE"?{mode:"LIVE"}:{mode:"REPLAY",trial:$("trial").value,speed:Number($("speed").value)});
+$("mode").onchange=()=>{$("trial").disabled=$("mode").value!=="REPLAY";$("speed").disabled=$("trial").disabled;};
+$("pause").onclick=()=>{if(current&&current.replay)request("pause",{paused:!current.replay.paused});};
+$("applySim").onclick=()=>request("simulate",simBody());
+$("clearSim").onclick=()=>request("simulate",{missing:[],csi_drop:0,blind:null});
+$("applyTamper").onclick=()=>request("tamper",{kind:$("tamper").value||null});
+$("clearTamper").onclick=()=>request("tamper",{kind:null});
+$("applyRoom").onclick=()=>{if(current)request("room",roomBody());};
+$("defaultRoom").onclick=()=>request("room",{default:true});
+$("applyTracker").onclick=()=>request("tracker",{boundary_rule:!!$("boundaryRule").checked});
+$("applyFallback").onclick=()=>request("fallback",{auto:!!$("autoFallback").checked});
+$("applyTimescale").onclick=()=>request("automation",{timescale:$("timescale").value});
+$("resetAnalytics").onclick=()=>request("analytics",{reset:true});
+$("eventFilter").onchange=()=>{if(current)renderEvents(current);};
+$("calStart").onclick=()=>request("calibrate",{room_empty:!!$("calEmpty").checked,placement_final:!!$("calPlaced").checked,note:$("calNote").value||""});
+$("calAccept").onclick=()=>request("calibration",{decision:"accept"});
+$("calDiscard").onclick=()=>request("calibration",{decision:"discard"});
+$("calCancel").onclick=()=>request("calibration",{decision:"cancel"});
+request();setInterval(()=>request(),500);
+</script></body></html>

@@ -1,0 +1,59 @@
+0.02 h of data, 140 decisions, 8 s
+0.35 h of data, 3140 decisions, 102 s
+0.68 h of data, 6140 decisions, 188 s
+1.02 h of data, 9140 decisions, 273 s
+1.35 h of data, 12140 decisions, 358 s
+1.68 h of data, 15141 decisions, 441 s
+2.02 h of data, 18145 decisions, 441 s
+2.33 h of data, 21000 decisions, 442 s
+2.68 h of data, 24142 decisions, 442 s
+3.02 h of data, 27147 decisions, 442 s
+3.33 h of data, 30002 decisions, 443 s
+3.68 h of data, 33146 decisions, 443 s
+4.00 h of data, 36000 decisions, 443 s
+4.35 h of data, 39143 decisions, 444 s
+4.68 h of data, 42142 decisions, 491 s
+5.02 h of data, 45147 decisions, 491 s
+5.35 h of data, 48141 decisions, 492 s
+5.68 h of data, 51144 decisions, 492 s
+{
+ "span": {
+  "start": "2026-11-28 19:27:16",
+  "end": "2026-11-29 01:18:19",
+  "hours": 5.85,
+  "clock": "Host monotonic clock mapped to wall time with the current offset; approximate if the Mac slept"
+ },
+ "notes": [
+  "TX board (radar 1) disconnected since 2026-11-29 00:00:49 and not back by the end of the read (77 min); the collector kept retrying",
+  "TX board (radar 1) reconnected 1 times; longest gap 9719 s",
+  "RX board (radar 2, CSI, accelerometer, light) disconnected since 2026-11-29 00:02:49 and not back by the end of the read (76 min); the collector kept retrying",
+  "RX board (radar 2, CSI, accelerometer, light) reconnected 1 times; longest gap 9759 s",
+  "RX board orientation changed by 116 degrees around 2026-11-28 23:51:16 (now 116 degrees from the training placement)",
+  "RX board orientation changed by 20 degrees around 2026-11-28 23:52:16 (now 109 degrees from the training placement)",
+  "At the end of the read the RX board was 108 degrees from the training placement, so live decisions there are outside the training conditions"
+ ],
+ "analytics": {
+  "VACANT": 4422.4,
+  "ENTERING": 66.4,
+  "OCCUPIED": 2223.6,
+  "EXITING": 121.6,
+  "UNKNOWN": 14224.8
+ },
+ "performance": {
+  "decisions": 52648,
+  "step_s": 0.4,
+  "decision_ms": {
+   "median": 0.09479210712015629,
+   "p95": 27.19416464678943,
+   "max": 270.6009999383241
+  },
+  "wall_s": 488.7,
+  "cpu_s": 477.5,
+  "host": {
+   "python": "3.14.2",
+   "numpy": "2.4.2",
+   "sklearn": "1.8.0",
+   "machine": "arm64"
+  }
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "overall": {
+  "recorded": {
+   "scored": 904,
+   "tracker_agreement": 0.888,
+   "phase8_agreement": 0.954,
+   "tracker_agreement_when_decided": 0.955,
+   "phase8_agreement_when_decided": 0.954,
+   "tracker_unknown": 0.07,
+   "phase8_unknown": 0.0
+  },
+  "boundary_rule": {
+   "scored": 904,
+   "tracker_agreement": 0.897,
+   "phase8_agreement": 0.954,
+   "tracker_agreement_when_decided": 0.964,
+   "phase8_agreement_when_decided": 0.954,
+   "tracker_unknown": 0.07,
+   "phase8_unknown": 0.0
+  },
+  "sim_radar1_missing": {
+   "scored": 904,
+   "tracker_agreement": 0.887,
+   "phase8_agreement": 0.949,
+   "tracker_agreement_when_decided": 0.954,
+   "phase8_agreement_when_decided": 0.949,
+   "tracker_unknown": 0.07,
+   "phase8_unknown": 0.0
+  },
+  "sim_radar2_missing": {
+   "scored": 904,
+   "tracker_agreement": 0.85,
+   "phase8_agreement": 0.907,
+   "tracker_agreement_when_decided": 0.91,
+   "phase8_agreement_when_decided": 0.907,
+   "tracker_unknown": 0.066,
+   "phase8_unknown": 0.0
+  },
+  "sim_radars_missing": {
+   "scored": 904,
+   "tracker_agreement": 0.787,
+   "phase8_agreement": 0.834,
+   "tracker_agreement_when_decided": 0.838,
+   "phase8_agreement_when_decided": 0.834,
+   "tracker_unknown": 0.062,
+   "phase8_unknown": 0.0
+  },
+  "sim_csi_missing": {
+   "scored": 904,
+   "tracker_agreement": 0.84,
+   "phase8_agreement": 0.912,
+   "tracker_agreement_when_decided": 0.952,
+   "phase8_agreement_when_decided": 0.953,
+   "tracker_unknown": 0.118,
+   "phase8_unknown": 0.043
+  },
+  "sim_csi_drop_50": {
+   "scored": 904,
+   "tracker_agreement": 0.847,
+   "phase8_agreement": 0.921,
+   "tracker_agreement_when_decided": 0.953,
+   "phase8_agreement_when_decided": 0.952,
+   "tracker_unknown": 0.111,
+   "phase8_unknown": 0.032
+  },
+  "sim_radar1_blind": {
+   "scored": 706,
+   "tracker_agreement": 0.882,
+   "phase8_agreement": 0.939,
+   "tracker_agreement_when_decided": 0.941,
+   "phase8_agreement_when_decided": 0.939,
+   "tracker_unknown": 0.062,
+   "phase8_unknown": 0.0
+  },
+  "sim_radar2_blind": {
+   "scored": 706,
+   "tracker_agreement": 0.824,
+   "phase8_agreement": 0.881,
+   "tracker_agreement_when_decided": 0.884,
+   "phase8_agreement_when_decided": 0.881,
+   "tracker_unknown": 0.068,
+   "phase8_unknown": 0.0
+  }
+ },
+ "timing": {
+  "recorded": {
+   "B02-05-ENTRY_EXIT-A01": {
+    "planned_entry_window_s": [
+     9,
+     13
+    ],
+    "planned_exit_window_s": [
+     29,
+     36
+    ],
+    "entry_onset_s": 9.2,
+    "entry_confirmed_s": 9.6,
+    "exit_estimated_s": 33.6,
+    "vacancy_confirmed_s": 43.6,
+    "phase8_first_occupied_s": 9.2,
+    "phase8_first_vacant_s": 43.6,
+    "vacancy_after_exit_window_s": 7.6,
+    "phase8_vacant_after_exit_window_s": 7.6,
+    "simulated_lights_off_s": 48.8,
+    "cancelled_or_aborted": [],
+    "basis": "Planned cue times, not measured crossings; demo automation delays (lights off 5 s after vacancy)"
+   },
+   "B03-05-ENTRY_EXIT-A01": {
+    "planned_entry_window_s": [
+     9,
+     13
+    ],
+    "planned_exit_window_s": [
+     29,
+     36
+    ],
+    "entry_onset_s": 11.6,
+    "entry_confirmed_s": 12.0,
+    "exit_estimated_s": 34.0,
+    "vacancy_confirmed_s": 43.6,
+    "phase8_first_occupied_s": 11.6,
+    "phase8_first_vacant_s": 43.6,
+    "vacancy_after_exit_window_s": 7.6,
+    "phase8_vacant_after_exit_window_s": 7.6,
+    "simulated_lights_off_s": 48.8,
+    "cancelled_or_aborted": [],
+    "basis": "Planned cue times, not measured crossings; demo automation delays (lights off 5 s after vacancy)"
+   }
+  },
+  "boundary_rule": {
+   "B02-05-ENTRY_EXIT-A01": {
+    "planned_entry_window_s": [
+     9,
+     13
+    ],
+    "planned_exit_window_s": [
+     29,
+     36
+    ],
+    "entry_onset_s": 9.2,
+    "entry_confirmed_s": 9.6,
+    "exit_estimated_s": 33.6,
+    "vacancy_confirmed_s": 42.0,
+    "phase8_first_occupied_s": 9.2,
+    "phase8_first_vacant_s": 43.6,
+    "vacancy_after_exit_window_s": 6.0,
+    "phase8_vacant_after_exit_window_s": 7.6,
+    "simulated_lights_off_s": 47.2,
+    "cancelled_or_aborted": [],
+    "basis": "Planned cue times, not measured crossings; demo automation delays (lights off 5 s after vacancy)"
+   },
+   "B03-05-ENTRY_EXIT-A01": {
+    "planned_entry_window_s": [
+     9,
+     13
+    ],
+    "planned_exit_window_s": [
+     29,
+     36
+    ],
+    "entry_onset_s": 11.6,
+    "entry_confirmed_s": 12.0,
+    "exit_estimated_s": 34.0,
+    "vacancy_confirmed_s": 42.0,
+    "phase8_first_occupied_s": 11.6,
+    "phase8_first_vacant_s": 43.6,
+    "vacancy_after_exit_window_s": 6.0,
+    "phase8_vacant_after_exit_window_s": 7.6,
+    "simulated_lights_off_s": 47.2,
+    "cancelled_or_aborted": [],
+    "basis": "Planned cue times, not measured crossings; demo automation delays (lights off 5 s after vacancy)"
+   }
+  }
+ },
+ "tamper": {
+  "tilt": {
+   "detected": 13,
+   "trials": 13,
+   "detect_s": {
+    "median": 9.2,
+    "max": 10.4
+   },
+   "critical_s": null
+  },
+  "jolt": {
+   "detected": 13,
+   "trials": 13,
+   "detect_s": {
+    "median": 0.4,
+    "max": 0.4
+   },
+   "critical_s": {
+    "median": 0.4,
+    "max": 0.4,
+    "n": 13
+   }
+  },
+  "vibration": {
+   "detected": 13,
+   "trials": 13,
+   "detect_s": {
+    "median": 1.6,
+    "max": 2.0
+   },
+   "critical_s": null
+  },
+  "csi_shift": {
+   "detected": 13,
+   "trials": 13,
+   "detect_s": {
+    "median": 9.6,
+    "max": 11.2
+   },
+   "critical_s": {
+    "median": 9.6,
+    "max": 11.2,
+    "n": 13
+   }
+  },
+  "csi_frozen": {
+   "detected": 13,
+   "trials": 13,
+   "detect_s": {
+    "median": 0.8,
+    "max": 0.8
+   },
+   "critical_s": null
+  }
+ },
+ "calibration": {
+  "passed": [
+   "B01-01-EMPTY-A01",
+   "B02-01-EMPTY-A01",
+   "B03-01-EMPTY-A01"
+  ],
+  "failed": [
+   "B01-02-STATIONARY-A01",
+   "B01-03-WALKING-A01",
+   "B02-02-STATIONARY-A01",
+   "B02-03-WALKING-A01",
+   "B02-05-ENTRY_EXIT-A01",
+   "B02-06-ENVIRONMENT-A01",
+   "B03-02-STATIONARY-A02",
+   "B03-03-WALKING-A01",
+   "B03-05-ENTRY_EXIT-A01",
+   "B03-06-ENVIRONMENT-A01"
+  ]
+ },
+ "runtime": {
+  "wall_s": 101.1,
+  "parent_cpu_s": 3.3,
+  "jobs": 4,
+  "per_job_wall_s": {
+   "recorded": 28.3,
+   "boundary_rule": 28.1,
+   "sim_radar1_missing": 19.0,
+   "sim_radar2_missing": 19.1,
+   "sim_radars_missing": 10.3,
+   "sim_csi_missing": 18.6,
+   "sim_csi_drop_50": 25.5,
+   "sim_radar1_blind": 21.7,
+   "sim_radar2_blind": 21.5,
+   "tilt": 27.1,
+   "jolt": 27.5,
+   "vibration": 27.6,
+   "csi_shift": 27.4,
+   "csi_frozen": 26.2
+  }
+ }
+}

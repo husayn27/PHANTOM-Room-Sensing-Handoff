@@ -1,0 +1,1 @@
+event log chain verified on reload (Python 3.11 on the Mac, copied file): 34 entries {'anomaly:CLEARED': 11, 'anomaly:RAISED': 20, 'tracker:EXIT': 1, 'tracker:EXIT_CANCELLED': 1, 'tracker:TRACKING_STARTED': 1}

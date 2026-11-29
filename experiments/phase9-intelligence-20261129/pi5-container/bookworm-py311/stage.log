@@ -1,0 +1,74 @@
+== platform
+Python 3.11.2
+ldd (Debian GLIBC 2.36-9+deb12u14) 2.36
+aarch64
+8
+systemd 252 (252.39-1~deb12u2)
+== setup.sh
+Installing collected packages: pyserial, threadpoolctl, numpy, joblib, scipy, scikit-learn
+Successfully installed joblib-1.5.3 numpy-2.4.2 pyserial-3.5 scikit-learn-1.8.0 scipy-1.17.0 threadpoolctl-3.6.0
+...................................................s......
+----------------------------------------------------------------------
+Ran 58 tests in 6.480s
+
+OK (skipped=1)
+{
+ },
+ }
+}
+Benchmark written to deploy/pi5/benchmark-0a64e7ad41d7-20261129T064027Z.json
+{
+ },
+ }
+}
+Phase 9 benchmark written to deploy/pi5/benchmark-phase9-0a64e7ad41d7-20261129T064027Z.json
+OK    python: 3.11.2 on aarch64
+OK    numpy: 2.4.2
+OK    scipy: 1.17.0
+OK    scikit-learn: 1.8.0
+OK    joblib: 1.5.3
+OK    threadpoolctl: 3.6.0
+OK    pyserial: 3.5
+INFO  torch: absent; phase 7 CNN baseline unavailable (optional)
+OK    model: run-01: 4 model sets, hashes verified
+WARN  /dev/phantom-tx: missing (board unplugged, or udev rules not installed yet)
+WARN  /dev/phantom-rx: missing (board unplugged, or udev rules not installed yet)
+OK    data disk: 440.6 GB free at /home/pi; roughly 792 connected hours before the 5 GB guard stops the collector
+== render and verify units (disk guard installed as a real install would)
+Rendered and verified units in /tmp/units
+== integration (emulated boards)
+port 8774 ready after 11 polls
+port 8775 ready after 1 polls
+first acquisition sealed and verified: /home/pi/phantom-data/acquisitions/20261129T064112Z
+phase 9 dashboard exited on its own after current moved: yes (4s)
+phase 8 dashboard exited on its own too
+port 8775 ready after 10 polls
+restarted phase 9 dashboard: LIVE /home/pi/phantom-data/acquisitions/20261129T064341Z {'radar1': 'disconnected', 'radar2': 'disconnected'} | events persisted so far: 34 | history loaded: True
+second acquisition: /home/pi/phantom-data/acquisitions/20261129T064341Z
+  File "<string>", line 4
+    kinds = collections.Counter(f"{e[\"source\"]}:{e[\"kind\"]}" for e in log.recent)
+                                                                 ^^^
+SyntaxError: f-string expression part cannot include a backslash
+/home/pi/phantom-data:
+total 16
+drwxr-xr-x 4 pi pi 4096 Nov 29 06:43 .
+drwxr-xr-x 5 pi pi 4096 Nov 29 06:41 ..
+drwxr-xr-x 4 pi pi 4096 Nov 29 06:43 acquisitions
+lrwxrwxrwx 1 pi pi   51 Nov 29 06:43 current -> /home/pi/phantom-data/acquisitions/20261129T064341Z
+drwxr-xr-x 2 pi pi 4096 Nov 29 06:41 intelligence
+
+/home/pi/phantom-data/acquisitions:
+total 16
+drwxr-xr-x 4 pi pi 4096 Nov 29 06:43 .
+drwxr-xr-x 4 pi pi 4096 Nov 29 06:43 ..
+drwxr-xr-x 4 pi pi 4096 Nov 29 06:43 20261129T064112Z
+drwxr-xr-x 4 pi pi 4096 Nov 29 06:43 20261129T064341Z
+
+/home/pi/phantom-data/intelligence:
+total 24
+drwxr-xr-x 2 pi pi  4096 Nov 29 06:41 .
+drwxr-xr-x 4 pi pi  4096 Nov 29 06:43 ..
+-rw-r--r-- 1 pi pi 13410 Nov 29 06:43 events.jsonl
+19M	/home/pi/phantom-data/acquisitions/20261129T064112Z
+== done
+bookworm exit 0

@@ -1,0 +1,173 @@
+{"basis":"Phase 8 decision VACANT","confirmed_ns":1117306800000000,"csi_only":false,"decision_mode":"FULL","kind":"TRACKING_STARTED","latency_s":0.0,"reliability":"HIGH","source":"tracker","t_ns":1117306800000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1117366800000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1117426800000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1117465200000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1117465600000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"HIGH","source":"tracker","t_ns":1117465200000000}
+{"basis":"radar 1 detects a person again","confirmed_ns":1117533200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":0.8,"reliability":"HIGH","source":"tracker","t_ns":1117532400000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1117590800000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":6.4,"reliability":"MEDIUM","source":"tracker","t_ns":1117584400000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1117625200000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"HIGH","source":"tracker","t_ns":1117624800000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1117656000000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":6.0,"reliability":"HIGH","source":"tracker","t_ns":1117650000000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1117716000000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1117776000000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1117986000000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1117988400000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":2.4,"reliability":"HIGH","source":"tracker","t_ns":1117986000000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1118038800000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":8.8,"reliability":"HIGH","source":"tracker","t_ns":1118030000000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1118098800000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1118120800000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1118121200000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"MEDIUM","source":"tracker","t_ns":1118120800000000}
+{"basis":"radar 1 detects a person again","confirmed_ns":1118264400000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":0.8,"reliability":"HIGH","source":"tracker","t_ns":1118263600000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1118291200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":9.2,"reliability":"HIGH","source":"tracker","t_ns":1118282000000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1118306000000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"MEDIUM","source":"tracker","t_ns":1118305600000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1118340000000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":10.0,"reliability":"HIGH","source":"tracker","t_ns":1118330000000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1118361200000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"MEDIUM","source":"tracker","t_ns":1118360800000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1118425200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":7.2,"reliability":"HIGH","source":"tracker","t_ns":1118418000000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1118485200000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1118545200000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1118701200000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1118702800000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":1.6,"reliability":"HIGH","source":"tracker","t_ns":1118701200000000}
+{"basis":"radar 2 kept detecting a person for 8 s","confirmed_ns":1118791200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":8.0,"reliability":"MEDIUM","source":"tracker","t_ns":1118783200000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1118837600000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":10.0,"reliability":"HIGH","source":"tracker","t_ns":1118827600000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1118885200000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"MEDIUM","source":"tracker","t_ns":1118884800000000}
+{"basis":"radar 1, radar 2 detects a person again","confirmed_ns":1118960400000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":1.6,"reliability":"HIGH","source":"tracker","t_ns":1118958800000000}
+{"basis":"radar 1 detects a person again","confirmed_ns":1119097200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":4.8,"reliability":"HIGH","source":"tracker","t_ns":1119092400000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1119114400000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":10.0,"reliability":"HIGH","source":"tracker","t_ns":1119104400000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1119127600000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"MEDIUM","source":"tracker","t_ns":1119127200000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1119159200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":9.6,"reliability":"HIGH","source":"tracker","t_ns":1119149600000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1119180400000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"MEDIUM","source":"tracker","t_ns":1119180000000000}
+{"basis":"radar 1 detects a person again","confirmed_ns":1119216400000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":4.4,"reliability":"HIGH","source":"tracker","t_ns":1119212000000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1119287200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":5.2,"reliability":"MEDIUM","source":"tracker","t_ns":1119282000000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1119347200000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1119407200000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1119519200000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1119520400000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":1.2,"reliability":"HIGH","source":"tracker","t_ns":1119519200000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1119615200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":5.2,"reliability":"HIGH","source":"tracker","t_ns":1119610000000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1119675200000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1119735200000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1120028400000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1120029600000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":1.2,"reliability":"MEDIUM","source":"tracker","t_ns":1120028400000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1120032000000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":0.8,"reliability":"HIGH","source":"tracker","t_ns":1120031200000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1120092000000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1120152000000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1120196400000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1120197200000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.8,"reliability":"HIGH","source":"tracker","t_ns":1120196400000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1120209600000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":5.6,"reliability":"MEDIUM","source":"tracker","t_ns":1120204000000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1120224800000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":9.6,"reliability":"HIGH","source":"tracker","t_ns":1120215200000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1120240000000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":8.4,"reliability":"HIGH","source":"tracker","t_ns":1120231600000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1120300000000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1120360000000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1120475600000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1120476000000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"HIGH","source":"tracker","t_ns":1120475600000000}
+{"basis":"radar 2 detects a person again","confirmed_ns":1120494800000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":12.8,"reliability":"HIGH","source":"tracker","t_ns":1120482000000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1120512000000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":8.4,"reliability":"MEDIUM","source":"tracker","t_ns":1120503600000000}
+{"basis":"Brief radar motion was not confirmed as occupancy","confirmed_ns":1120519600000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY_ABORTED","latency_s":4.0,"reliability":"HIGH","source":"tracker","t_ns":1120515600000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1120579600000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1120639600000000}
+{"device":"hvac","from_state":"COMFORT","kind":"COMMAND","reason":"Vacant for 600 s","simulated":true,"source":"automation","state":"SETBACK","t_ns":1121119600000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1121204800000000}
+{"device":"hvac","from_state":"SETBACK","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"COMFORT","t_ns":1121204800000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1121206000000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":1.2,"reliability":"HIGH","source":"tracker","t_ns":1121204800000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1121240000000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":5.2,"reliability":"MEDIUM","source":"tracker","t_ns":1121234800000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1121300000000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1121320400000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1121321600000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":1.2,"reliability":"HIGH","source":"tracker","t_ns":1121320400000000}
+{"basis":"radar 1 detects a person again","confirmed_ns":1121395200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":1.6,"reliability":"MEDIUM","source":"tracker","t_ns":1121393600000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1121437600000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":6.0,"reliability":"MEDIUM","source":"tracker","t_ns":1121431600000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1121497600000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1121557600000000}
+{"device":"hvac","from_state":"COMFORT","kind":"COMMAND","reason":"Vacant for 600 s","simulated":true,"source":"automation","state":"SETBACK","t_ns":1122037600000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1122075600000000}
+{"device":"hvac","from_state":"SETBACK","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"COMFORT","t_ns":1122075600000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1122077600000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":2.0,"reliability":"HIGH","source":"tracker","t_ns":1122075600000000}
+{"basis":"radar 1 detects a person again","confirmed_ns":1122103200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":0.8,"reliability":"HIGH","source":"tracker","t_ns":1122102400000000}
+{"basis":"radar 1 detects a person again","confirmed_ns":1122113600000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT_CANCELLED","latency_s":1.2,"reliability":"HIGH","source":"tracker","t_ns":1122112400000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1122141200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":4.8,"reliability":"MEDIUM","source":"tracker","t_ns":1122136400000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1122201200000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1122261200000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1122348800000000}
+{"basis":"Brief radar motion was not confirmed as occupancy","confirmed_ns":1122352800000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY_ABORTED","latency_s":4.0,"reliability":"HIGH","source":"tracker","t_ns":1122348800000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1122412800000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1122472800000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1122634400000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1122635600000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":1.2,"reliability":"HIGH","source":"tracker","t_ns":1122634400000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1122682800000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":4.8,"reliability":"MEDIUM","source":"tracker","t_ns":1122678000000000}
+{"device":"lighting","from_state":"ON","kind":"COMMAND","reason":"Vacant; dimming before switching off","simulated":true,"source":"automation","state":"DIM","t_ns":1122742800000000}
+{"device":"lighting","from_state":"DIM","kind":"COMMAND","reason":"Vacant for 120 s","simulated":true,"source":"automation","state":"OFF","t_ns":1122802800000000}
+{"device":"lighting","from_state":"OFF","kind":"COMMAND","reason":"Tracker ENTERING","simulated":true,"source":"automation","state":"ON","t_ns":1123107200000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1123108000000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.8,"reliability":"HIGH","source":"tracker","t_ns":1123107200000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1123159200000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":5.2,"reliability":"MEDIUM","source":"tracker","t_ns":1123154000000000}
+{"basis":"Brief radar motion was not confirmed as occupancy","confirmed_ns":1123165200000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY_ABORTED","latency_s":5.2,"reliability":"MEDIUM","source":"tracker","t_ns":1123160000000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1123178400000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":9.6,"reliability":"HIGH","source":"tracker","t_ns":1123168800000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1123233600000000,"csi_only":false,"decision_mode":"FULL","kind":"EXIT","latency_s":10.8,"reliability":"MEDIUM","source":"tracker","t_ns":1123222800000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1123246400000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":11.6,"reliability":"HIGH","source":"tracker","t_ns":1123234800000000}
+{"code":"LINK:radar1","kind":"RAISED","message":"TX board link disconnected","severity":"critical","simulated":false,"source":"anomaly","t_ns":1123323200000000}
+{"code":"STREAM_STALE:radar1","kind":"RAISED","message":"Radar 1 has sent no usable data for over 5 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1123323600000000}
+{"code":"STREAM_STALE:csi1","kind":"RAISED","message":"Wi-Fi CSI has sent no usable data for 2.2 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1123325200000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1123338000000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT","latency_s":14.8,"reliability":"MEDIUM","source":"tracker","t_ns":1123323200000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1123351200000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"ENTRY","latency_s":0.4,"reliability":"MEDIUM","source":"tracker","t_ns":1123350800000000}
+{"code":"LINK:radar2","kind":"RAISED","message":"RX board link disconnected","severity":"critical","simulated":false,"source":"anomaly","t_ns":1123353200000000}
+{"basis":"No usable occupancy sensor while OCCUPIED; the room during the gap is unknown","confirmed_ns":1123353600000000,"csi_only":false,"decision_mode":"UNAVAILABLE","kind":"DATA_GAP","latency_s":0.0,"reliability":"NONE","source":"tracker","t_ns":1123353600000000}
+{"code":"STREAM_STALE:radar2","kind":"RAISED","message":"Radar 2 has sent no usable data for over 5 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1123353600000000}
+{"code":"STREAM_STALE:accelerometer1","kind":"RAISED","message":"Accelerometer has sent no usable data for over 5 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1123353600000000}
+{"code":"STREAM_STALE:light1","kind":"RAISED","message":"Light has sent no usable data for over 5 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1123353600000000}
+{"code":"NO_RADAR","kind":"RAISED","message":"No radar data, and Wi-Fi CSI is unavailable too","severity":"critical","simulated":false,"source":"anomaly","t_ns":1123353600000000}
+{"code":"NO_DECISION","kind":"RAISED","message":"No occupancy decision: no radar or CSI data fresh enough","severity":"critical","simulated":false,"source":"anomaly","t_ns":1123353600000000}
+{"code":"NO_DECISION","kind":"CLEARED","message":"No occupancy decision: no radar or CSI data fresh enough","severity":"critical","source":"anomaly","t_ns":1133046000000000}
+{"code":"LINK:radar1","kind":"CLEARED","message":"TX board link disconnected","severity":"critical","source":"anomaly","t_ns":1133047200000000}
+{"basis":"Phase 8 decision OCCUPIED","confirmed_ns":1133048000000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"RESUMED","latency_s":0.0,"reliability":"MEDIUM","source":"tracker","t_ns":1133048000000000}
+{"code":"STREAM_STALE:radar1","kind":"CLEARED","message":"Radar 1 has sent no usable data for over 5 s","severity":"warning","source":"anomaly","t_ns":1133048400000000}
+{"code":"NO_RADAR","kind":"CLEARED","message":"No radar data, and Wi-Fi CSI is unavailable too","severity":"critical","source":"anomaly","t_ns":1133048400000000}
+{"code":"BOARD_HANDLED","kind":"RAISED","message":"RX board was moved or handled (turned 0.0 degrees, peak deviation 3.1 m/s2)","severity":"critical","simulated":false,"source":"anomaly","t_ns":1133114000000000}
+{"code":"VIBRATION","kind":"RAISED","message":"Vibration on the RX board (std 1.006 m/s2)","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133115200000000}
+{"code":"PLACEMENT_DIFFERS_FROM_TRAINING","kind":"RAISED","message":"RX board orientation is 166.6 degrees from the training placement","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133117200000000}
+{"code":"LINK:radar2","kind":"CLEARED","message":"RX board link disconnected","severity":"critical","source":"anomaly","t_ns":1133117600000000}
+{"code":"STREAM_STALE:radar2","kind":"CLEARED","message":"Radar 2 has sent no usable data for over 5 s","severity":"warning","source":"anomaly","t_ns":1133118400000000}
+{"code":"STREAM_STALE:accelerometer1","kind":"CLEARED","message":"Accelerometer has sent no usable data for over 5 s","severity":"warning","source":"anomaly","t_ns":1133118400000000}
+{"code":"STREAM_STALE:light1","kind":"CLEARED","message":"Light has sent no usable data for over 5 s","severity":"warning","source":"anomaly","t_ns":1133118400000000}
+{"code":"STREAM_STALE:csi1","kind":"CLEARED","message":"Wi-Fi CSI has sent no usable data for over 5 s","severity":"warning","source":"anomaly","t_ns":1133118800000000}
+{"code":"CSI_SHIFT","kind":"RAISED","message":"Wi-Fi CSI differs from the baseline: RSSI -8.8 dB, spectrum shape z 1.4","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133122800000000}
+{"code":"CSI_SHIFT","kind":"CLEARED","message":"Wi-Fi CSI differs from the baseline: RSSI -6.0 dB, spectrum shape z 1.6","severity":"warning","source":"anomaly","t_ns":1133135200000000}
+{"code":"VIBRATION","kind":"CLEARED","message":"Vibration on the RX board (std 0.131 m/s2)","severity":"warning","source":"anomaly","t_ns":1133158800000000}
+{"code":"VIBRATION","kind":"RAISED","message":"Vibration on the RX board (std 0.614 m/s2)","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133160400000000}
+{"code":"VIBRATION","kind":"CLEARED","message":"Vibration on the RX board (std 0.161 m/s2)","severity":"warning","source":"anomaly","t_ns":1133168400000000}
+{"code":"CSI_SHIFT","kind":"RAISED","message":"Wi-Fi CSI differs from the baseline: RSSI -7.5 dB, spectrum shape z 1.2","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133170000000000}
+{"code":"CSI_SHIFT","kind":"CLEARED","message":"Wi-Fi CSI differs from the baseline: RSSI -6.3 dB, spectrum shape z 1.2","severity":"warning","source":"anomaly","t_ns":1133177600000000}
+{"code":"BOARD_HANDLED","kind":"CLEARED","message":"RX board was moved or handled (turned 6.6 degrees, peak deviation 1.0 m/s2)","severity":"critical","source":"anomaly","t_ns":1133198400000000}
+{"code":"CSI_SHIFT","kind":"RAISED","message":"Wi-Fi CSI differs from the baseline: RSSI -13.3 dB, spectrum shape z 1.3","severity":"critical","simulated":false,"source":"anomaly","t_ns":1133266000000000}
+{"action":"EXCLUDE_CSI_FROM_ACTIVITY","kind":"EXCLUDE_CSI_FROM_ACTIVITY","reason":"Wi-Fi CSI differs from the baseline: RSSI -13.3 dB, spectrum shape z 1.3","source":"supervisor","t_ns":1133266000000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1133329600000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT","latency_s":5.6,"reliability":"LOW","source":"tracker","t_ns":1133324000000000}
+{"code":"CSI_SHIFT","kind":"CLEARED","message":"Wi-Fi CSI differs from the baseline: RSSI -6.1 dB, spectrum shape z 1.4","severity":"warning","source":"anomaly","t_ns":1133330000000000}
+{"action":"RESTORE_CSI","kind":"RESTORE_CSI","reason":"CSI shift cleared","source":"supervisor","t_ns":1133330000000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1133356400000000,"csi_only":false,"decision_mode":"FULL","kind":"ENTRY","latency_s":0.4,"reliability":"MEDIUM","source":"tracker","t_ns":1133356000000000}
+{"code":"CSI_SHIFT","kind":"RAISED","message":"Wi-Fi CSI differs from the baseline: RSSI -11.9 dB, spectrum shape z 1.3","severity":"critical","simulated":false,"source":"anomaly","t_ns":1133366800000000}
+{"action":"EXCLUDE_CSI_FROM_ACTIVITY","kind":"EXCLUDE_CSI_FROM_ACTIVITY","reason":"Wi-Fi CSI differs from the baseline: RSSI -11.9 dB, spectrum shape z 1.3","source":"supervisor","t_ns":1133366800000000}
+{"code":"CSI_SHIFT","kind":"CLEARED","message":"Wi-Fi CSI differs from the baseline: RSSI -6.1 dB, spectrum shape z 1.0","severity":"warning","source":"anomaly","t_ns":1133561600000000}
+{"action":"RESTORE_CSI","kind":"RESTORE_CSI","reason":"CSI shift cleared","source":"supervisor","t_ns":1133561600000000}
+{"code":"CSI_SHIFT","kind":"RAISED","message":"Wi-Fi CSI differs from the baseline: RSSI -8.4 dB, spectrum shape z 0.8","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133567600000000}
+{"action":"EXCLUDE_CSI_FROM_ACTIVITY","kind":"EXCLUDE_CSI_FROM_ACTIVITY","reason":"Wi-Fi CSI differs from the baseline: RSSI -10.1 dB, spectrum shape z 0.8","source":"supervisor","t_ns":1133570800000000}
+{"code":"CSI_SHIFT","kind":"CLEARED","message":"Wi-Fi CSI differs from the baseline: RSSI -6.0 dB, spectrum shape z 0.8","severity":"warning","source":"anomaly","t_ns":1133668800000000}
+{"action":"RESTORE_CSI","kind":"RESTORE_CSI","reason":"CSI shift cleared","source":"supervisor","t_ns":1133668800000000}
+{"code":"CSI_SHIFT","kind":"RAISED","message":"Wi-Fi CSI differs from the baseline: RSSI -6.5 dB, spectrum shape z 1.1","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133696400000000}
+{"code":"CSI_SHIFT","kind":"CLEARED","message":"Wi-Fi CSI differs from the baseline: RSSI -6.3 dB, spectrum shape z 1.0","severity":"warning","source":"anomaly","t_ns":1133704800000000}
+{"code":"LINK:radar1","kind":"RAISED","message":"TX board link disconnected","severity":"critical","simulated":false,"source":"anomaly","t_ns":1133714800000000}
+{"code":"STREAM_STALE:radar1","kind":"RAISED","message":"Radar 1 has sent no usable data for 2.3 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133716800000000}
+{"code":"STREAM_STALE:csi1","kind":"RAISED","message":"Wi-Fi CSI has sent no usable data for 2.2 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133716800000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1133739600000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT","latency_s":24.8,"reliability":"LOW","source":"tracker","t_ns":1133714800000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1133742800000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"ENTRY","latency_s":0.4,"reliability":"LOW","source":"tracker","t_ns":1133742400000000}
+{"basis":"radar 2 detects a person again","confirmed_ns":1133769600000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT_CANCELLED","latency_s":2.4,"reliability":"LOW","source":"tracker","t_ns":1133767200000000}
+{"basis":"radar 2 detects a person again","confirmed_ns":1133781600000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT_CANCELLED","latency_s":0.4,"reliability":"LOW","source":"tracker","t_ns":1133781200000000}
+{"basis":"radar 2 detects a person again","confirmed_ns":1133784000000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT_CANCELLED","latency_s":1.2,"reliability":"LOW","source":"tracker","t_ns":1133782800000000}
+{"basis":"radar 2 detects a person again","confirmed_ns":1133786400000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT_CANCELLED","latency_s":0.4,"reliability":"LOW","source":"tracker","t_ns":1133786000000000}
+{"basis":"radar 2 detects a person again","confirmed_ns":1133789600000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT_CANCELLED","latency_s":1.6,"reliability":"LOW","source":"tracker","t_ns":1133788000000000}
+{"basis":"radar 2 detects a person again","confirmed_ns":1133791200000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT_CANCELLED","latency_s":0.4,"reliability":"LOW","source":"tracker","t_ns":1133790800000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1133793200000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT","latency_s":1.6,"reliability":"LOW","source":"tracker","t_ns":1133791600000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1133797600000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"ENTRY","latency_s":2.4,"reliability":"LOW","source":"tracker","t_ns":1133795200000000}
+{"basis":"Phase 8 decision VACANT and no radar holds a person","confirmed_ns":1133799200000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"EXIT","latency_s":0.8,"reliability":"LOW","source":"tracker","t_ns":1133798400000000}
+{"basis":"Phase 8 decision OCCUPIED with a radar holding a person","confirmed_ns":1133805600000000,"csi_only":false,"decision_mode":"DEGRADED","kind":"ENTRY","latency_s":1.6,"reliability":"LOW","source":"tracker","t_ns":1133804000000000}
+{"code":"LINK:radar2","kind":"RAISED","message":"RX board link disconnected","severity":"critical","simulated":false,"source":"anomaly","t_ns":1133834000000000}
+{"basis":"No usable occupancy sensor while OCCUPIED; the room during the gap is unknown","confirmed_ns":1133835200000000,"csi_only":false,"decision_mode":"UNAVAILABLE","kind":"DATA_GAP","latency_s":0.0,"reliability":"NONE","source":"tracker","t_ns":1133835200000000}
+{"code":"NO_DECISION","kind":"RAISED","message":"No occupancy decision: no radar or CSI data fresh enough","severity":"critical","simulated":false,"source":"anomaly","t_ns":1133835200000000}
+{"code":"STREAM_STALE:radar2","kind":"RAISED","message":"Radar 2 has sent no usable data for 2.3 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133836000000000}
+{"code":"STREAM_STALE:accelerometer1","kind":"RAISED","message":"Accelerometer has sent no usable data for 2.3 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133836000000000}
+{"code":"STREAM_STALE:light1","kind":"RAISED","message":"Light has sent no usable data for 2.3 s","severity":"warning","simulated":false,"source":"anomaly","t_ns":1133836000000000}
+{"code":"NO_RADAR","kind":"RAISED","message":"No radar data, and Wi-Fi CSI is unavailable too","severity":"critical","simulated":false,"source":"anomaly","t_ns":1133836000000000}
+{"code":"PLACEMENT_DIFFERS_FROM_TRAINING","kind":"CLEARED","message":"RX board orientation is 107.3 degrees from the training placement","severity":"warning","source":"anomaly","t_ns":1133840400000000}

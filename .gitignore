@@ -27,3 +27,5 @@ build/
 !experiments/phase7-prelim-20261128/run-02/models/
 # Phase 8 evidence logs are small and are kept
 !experiments/phase8-adaptive-20261128/**/*.log
+# Phase 9 evidence logs too
+!experiments/phase9-intelligence-20261129/**/*.log

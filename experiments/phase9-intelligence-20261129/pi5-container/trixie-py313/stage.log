@@ -1,0 +1,41 @@
+== platform
+Python 3.13.5
+ldd (Debian GLIBC 2.41-12+deb13u5) 2.41
+aarch64
+8
+systemd 257 (257.13-1~deb13u1)
+== setup.sh
+Installing collected packages: pyserial, threadpoolctl, numpy, joblib, scipy, scikit-learn
+
+Successfully installed joblib-1.5.3 numpy-2.4.2 pyserial-3.5 scikit-learn-1.8.0 scipy-1.17.0 threadpoolctl-3.6.0
+..........................................................
+----------------------------------------------------------------------
+Ran 58 tests in 7.019s
+
+OK
+{
+ },
+ }
+}
+Benchmark written to deploy/pi5/benchmark-325b9a7e9ebe-20261129T064027Z.json
+{
+ },
+ }
+}
+Phase 9 benchmark written to deploy/pi5/benchmark-phase9-325b9a7e9ebe-20261129T064027Z.json
+OK    python: 3.13.5 on aarch64
+OK    numpy: 2.4.2
+OK    scipy: 1.17.0
+OK    scikit-learn: 1.8.0
+OK    joblib: 1.5.3
+OK    threadpoolctl: 3.6.0
+OK    pyserial: 3.5
+INFO  torch: absent; phase 7 CNN baseline unavailable (optional)
+OK    model: run-01: 4 model sets, hashes verified
+WARN  /dev/phantom-tx: missing (board unplugged, or udev rules not installed yet)
+WARN  /dev/phantom-rx: missing (board unplugged, or udev rules not installed yet)
+OK    data disk: 440.0 GB free at /home/pi; roughly 791 connected hours before the 5 GB guard stops the collector
+== render and verify units (disk guard installed as a real install would)
+Rendered and verified units in /tmp/units
+== done
+trixie exit 0

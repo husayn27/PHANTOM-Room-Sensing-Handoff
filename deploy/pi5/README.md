@@ -1,8 +1,9 @@
 # PHANTOM on a Raspberry Pi 5
 
-Runs the existing five-stream collector (`phantom_pair.py`) and the Phase 8 adaptive dashboard
-(`phantom_live8.py`) as systemd services. Firmware is unchanged. Status: this package was tested
-on the Mac and in Debian arm64 containers; it has **not yet been run on real Pi hardware**.
+Runs the existing five-stream collector (`phantom_pair.py`), the Phase 8 adaptive dashboard
+(`phantom_live8.py`) and the Phase 9 environmental intelligence dashboard (`phantom_live9.py`) as
+systemd services. Firmware is unchanged. Status: this package was tested on the Mac and in Debian
+arm64 containers; it has **not yet been run on real Pi hardware**.
 
 ## What you need
 
@@ -20,26 +21,28 @@ on the Mac and in Debian arm64 containers; it has **not yet been run on real Pi 
    mkdir ~/phantom && tar xzf phantom-pi5-*.tar.gz -C ~/phantom && cd ~/phantom
    ./deploy/pi5/setup.sh
    ```
-   This creates `.venv`, installs the pinned packages (no torch), runs the self-tests, writes an
-   on-device timing benchmark to `deploy/pi5/benchmark-*.json`, and prints a pre-flight check.
+   This creates `.venv`, installs the pinned packages (no torch), runs the self-tests, writes
+   on-device timing benchmarks to `deploy/pi5/benchmark-*.json` (phase 8) and
+   `deploy/pi5/benchmark-phase9-*.json`, and prints a pre-flight check.
 3. Identify the boards (plug in one at a time when asked; no serial port is opened):
    ```
    .venv/bin/python phantom_pi.py ports
    ```
    Keep each board in the USB port it was identified in afterwards.
 4. Install and start the services: `sudo ./deploy/pi5/install-services.sh`
-5. View the dashboard from your laptop through SSH (it only listens on the Pi's 127.0.0.1):
+5. View the dashboards from your laptop through SSH (they only listen on the Pi's 127.0.0.1):
    ```
-   ssh -L 8774:127.0.0.1:8774 <user>@<pi-host>.local
+   ssh -L 8774:127.0.0.1:8774 -L 8775:127.0.0.1:8775 <user>@<pi-host>.local
    ```
-   then open http://127.0.0.1:8774/. Use the same port number on both ends.
+   then open http://127.0.0.1:8774/ (phase 8) or http://127.0.0.1:8775/ (phase 9). Use the same
+   port numbers on both ends.
 
 ## Day to day
 
-- Status: `systemctl status phantom-collector phantom-dashboard`; logs: `journalctl -u phantom-collector -f`
+- Status: `systemctl status phantom-collector phantom-dashboard phantom-intelligence`; logs: `journalctl -u phantom-collector -f`
 - Check again at any time: `.venv/bin/python phantom_pi.py check --data-dir ~/phantom-data`
 - Settings: `/etc/phantom/phantom.env` (never overwritten by the installer), then
-  `sudo systemctl restart phantom-collector phantom-dashboard`.
+  `sudo systemctl restart phantom-collector phantom-dashboard phantom-intelligence`.
 - Unplugging a board is reported as disconnected on the dashboard; the collector keeps retrying and
   resumes in a new segment when the board is plugged back in. Nothing needs restarting.
 - Each collector start writes a new folder under `~/phantom-data/acquisitions/`; `current` points at
@@ -55,3 +58,16 @@ on the Mac and in Debian arm64 containers; it has **not yet been run on real Pi 
   `PHANTOM_BASELINE` to show it beside the adaptive engine.
 - The dashboard service has a read-only file system and no device nodes, so it cannot write the
   journals or open a serial port.
+
+## Phase 9 dashboard (`phantom-intelligence`)
+
+- Same read-only journal tail and no device access as the phase 8 dashboard. Its only writable folder is
+  `PHANTOM_DATA_DIR/intelligence`: the append-only event log (`events.jsonl`), accepted calibration
+  baselines (`calibration/`) and the room layout (`room.json`). Nothing there is ever deleted automatically.
+- Building automation on this dashboard is SIMULATED: it controls no real device.
+- To calibrate after moving the boards: open the Calibration section, make sure the room is empty, tick both
+  boxes, press Start and leave within 15 s. Accept the result only if all checks pass. This updates the health
+  references; it does not retrain or revalidate the occupancy models for the new placement.
+- If you upgrade an existing install, `/etc/phantom/phantom.env` is kept as it was. The phase 9 settings have
+  defaults (port 8775), so it works without editing; add the lines from `phantom.env.example` to change them.
+- To run only the phase 8 dashboard: `sudo systemctl disable --now phantom-intelligence`.
