@@ -62,7 +62,11 @@ at the final VACANT phase.
   each retry (about 800 per board, every 5 s, with the OS error) and kept running. The dashboard shows
   "NO LIVE DATA for … s · collector link disconnected · last collector fault …" and UNKNOWN, never a guess
   (`experiments/phase8-adaptive-20261128/screenshots/final-live-disconnected.png`).
-- **Real hardware, reconnect: not observed yet.** The boards have not been plugged back in.
+- **Real hardware, reconnect: observed.** After about 2.7 hours unplugged, the boards were plugged back in at about
+  23:49 (TX) and 23:50 (RX). The same collector process resumed recording with no restart (new epochs 1945 and 1953),
+  the dashboard returned to mode FULL, and its read-only tail verified 47,730 and 143,598 new journal entries with no errors.
+  The accelerometer then reported the RX board tilted 109° from the training placement, so the dashboard lowered
+  reliability to MEDIUM. This was a live check, not a labeled trial.
 - **Emulated reconnect (Debian arm64 container, not a Pi):** a pseudo-terminal emulator replayed 120 s of real
   acquisition-01 serial bytes into the real collector and dashboard. Unplug of the TX board → link disconnected, mode
   DEGRADED, radar 1 listed as missing; replug → FULL again within about 7 s; both unplugged → CSI_ONLY, then UNKNOWN.
@@ -121,6 +125,6 @@ only small retry records.
 ## 9. Limitations and next steps
 
 1. First real Pi 5 run: setup benchmark, board identification, unplug/replug of each board.
-2. Observe a real reconnect on the Mac (replug now) and confirm the LIVE dashboard returns to FULL.
+2. Return the RX board to its recorded orientation before comparing live behavior with the evaluation.
 3. Radar 2 lingering after exit and the radar-2-loss case on B02-06 need more data, not more rules from this session.
 4. More visits (different days, people, placements) before any validation claim under the unchanged strict gate.
