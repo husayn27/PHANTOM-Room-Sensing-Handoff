@@ -1,0 +1,12 @@
+B01-02-STATIONARY-A01 radar1 stationary: median 196 cm, 0.000 of frames a gate or more away, longest such run 0.0 s
+B01-02-STATIONARY-A01 radar1 detection: median 185 cm, 0.000 of frames a gate or more away, longest such run 0.0 s
+B01-02-STATIONARY-A01 radar2 stationary: median 158 cm, 0.000 of frames a gate or more away, longest such run 0.0 s
+B01-02-STATIONARY-A01 radar2 detection: median 144 cm, 0.023 of frames a gate or more away, longest such run 0.5 s
+B02-02-STATIONARY-A01 radar1 stationary: median 172 cm, 0.088 of frames a gate or more away, longest such run 0.9 s
+B02-02-STATIONARY-A01 radar1 detection: median 163 cm, 0.038 of frames a gate or more away, longest such run 0.8 s
+B02-02-STATIONARY-A01 radar2 stationary: median 154 cm, 0.000 of frames a gate or more away, longest such run 0.0 s
+B02-02-STATIONARY-A01 radar2 detection: median 145 cm, 0.019 of frames a gate or more away, longest such run 0.5 s
+B03-02-STATIONARY-A02 radar1 stationary: median 193 cm, 0.073 of frames a gate or more away, longest such run 0.4 s
+B03-02-STATIONARY-A02 radar1 detection: median 185 cm, 0.000 of frames a gate or more away, longest such run 0.0 s
+B03-02-STATIONARY-A02 radar2 stationary: median 144 cm, 0.253 of frames a gate or more away, longest such run 4.5 s
+B03-02-STATIONARY-A02 radar2 detection: median 144 cm, 0.218 of frames a gate or more away, longest such run 4.8 s

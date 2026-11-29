@@ -29,3 +29,5 @@ build/
 !experiments/phase8-adaptive-20261128/**/*.log
 # Phase 9 evidence logs too
 !experiments/phase9-intelligence-20261129/**/*.log
+# And phase 10
+!experiments/phase10-spatial-20261129/**/*.log

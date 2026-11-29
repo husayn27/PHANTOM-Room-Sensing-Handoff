@@ -12,7 +12,8 @@ nav ul{display:flex;flex-wrap:wrap;gap:6px 14px;list-style:none;padding:0;margin
 a:focus,button:focus,input:focus,select:focus{outline:3px solid #ffd27a;outline-offset:2px}
 label{display:inline-block;margin:6px 10px 6px 0}input,select,button{font:inherit;padding:8px;border:1px solid #8ea0b7;background:#24364a;color:inherit;border-radius:5px}
 input[type=number]{width:5.5em}button{margin:6px 8px 6px 0;cursor:pointer}button:disabled{opacity:.55;cursor:default}p{line-height:1.5;margin:6px 0}
-canvas{display:block;width:100%;max-width:100%;min-width:0;height:150px;border-radius:6px}#timeline{height:110px}#room{height:360px}#historyTimeline{height:70px}
+canvas{display:block;width:100%;max-width:100%;min-width:0;height:150px;border-radius:6px}#timeline{height:110px}#room,#roomStable{height:360px}#historyTimeline{height:70px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}.range{height:220px}
 .muted{color:#c3cfdd}.warn{color:#ffd27a;font-weight:600}.bad{color:#ffb6ab;font-weight:600}.good{color:#4cc38a;font-weight:600}
 .big{font-size:32px;font-weight:800;margin:2px 0}.mid{font-size:22px;font-weight:700;margin:2px 0}
 .VACANT{color:#7fb7ff}.ENTERING{color:#ffd27a}.OCCUPIED{color:#4cc38a}.EXITING{color:#d6b0ff}.UNKNOWN{color:#c3cfdd}
@@ -58,11 +59,25 @@ select{max-width:100%}.block{display:block;margin-right:0}.block select{display:
 </section>
 
 <section aria-labelledby="spatialHeading"><h2 id="spatialHeading">Room view <span class="tag">ESTIMATED</span><span class="tag">ILLUSTRATIVE LAYOUT</span></h2>
-<div class="wide">
-<figure><canvas id="room" role="img" aria-label="Room coverage map"></canvas>
-<figcaption id="roomCaption"><span class="key" style="background:#3f8f6c"></span>Both radars<span class="key" style="background:#46668f"></span>One radar<span class="key" style="background:#8a4a44"></span>Blind spot<span class="key" style="background:#3a4250"></span>Coverage beyond the walls<span class="key" style="background:#d9874f"></span>Estimated zone of the detected person</figcaption></figure>
-<div><p id="estimate" class="estimated" aria-live="polite">No one detected.</p><dl id="coverage"></dl><ul id="roomDescription"></ul><p id="roomCaveat" class="muted"></p></div>
+<div class="pair">
+<figure><h3>Raw estimate (phase 9, recomputed every 0.4 s)</h3><canvas id="room" role="img" aria-label="Room coverage map"></canvas>
+<figcaption id="roomCaption"><span class="key" style="background:#3f8f6c"></span>Both radars<span class="key" style="background:#46668f"></span>One radar<span class="key" style="background:#8a4a44"></span>Blind spot<span class="key" style="background:#3a4250"></span>Coverage beyond the walls<span class="key" style="background:#d9874f"></span>Estimated zone of the detected person<span class="key" style="background:#ecf2fa"></span>Range ring each radar reports</figcaption></figure>
+<figure><h3>Stabilized estimate (phase 10)</h3><canvas id="roomStable" role="img" aria-label="Stabilized room estimate"></canvas>
+<figcaption id="roomStableCaption"><span class="key" style="background:#d9874f"></span>Probability (brighter is more likely)<span class="key" style="background:#ffe2cc"></span>80% credible region outline<span class="key" style="background:#ffd27a"></span>Zone shown<span class="key" style="background:#6fd3a8"></span>Filtered range of each radar (thicker is more weight)</figcaption></figure>
 </div>
+<div class="grid">
+<article><h3>Raw</h3><p id="estimate" class="estimated" aria-live="polite">No one detected.</p></article>
+<article><h3>Stabilized</h3><p id="estimateStable" class="estimated" aria-live="polite">No one detected.</p><p id="stableInfo" class="muted"></p><ul id="stableRadars"></ul></article>
+<article><h3>Zone changes</h3><dl id="zoneChanges"></dl><p id="zoneBasis" class="muted"></p></article>
+</div>
+<dl id="coverage"></dl><ul id="roomDescription"></ul><p id="roomCaveat" class="muted"></p>
+<h3>Radar ranges, raw and filtered (last 30 s)</h3>
+<div class="charts">
+<figure><canvas id="range_radar1" class="range" role="img" aria-label="Radar 1 ranges"></canvas><figcaption id="cap_range_radar1">Radar 1</figcaption></figure>
+<figure><canvas id="range_radar2" class="range" role="img" aria-label="Radar 2 ranges"></canvas><figcaption id="cap_range_radar2">Radar 2</figcaption></figure>
+</div>
+<p class="muted"><span class="key" style="background:#ffb86b"></span>Stationary-target range<span class="key" style="background:#7fb7ff"></span>Moving-target range<span class="key" style="background:#8ea0b7"></span>Detection distance (the phase 9 input)<span class="key" style="background:#4cc38a"></span>Filtered track with ±2σ band<span class="key" style="background:#d6b0ff"></span>Competing range. Dotted lines mark the 0.75 m radar gates.</p>
+<p id="rangeBasis" class="muted"></p>
 <fieldset><legend>Room layout (metres; x east, y north; heading 0 = east, 90 = north)</legend>
 <label>Width <input type="number" id="roomWidth" step="0.1" min="1" max="20"></label><label>Depth <input type="number" id="roomDepth" step="0.1" min="1" max="20"></label>
 <label>Radar 1 x <input type="number" id="r1x" step="0.1"></label><label>y <input type="number" id="r1y" step="0.1"></label><label>heading <input type="number" id="r1h" step="5"></label>
@@ -70,7 +85,7 @@ select{max-width:100%}.block{display:block;margin-right:0}.block select{display:
 <label>Door wall <select id="doorWall"><option value="north">North</option><option value="south">South</option><option value="east">East</option><option value="west">West</option></select></label>
 <label>Door centre <input type="number" id="doorCenter" step="0.1"></label><label>Door width <input type="number" id="doorWidth" step="0.1"></label>
 <br><button id="applyRoom">Apply layout</button><button id="defaultRoom">Restore illustrative layout</button>
-<p class="muted">Coverage uses the LD2410C datasheet envelope (0.75–6 m, ±60°) and ignores walls, furniture and mounting height. The person estimate uses radar range only with 0.75 m gates: a coarse zone, never a precise location or a count.</p></fieldset>
+<p class="muted">Coverage uses the LD2410C datasheet envelope (0.75–6 m, ±60°) and ignores walls, furniture and mounting height. Both person estimates use radar range only (no angle): a coarse zone, never a precise location or a count. The raw view redraws a 0.75 m ring at each radar's detection distance every decision. The stabilized view filters each radar's stationary and moving target ranges, keeps competing reflections as separate candidates, and changes zone only after sustained evidence (longer while the person is still than while walking).</p></fieldset>
 </section>
 
 <section aria-labelledby="eventsHeading"><h2 id="eventsHeading">Events</h2>
@@ -236,16 +251,57 @@ function timeline(h,interval,span,replay){
   if(key==="state")for(const e of h)if(e.t>=-span&&(e.events||[]).some(k=>k==="ENTRY"||k==="EXIT")){ctx.fillStyle="#ecf2fa";ctx.fillRect(X(e.t)-1,y-4,3,rh+8);}
  });
 }
-function drawRoom(sp){
- const cov=sp&&sp.coverage;if(!cov)return;
- const r=cov.room,m=.6,c=$("room"),W0=c.clientWidth||600,scale=Math.max(20,Math.min((W0-20)/(r.width_m+2*m),330/(r.depth_m+2*m))),H=Math.round((r.depth_m+2*m)*scale+20);
- const s=size(c,H);if(!s)return;const {ctx,W}=s,cm=cov.cell_m;
- const X=x=>10+(x+m)*scale,Y=y=>10+(r.depth_m+m-y)*scale;
+function roomFrame(id,cov,dim){
+ const r=cov.room,m=.6,c=$(id),W0=c.clientWidth||600,scale=Math.max(20,Math.min((W0-20)/(r.width_m+2*m),330/(r.depth_m+2*m))),H=Math.round((r.depth_m+2*m)*scale+20);
+ const s=size(c,H);if(!s)return null;const {ctx,W}=s,cm=cov.cell_m;
+ const f={ctx,W,H,r,m,scale,cm,X:x=>10+(x+m)*scale,Y:y=>10+(r.depth_m+m-y)*scale,shown:(x,y)=>x>=-m-1e-6&&y>=-m-1e-6&&x<=r.width_m+m&&y<=r.depth_m+m};
  ctx.clearRect(0,0,W,H);ctx.fillStyle="#142030";ctx.fillRect(0,0,W,H);
- for(const [x,y,n,inside] of cov.cells){if(x<-m-1e-6||y<-m-1e-6||x>r.width_m+m||y>r.depth_m+m)continue;
-  ctx.fillStyle=inside?(n===2?"#3f8f6c":n===1?"#46668f":"#8a4a44"):"#3a4250";ctx.fillRect(X(x),Y(y+cm),cm*scale+.6,cm*scale+.6);}
+ ctx.globalAlpha=dim?.35:1;
+ for(const [x,y,n,inside] of cov.cells){if(!f.shown(x,y))continue;
+  ctx.fillStyle=inside?(n===2?"#3f8f6c":n===1?"#46668f":"#8a4a44"):"#3a4250";ctx.fillRect(f.X(x),f.Y(y+cm),cm*scale+.6,cm*scale+.6);}
+ ctx.globalAlpha=1;
+ return f;
+}
+function rings(f,list){
+ // Arc of each radar's range inside its ±60° field of view; canvas y points down, so world angles are negated.
+ for(const {id,range,width,color} of list){const sn=f.r.sensors[id];if(!sn||range===null||range===undefined)continue;
+  const h=sn.heading_deg*Math.PI/180,fov=60*Math.PI/180;
+  f.ctx.strokeStyle=color;f.ctx.lineWidth=width;f.ctx.beginPath();f.ctx.arc(f.X(sn.x_m),f.Y(sn.y_m),Math.max(1,range*f.scale),-(h+fov),-(h-fov));f.ctx.stroke();}
+}
+function zoneRect(f,cov,name){
+ const k=(cov.zones||[]).indexOf(name);if(k<0)return null;const r=f.r,zc=r.zones.columns,zr=r.zones.rows,i=k%zc,j=Math.floor(k/zc);
+ return [f.X(r.width_m*i/zc),f.Y(r.depth_m*(j+1)/zr),r.width_m/zc*f.scale,r.depth_m/zr*f.scale];
+}
+function drawRoom(sp,track){
+ const cov=sp&&sp.coverage;if(!cov)return;
+ const f=roomFrame("room",cov,false);if(!f)return;const {ctx,cm,scale,X,Y}=f;
  const est=sp.estimate;
- if(est&&est.cells){ctx.fillStyle="rgba(240,150,80,.8)";for(const [x,y] of est.cells)if(x>=-m&&y>=-m&&x<=r.width_m+m&&y<=r.depth_m+m)ctx.fillRect(X(x),Y(y+cm),cm*scale+.6,cm*scale+.6);}
+ if(est&&est.cells){ctx.fillStyle="rgba(240,150,80,.8)";for(const [x,y] of est.cells)if(f.shown(x,y))ctx.fillRect(X(x),Y(y+cm),cm*scale+.6,cm*scale+.6);}
+ drawLayout(f,cov);
+ if(est&&track&&track.radars)rings(f,Object.entries(track.radars).filter(([,d])=>d&&d.engaged).map(([id,d])=>({id,range:d.distance_m,width:1.5,color:"#ecf2fa"})));
+}
+function drawStable(sp){
+ const cov=sp&&sp.coverage;if(!cov)return;
+ const f=roomFrame("roomStable",cov,true);if(!f)return;const {ctx,cm,scale,X,Y}=f,st=sp.stabilized;
+ if(st&&st.cells){
+  const key=(x,y)=>Math.round(x/cm)+","+Math.round(y/cm),cred=new Set();
+  for(const [x,y,p,c] of st.cells){if(c)cred.add(key(x,y));if(!f.shown(x,y))continue;
+   ctx.fillStyle=`rgba(240,150,80,${(.15+.85*Math.min(1,Math.max(0,p))).toFixed(3)})`;ctx.fillRect(X(x),Y(y+cm),cm*scale+.6,cm*scale+.6);}
+  ctx.strokeStyle="#ffe2cc";ctx.lineWidth=1.5;ctx.beginPath();
+  for(const [x,y,,c] of st.cells){if(!c||!f.shown(x,y))continue;const i=Math.round(x/cm),j=Math.round(y/cm),x0=X(x),x1=X(x+cm),y0=Y(y),y1=Y(y+cm);
+   for(const [di,dj,a,b,c2,d2] of [[0,-1,x0,y0,x1,y0],[0,1,x0,y1,x1,y1],[-1,0,x0,y0,x0,y1],[1,0,x1,y0,x1,y1]])
+    if(!cred.has((i+di)+","+(j+dj))){ctx.moveTo(a,b);ctx.lineTo(c2,d2);}}
+  ctx.stroke();
+ }
+ drawLayout(f,cov);
+ if(!st)return;
+ ctx.strokeStyle="#ffd27a";ctx.lineWidth=3;for(const z of st.zone||[]){const q=zoneRect(f,cov,z);if(q)ctx.strokeRect(...q);}
+ const list=[];for(const [id,o] of Object.entries(st.radars||{}))for(const c of o.components||[])list.push({id,range:c.range_m,width:1+4*c.weight,color:"#6fd3a8"});
+ rings(f,list);
+ if(st.centroid_m){const [cx,cy]=st.centroid_m;ctx.strokeStyle="#ecf2fa";ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(X(cx)-6,Y(cy));ctx.lineTo(X(cx)+6,Y(cy));ctx.moveTo(X(cx),Y(cy)-6);ctx.lineTo(X(cx),Y(cy)+6);ctx.stroke();}
+}
+function drawLayout(f,cov){
+ const {ctx,W,r,scale,X,Y}=f;
  const zc=r.zones.columns,zr=r.zones.rows;ctx.save();ctx.setLineDash([4,4]);ctx.strokeStyle="#c3cfdd";ctx.lineWidth=1;
  for(let i=1;i<zc;i++){ctx.beginPath();ctx.moveTo(X(r.width_m*i/zc),Y(0));ctx.lineTo(X(r.width_m*i/zc),Y(r.depth_m));ctx.stroke();}
  for(let j=1;j<zr;j++){ctx.beginPath();ctx.moveTo(X(0),Y(r.depth_m*j/zr));ctx.lineTo(X(r.width_m),Y(r.depth_m*j/zr));ctx.stroke();}
@@ -265,9 +321,78 @@ function drawRoom(sp){
   ctx.fillStyle="#ecf2fa";ctx.font="12px system-ui";ctx.fillText(sn.label,Math.min(x+10,W-150),y+(sn.y_m<.5?-10:18));
  }
 }
+function runs(t,ok,gap){
+ const out=[];let cur=[];
+ for(let i=0;i<t.length;i++){if(!ok(i)||(cur.length&&t[i]-t[cur[cur.length-1]]>gap)){if(cur.length)out.push(cur);cur=[];}if(ok(i))cur.push(i);}
+ if(cur.length)out.push(cur);return out;
+}
+function rangeChart(id,d,empty){
+ const s=size($(id),220);if(!s)return;
+ const {ctx,W,H}=s,L=48,R=8,T=8,B=20,pw=W-L-R,ph=H-T-B,span=30,gate=.75,has=v=>v!==null&&v!==undefined;
+ const t=(d&&d.t)||[],vals=[];
+ // Scaled to what is shown, at least 1.5 m tall, so centimetre jitter is visible and far reflections stay in view.
+ for(const k of ["stationary","moving","detection","filtered","rival"])for(let i=0;i<t.length;i++)if(t[i]>=-span&&has((d[k]||[])[i]))vals.push(d[k][i]);
+ let lo=vals.length?Math.max(0,Math.min(...vals)-.3):0,hi=vals.length?Math.min(6.3,Math.max(...vals)+.3):6.3;
+ if(hi-lo<1.5){const m=(hi+lo)/2;lo=Math.max(0,m-.75);hi=lo+1.5;}
+ const X=t=>L+(Math.max(-span,t)+span)/span*pw,Y=v=>T+(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo))*ph;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle="#142030";ctx.fillRect(L,T,pw,ph);ctx.font="11px system-ui";
+ ctx.save();ctx.setLineDash([2,4]);ctx.strokeStyle="#33475e";ctx.lineWidth=1;
+ for(let g=Math.ceil(lo/gate)*gate;g<=hi;g+=gate){ctx.beginPath();ctx.moveTo(L,Y(g));ctx.lineTo(L+pw,Y(g));ctx.stroke();}ctx.restore();
+ const step=hi-lo>3?1.5:gate;ctx.fillStyle="#c3cfdd";
+ for(let v=Math.ceil(lo/step)*step;v<=hi+1e-9;v+=step)ctx.fillText(v.toFixed(2)+" m",2,Y(v)+4);
+ ctx.strokeStyle="#33475e";for(let k=0;k<=span;k+=10){const x=X(-k);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,T+ph);ctx.stroke();ctx.fillText(k?`-${k} s`:"now",Math.min(Math.max(x-14,L),W-28),H-5);}
+ if(!t.length){ctx.fillStyle="#ffd27a";ctx.fillText(empty,L+10,T+20);return;}
+ const fl=d.filtered,sg=d.sigma;
+ ctx.fillStyle="rgba(76,195,138,.25)";
+ for(const seg of runs(t,i=>has(fl[i])&&has(sg[i])&&t[i]>=-span,.6)){
+  ctx.beginPath();seg.forEach((i,k)=>{const x=X(t[i]),y=Y(fl[i]+2*sg[i]);if(k)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
+  for(const i of seg.slice().reverse())ctx.lineTo(X(t[i]),Y(fl[i]-2*sg[i]));ctx.closePath();ctx.fill();}
+ const line=(ys,color,width,dash)=>{ctx.save();if(dash)ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=width;
+  for(const seg of runs(t,i=>has(ys[i])&&t[i]>=-span,.6)){ctx.beginPath();seg.forEach((i,k)=>{if(k)ctx.lineTo(X(t[i]),Y(ys[i]));else ctx.moveTo(X(t[i]),Y(ys[i]));});ctx.stroke();}ctx.restore();};
+ line(d.detection,"#8ea0b7",1.2,[5,3]);
+ const dots=(ys,color,r)=>{ctx.fillStyle=color;for(let i=0;i<t.length;i++)if(has(ys[i])&&t[i]>=-span)ctx.fillRect(X(t[i])-r,Y(ys[i])-r,2*r,2*r);};
+ dots(d.stationary,"#ffb86b",1.6);dots(d.moving,"#7fb7ff",1.6);dots(d.rival,"#d6b0ff",1.2);
+ line(fl,"#4cc38a",2.2);
+}
+function labelText(z){if(!z)return "No estimate";if(z[0]==="OUTSIDE")return "Outside the modelled room";if(z[0]==="BROAD")return "Uncertain: broad region";return z.length===1?z[0]:"Between "+z.join(" and ");}
+function radarText(id,o){
+ const n=NAMES[id];
+ if(!o||o.status==="UNUSED")return `${n}: not holding a person, adds no evidence`;
+ if(o.status==="CLEAR")return `${n}: reports no target, which lowers the probability inside its coverage`;
+ if(o.status==="NO_RANGE")return `${n}: holds a person, but no usable range reading yet (weak, missing or out of range)`;
+ const comps=(o.components||[]).map(c=>`${num(c.range_m,2)} m (${pct(c.weight)})`);
+ if(o.status==="AMBIGUOUS")return `${n}: AMBIGUOUS between ${comps.join(" and ")}; drawn as both, not a jump`;
+ if(o.status==="ACQUIRING")return `${n}: ACQUIRING, candidate ranges ${comps.join(", ")}; widened until one is confirmed`;
+ const w=(o.candidates||[]).length;
+ return `${n}: ${o.status} at ${num(o.range_m,2)} ± ${num(o.sigma_m,2)} m · support ${pct(o.support)}${o.status==="COASTING"?` · no fitting reading for ${num(o.unsupported_s,1)} s`:""}${w?` · ${w} competing range${w>1?"s":""} watched`:""} · ${o.switches} range switch${o.switches===1?"":"es"}`;
+}
+const MODE_TEXT={STILL:"the person is judged still (phase 8 STATIONARY, no recent motion)",SETTLING:"activity is unclear, or motion stopped within the last 2 s",MOVING:"walking, entering or exiting, or a strong motion cue on every radar"};
+function renderStable(s){
+ const sp=s.spatial,st=sp.stabilized,mode=st?st.mode:sp.mode,mc=sp.config10&&sp.config10.modes?sp.config10.modes[mode]:null,est=sp.estimate;
+ drawStable(sp);
+ const active=s.track&&["ENTERING","OCCUPIED","EXITING"].includes(s.track.state);
+ $("estimateStable").textContent=st?`STABILIZED: ${st.label} · ${st.mode} mode${st.pending?` · ${labelText(st.pending)} has led for ${num(st.pending_s,1)} of the ${num(st.dwell_s,1)} s needed to change`:""}`:
+  est?"Acquiring: the filtered ranges need about 0.6 s of consistent readings before a region is shown.":
+  active?"Occupied, but no radar holds a person right now: no zone estimate.":"No one detected, so no zone is estimated.";
+ $("stableInfo").textContent=(mc?`Mode ${mode}: ${MODE_TEXT[mode]||""}. A zone change needs ${num(mc.dwell_s,1)} s of sustained evidence and a range switch ${num(mc.switch_s,1)} s. `:"")+
+  (st?`${pct(st.credible_level)} credible region ${num(st.credible_area_m2,1)} m² · spread ${num(st.spread_m,2)} m${st.consistent?"":" · the two radar ranges do not meet"}.`:"");
+ list("stableRadars",st?["radar1","radar2"].map(r=>radarText(r,st.radars[r])):[]);
+ const zc=sp.zone_changes,rate=(c,sec,pm)=>sec?`${c} in ${dur(sec)} (${pm===null||pm===undefined?"–":num(pm,1)+" per min"})`:"–";
+ if(zc){dl("zoneChanges",[["Raw, all",rate(zc.raw.changes,zc.raw.seconds,zc.raw.per_min)],["Stabilized, all",rate(zc.stable.changes,zc.stable.seconds,zc.stable.per_min)],
+  ["Raw, while still",rate(zc.raw.still_changes,zc.raw.still_seconds,zc.raw.still_per_min)],["Stabilized, while still",rate(zc.stable.still_changes,zc.stable.still_seconds,zc.stable.still_per_min)]]);
+  $("zoneBasis").textContent=`Last ${dur(zc.window_s)} of decisions. A change is a different label on consecutive decisions that both have one; "while still" counts only decisions in STILL mode. These are this session's counts, not an evaluation.`;}
+ setLabel("roomStable",`Stabilized room estimate: ${st?`${st.label}, ${st.mode} mode, ${pct(st.credible_level)} credible region ${num(st.credible_area_m2,1)} m²`:"no estimate"}`);
+ const g=sp.range_debug||{},sim=s.simulation||{missing:[]};
+ for(const r of ["radar1","radar2"]){const d=g[r],o=st&&st.radars?st.radars[r]:null,empty=(sim.missing||[]).includes(r)?"SIMULATED: stream removed":"No radar frames in the last 30 s";
+  rangeChart("range_"+r,d,empty);
+  const has=d&&d.t&&d.t.length,raw=has?`latest stationary ${num(last(d.stationary),2)} m, moving ${num(last(d.moving),2)} m, detection ${num(last(d.detection),2)} m`:empty;
+  const text=`${NAMES[r]} ranges, last 30 s: ${o&&o.range_m!==undefined?`filtered ${num(o.range_m,2)} ± ${num(o.sigma_m,2)} m (${o.status})`:"no filtered range in use"} · ${raw}`;
+  $("cap_range_"+r).textContent=text;setLabel("range_"+r,text);}
+ $("rangeBasis").textContent=sp.range_debug_basis||"";
+}
 function renderSpatial(s){
  const sp=s.spatial,cov=sp.coverage,f=cov.fractions,est=sp.estimate;
- drawRoom(sp);
+ drawRoom(sp,s.track);renderStable(s);
  $("estimate").textContent=est?`ESTIMATED: ${est.summary} (${est.basis})${est.outside_fraction?` · ${pct(est.outside_fraction)} of the candidate area lies outside the modelled room`:""}`:
   (s.track&&["ENTERING","OCCUPIED","EXITING"].includes(s.track.state)?"Occupied, but no radar holds a person right now (CSI only or between detections): no zone estimate.":"No one detected, so no zone is estimated.");
  dl("coverage",[["Both radars",pct(f.both)+" of the floor"],["One radar",pct(f.one)],["Blind spots",pct(f.blind)],["Coverage beyond the walls",`${num(cov.outside_covered_m2,1)} m² (returns from outside the room are possible)`],
@@ -484,7 +609,7 @@ function render(s){
  $("replayInfo").textContent=rp?`${rp.activity} · block ${rp.block} · ${rp.experts_basis} (${rp.model_set})${rp.notes?" · notes: "+rp.notes:""}`:(s.live_available?"Live decisions use the final experts trained on all accepted static trials.":"No live source configured.");
  $("tamperInfo").textContent=s.tamper.kind?`${s.tamper.description} · running for ${dur(s.tamper.elapsed_s)}`:"Changes copies of the accelerometer or CSI samples from now on, so the health checks, supervisor and automation respond as they would to the real condition.";
  const p=s.performance,p9=s.performance9;
- dl("performance",[["Phase 8 engine",ms(p.engine_ms)],["Phase 9 tracker, checks, supervisor, automation",ms(p9.pipeline_ms)],["Whole decision step",ms(p.tick_ms)],["Decision interval",`${num(p.decision_interval_s,1)} s of data`],
+ dl("performance",[["Phase 8 engine",ms(p.engine_ms)],["Phase 9 tracker, checks, supervisor, automation",ms(p9.pipeline_ms)],["Phase 10 stabilized estimate",ms(p9.spatial10_ms)],["Whole decision step",ms(p.tick_ms)],["Decision interval",`${num(p.decision_interval_s,1)} s of data`],
   ["Process CPU",p.cpu_percent===null?"–":`${num(p.cpu_percent,1)}% of one core`],["Memory",`${num(p.memory.mb,0)} MB ${p.memory.kind}`],["Host",`Python ${p.host.python} · numpy ${p.host.numpy} · scikit-learn ${p.host.sklearn} · ${p.host.machine}`]]);
 }
 async function request(action,body={}){
@@ -502,7 +627,8 @@ async function request(action,body={}){
   $("status").textContent="Disconnected · room state UNKNOWN";$("error").textContent=e.message;
   $("trackState").textContent="UNKNOWN";$("trackState").className="big UNKNOWN";$("trackBasis").textContent="Dashboard disconnected from the service";
   $("supStatus").textContent="–";$("p8").textContent="UNKNOWN";$("p8").className="mid UNKNOWN";
-  for(const id of ["radars","explanation","diagnoses","recommendations"])$(id).replaceChildren();
+  $("estimate").textContent=$("estimateStable").textContent="Dashboard disconnected: no zone estimate.";
+  for(const id of ["radars","explanation","diagnoses","recommendations","stableRadars"])$(id).replaceChildren();
  }finally{if(action)actionBusy=false;else pollBusy=false;}
 }
 function simBody(){return {missing:SIMS.filter(id=>$("sim_"+id).checked),csi_drop:Number($("csiDrop").value),blind:$("blind").value||null};}

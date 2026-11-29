@@ -1,0 +1,41 @@
+B01-02-STATIONARY-A01 radar1: n=260 med=185 zero=0.000 >75cm-from-median=0.000 runs(frames) med=0 max=0 n=0 | det on gate mult=0.000 stat on gate mult=0.019 mov on gate mult=0.088 | det==stat 0.02 det==mov 0.00
+   state 2: n=98 |det-stat| med 14 |det-mov| med 21  det-zero 0.000
+   state 3: n=162 |det-stat| med 14 |det-mov| med 14  det-zero 0.000
+B01-02-STATIONARY-A01 radar2: n=259 med=144 zero=0.000 >75cm-from-median=0.019 runs(frames) med=5.0 max=5 n=1 | det on gate mult=0.012 stat on gate mult=0.000 mov on gate mult=0.100 | det==stat 0.02 det==mov 0.02
+   state 2: n=127 |det-stat| med 16 |det-mov| med 15  det-zero 0.000
+   state 3: n=132 |det-stat| med 12 |det-mov| med 14  det-zero 0.000
+B02-02-STATIONARY-A01 radar1: n=260 med=163 zero=0.000 >75cm-from-median=0.038 runs(frames) med=1.0 max=8 n=3 | det on gate mult=0.058 stat on gate mult=0.085 mov on gate mult=0.085 | det==stat 0.03 det==mov 0.02
+   state 2: n=67 |det-stat| med 17 |det-mov| med 32  det-zero 0.000
+   state 3: n=193 |det-stat| med 14 |det-mov| med 15  det-zero 0.000
+B02-02-STATIONARY-A01 radar2: n=260 med=145 zero=0.000 >75cm-from-median=0.019 runs(frames) med=5.0 max=5 n=1 | det on gate mult=0.019 stat on gate mult=0.123 mov on gate mult=0.058 | det==stat 0.02 det==mov 0.02
+   state 2: n=121 |det-stat| med 16 |det-mov| med 19  det-zero 0.000
+   state 3: n=139 |det-stat| med 14 |det-mov| med 13  det-zero 0.000
+B03-02-STATIONARY-A02 radar1: n=260 med=185 zero=0.000 >75cm-from-median=0.000 runs(frames) med=0 max=0 n=0 | det on gate mult=0.000 stat on gate mult=0.069 mov on gate mult=0.077 | det==stat 0.02 det==mov 0.02
+   state 2: n=107 |det-stat| med 12 |det-mov| med 16  det-zero 0.000
+   state 3: n=153 |det-stat| med 17 |det-mov| med 19  det-zero 0.000
+B03-02-STATIONARY-A02 radar2: n=261 med=144 zero=0.000 >75cm-from-median=0.218 runs(frames) med=4.0 max=48 n=4 | det on gate mult=0.011 stat on gate mult=0.050 mov on gate mult=0.050 | det==stat 0.02 det==mov 0.02
+   state 2: n=125 |det-stat| med 23 |det-mov| med 23  det-zero 0.000
+   state 3: n=136 |det-stat| med 17 |det-mov| med 17  det-zero 0.000
+B03-06-ENVIRONMENT-A01 radar1: n=260 med=212 zero=0.000 >75cm-from-median=0.000 runs(frames) med=0 max=0 n=0 | det on gate mult=0.019 stat on gate mult=0.027 mov on gate mult=0.092 | det==stat 0.02 det==mov 0.01
+   state 2: n=76 |det-stat| med 14 |det-mov| med 23  det-zero 0.000
+   state 3: n=184 |det-stat| med 11 |det-mov| med 14  det-zero 0.000
+B03-06-ENVIRONMENT-A01 radar2: n=259 med=216 zero=0.000 >75cm-from-median=0.000 runs(frames) med=0 max=0 n=0 | det on gate mult=0.012 stat on gate mult=0.112 mov on gate mult=0.147 | det==stat 0.00 det==mov 0.01
+   state 2: n=130 |det-stat| med 13 |det-mov| med 35  det-zero 0.000
+   state 3: n=129 |det-stat| med 11 |det-mov| med 23  det-zero 0.000
+B02-06-ENVIRONMENT-A01 radar1: n=260 med=478 zero=0.000 >75cm-from-median=0.000 runs(frames) med=0 max=0 n=0 | det on gate mult=0.000 stat on gate mult=0.000 mov on gate mult=0.000 | det==stat 0.00 det==mov 0.00
+   state 2: n=50 |det-stat| med 10 |det-mov| med 44  det-zero 0.000
+B02-06-ENVIRONMENT-A01 radar2: n=260 med=239 zero=0.000 >75cm-from-median=0.035 runs(frames) med=9.0 max=9 n=1 | det on gate mult=0.000 stat on gate mult=0.004 mov on gate mult=0.169 | det==stat 0.00 det==mov 0.01
+   state 2: n=195 |det-stat| med 14 |det-mov| med 51  det-zero 0.000
+   state 3: n=65 |det-stat| med 14 |det-mov| med 42  det-zero 0.000
+acquisition-02 radar1: n=1960 med=142 zero=0.053 >75cm-from-median=0.103 runs(frames) med=16.0 max=96 n=9 | det on gate mult=0.073 stat on gate mult=0.032 mov on gate mult=0.032 | det==stat 0.00 det==mov 0.00
+   state 2: n=1427 |det-stat| med 17 |det-mov| med 17  det-zero 0.073
+   state 3: n=533 |det-stat| med 15 |det-mov| med 15  det-zero 0.000
+acquisition-02 radar2: n=1961 med=114 zero=0.041 >75cm-from-median=0.063 runs(frames) med=11.5 max=45 n=6 | det on gate mult=0.005 stat on gate mult=0.082 mov on gate mult=0.082 | det==stat 0.01 det==mov 0.01
+   state 2: n=1375 |det-stat| med 14 |det-mov| med 14  det-zero 0.058
+   state 3: n=586 |det-stat| med 19 |det-mov| med 20  det-zero 0.002
+acquisition-03 radar1: n=8330 med=166 zero=0.043 >75cm-from-median=0.246 runs(frames) med=10.0 max=363 n=67 | det on gate mult=0.026 stat on gate mult=0.084 mov on gate mult=0.085 | det==stat 0.01 det==mov 0.01
+   state 2: n=5147 |det-stat| med 19 |det-mov| med 19  det-zero 0.065
+   state 3: n=2901 |det-stat| med 17 |det-mov| med 17  det-zero 0.000
+acquisition-03 radar2: n=8688 med=122 zero=0.001 >75cm-from-median=0.220 runs(frames) med=8.0 max=384 n=70 | det on gate mult=0.006 stat on gate mult=0.071 mov on gate mult=0.077 | det==stat 0.01 det==mov 0.01
+   state 2: n=4662 |det-stat| med 20 |det-mov| med 21  det-zero 0.000
+   state 3: n=3809 |det-stat| med 21 |det-mov| med 20  det-zero 0.002

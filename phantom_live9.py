@@ -23,6 +23,7 @@ import phantom_anomaly as N
 import phantom_automation as M
 import phantom_calibration as C
 import phantom_spatial as S
+import phantom_spatial10 as SP
 import phantom_supervisor as V
 import phantom_temporal as T
 from phantom_five import RATES
@@ -35,6 +36,7 @@ CAVEAT = ("Exploratory within-session system: one visit, one room, one participa
           "are ESTIMATED on an ILLUSTRATIVE layout; automation is SIMULATED. Not independently validated.")
 LOOKBACK_NS = 12_000_000_000
 HISTORY9 = 600
+ZONE_WINDOW_S = 60
 HERE = Path(__file__).resolve().parent
 
 
@@ -76,6 +78,7 @@ class Live9(Live8):
         self.live_log = T.EventLog(self.data/"events.jsonl" if self.data and source else None)
         self.p9 = None
         self.perf9 = deque(maxlen=60)
+        self.perf10 = deque(maxlen=60)
         self.tamper = None
         super().__init__(engines, deployment, trials, None, source, evaluation, interval_s=interval_s, **kw)
 
@@ -105,6 +108,8 @@ class Live9(Live8):
             self.tamper["start_ns"] = None
         super().reset()
         self.tracker = T.Tracker(self.tracker_cfg, self.bands())
+        self.stable = SP.SpatialTracker(self.room, bands=self.bands())
+        self.zone_log = SP.ZoneLog(ZONE_WINDOW_S)
         self.monitor = N.Monitor(self.training, self.store.active)
         live = getattr(self, "mode", None) == "LIVE"
         self.supervisor.reset()
@@ -207,6 +212,14 @@ class Live9(Live8):
                 self.tally9["phase8"] += out["occupancy"] == ref["occupancy"]
             self.perf["engine"].append(engine_ms)
             self.perf9.append((time.perf_counter()-t1)*1000+(t0-tick)*1000)
+            t2 = time.perf_counter()
+            roles = {r: None if d is None else dict(engaged=d["engaged"], clear=bool(dyn.get(r) and dyn[r]["clear"]))
+                     for r, d in track["radars"].items()}
+            est10 = self.stable.update(end, pts, out["label"], track["state"], mask, roles, track["state"] in T.ACTIVE)
+            self.p9["estimate10"] = est10
+            self.zone_log.add(end, SP.raw_label(estimate), None if est10 is None else tuple(est10["zone"]),
+                              self.stable.mode)
+            self.perf10.append((time.perf_counter()-t2)*1000)
             self.perf["tick"].append((time.perf_counter()-tick)*1000)
 
     def action(self, name, body):
@@ -228,6 +241,7 @@ class Live9(Live8):
                     b = self.guide.accept()
                     self.monitor.set_baseline(b)
                     self.tracker.bands = {r: [tuple(x) for x in v] for r, v in self.bands().items()}
+                    self.stable.set_bands(self.bands())
                     self.record("calibration", dict(kind="BASELINE_ACCEPTED", id=b["id"], t_ns=int(self.now()),
                                                     sha256_baseline=b["sha256"]), True)
                 elif choice in ("discard", "cancel"):
@@ -238,6 +252,7 @@ class Live9(Live8):
                 self.store.activate(body.get("id"), self.mode == "LIVE")
                 self.monitor.set_baseline(self.store.active)
                 self.tracker.bands = {r: [tuple(x) for x in v] for r, v in self.bands().items()}
+                self.stable.set_bands(self.bands())
             elif name == "room":
                 if body.get("default") is True:
                     self.room.set(S.DEFAULT_ROOM)
@@ -322,14 +337,21 @@ class Live9(Live8):
                 spatial=dict(coverage=self.room.coverage(), estimate=p9["estimate"] if p9 else None,
                              description=S.describe(self.room.room),
                              board_distance_m=round(S.distance_between(self.room.room), 2),
-                             bands=self.bands()),
+                             bands=self.bands(),
+                             stabilized=p9.get("estimate10") if p9 else None,
+                             mode=self.stable.mode, zone_changes=self.zone_log.summary(),
+                             range_debug=self.stable.debug_series(p9["track"]["t_ns"]) if p9 else None,
+                             range_debug_basis="Raw LD2410C target ranges (stationary and moving target, and the "
+                                               "detection distance phase 9 used) against the phase 10 filtered "
+                                               "range track; seconds before the latest decision",
+                             config10=SP.config()),
                 tracker_config=dict(self.tracker.cfg), states=list(T.STATES),
                 tamper=dict(kind=self.tamper["kind"] if self.tamper else None,
                             description=N.TAMPERS[self.tamper["kind"]][1] if self.tamper else None,
                             elapsed_s=None if not self.tamper or self.tamper["start_ns"] is None else
                             round((now-self.tamper["start_ns"])/1e9, 1),
                             options={k: v[1] for k, v in N.TAMPERS.items()}),
-                performance9=dict(pipeline_ms=stats(self.perf9)))
+                performance9=dict(pipeline_ms=stats(self.perf9), spatial10_ms=stats(self.perf10)))
         base.update(out)
         sim = base["simulation"]
         if self.tamper:
@@ -377,13 +399,15 @@ def benchmark(app, output):
         engine = app.engines[model_set_for(trial)]
         tracker, monitor = T.Tracker(app.tracker_cfg, app.bands()), N.Monitor(app.training, app.store.active)
         sup, auto, ana = V.Supervisor(), M.Simulator("demo"), T.Analytics()
-        e_ms, p_ms = [], []
+        stable = SP.SpatialTracker(app.room, bands=app.bands())
+        e_ms, p_ms, s_ms = [], [], []
         for end in range(trial["start_ns"]+A.WINDOW_NS, trial["end_ns"], 400_000_000):
             pts = {s: [p for p in trial["points"][s] if end-LOOKBACK_NS <= p["host_ns"] <= end] for s in RATES}
             t0 = time.perf_counter()
             out = engine.decide(engine.evidence(pts, end), "adaptive")
             t1 = time.perf_counter()
-            track = tracker.update(end, out if out["occupancy"] != "UNKNOWN" else None, T.dynamics(pts, end))
+            dyn = T.dynamics(pts, end)
+            track = tracker.update(end, out if out["occupancy"] != "UNKNOWN" else None, dyn)
             an = monitor.update(end, pts, out, track)
             s = sup.assess(end, out, track, an, dict(active=app.store.active), "REPLAY")
             auto.update(end, track, out, an, s)
@@ -391,14 +415,20 @@ def benchmark(app, output):
             if track["state"] in T.ACTIVE:
                 app.room.estimate(track["radars"])
             t2 = time.perf_counter()
+            roles = {r: None if d is None else dict(engaged=d["engaged"], clear=bool(dyn.get(r) and dyn[r]["clear"]))
+                     for r, d in track["radars"].items()}
+            stable.update(end, pts, out["label"], track["state"], set(), roles, track["state"] in T.ACTIVE)
+            t3 = time.perf_counter()
             e_ms.append((t1-t0)*1000)
             p_ms.append((t2-t1)*1000)
+            s_ms.append((t3-t2)*1000)
         rows.append(dict(recording_id=rid, decisions=len(e_ms), engine_ms=stats(e_ms), phase9_ms=stats(p_ms),
-                         total_ms=stats([a+b for a, b in zip(e_ms, p_ms)])))
+                         spatial10_ms=stats(s_ms), total_ms=stats([a+b+c for a, b, c in zip(e_ms, p_ms, s_ms)])))
     wall = time.perf_counter()-wall0
     result = dict(status=STATUS, host=A.versions(), trials=rows, decisions=sum(r["decisions"] for r in rows),
                   engine_median_ms=float(np.median([r["engine_ms"]["median"] for r in rows])),
                   phase9_median_ms=float(np.median([r["phase9_ms"]["median"] for r in rows])),
+                  spatial10_median_ms=float(np.median([r["spatial10_ms"]["median"] for r in rows])),
                   total_p95_worst_ms=float(max(r["total_ms"]["p95"] for r in rows)), wall_s=wall,
                   cpu_s=time.process_time()-cpu0, memory=memory(),
                   realtime_budget="2.5 decisions per second; the full pipeline must stay well below 400 ms",

@@ -673,6 +673,8 @@ class Live9Tests(unittest.TestCase):
             self.assertEqual(len(r["trials"]), 3)
             self.assertGreater(r["decisions"], 200)
             self.assertIn("Timing only", r["scope"])
+            self.assertGreater(r["spatial10_median_ms"], 0)
+            self.assertTrue(all(t["spatial10_ms"]["n"] == t["decisions"] for t in r["trials"]))
             with self.assertRaises(FileExistsError):
                 L.benchmark(a, out)
 

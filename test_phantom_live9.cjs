@@ -4,8 +4,9 @@ const fs=require("fs"),vm=require("vm"),assert=require("assert"),{execFileSync}=
 const html=fs.readFileSync(__dirname+"/phantom_live9.html","utf8"),nodes={};
 const F=JSON.parse(execFileSync(process.env.PYTHON||"python3",["-c","import json,test_phantom_live9 as t;print(json.dumps(t.dom_fixtures()))"],
  {cwd:__dirname,encoding:"utf8",maxBuffer:64<<20}));
-let draws=0;
-const ctx=new Proxy({},{get:(t,k)=>k in t?t[k]:(...a)=>{if(k==="lineTo"||k==="fillRect")draws++;},set:(t,k,v)=>{t[k]=v;return true;}});
+let draws=0;const strokes={};
+const ctx=new Proxy({},{get:(t,k)=>k in t?t[k]:(...a)=>{if(k==="lineTo"||k==="fillRect")draws++;
+ if(k==="lineTo"||k==="arc"){const s=k+" "+t.strokeStyle;strokes[s]=(strokes[s]||0)+1;}},set:(t,k,v)=>{t[k]=v;return true;}});
 function node(){return {textContent:"",disabled:false,hidden:false,value:"",checked:false,className:"",children:[],attrs:{},clientWidth:600,
  append(...x){this.children.push(...x)},replaceChildren(...x){this.children=x},setAttribute(k,v){this.attrs[k]=v},getContext(){return ctx;}};}
 for(const [,id] of html.matchAll(/id="([^"]+)"/g))nodes[id]=node();
@@ -17,6 +18,8 @@ const ok=async(url,opts)=>{calls.push([url,opts]);return {ok:true,json:async()=>
 const context=vm.createContext({document:{getElementById:id=>nodes[id],createElement:()=>node()},window:{devicePixelRatio:2},setInterval:()=>{},fetch:ok});
 vm.runInContext(html.match(/<script nonce="__TOKEN__">([\s\S]*?)<\/script>/)[1],context);
 const render=s=>vm.runInContext("render("+JSON.stringify(s)+")",context);
+// Line segments and arcs stroked in one colour while running code.
+const stroked=(code,key)=>{for(const k in strokes)delete strokes[k];vm.runInContext(code,context);return strokes[key]||0;};
 const posted=()=>{const c=calls[calls.length-1];return [c[0],JSON.parse(c[1].body),c[1].headers["X-Studio-Token"]];};
 
 function accessibility(){
@@ -27,7 +30,7 @@ function accessibility(){
  for(const m of html.matchAll(/<canvas\b[^>]*>/g))check(/role="img"/.test(m[0])&&/aria-label="[^"]+"/.test(m[0]),m[0]);
  for(const m of html.matchAll(/<th\b[^>]*>/g))check(m[0].includes('scope="col"'),m[0]);
  for(const m of html.matchAll(/<div class="scroll"[^>]*>/g))check(/tabindex="0"/.test(m[0])&&/aria-label="[^"]+"/.test(m[0]),`keyboard-reachable ${m[0]}`);
- for(const id of ["trackState","estimate","calState"])check(new RegExp(`id="${id}"[^>]*aria-live="polite"`).test(html),`${id} live region`);
+ for(const id of ["trackState","estimate","estimateStable","calState"])check(new RegExp(`id="${id}"[^>]*aria-live="polite"`).test(html),`${id} live region`);
  check(/id="status" role="status"/.test(html)&&/id="simBanner" role="alert"/.test(html)&&/id="error" class="bad" role="alert"/.test(html));
  check(html.includes('<html lang="en">')&&html.includes('<nav aria-label="Dashboard sections">'));
  for(const [,href] of html.matchAll(/<a href="#([^"]+)"/g))check(href in nodes,`nav target ${href}`);
@@ -53,6 +56,34 @@ async function run(){
  check(nodes.estimate.textContent.startsWith("ESTIMATED: "+o.spatial.estimate.summary));
  check(nodes.room.attrs["aria-label"].includes("Estimated zone")&&nodes.coverage.children.length===12&&nodes.roomCaveat.textContent.length>0);
  check(nodes.roomWidth.value===o.spatial.coverage.room.width_m);
+ // Phase 10: stabilized estimate beside the raw one, zone-change counters and per-radar range debug.
+ const so=o.spatial.stabilized,r1=so.radars.radar1;
+ check(nodes.estimateStable.textContent.startsWith(`STABILIZED: ${so.label} · STILL mode`)&&nodes.estimateStable.textContent.includes(`has led for ${so.pending_s.toFixed(1)} of the 3.0 s needed to change`));
+ check(nodes.stableInfo.textContent.startsWith("Mode STILL: the person is judged still")&&nodes.stableInfo.textContent.includes("3.0 s of sustained evidence and a range switch 6.0 s")&&nodes.stableInfo.textContent.includes("80% credible region"));
+ check(nodes.stableRadars.children.length===2&&text(nodes.stableRadars).includes(`Radar 1: TRACKING at ${r1.range_m.toFixed(2)} ± ${r1.sigma_m.toFixed(2)} m`));
+ check(nodes.zoneChanges.children.length===8&&text(nodes.zoneChanges).includes(`${o.spatial.zone_changes.raw.changes} in`)&&nodes.zoneBasis.textContent.includes("not an evaluation"));
+ check(nodes.roomStable.attrs["aria-label"].startsWith(`Stabilized room estimate: ${so.label}, STILL mode`));
+ check(nodes.range_radar1.attrs["aria-label"].includes(`filtered ${r1.range_m.toFixed(2)}`)&&nodes.cap_range_radar2.textContent.includes("latest stationary 1.50 m"));
+ check(nodes.rangeBasis.textContent===o.spatial.range_debug_basis&&text(nodes.performance).includes("Phase 10 stabilized estimate"));
+ let d0=draws;const outline=stroked("drawStable(current.spatial)","lineTo #ffe2cc");check(draws>d0,"stabilized map draws");
+ {// The outline traces only the edges of credible cells that border a non-credible cell.
+  const cm=o.spatial.coverage.cell_m,rm=o.spatial.coverage.room,k=(x,y)=>Math.round(x/cm)+","+Math.round(y/cm);
+  const cred=new Set(so.cells.filter(c=>c[3]).map(c=>k(c[0],c[1])));let edges=0;
+  for(const [x,y,,c] of so.cells){if(!c||x<-.6-1e-6||y<-.6-1e-6||x>rm.width_m+.6||y>rm.depth_m+.6)continue;const i=Math.round(x/cm),j=Math.round(y/cm);
+   for(const [di,dj] of [[0,-1],[0,1],[-1,0],[1,0]])if(!cred.has((i+di)+","+(j+dj)))edges++;}
+  check(so.cells.some(c=>!c[3])&&edges>0&&outline===edges,`credible outline ${outline} edges, expected ${edges}`);}
+ {// One filtered arc per range component on the stabilized map, one white ring per engaged radar on the raw map.
+  const comps=Object.values(so.radars).reduce((n,r)=>n+(r&&r.components||[]).length,0);
+  check(comps>0&&stroked("drawStable(current.spatial)","arc #6fd3a8")===comps,"filtered range arcs");
+  const engaged=Object.values(o.track.radars).filter(d=>d&&d.engaged&&d.distance_m!==null&&d.distance_m!==undefined).length;
+  check(engaged>0&&stroked("drawRoom(current.spatial,current.track)","arc #ecf2fa")===engaged,"raw range rings");}
+ {// The filtered line joins consecutive filtered points of the last 30 s that are at most 0.6 s apart.
+  const g=o.spatial.range_debug.radar1,ok=i=>g.filtered[i]!==null&&g.filtered[i]!==undefined&&g.t[i]>=-30;let segs=0;
+  for(let i=1;i<g.t.length;i++)if(ok(i)&&ok(i-1)&&g.t[i]-g.t[i-1]<=.6)segs++;
+  d0=draws;const n=stroked("rangeChart('range_radar1',current.spatial.range_debug.radar1,'none')","lineTo #4cc38a");
+  check(draws>d0&&segs>0&&n===segs,`filtered range line ${n} segments, expected ${segs}`);}
+ check(vm.runInContext(`labelText(["BROAD"])+"|"+labelText(["North-west","South-west"])+"|"+labelText(null)`,context)==="Uncertain: broad region|Between North-west and South-west|No estimate");
+ check(vm.runInContext(`radarText("radar2",{status:"AMBIGUOUS",components:[{range_m:1.5,weight:.6},{range_m:3.75,weight:.4}]})`,context)==="Radar 2: AMBIGUOUS between 1.50 m (60%) and 3.75 m (40%); drawn as both, not a jump");
  const ev=text(nodes.events);
  check(ev.includes("ENTRY")&&ev.includes("estimated time, confirmed")&&ev.includes("SIMULATED device"));
  check(nodes.events.children.length===o.events.length&&text(nodes.events.children[0]).includes("ENTRY"));
@@ -80,6 +111,8 @@ async function run(){
  check(!text(nodes.sessions).includes("No completed session yet"));
  check(nodes.devices.children[0].children[1].textContent==="OFF"&&nodes.devices.children[0].children[1].className==="mid VACANT");
  check(nodes.estimate.textContent==="No one detected, so no zone is estimated.");
+ check(nodes.estimateStable.textContent==="No one detected, so no zone is estimated."&&nodes.stableRadars.children.length===0);
+ check(nodes.roomStable.attrs["aria-label"]==="Stabilized room estimate: no estimate"&&text(nodes.zoneChanges).includes(`${x.spatial.zone_changes.stable.changes} in`));
  check(nodes.tally.textContent.includes(`tracker ${x.tally9.tracker}/${x.tally9.instants}`)&&nodes.timeline.attrs["aria-label"].includes("latest tracker VACANT"));
  nodes.eventFilter.value="tracker";nodes.eventFilter.onchange();
  check(nodes.events.children.length===x.events.filter(e=>e.source==="tracker").length);
@@ -92,6 +125,8 @@ async function run(){
  check(nodes.healthSummary.className==="bad"&&nodes.healthSummary.textContent.startsWith(`${t.anomalies.active.length} active conditions; worst critical`));
  check(nodes.anomalies.children.length===t.anomalies.active.length&&nodes.anomalies.children.every(r=>text(r).includes("SIMULATED")));
  check(nodes.anomalies.children[0].children[0].className==="critical");
+ const ts=t.spatial.stabilized;
+ check(nodes.estimateStable.textContent.startsWith("STABILIZED: Uncertain: broad region")&&nodes.estimateStable.textContent.includes(`${vm.runInContext("labelText("+JSON.stringify(ts.pending)+")",context)} has led for`));
  check(nodes.supStatus.textContent==="ATTENTION"&&nodes.supStatus.className==="mid ATTENTION"&&nodes.supHeadline.textContent.includes("SIMULATED"));
  check(nodes.diagnoses.children.length===t.supervisor.diagnoses.length&&nodes.diagnoses.children.every(r=>text(r).includes("SIMULATED")));
  check(nodes.supRel.textContent==="LOW"&&nodes.supReasons.children.length>0&&nodes.recommendations.children.length>0);
@@ -140,6 +175,7 @@ async function run(){
  check(nodes.healthSummary.textContent.startsWith(`${d.anomalies.active.length} active conditions; worst critical`));
  check(text(nodes.streams).includes("collector link disconnected · last fault: could not open port")&&text(nodes.streams).includes("last sample none in the buffer"));
  check(text(nodes.radars).includes("No fresh data")&&nodes.devices.children[0].children[1].textContent!=="OFF");
+ check(nodes.cap_range_radar1.textContent.includes("No radar frames in the last 30 s")&&nodes.cap_range_radar1.textContent.includes("no filtered range in use"));
  check(nodes.historyInfo.textContent.includes("hash chain verified")&&nodes.historyInfo.textContent.includes("read-only")&&!nodes.historyFigure.hidden);
  check(nodes.historyLinks.children.length===2&&text(nodes.historyLinks.children[0]).includes("disconnected since"));
  check(nodes.historyLinks.children[1].children[4].className==="good");
@@ -163,6 +199,7 @@ async function run(){
  await vm.runInContext("request()",context);
  check(nodes.status.textContent==="Disconnected · room state UNKNOWN"&&nodes.trackState.textContent==="UNKNOWN"&&nodes.radars.children.length===0);
  check(nodes.p8.textContent==="UNKNOWN"&&nodes.trackBasis.textContent.includes("disconnected"));
+ check(nodes.estimate.textContent.startsWith("Dashboard disconnected")&&nodes.estimateStable.textContent.startsWith("Dashboard disconnected")&&nodes.stableRadars.children.length===0);
  console.log(JSON.stringify({passed:true,assertions:count,scope:"Software-only phase 9 dashboard DOM"}));
 }
 run().catch(e=>{console.error(e);process.exitCode=1});

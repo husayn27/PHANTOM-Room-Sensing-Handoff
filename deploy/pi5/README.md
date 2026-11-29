@@ -71,3 +71,11 @@ arm64 containers; it has **not yet been run on real Pi hardware**.
 - If you upgrade an existing install, `/etc/phantom/phantom.env` is kept as it was. The phase 9 settings have
   defaults (port 8775), so it works without editing; add the lines from `phantom.env.example` to change them.
 - To run only the phase 8 dashboard: `sudo systemctl disable --now phantom-intelligence`.
+
+## Phase 10 stabilized room view
+
+- Part of the same `phantom-intelligence` service; no new service, port, setting or writable folder. The Room view
+  shows the phase 9 raw zone and the phase 10 stabilized zone side by side, with zone-change counters and each
+  radar's raw and filtered ranges. Both are ESTIMATED from range only on an ILLUSTRATIVE layout; see
+  `PHASE10_RESULTS.md`.
+- `setup.sh` also runs `test_phantom_spatial10`, and the phase 9 benchmark now reports `spatial10_median_ms`.

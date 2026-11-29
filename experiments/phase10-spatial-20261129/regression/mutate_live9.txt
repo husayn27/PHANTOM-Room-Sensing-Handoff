@@ -1,0 +1,8 @@
+CAUGHT: stabilized label shows no zone
+CAUGHT: filtered range line not drawn
+CAUGHT: disconnect leaves the stabilized estimate
+CAUGHT: credible outline uses non-credible cells
+CAUGHT: raw and stable zone counters swapped
+CAUGHT: ambiguity not explained
+CAUGHT: range rings missing on the raw map
+unmutated copy: {"passed":true,"assertions":275,"scope":"Software-only phase 9 dashboard DOM"}

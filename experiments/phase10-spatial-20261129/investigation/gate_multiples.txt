@@ -1,0 +1,7 @@
+B01-02-STATIONARY-A01 radar1 stat-dist frame jumps>=75cm: 0 of 259 | inlier std (|d-med|<=60) 9 cm
+B01-02-STATIONARY-A01 radar2 stat-dist frame jumps>=75cm: 0 of 258 | inlier std (|d-med|<=60) 4 cm
+B02-02-STATIONARY-A01 radar1 stat-dist frame jumps>=75cm: 25 of 259 | inlier std (|d-med|<=60) 21 cm
+B02-02-STATIONARY-A01 radar2 stat-dist frame jumps>=75cm: 0 of 259 | inlier std (|d-med|<=60) 3 cm
+B03-02-STATIONARY-A02 radar1 stat-dist frame jumps>=75cm: 20 of 259 | inlier std (|d-med|<=60) 18 cm
+B03-02-STATIONARY-A02 radar2 stat-dist frame jumps>=75cm: 17 of 260 | inlier std (|d-med|<=60) 11 cm
+outlier rate: gate-multiple values 39/144 = 0.27 ; other values 121/2331 = 0.05

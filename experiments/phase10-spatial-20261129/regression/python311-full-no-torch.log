@@ -1,0 +1,114 @@
+EEE......................E.....................................................................E.................................................s..........................................................E..........................................................
+======================================================================
+ERROR: test_forward_backward_and_overfit_tiny (test_csi_cnn.CnnSmokeTests.test_forward_backward_and_overfit_tiny)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 24, in _torch
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/test_csi_cnn.py", line 43, in test_forward_backward_and_overfit_tiny
+    torch = csi_cnn._torch()
+            ^^^^^^^^^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 27, in _torch
+    raise RuntimeError('csi_cnn requires PyTorch; it is optional and not needed for the RF pipeline') from exc
+RuntimeError: csi_cnn requires PyTorch; it is optional and not needed for the RF pipeline
+
+======================================================================
+ERROR: test_save_load_round_trip_and_provenance_gate (test_csi_cnn.CnnSmokeTests.test_save_load_round_trip_and_provenance_gate)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 24, in _torch
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/test_csi_cnn.py", line 60, in test_save_load_round_trip_and_provenance_gate
+    model = csi_cnn.build_model(2)
+            ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 54, in build_model
+    torch = _torch()
+            ^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 27, in _torch
+    raise RuntimeError('csi_cnn requires PyTorch; it is optional and not needed for the RF pipeline') from exc
+RuntimeError: csi_cnn requires PyTorch; it is optional and not needed for the RF pipeline
+
+======================================================================
+ERROR: test_session_partition_and_determinism (test_csi_cnn.CnnSmokeTests.test_session_partition_and_determinism)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 24, in _torch
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/test_csi_cnn.py", line 88, in test_session_partition_and_determinism
+    model = csi_cnn.build_model(2, seed=8)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 54, in build_model
+    torch = _torch()
+            ^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 27, in _torch
+    raise RuntimeError('csi_cnn requires PyTorch; it is optional and not needed for the RF pipeline') from exc
+RuntimeError: csi_cnn requires PyTorch; it is optional and not needed for the RF pipeline
+
+======================================================================
+ERROR: test_common_valid_rows_and_whole_session_exclusion (test_csi_phase2.CnnComparisonTests.test_common_valid_rows_and_whole_session_exclusion)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 24, in _torch
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/test_csi_phase2.py", line 94, in test_common_valid_rows_and_whole_session_exclusion
+    reports = compare(kept, tensors, ['T'], epochs=1)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/presence_cnn.py", line 63, in compare
+    cnn = csi_cnn.build_model(len(CLASSES), seed=0)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 54, in build_model
+    torch = _torch()
+            ^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/csi_cnn.py", line 27, in _torch
+    raise RuntimeError('csi_cnn requires PyTorch; it is optional and not needed for the RF pipeline') from exc
+RuntimeError: csi_cnn requires PyTorch; it is optional and not needed for the RF pipeline
+
+======================================================================
+ERROR: setUpClass (test_phantom_five_prelim.Live)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/test_phantom_five_prelim.py", line 126, in setUpClass
+    P.train_final(rows, name.rsplit("-", 1)[0], ids, family, cls.folder/"models"/name, FAST, {})
+  File "/Users/shivam/esp/phantom-hardware/phantom_five_prelim.py", line 261, in train_final
+    model, diag = fit_model(family, fit, fit, list(CLASSES), config)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/phantom_train.py", line 187, in fit_model
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+======================================================================
+ERROR: test_research_five_families_and_exposure_guard (test_phantom_phase5.ResearchTests.test_research_five_families_and_exposure_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/shivam/esp/phantom-hardware/test_phantom_phase5.py", line 361, in test_research_five_families_and_exposure_guard
+    result = run(index, split, frozen, root/"research", True, trees=3, epochs=2)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/shivam/esp/phantom-hardware/phantom_research.py", line 250, in run
+    import torch
+ModuleNotFoundError: No module named 'torch'
+
+----------------------------------------------------------------------
+Ran 262 tests in 92.764s
+
+FAILED (errors=6, skipped=1)
+py311 exit 1

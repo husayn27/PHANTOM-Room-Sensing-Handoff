@@ -1,0 +1,39 @@
+== B01-01-EMPTY-A01 static EMPTY EMPTY dur 30.0
+  radar1 n=260 state={2: 11, 0: 249} det[514.0, 514.0, 514.0] sd=0 | mov[502.0, 502.0, 502.0] me[0.0, 0.0, 0.0] | stat[502.0, 502.0, 502.0] se[4.0, 4.0, 5.0] | det jumps>50cm 0 uniq det 1
+  radar2 n=261 state={2: 85, 0: 176} det[294.0, 294.0, 294.0] sd=0 | mov[306.0, 306.0, 306.0] me[0.0, 0.0, 0.0] | stat[305.0, 307.0, 307.0] se[4.0, 4.0, 100.0] | det jumps>50cm 0 uniq det 1
+== B01-02-STATIONARY-A01 static STATIONARY STATIONARY dur 30.0
+  radar1 n=260 state={3: 162, 2: 98} det[173.0, 185.0, 206.0] sd=11 | mov[166.0, 200.0, 267.0] me[0.0, 45.0, 100.0] | stat[189.0, 196.0, 214.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 47
+  radar2 n=259 state={2: 127, 3: 132} det[142.0, 144.0, 200.0] sd=21 | mov[147.0, 159.0, 390.0] me[0.0, 30.0, 85.0] | stat[153.0, 158.0, 166.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 61
+== B01-03-WALKING-A01 static WALKING WALKING dur 30.0
+  radar1 n=260 state={3: 226, 2: 28, 1: 6} det[68.0, 206.0, 390.0] sd=106 | mov[73.0, 222.0, 359.0] me[0.0, 82.0, 100.0] | stat[79.0, 396.0, 488.0] se[71.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 175
+  radar2 n=260 state={2: 93, 3: 165, 1: 2} det[154.0, 256.0, 425.0] sd=88 | mov[91.0, 266.0, 468.0] me[0.0, 54.0, 100.0] | stat[312.0, 450.0, 468.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 167
+== B02-01-EMPTY-A01 static EMPTY EMPTY dur 30.0
+  radar1 n=260 state={0: 260} det[510.0, 510.0, 510.0] sd=0 | mov[509.0, 509.0, 509.0] me[0.0, 0.0, 0.0] | stat[509.0, 509.0, 509.0] se[4.0, 5.0, 5.0] | det jumps>50cm 0 uniq det 1
+  radar2 n=259 state={2: 41, 0: 218} det[419.0, 419.0, 419.0] sd=0 | mov[339.0, 339.0, 339.0] me[0.0, 0.0, 0.0] | stat[339.0, 447.0, 447.0] se[4.0, 4.0, 7.0] | det jumps>50cm 0 uniq det 1
+== B02-02-STATIONARY-A01 static STATIONARY STATIONARY dur 30.0
+  radar1 n=260 state={3: 193, 2: 67} det[150.0, 163.0, 231.0] sd=26 | mov[150.0, 173.0, 300.0] me[0.0, 59.0, 100.0] | stat[150.0, 172.0, 300.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 76
+  radar2 n=260 state={2: 121, 3: 139} det[134.0, 145.0, 195.0] sd=22 | mov[143.0, 159.0, 467.0] me[0.0, 41.0, 94.0] | stat[150.0, 154.0, 159.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 69
+== B02-03-WALKING-A01 static WALKING WALKING dur 30.0
+  radar1 n=260 state={2: 26, 3: 228, 1: 6} det[51.0, 154.0, 307.0] sd=86 | mov[57.0, 162.0, 359.0] me[18.0, 100.0, 100.0] | stat[65.0, 417.0, 457.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 177
+  radar2 n=260 state={3: 209, 2: 51} det[73.0, 162.0, 277.0] sd=64 | mov[69.0, 166.0, 441.0] me[25.0, 100.0, 100.0] | stat[432.0, 442.0, 468.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 155
+== B02-05-ENTRY_EXIT-A01 event None ENTRY_EXIT dur 50.0
+  radar1 n=460 state={0: 151, 1: 3, 3: 108, 2: 198} det[182.0, 430.0, 515.0] sd=149 | mov[181.0, 516.0, 516.0] me[0.0, 0.0, 86.0] | stat[189.0, 516.0, 538.0] se[4.0, 55.0, 100.0] | det jumps>50cm 0 uniq det 117
+  radar2 n=460 state={0: 71, 1: 6, 2: 202, 3: 181} det[109.0, 289.0, 418.0] sd=118 | mov[122.0, 305.0, 378.0] me[0.0, 0.0, 100.0] | stat[122.0, 308.0, 444.0] se[4.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 182
+== B02-06-ENVIRONMENT-A01 event None ENVIRONMENT dur 30.0
+  radar1 n=260 state={2: 50, 0: 210} det[478.0, 478.0, 478.0] sd=0 | mov[522.0, 522.0, 522.0] me[0.0, 0.0, 0.0] | stat[488.0, 522.0, 522.0] se[11.0, 15.0, 18.0] | det jumps>50cm 0 uniq det 1
+  radar2 n=260 state={2: 195, 3: 65} det[230.0, 239.0, 295.0] sd=22 | mov[233.0, 287.0, 361.0] me[0.0, 0.0, 33.0] | stat[244.0, 256.0, 284.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 57
+== B03-01-EMPTY-A01 static EMPTY EMPTY dur 30.0
+  radar1 n=260 state={0: 260} det[517.0, 517.0, 517.0] sd=0 | mov[479.0, 479.0, 479.0] me[0.0, 0.0, 0.0] | stat[479.0, 479.0, 479.0] se[3.0, 4.0, 4.0] | det jumps>50cm 0 uniq det 1
+  radar2 n=260 state={0: 260} det[294.0, 294.0, 294.0] sd=0 | mov[319.0, 319.0, 319.0] me[0.0, 0.0, 0.0] | stat[306.0, 309.0, 319.0] se[3.0, 5.0, 99.0] | det jumps>50cm 0 uniq det 2
+== B03-02-STATIONARY-A02 static STATIONARY STATIONARY dur 30.0
+  radar1 n=260 state={3: 153, 2: 107} det[164.0, 185.0, 226.0] sd=18 | mov[165.0, 198.0, 300.0] me[0.0, 37.0, 91.0] | stat[165.0, 193.0, 300.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 71
+  radar2 n=261 state={3: 136, 2: 125} det[111.0, 144.0, 359.0] sd=78 | mov[121.0, 144.0, 376.0] me[0.0, 42.0, 100.0] | stat[117.0, 144.0, 376.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 128
+== B03-03-WALKING-A01 static WALKING WALKING dur 30.0
+  radar1 n=260 state={3: 210, 2: 47, 1: 3} det[62.0, 178.0, 382.0] sd=106 | mov[66.0, 171.0, 375.0] me[0.0, 96.0, 100.0] | stat[374.0, 404.0, 450.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 182
+  radar2 n=260 state={2: 57, 3: 200, 1: 3} det[85.0, 171.0, 368.0] sd=78 | mov[70.0, 165.0, 392.0] me[0.0, 98.0, 100.0] | stat[304.0, 449.0, 465.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 166
+== B03-05-ENTRY_EXIT-A01 event None ENTRY_EXIT dur 50.0
+  radar1 n=460 state={0: 171, 1: 4, 2: 151, 3: 134} det[170.0, 427.0, 503.0] sd=141 | mov[170.0, 217.0, 242.0] me[0.0, 0.0, 100.0] | stat[178.0, 217.0, 469.0] se[3.0, 38.0, 100.0] | det jumps>50cm 1 uniq det 98
+  radar2 n=460 state={2: 218, 0: 58, 1: 4, 3: 180} det[135.0, 258.0, 424.0] sd=111 | mov[141.0, 336.0, 383.0] me[0.0, 0.0, 100.0] | stat[148.0, 319.0, 452.0] se[5.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 166
+== B03-06-ENVIRONMENT-A01 event None ENVIRONMENT dur 30.0
+  radar1 n=260 state={2: 76, 3: 184} det[197.0, 212.0, 242.0] sd=14 | mov[196.0, 225.0, 300.0] me[0.0, 40.0, 90.0] | stat[208.0, 223.0, 236.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 60
+  radar2 n=259 state={3: 129, 2: 130} det[199.0, 216.0, 267.0] sd=21 | mov[171.0, 227.0, 397.0] me[0.0, 24.0, 67.0] | stat[212.0, 226.0, 287.0] se[100.0, 100.0, 100.0] | det jumps>50cm 0 uniq det 67
