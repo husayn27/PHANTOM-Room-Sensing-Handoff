@@ -185,10 +185,16 @@ main {
   margin-bottom: 16px;
 }
 .card {
-  background: var(--surface);
+  background: linear-gradient(180deg, rgba(255,255,255,0.015), rgba(0,0,0,0)) , var(--surface);
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.card:hover {
+  border-color: #3a4f6b;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 }
 .card-header {
   display: flex;
@@ -213,6 +219,8 @@ main {
   font-weight: 800;
   line-height: 1.1;
   margin: 8px 0;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
 }
 .metric-sub {
   font-size: 0.85rem;
@@ -283,11 +291,33 @@ button:hover:not(:disabled) {
   border-color: var(--border-focus);
 }
 
-.text-mono { font-family: var(--font-mono); }
+.text-mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
 .text-good { color: var(--good); font-weight: 600; }
 .text-warn { color: var(--warn); font-weight: 600; }
 .text-bad { color: var(--bad); font-weight: 600; }
 .scroll-panel { max-height: 380px; overflow-y: auto; }
+
+/* Slim scrollbars */
+.scroll-panel::-webkit-scrollbar, nav.tabs::-webkit-scrollbar { width: 8px; height: 8px; }
+.scroll-panel::-webkit-scrollbar-thumb, nav.tabs::-webkit-scrollbar-thumb {
+  background: var(--border); border-radius: 4px;
+}
+.scroll-panel::-webkit-scrollbar-track, nav.tabs::-webkit-scrollbar-track { background: transparent; }
+
+/* Table row hover */
+tbody tr { transition: background 0.12s ease; }
+tbody tr:hover { background: rgba(93, 155, 255, 0.05); }
+
+/* Header accent line */
+header::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0; right: 0; bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--good) 50%, transparent 90%);
+  opacity: 0.55;
+}
 
 /* Explainability specific */
 .feature-bar-wrap {
@@ -319,6 +349,75 @@ button:hover:not(:disabled) {
 }
 .trace-step.passed { border-color: var(--good); }
 .trace-step.warning { border-color: var(--warn); }
+.trace-head { display: flex; align-items: center; gap: 8px; position: relative; }
+.trace-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; border-radius: 50%;
+  background: var(--good); color: #0d131d; font-size: 0.7rem; font-weight: 700;
+  flex-shrink: 0;
+}
+.trace-num.warn { background: var(--warn); }
+.trace-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.trace-chip {
+  background: rgba(68, 136, 238, 0.12); border: 1px solid var(--border);
+  border-radius: 12px; padding: 2px 10px; font-size: 0.75rem; color: var(--text);
+}
+.trace-final {
+  margin-top: 8px; padding: 6px 10px; border-radius: 4px;
+  background: rgba(77, 208, 153, 0.1); border: 1px solid rgba(77, 208, 153, 0.3);
+  font-size: 0.85rem;
+}
+.heatmap-legend {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+.heatmap-legend .legend-bar {
+  width: 10px;
+  height: 120px;
+  border-radius: 3px;
+  border: 1px solid var(--border);
+}
+
+/* Guided Presentation Tour */
+#tourOverlay {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 16px 16px;
+}
+#tourPanel {
+  pointer-events: auto;
+  width: min(860px, 100%);
+  background: rgba(16, 24, 36, 0.97);
+  border: 1px solid var(--primary);
+  border-radius: 10px;
+  padding: 16px 20px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+}
+.tour-step-badge {
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+#tourDots span {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--border);
+  display: inline-block;
+}
+#tourDots span.active { background: var(--primary); }
+#tourDots span.done { background: var(--good); }
 </style>
 </head>
 <body>
@@ -335,6 +434,7 @@ button:hover:not(:disabled) {
       <span id="connectionStatus">Connected</span>
       <span>Trial: <strong id="currentTrialName" class="text-mono" style="color:var(--text);">-</strong></span>
       <span id="sessionTimeDisplay">0.0 s</span>
+      <button id="btnStartTour" style="background:var(--primary); color:#fff; border:none; font-size:0.8rem; padding:5px 14px;">▶ Guided Tour</button>
     </div>
   </div>
 
@@ -759,6 +859,19 @@ button:hover:not(:disabled) {
           </div>
           <h4 style="margin:10px 0 4px; font-size:0.85rem; color:var(--text-muted);">Conv1D Layer 1 Filter Norms (16 Filters, Kernel Size 3)</h4>
           <div id="cnnFilterBars" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.8rem;"></div>
+
+          <h4 style="margin:12px 0 4px; font-size:0.85rem; color:var(--text-muted);">Layer 1 Activation Feature Maps (16 Filters × 20 Time Steps)</h4>
+          <div style="display:flex; gap:8px; align-items:flex-start;">
+            <canvas id="canvasCnnConv1" height="160" style="height:160px; flex:1; min-width:0;"></canvas>
+            <div class="heatmap-legend" id="legendCnnConv1"></div>
+          </div>
+          <h4 style="margin:12px 0 4px; font-size:0.85rem; color:var(--text-muted);">Layer 2 Activation Feature Maps (16 Filters × 20 Time Steps)</h4>
+          <div style="display:flex; gap:8px; align-items:flex-start;">
+            <canvas id="canvasCnnConv2" height="160" style="height:160px; flex:1; min-width:0;"></canvas>
+            <div class="heatmap-legend" id="legendCnnConv2"></div>
+          </div>
+          <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Activations after ReLU; brighter cells indicate stronger filter response to the dual-radar window at this timestamp.</div>
+
           <h4 style="margin:12px 0 4px; font-size:0.85rem; color:var(--text-muted);">Pooled Latent Representation (16 Dimensions)</h4>
           <canvas id="canvasCnnPooled" height="60" style="height:60px;"></canvas>
         </div>
@@ -1015,6 +1128,47 @@ button:hover:not(:disabled) {
       </div>
     </div>
 
+    <!-- Repeatable Sensor Failure Experimentation -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">Repeatable Sensor Failure Experimentation</h3>
+        <span class="tag tag-sim">Quantified Degradation</span>
+      </div>
+      <p style="margin-top:0; font-size:0.85rem; color:var(--text-muted);">
+        Replays all 13 recorded trials through the adaptive fusion engine twice, nominal and with the injected fault.
+        Injection is deterministic (CRC32-keyed packet drop, same-block empty-room substitution), so repeated runs reproduce identical numbers.
+        Ground truth: static trial labels (guard zones excluded) for 3-class; planned cue windows for entry/exit occupancy.
+      </p>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
+        <select id="selFailureType" style="min-width:260px; background:var(--surface-light); border:1px solid var(--border); color:var(--text); border-radius:4px; padding:6px 8px;"></select>
+        <select id="selFailureSeverity" style="background:var(--surface-light); border:1px solid var(--border); color:var(--text); border-radius:4px; padding:6px 8px;">
+          <option value="0.3">30% severity</option>
+          <option value="0.5" selected>50% severity</option>
+          <option value="0.8">80% severity</option>
+        </select>
+        <button id="btnRunFailureExp" style="background:var(--primary); color:#fff; border:none;">Run Experiment</button>
+        <button id="btnRunAllFailureExp">Run All 7 Types</button>
+        <span id="failureExpStatus" style="font-size:0.8rem; color:var(--text-muted);"></span>
+      </div>
+      <div class="scroll-panel" style="max-height:280px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Failure Type</th>
+              <th>Windows</th>
+              <th>Macro F1 (base → fault)</th>
+              <th>Δ F1</th>
+              <th>Occupancy Acc (base → fault)</th>
+              <th>Δ False-Vacant</th>
+              <th>Induced Errors</th>
+            </tr>
+          </thead>
+          <tbody id="failureExpTable"></tbody>
+        </table>
+      </div>
+      <div id="failureExpDetail" style="margin-top:12px; font-size:0.85rem;"></div>
+    </div>
+
     <!-- Phase 9 Intelligence Evaluation -->
     <div class="card">
       <div class="card-header">
@@ -1036,6 +1190,29 @@ button:hover:not(:disabled) {
     </div>
   </div>
 </main>
+
+<!-- Guided Presentation Tour Overlay -->
+<div id="tourOverlay" style="display:none;">
+  <div id="tourPanel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span id="tourStepBadge" class="tour-step-badge">1 / 6</span>
+        <strong id="tourTitle" style="font-size:1.05rem;">-</strong>
+      </div>
+      <span id="tourProvenance" class="tag tag-replay">REPLAY</span>
+    </div>
+    <p id="tourNarrative" style="margin:0 0 10px; font-size:0.9rem; line-height:1.55; color:var(--text);"></p>
+    <div id="tourHint" style="font-size:0.78rem; color:var(--text-muted); margin-bottom:12px;"></div>
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <div id="tourDots" style="display:flex; gap:6px;"></div>
+      <div style="display:flex; gap:8px;">
+        <button id="btnTourPrev">← Previous</button>
+        <button id="btnTourNext" style="background:var(--primary); color:#fff; border:none;">Next →</button>
+        <button id="btnTourExit">Exit Tour</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script nonce="__TOKEN__">
 "use strict";
@@ -1181,7 +1358,7 @@ $("categoryPicker").onchange = () => {
   populateTrialsForCategory($("categoryPicker").value);
 };
 
-function populateTrialsForCategory(cat) {
+function populateTrialsForCategory(cat, seek = true) {
   if (!state || !state.trials_by_category) return;
   const list = state.trials_by_category[cat] || [];
   const picker = $("trialPicker");
@@ -1192,7 +1369,7 @@ function populateTrialsForCategory(cat) {
     opt.textContent = `${t.recording_id} (${Math.round(t.duration_s)}s)`;
     picker.appendChild(opt);
   });
-  if (list.length) {
+  if (list.length && seek) {
     picker.value = list[0].recording_id;
     request("mode", { mode: "REPLAY", trial: picker.value, speed: Number($("speedPicker").value) });
   }
@@ -1226,8 +1403,7 @@ $("btnApplySim").onclick = async () => {
   });
 
   const tamperVal = $("selTamperCond").value;
-  if (tamperVal) await request("tamper", { condition: tamperVal });
-  else await request("tamper_clear", {});
+  await request("tamper", { kind: tamperVal || null });
 
   fetchState();
 };
@@ -1242,7 +1418,7 @@ $("btnClearSim").onclick = async () => {
   $("selBlindRadar").value = "";
   $("selTamperCond").value = "";
   await request("simulation_clear", {});
-  await request("tamper_clear", {});
+  await request("tamper", { kind: null });
   fetchState();
 };
 
@@ -1310,6 +1486,21 @@ function render(s) {
     $("seekTimeDisplay").textContent = pos_s.toFixed(1) + "s";
     $("btnPlay").disabled = !s.replay.paused;
     $("btnPause").disabled = s.replay.paused;
+
+    // Keep transport pickers in sync with the active replay (e.g. when the guided tour seeks programmatically)
+    const activeTrial = s.replay.recording_id;
+    if (activeTrial && s.trials_by_category) {
+      const act = (Object.entries(s.trials_by_category).find(([, list]) =>
+        list.some(t => t.recording_id === activeTrial)) || [])[0];
+      if (act && $("categoryPicker").value !== act) {
+        $("categoryPicker").value = act;
+        populateTrialsForCategory(act, false);
+      }
+      if ($("trialPicker").value !== activeTrial) {
+        const exists = Array.from($("trialPicker").options).some(o => o.value === activeTrial);
+        if (exists) $("trialPicker").value = activeTrial;
+      }
+    }
   }
 
   // Header decision pill
@@ -1323,14 +1514,28 @@ function render(s) {
   }
 
   // Populate Tamper options once if empty
-  if ($("selTamperCond").options.length === 1 && s.tamper_conditions) {
-    s.tamper_conditions.forEach(cond => {
+  if ($("selTamperCond").options.length === 1 && s.tamper && s.tamper.options) {
+    Object.entries(s.tamper.options).forEach(([kind, desc]) => {
       const opt = document.createElement("option");
-      opt.value = cond.id;
-      opt.textContent = cond.name;
+      opt.value = kind;
+      opt.textContent = desc.replace(/^SIMULATED:\s*/, "");
+      opt.title = desc;
       $("selTamperCond").appendChild(opt);
     });
   }
+
+  // Populate failure experiment types once if empty
+  if ($("selFailureType").options.length === 0 && s.failure_experiment_types) {
+    Object.entries(s.failure_experiment_types).forEach(([kind, desc]) => {
+      const opt = document.createElement("option");
+      opt.value = kind;
+      opt.textContent = `${kind} — ${desc}`;
+      opt.title = desc;
+      $("selFailureType").appendChild(opt);
+    });
+  }
+
+  renderFailureExperiments(s.failure_experiments || {});
 
   // Render specific views
   renderCommandCenter(s);
@@ -1386,6 +1591,7 @@ function renderCommandCenter(s) {
   radContainer.replaceChildren();
   if (tr.radars) {
     Object.entries(tr.radars).forEach(([id, r]) => {
+      if (!r) return;
       const card = document.createElement("div");
       card.style.background = "var(--surface-alt)";
       card.style.padding = "10px";
@@ -1436,7 +1642,8 @@ function renderSpatialIntelligence(s) {
   }
 
   // Draw Stabilized Room (Phase 10)
-  drawSpatialStabilized("roomStableCanvas", cov, sp.stabilized);
+  const trail = updateSpatialTrail(sp.stabilized, (s.replay || {}).recording_id || "LIVE");
+  drawSpatialStabilized("roomStableCanvas", cov, sp.stabilized, trail);
   const st = sp.stabilized;
   if (st && st.zone && st.zone.length) {
     $("spatialStableZone").textContent = st.zone.join(", ");
@@ -1491,16 +1698,42 @@ function renderModularTelemetry(data) {
 function renderExplain(data) {
   if (!data) return;
 
-  // Fusion Trace
+  // Fusion Trace (decision tree)
   const traceCont = $("explainFusionTraceContainer");
   traceCont.replaceChildren();
-  (data.fusion_trace || []).forEach(tr => {
+  const steps = data.fusion_trace || [];
+  steps.forEach((tr) => {
     const div = document.createElement("div");
-    div.className = "trace-step " + (tr.passed !== false ? "passed" : "warning");
+    const warn = tr.passed === false;
+    div.className = "trace-step " + (warn ? "warning" : "passed");
+    let sub = "";
+    if (tr.experts) {
+      const chips = Object.entries(tr.experts).map(([name, e]) =>
+        `<span class="trace-chip" title="confidence ${e.confidence ?? "n/a"}">${name}: <strong>${e.label}</strong>${e.p_occupied !== null && e.p_occupied !== undefined ? ` · P(occ) ${e.p_occupied}` : ""}</span>`
+      ).join("");
+      sub += `<div class="trace-chips">${chips}</div>`;
+    }
+    if (tr.disagreement) {
+      sub += `<div class="trace-chips">
+        <span class="trace-chip">Radars agree: <strong>${tr.disagreement.radars ? "no" : "yes"}</strong></span>
+        <span class="trace-chip">CSI vs radar conflict: <strong>${tr.disagreement.csi_vs_radar ? "yes" : "no"}</strong></span>
+      </div>`;
+    }
+    if (tr.probabilities) {
+      const p = tr.probabilities;
+      sub += `<div class="trace-chips">${Object.entries(p).map(([k, v]) =>
+        `<span class="trace-chip">P(${k}) <strong>${pct(v)}</strong></span>`).join("")}</div>`;
+      sub += `<div class="trace-final">Final: <strong>${tr.final_label}</strong> · Occupancy: <strong>${tr.final_occupancy}</strong> · Reliability: <strong>${tr.reliability}</strong></div>`;
+    }
     div.innerHTML = `
-      <div style="font-weight:700; font-size:0.9rem;">Step ${tr.step}: ${tr.title}</div>
-      <div style="font-size:0.85rem; margin-top:2px;">${tr.detail || ""}</div>
+      <div class="trace-head">
+        <span class="trace-num ${warn ? "warn" : ""}">${tr.step}</span>
+        <span style="font-weight:700; font-size:0.9rem;">${tr.title}</span>
+      </div>
+      ${tr.detail ? `<div style="font-size:0.85rem; margin-top:4px;">${tr.detail}</div>` : ""}
+      ${tr.flags && tr.flags.length ? `<div style="font-size:0.8rem; color:var(--warn); margin-top:2px;">Flags: ${tr.flags.join(", ")}</div>` : ""}
       ${tr.strategy ? `<div style="font-size:0.8rem; color:var(--primary-hover); margin-top:4px;">Applied Strategy: <strong>${tr.strategy}</strong> (Basis: ${tr.basis})</div>` : ""}
+      ${sub}
     `;
     traceCont.appendChild(div);
   });
@@ -1524,6 +1757,14 @@ function renderExplain(data) {
       item.innerHTML = `<span class="text-mono">F${f.filter}:</span> Norm ${f.norm.toFixed(2)} (mean ${f.mean_weight > 0 ? "+" : ""}${f.mean_weight.toFixed(3)})`;
       filtBars.appendChild(item);
     });
+
+    // Activation heatmaps
+    if (cnn.conv1_feature_maps) {
+      drawCnnHeatmap("canvasCnnConv1", "legendCnnConv1", cnn.conv1_feature_maps);
+    }
+    if (cnn.conv2_feature_maps) {
+      drawCnnHeatmap("canvasCnnConv2", "legendCnnConv2", cnn.conv2_feature_maps);
+    }
 
     // Pooled activation canvas
     if (cnn.pooled_vector) {
@@ -1792,6 +2033,101 @@ function renderBenchmarks(data) {
   }
 }
 
+// Repeatable Sensor Failure Experimentation
+function renderFailureExperiments(experiments) {
+  const tbody = $("failureExpTable");
+  if (!tbody) return;
+  tbody.replaceChildren();
+  const keys = Object.keys(experiments || {});
+  if (!keys.length) {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td colspan="7" style="color:var(--text-muted); text-align:center;">No experiments run yet. Select a failure type and click Run Experiment.</td>`;
+    tbody.appendChild(row);
+    return;
+  }
+  keys.forEach(k => {
+    const r = experiments[k];
+    const d = r.degradation || {};
+    const dF1 = d.delta_macro_f1 ?? 0;
+    const dColor = dF1 < -0.01 ? "var(--bad)" : (dF1 < 0 ? "var(--warn)" : "var(--good)");
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td class="text-mono"><strong>${r.failure_type}</strong><div style="font-size:0.7rem; color:var(--text-muted);">${r.description || ""}</div></td>
+      <td class="text-mono">${r.windows_evaluated}</td>
+      <td class="text-mono">${r.baseline.macro_f1.toFixed(3)} → ${r.failure.macro_f1.toFixed(3)}</td>
+      <td class="text-mono" style="color:${dColor}; font-weight:700;">${dF1 >= 0 ? "+" : ""}${dF1.toFixed(4)}</td>
+      <td class="text-mono">${pct(r.baseline.occupancy_accuracy)} → ${pct(r.failure.occupancy_accuracy)}</td>
+      <td class="text-mono" style="color:${(d.delta_false_vacant_rate ?? 0) > 0 ? "var(--bad)" : "var(--good)"};">${(d.delta_false_vacant_rate ?? 0) >= 0 ? "+" : ""}${(d.delta_false_vacant_rate ?? 0).toFixed(4)}</td>
+      <td class="text-mono">${d.failure_induced_errors ?? 0}</td>
+    `;
+    row.style.cursor = "pointer";
+    row.title = "Click for per-trial breakdown";
+    row.onclick = () => renderFailureExpDetail(r);
+    tbody.appendChild(row);
+  });
+}
+
+function renderFailureExpDetail(r) {
+  const el = $("failureExpDetail");
+  if (!el) return;
+  const perClass = r.per_class_failure || {};
+  const chips = Object.entries(perClass).map(([c, m]) =>
+    `<span class="trace-chip">${c}: P ${m.precision.toFixed(2)} · R ${m.recall.toFixed(2)} · F1 ${m.f1.toFixed(2)}</span>`).join("");
+  const trialRows = (r.per_trial || []).map(t =>
+    `<tr><td class="text-mono">${t.recording_id}</td><td>${t.activity}</td><td class="text-mono">${t.windows}</td>
+     <td class="text-mono">${t.baseline_macro_f1.toFixed(3)}</td><td class="text-mono">${t.failure_macro_f1.toFixed(3)}</td>
+     <td class="text-mono" style="color:${t.delta_macro_f1 < 0 ? "var(--bad)" : "var(--good)"};">${t.delta_macro_f1 >= 0 ? "+" : ""}${t.delta_macro_f1.toFixed(4)}</td></tr>`).join("");
+  el.innerHTML = `
+    <div style="background:var(--surface-alt); border:1px solid var(--border); border-radius:6px; padding:12px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <strong>${r.failure_type} @ severity ${r.severity}</strong>
+        <span class="tag tag-sim">${r.provenance || "SIMULATED"}</span>
+      </div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">
+        ${r.description}. Ground truth policy: ${r.ground_truth_policy}.
+        Baseline median latency ${r.baseline.median_latency_ms?.toFixed(2)} ms; under fault ${r.failure.median_latency_ms?.toFixed(2)} ms.
+        UNKNOWN rate ${pct(r.baseline.unknown_rate)} → ${pct(r.failure.unknown_rate)}.
+      </div>
+      <div style="margin-bottom:8px;"><strong style="font-size:0.8rem;">Per-class (under fault):</strong></div>
+      <div class="trace-chips" style="margin-bottom:10px;">${chips}</div>
+      ${trialRows ? `<div class="scroll-panel" style="max-height:180px;"><table>
+        <thead><tr><th>Trial</th><th>Activity</th><th>Windows</th><th>Base F1</th><th>Fault F1</th><th>Δ F1</th></tr></thead>
+        <tbody>${trialRows}</tbody></table></div>` : ""}
+    </div>`;
+  el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+$("btnRunFailureExp").onclick = async () => {
+  const ft = $("selFailureType").value;
+  const sev = Number($("selFailureSeverity").value);
+  if (!ft) return;
+  $("failureExpStatus").textContent = "Running (replays all 13 trials, ~10 s)...";
+  $("btnRunFailureExp").disabled = true;
+  try {
+    await request("failure_experiment", { failure_type: ft, severity: sev });
+    $("failureExpStatus").textContent = "Complete. Results cached for this session.";
+    await fetchState();
+  } finally {
+    $("btnRunFailureExp").disabled = false;
+  }
+};
+
+$("btnRunAllFailureExp").onclick = async () => {
+  const types = Object.keys(state?.failure_experiment_types || {});
+  if (!types.length) return;
+  $("btnRunAllFailureExp").disabled = true;
+  try {
+    for (const ft of types) {
+      $("failureExpStatus").textContent = `Running ${ft} (${types.indexOf(ft) + 1}/${types.length})...`;
+      await request("failure_experiment", { failure_type: ft, severity: Number($("selFailureSeverity").value) });
+    }
+    $("failureExpStatus").textContent = "All 7 failure types complete.";
+    await fetchState();
+  } finally {
+    $("btnRunAllFailureExp").disabled = false;
+  }
+};
+
 // Canvas Drawing Routines
 function renderTimelineCanvas(tl, interval) {
   const s = size($("cmdTimeline"), 110);
@@ -1820,6 +2156,85 @@ function renderTimelineCanvas(tl, interval) {
       ctx.fillRect(x0, y, Math.max(1, x1 - x0 + 0.5), rh);
     });
   });
+}
+
+function drawRoomOverlay(ctx, X, Y, r, scale) {
+  // Zone grid (columns x rows)
+  const zc = (r.zones && r.zones.columns) || 3;
+  const zr = (r.zones && r.zones.rows) || 2;
+  ctx.strokeStyle = "rgba(93, 115, 143, 0.25)";
+  ctx.lineWidth = 1;
+  ctx.setLineDash([4, 4]);
+  for (let i = 1; i < zc; i++) {
+    const gx = r.width_m * i / zc;
+    ctx.beginPath(); ctx.moveTo(X(gx), Y(0)); ctx.lineTo(X(gx), Y(r.depth_m)); ctx.stroke();
+  }
+  for (let j = 1; j < zr; j++) {
+    const gy = r.depth_m * j / zr;
+    ctx.beginPath(); ctx.moveTo(X(0), Y(gy)); ctx.lineTo(X(r.width_m), Y(gy)); ctx.stroke();
+  }
+  ctx.setLineDash([]);
+
+  // Sensor coverage cones (FOV ±60°, detection envelope 0.75-6 m per LD2410C datasheet model)
+  // Clipped to the modelled room interior for presentation clarity.
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(X(0), Y(r.depth_m), r.width_m * scale, r.depth_m * scale);
+  ctx.clip();
+  Object.entries(r.sensors || {}).forEach(([sid, sn]) => {
+    const hRad = -sn.heading_deg * Math.PI / 180;  // canvas y-axis is flipped
+    const half = 60 * Math.PI / 180;
+    const cx = X(sn.x_m), cy = Y(sn.y_m);
+    const rOut = 6.0 * scale, rIn = 0.2 * scale;
+    const grad = ctx.createRadialGradient(cx, cy, rIn, cx, cy, rOut);
+    grad.addColorStop(0, "rgba(93, 155, 255, 0.16)");
+    grad.addColorStop(1, "rgba(93, 155, 255, 0.02)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.moveTo(cx + rIn * Math.cos(hRad - half), cy + rIn * Math.sin(hRad - half));
+    ctx.arc(cx, cy, rOut, hRad - half, hRad + half);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(93, 155, 255, 0.25)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  });
+  ctx.restore();
+
+  // Door marker (opening on the configured wall)
+  const d = r.door;
+  if (d && d.wall) {
+    const hw = d.width_m / 2;
+    let x1, y1, x2, y2;
+    if (d.wall === "north") { x1 = d.center_m - hw; x2 = d.center_m + hw; y1 = y2 = r.depth_m; }
+    else if (d.wall === "south") { x1 = d.center_m - hw; x2 = d.center_m + hw; y1 = y2 = 0; }
+    else if (d.wall === "east") { y1 = d.center_m - hw; y2 = d.center_m + hw; x1 = x2 = r.width_m; }
+    else { y1 = d.center_m - hw; y2 = d.center_m + hw; x1 = x2 = 0; }
+    ctx.strokeStyle = "#b8902c";
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(X(x1), Y(y1)); ctx.lineTo(X(x2), Y(y2)); ctx.stroke();
+    ctx.fillStyle = "#b8902c";
+    ctx.font = "9px var(--font)";
+    ctx.fillText("DOOR", (X(x1) + X(x2)) / 2 - 12, (Y(y1) + Y(y2)) / 2 - 6);
+  }
+}
+
+// Spatial tracking trail state (client-side, REPLAY position history)
+let spatialTrail = [];
+let spatialTrailTrial = null;
+
+function updateSpatialTrail(st, trialId) {
+  if (trialId !== spatialTrailTrial) { spatialTrail = []; spatialTrailTrial = trialId; }
+  if (st && st.centroid_m && st.zone && st.zone.length) {
+    const last = spatialTrail[spatialTrail.length - 1];
+    const [cx, cy] = st.centroid_m;
+    if (!last || Math.hypot(cx - last.x, cy - last.y) > 0.05) {
+      spatialTrail.push({ x: cx, y: cy, t: Date.now() });
+    }
+  }
+  const cutoff = Date.now() - 30000;
+  spatialTrail = spatialTrail.filter(p => p.t >= cutoff);
+  return spatialTrail;
 }
 
 function drawSpatialMap(canvasId, cov, est, track, dim) {
@@ -1857,19 +2272,29 @@ function drawSpatialMap(canvasId, cov, est, track, dim) {
   ctx.lineWidth = 2;
   ctx.strokeRect(X(0), Y(r.depth_m), r.width_m * scale, r.depth_m * scale);
 
+  drawRoomOverlay(ctx, X, Y, r, scale);
+
   // Radar sensors
   Object.entries(r.sensors || {}).forEach(([sid, sn]) => {
     ctx.fillStyle = "#fff";
     ctx.beginPath();
     ctx.arc(X(sn.x_m), Y(sn.y_m), 5, 0, 2*Math.PI);
     ctx.fill();
+    // Heading tick
+    const hRad = -sn.heading_deg * Math.PI / 180;
+    ctx.strokeStyle = "#fff";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(X(sn.x_m), Y(sn.y_m));
+    ctx.lineTo(X(sn.x_m) + 12 * Math.cos(hRad), Y(sn.y_m) + 12 * Math.sin(hRad));
+    ctx.stroke();
     ctx.fillStyle = "#95a8bf";
     ctx.font = "10px var(--font)";
     ctx.fillText(sid, X(sn.x_m) + 8, Y(sn.y_m) + 4);
   });
 }
 
-function drawSpatialStabilized(canvasId, cov, st) {
+function drawSpatialStabilized(canvasId, cov, st, trail) {
   const c = $(canvasId);
   const s = size(c, 340);
   if (!s) return;
@@ -1891,6 +2316,8 @@ function drawSpatialStabilized(canvasId, cov, st) {
     ctx.fillRect(X(x), Y(y + cm), cm * scale + 0.5, cm * scale + 0.5);
   });
 
+  drawRoomOverlay(ctx, X, Y, r, scale);
+
   // Stabilized continuous density & 80% credible region
   if (st && st.cells) {
     st.cells.forEach(([x, y, p, inCred]) => {
@@ -1901,6 +2328,21 @@ function drawSpatialStabilized(canvasId, cov, st) {
       }
       ctx.fillRect(X(x), Y(y + cm), cm * scale + 0.5, cm * scale + 0.5);
     });
+  }
+
+  // Tracking vector trail (fading, last 30 s of stabilized centroids)
+  if (trail && trail.length > 1) {
+    const now = Date.now();
+    for (let i = 1; i < trail.length; i++) {
+      const age = (now - trail[i].t) / 30000;
+      const alpha = Math.max(0.08, 1 - age);
+      ctx.strokeStyle = `rgba(77, 208, 153, ${alpha * 0.7})`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(X(trail[i - 1].x), Y(trail[i - 1].y));
+      ctx.lineTo(X(trail[i].x), Y(trail[i].y));
+      ctx.stroke();
+    }
   }
 
   // Room outline
@@ -1914,6 +2356,20 @@ function drawSpatialStabilized(canvasId, cov, st) {
     ctx.lineWidth = 3;
     // Highlight approximate zone boundary
     ctx.strokeRect(X(0.5), Y(r.depth_m - 0.5), (r.width_m - 1) * scale, (r.depth_m - 1) * scale);
+  }
+
+  // Centroid marker (stabilized position estimate)
+  if (st && st.centroid_m && st.zone && st.zone.length) {
+    const [cx, cy] = st.centroid_m;
+    ctx.strokeStyle = "#4dd099";
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(X(cx), Y(cy), 8, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.fillStyle = "#4dd099";
+    ctx.beginPath();
+    ctx.arc(X(cx), Y(cy), 3, 0, 2 * Math.PI);
+    ctx.fill();
   }
 
   // Draw sensors
@@ -2067,11 +2523,173 @@ function drawCnnPooledCanvas(canvasId, vec) {
   });
 }
 
+function drawCnnHeatmap(canvasId, legendId, maps) {
+  // maps: rows x cols activation matrix (16 filters x 20 time steps, post-ReLU)
+  const s = size($(canvasId), 160);
+  if (!s || !maps || !maps.length) return;
+  const { ctx, W, H } = s;
+  ctx.clearRect(0, 0, W, H);
+
+  const rows = maps.length;
+  const cols = maps[0].length || 1;
+  const cw = W / cols;
+  const ch = H / rows;
+  const maxVal = Math.max(...maps.flat().map(Math.abs), 0.01);
+
+  const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const t = Math.min(1, Math.abs(maps[r][c]) / maxVal);
+      // dark-blue -> bright cyan gradient
+      const col = `rgb(${lerp(13, 34, t)}, ${lerp(19, 180, t)}, ${lerp(29, 230, t)})`;
+      ctx.fillStyle = col;
+      ctx.fillRect(c * cw, r * ch, Math.ceil(cw) + 0.5, Math.ceil(ch) + 0.5);
+    }
+  }
+
+  // Axis annotations: time step ticks on the bottom, filter labels on the left
+  ctx.fillStyle = "rgba(139, 155, 176, 0.9)";
+  ctx.font = "9px monospace";
+  ctx.textAlign = "center";
+  for (let c = 0; c < cols; c += 5) {
+    ctx.fillText(String(c), c * cw + cw / 2, H - 2);
+  }
+  ctx.textAlign = "left";
+  for (let r = 0; r < rows; r += 4) {
+    ctx.fillText("F" + r, 2, r * ch + ch / 2 + 3);
+  }
+
+  // Legend gradient bar
+  const legend = $(legendId);
+  if (legend) {
+    legend.innerHTML = `<span>max ${maxVal.toFixed(1)}</span>
+      <div class="legend-bar" style="background:linear-gradient(to top, rgb(13,19,29), rgb(34,180,230));"></div>
+      <span>0</span>`;
+  }
+}
+
+// Guided Presentation Tour
+const TOUR_STEPS = [
+  {
+    title: "Baseline Empty Room",
+    provenance: "REPLAY",
+    trial: "B02-01-EMPTY-A01",
+    tab: "page-command",
+    narrative: "A recorded 30 s empty-room trial replayed through the live adaptive fusion engine. The dual LD2410C radars report their noise floor and the Wi-Fi CSI link sits at its calibrated baseline; the calibration system stores per-radar boundary bands that the spatial tracker uses for range sanity checks. The fused decision is VACANT with high confidence and zero false occupancy.",
+    hint: "Watch the decision pill stay VACANT and the timeline hold a steady state for the full trial."
+  },
+  {
+    title: "Stationary Presence (Micro-Motion)",
+    provenance: "REPLAY",
+    trial: "B02-02-STATIONARY-A01",
+    tab: "page-sensors",
+    narrative: "A recorded stationary-presence trial. A motionless occupant is not invisible: breathing and postural micro-motion keep the radar stationary-energy channel elevated and modulate the CSI amplitude spectrum. The fusion distinguishes STATIONARY from EMPTY, which a simple motion detector cannot do.",
+    hint: "In Sensor Monitoring, compare the moving vs stationary energy channels; stationary energy stays active while motion energy is near zero."
+  },
+  {
+    title: "Active Walking & Spatial Tracking",
+    provenance: "REPLAY",
+    trial: "B02-03-WALKING-A01",
+    tab: "page-spatial",
+    narrative: "A recorded walking trial. Dual-radar range tracking follows the moving target across the room. The Phase 10 stabilizer bounds the estimate to an 80% credible region and applies a zone dwell filter, eliminating the spurious zone jumps seen in the raw Phase 9 tracker (43.8/min down to 0.0/min when still).",
+    hint: "Trajectory coordinates are an ILLUSTRATIVE spatial layout, not millimeter ground truth. Compare the raw and stabilized room maps side by side."
+  },
+  {
+    title: "Entry / Exit Event State Machine",
+    provenance: "REPLAY",
+    trial: "B02-05-ENTRY_EXIT-A01",
+    tab: "page-command",
+    narrative: "A recorded entry/exit event evaluated against planned cue windows. The temporal state machine walks VACANT → ENTERING → OCCUPIED → EXITING → VACANT, with dwell timing that rejects rapid spurious re-entries. The timeline view shows each transition as it happens.",
+    hint: "Follow the Tracker row on the Command Center timeline as the person crosses the door and leaves."
+  },
+  {
+    title: "Sensor Dropout & Resilient Recovery",
+    provenance: "SIMULATED",
+    trial: "B02-03-WALKING-A01",
+    tab: "page-explain",
+    sim: { missing: ["radar1"], csi_drop: 0.0, blind: null },
+    narrative: "SIMULATED fault injection: the Radar 1 stream is removed entirely. The adaptive fusion degrades gracefully, falling back to Radar 2 plus Wi-Fi CSI. The any-radar union rule keeps occupancy correct even with half the radar coverage gone, and the decision trace shows the expert dropout and reliability downgrade in real time.",
+    hint: "In the fusion trace, Step 1 shows Radar 1 failing its data sufficiency check; Step 5 shows the degraded fusion strategy and MEDIUM/LOW reliability."
+  },
+  {
+    title: "Automated Smart Building Control",
+    provenance: "SIMULATED",
+    trial: "B02-02-STATIONARY-A01",
+    tab: "page-automation",
+    narrative: "SIMULATED automation driven by fused occupancy. While the room reads OCCUPIED, HVAC holds the comfort band and lighting stays on; on transition to VACANT the system sets back temperature and dims lights, illustrating demand-based energy savings. Every automation action is logged with its trigger reason for audit.",
+    hint: "The Automation page shows the command log with reasons; the fault injection from the previous step has been cleared."
+  }
+];
+
+let tourIndex = -1;
+
+function tourSwitchTab(tabId) {
+  const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+  if (btn) btn.click();
+}
+
+async function tourApplyStep(i) {
+  const step = TOUR_STEPS[i];
+  $("tourStepBadge").textContent = `${i + 1} / ${TOUR_STEPS.length}`;
+  $("tourTitle").textContent = step.title;
+  $("tourNarrative").textContent = step.narrative;
+  $("tourHint").textContent = "Tip: " + step.hint;
+  const prov = $("tourProvenance");
+  prov.textContent = step.provenance;
+  prov.className = "tag " + (step.provenance === "SIMULATED" ? "tag-sim" : "tag-replay");
+
+  const dots = $("tourDots");
+  dots.replaceChildren();
+  TOUR_STEPS.forEach((_, j) => {
+    const d = document.createElement("span");
+    if (j === i) d.className = "active";
+    else if (j < i) d.className = "done";
+    dots.appendChild(d);
+  });
+
+  $("btnTourPrev").disabled = i === 0;
+  $("btnTourNext").textContent = i === TOUR_STEPS.length - 1 ? "Finish ✓" : "Next →";
+
+  // Drive the app: clear any prior sim, seek the trial, switch tab, apply sim if needed
+  await request("simulation_clear", {});
+  await request("tamper", { kind: null });
+  await request("mode", { mode: "REPLAY", trial: step.trial, speed: 1.0 });
+  tourSwitchTab(step.tab);
+  if (step.sim) {
+    await request("simulation", step.sim);
+  }
+  await fetchState();
+  if (step.tab === "page-explain") fetchExplain();
+}
+
+function tourStart() {
+  tourIndex = 0;
+  $("tourOverlay").style.display = "flex";
+  tourApplyStep(0);
+}
+
+async function tourExit() {
+  tourIndex = -1;
+  $("tourOverlay").style.display = "none";
+  await request("simulation_clear", {});
+  await request("tamper", { kind: null });
+  await fetchState();
+}
+
+$("btnStartTour").onclick = tourStart;
+$("btnTourExit").onclick = tourExit;
+$("btnTourPrev").onclick = () => { if (tourIndex > 0) { tourIndex--; tourApplyStep(tourIndex); } };
+$("btnTourNext").onclick = () => {
+  if (tourIndex < TOUR_STEPS.length - 1) { tourIndex++; tourApplyStep(tourIndex); }
+  else tourExit();
+};
+
 // Initial fetch & Polling Loop
 fetchState();
 fetchExplain();
 fetchBenchmarks();
 setInterval(fetchState, 600);
+
 </script>
 </body>
 </html>

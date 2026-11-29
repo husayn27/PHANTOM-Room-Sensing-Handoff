@@ -8,6 +8,7 @@ import time
 import pytest
 
 import phantom_app as PA
+import phantom_benchmarks as B
 
 HERE = Path(__file__).resolve().parent
 
@@ -97,7 +98,68 @@ def test_explainability_backend(app_instance):
         assert "probabilities" in cnn
         assert "predicted_label" in cnn
         assert len(cnn["conv1_feature_maps"]) == 16
+        assert len(cnn["conv2_feature_maps"]) == 16
+        assert len(cnn["conv1_feature_maps"][0]) == 20
         assert len(cnn["pooled_vector"]) == 16
+
+    # Verify enriched fusion trace structure
+    trace = {t["step"]: t for t in exp["fusion_trace"]}
+    assert 3 in trace and "experts" in trace[3]
+    assert "radar1" in trace[3]["experts"]
+    assert 4 in trace and "disagreement" in trace[4]
+    assert 5 in trace and "probabilities" in trace[5]
+    assert "final_label" in trace[5] and "reliability" in trace[5]
+
+
+def test_failure_experiment_framework(app_instance):
+    # All seven failure types must be registered
+    assert len(B.FAILURE_TYPES) == 7
+    for ft in B.FAILURE_TYPES:
+        cfg = B.failure_config(ft, 0.5)
+        assert set(cfg) == {"missing", "csi_drop", "blind"}
+
+    # Invalid failure type is rejected
+    with pytest.raises(ValueError):
+        B.failure_config("nonexistent_fault")
+
+    # Run one experiment end to end and validate the output structure
+    res = B.run_failure_experiment(app_instance, "radars_missing", 0.5)
+    assert res["failure_type"] == "radars_missing"
+    assert res["simulated"] is True
+    assert res["windows_evaluated"] > 100
+    for section in ("baseline", "failure"):
+        for metric in ("macro_f1", "occupancy_accuracy", "false_vacant_rate", "unknown_rate"):
+            assert 0.0 <= res[section][metric] <= 1.0
+    d = res["degradation"]
+    assert d["delta_macro_f1"] < 0  # losing both radars must degrade 3-class F1
+    assert d["failure_induced_errors"] > 0
+    assert len(res["per_trial"]) > 0
+
+    # Determinism: re-running produces identical aggregate metrics
+    res2 = B.run_failure_experiment(app_instance, "csi_drop", 0.5)
+    res3 = B.run_failure_experiment(app_instance, "csi_drop", 0.5)
+    assert res2["degradation"] == res3["degradation"]
+    assert res2["failure"]["macro_f1"] == res3["failure"]["macro_f1"]
+
+
+def test_failure_experiment_action_and_cache(app_instance):
+    res = app_instance.action("failure_experiment", {"failure_type": "radar1_missing", "severity": 0.5})
+    assert res["failure_type"] == "radar1_missing"
+    assert "radar1_missing@0.5" in app_instance.failure_experiments
+
+    # Second call returns the cached result (same object), not a recompute
+    res2 = app_instance.action("failure_experiment", {"failure_type": "radar1_missing", "severity": 0.5})
+    assert res2 is res
+
+    # State exposes types and cached results for the Research page
+    st = app_instance.state()
+    assert "failure_experiment_types" in st
+    assert len(st["failure_experiment_types"]) == 7
+    assert "radar1_missing@0.5" in st["failure_experiments"]
+
+    # Missing failure_type is a client error
+    with pytest.raises(ValueError):
+        app_instance.action("failure_experiment", {})
 
 
 def test_benchmarks_backend(app_instance):
@@ -176,6 +238,24 @@ def test_http_server_endpoints():
         assert resp.status == 200
         ad = json.loads(resp.read().decode("utf-8"))
         assert ad["simulated"] is True
+
+        # 8. Failure experiment POST (token-protected)
+        body = json.dumps({"failure_type": "csi_missing", "severity": 0.5})
+        conn.request("POST", "/api/failure_experiment", body=body,
+                     headers={"Content-Type": "application/json", "X-Studio-Token": token})
+        resp = conn.getresponse()
+        assert resp.status == 200
+        fe = json.loads(resp.read().decode("utf-8"))
+        assert fe["failure_type"] == "csi_missing"
+        assert fe["windows_evaluated"] > 0
+        assert "degradation" in fe
+
+        # 9. Failure experiment POST without token is rejected
+        conn.request("POST", "/api/failure_experiment", body=body,
+                     headers={"Content-Type": "application/json", "X-Studio-Token": "wrong"})
+        resp = conn.getresponse()
+        assert resp.status == 403
+        resp.read()
 
         conn.close()
     finally:

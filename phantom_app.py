@@ -29,6 +29,7 @@ import numpy as np
 import phantom_adaptive as A
 import phantom_anomaly as N
 import phantom_automation as M
+import phantom_benchmarks as B
 import phantom_calibration as C
 import phantom_five_prelim as P7
 import phantom_history as H
@@ -113,6 +114,9 @@ class UnifiedApp(L9.Live9):
 
         # Load Research & Benchmark results
         self.benchmarks = self._load_benchmarks()
+
+        # Repeatable sensor-failure experiment results (computed on demand, cached, deterministic)
+        self.failure_experiments = {}
 
     def _load_cnn(self):
         cnn_dir = HERE / "experiments" / "phase7-prelim-20261128" / "run-02" / "models" / "dual_radar-cnn"
@@ -354,6 +358,16 @@ class UnifiedApp(L9.Live9):
                 room = body.get("room", self.room.room)
                 res = self.modular_mgr.update_room(room)
                 return {"status": "ok", "result": res}
+            elif name == "failure_experiment":
+                # Run (or return cached) a repeatable sensor-failure experiment with quantified degradation.
+                failure_type = body.get("failure_type")
+                severity = float(body.get("severity", 0.5))
+                if not failure_type:
+                    raise ValueError("Send failure_type (one of: " + ", ".join(B.FAILURE_TYPES) + ")")
+                key = f"{failure_type}@{round(severity, 3)}"
+                if key not in self.failure_experiments:
+                    self.failure_experiments[key] = B.run_failure_experiment(self, failure_type, severity)
+                return self.failure_experiments[key]
             else:
                 return super().action(name, body)
 
@@ -421,10 +435,10 @@ class UnifiedApp(L9.Live9):
                 # Build causal 16-channel x 20-step input tensor for dual radar
                 grid_r1 = A.radar_grid(A.clean(pts.get("radar1", []), end), end)
                 grid_r2 = A.radar_grid(A.clean(pts.get("radar2", []), end), end)
-                rows_r1 = [A.channels("radar", v) for v in grid_r1]
-                rows_r2 = [A.channels("radar", v) for v in grid_r2]
 
                 if not any(v is None for v in grid_r1) and not any(v is None for v in grid_r2):
+                    rows_r1 = [A.channels("radar", v) for v in grid_r1]
+                    rows_r2 = [A.channels("radar", v) for v in grid_r2]
                     t1 = np.array(rows_r1, dtype=np.float32).T  # (8, 20)
                     t2 = np.array(rows_r2, dtype=np.float32).T  # (8, 20)
                     tensor = np.concatenate([t1, t2], axis=0)   # (16, 20)
@@ -558,6 +572,8 @@ class UnifiedApp(L9.Live9):
         base["is_simulated"] = self.simulated()
         base["offline_studio_status"] = STATUS
         base["offline_studio_caveat"] = CAVEAT
+        base["failure_experiments"] = {k: v for k, v in self.failure_experiments.items()}
+        base["failure_experiment_types"] = dict(B.FAILURE_TYPES)
         return base
 
 

@@ -64,12 +64,74 @@ Screenshots captured from Google Chrome (viewport $1600 \times 1050$) are stored
 
 ---
 
+## Studio Elevation (2026-11-29 Update)
+
+The Studio has been elevated into a presentation-ready environmental intelligence
+platform. All additions are strictly additive; no firmware, recordings, models, or
+checkpoint files were modified.
+
+### 1. Deep AI Explainability, Completed
+- **Real CNN activation heatmaps**: the AI Explainability view now renders the actual
+  $16 \times 20$ post-ReLU feature maps from both 1D convolution layers of the Phase 7
+  dual-radar CNN, recomputed for the active replay timestamp, with gradient legends and
+  filter/time-step axes. The pooled 16-dimensional latent vector and layer-1 filter
+  norms remain alongside.
+- **Structured fusion decision tree**: the 5-step fusion trace now renders expert
+  prediction chips (per-sensor label, P(occupied), confidence), cross-sensor
+  disagreement chips, context flags, and the final synthesis block with per-class
+  probabilities, occupancy, and reliability.
+- Bug fix: the CNN explanation no longer throws `'NoneType' object is not
+  subscriptable` early in a trial; grid completeness is checked before tensor
+  construction and degrades to a labeled "insufficient steps" reason.
+
+### 2. Repeatable Sensor Failure Experimentation
+- New `phantom_benchmarks.run_failure_experiment`: replays all 13 recorded trials
+  window-by-window through the adaptive fusion engine, nominal vs fault-injected, with
+  deterministic injection (CRC32-keyed packet drop, same-block empty-room blind
+  substitution). 179 ground-truth windows per run; repeated runs reproduce identical
+  numbers.
+- Seven fault types: `radar1_missing`, `radar2_missing`, `radars_missing`,
+  `csi_missing`, `csi_drop` (30/50/80% severity), `radar1_blind`, `radar2_blind`.
+- Quantified outputs: baseline vs fault macro F1, occupancy accuracy, false-vacant
+  rate, UNKNOWN rate, median latency, per-class metrics, per-trial breakdown, and
+  failure-induced vs recovered error counts.
+- Exposed via `POST /api/failure_experiment` (token-protected, cached per session) and
+  an interactive card on the Research tab with a per-trial drill-down.
+- Full quantified results: `PHANTOM_BENCHMARK_REPORT.md`, Section 5.
+
+### 3. Guided Presentation Tour
+- New "Guided Tour" button in the header launches a 6-step narrative walkthrough:
+  Baseline Empty Room → Stationary Presence → Active Walking → Entry/Exit Event →
+  Sensor Dropout & Resilient Recovery → Automated Smart Building Control.
+- Each step seeks the correct recorded trial, switches to the relevant view, applies
+  or clears fault injection as needed, and is explicitly labeled REPLAY or SIMULATED.
+  The transport pickers stay in sync with programmatic seeks.
+
+### 4. Premium Spatial Map & Visual Polish
+- Room maps now render radar coverage cones (FOV ±60°, clipped to the room interior),
+  dashed zone grid lines, and a door marker on both the raw and stabilized maps.
+- The stabilized map adds a live tracking vector trail (fading, last 30 s of
+  centroids) and a centroid marker for the current position estimate.
+- Design tokens refined: card elevation with hover states, tabular numerals for
+  metrics, slim scrollbars, table row hover, and a subtle header accent gradient.
+
+### 5. Updated Verification
+- `test_phantom_app.py`: **8/8 passed** (adds failure-experiment framework,
+  determinism, action caching, HTTP POST + auth rejection, enriched trace and
+  conv1/conv2 heatmap assertions).
+- `test_phantom_app_dom.js`: all assertions passed (adds heatmap pixel checks, guided
+  tour walkthrough, failure experimentation UI end-to-end run).
+- New screenshot set: `docs/studio-screenshots/` (10-command-center through
+  90-guided-tour, captured at 2× device scale).
+
+---
+
 ## Test Verification & Quality Assurance
 
 Both the Python backend and browser-level Document Object Model (DOM) interactions are validated through automated suites:
 
 1. **Backend Regression Test Suite** (`pytest`):
-   - `test_phantom_app.py`: 6 tests covering unified server state, explainability, adapters, transport, and benchmarks.
+   - `test_phantom_app.py`: 8 tests covering unified server state, explainability (incl. CNN conv1/conv2 feature maps and enriched fusion trace), adapters, transport, benchmarks, and the repeatable failure-experiment framework with HTTP endpoint auth.
    - `test_phantom_modular_adapters.py`: 5 tests validating thermal, multi-target radar, depth ToF, and cross-environment adaptation.
    - `test_phantom_live9.py`: 22 tests verifying Phase 9 tracker, state machine, supervisor, and replay.
    - `test_phantom_spatial10.py`: 16 tests verifying Phase 10 range tracking, credible regions, and zone dwell filter.
