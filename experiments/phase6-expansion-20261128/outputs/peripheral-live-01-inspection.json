@@ -1,0 +1,120 @@
+{
+  "inspection": {
+    "verified": true,
+    "streams": {
+      "radar1": {
+        "schema": "phantom-commissioning-v1",
+        "verified": true,
+        "frames": 2968,
+        "csi_frames": 0,
+        "epochs": 1,
+        "peripheral_samples": 0,
+        "training_ready": false,
+        "prediction": "UNKNOWN"
+      },
+      "radar2": {
+        "schema": "phantom-commissioning-v1",
+        "verified": true,
+        "frames": 2969,
+        "csi_frames": 1457,
+        "epochs": 1,
+        "peripheral_samples": 2954,
+        "training_ready": false,
+        "prediction": "UNKNOWN"
+      }
+    },
+    "training_ready": false
+  },
+  "streams": {
+    "radar1": {
+      "events": {
+        "start": 1,
+        "connection": 2,
+        "raw_receipt": 17348,
+        "health": 3,
+        "packet": 2968,
+        "stop": 1
+      },
+      "faults": [],
+      "radar_span_s": 296.69605125,
+      "csi_counter_gaps": 0
+    },
+    "radar2": {
+      "events": {
+        "start": 1,
+        "connection": 2,
+        "raw_receipt": 102831,
+        "health": 3,
+        "packet": 2969,
+        "peripheral_packet": 2954,
+        "csi_packet": 1457,
+        "reject": 1,
+        "stop": 1
+      },
+      "faults": [
+        {
+          "epoch": 1,
+          "host_ns": 1113957237241666,
+          "reason": "Expecting value: line 1 column 198 (char 197)"
+        }
+      ],
+      "radar_span_s": 296.787847083,
+      "csi_counter_gaps": 19,
+      "aux_all": {
+        "samples": 2954,
+        "xyz_raw_ranges": [
+          [
+            -86,
+            272
+          ],
+          [
+            -224,
+            247
+          ],
+          [
+            8,
+            255
+          ]
+        ],
+        "adc_raw_range": [
+          0,
+          258
+        ],
+        "acceleration_magnitude_range": [
+          6.4163184308886825,
+          12.44668694985158
+        ]
+      },
+      "aux_response_interval": {
+        "samples": 2665,
+        "xyz_raw_ranges": [
+          [
+            -86,
+            272
+          ],
+          [
+            -224,
+            247
+          ],
+          [
+            8,
+            255
+          ]
+        ],
+        "adc_raw_range": [
+          0,
+          258
+        ],
+        "acceleration_magnitude_range": [
+          6.4163184308886825,
+          12.44668694985158
+        ]
+      },
+      "aux_sequence_gaps": 0,
+      "aux_failed_samples": 0
+    }
+  },
+  "operator_response": "Both XYZ and light ADC changed",
+  "calibrated": false,
+  "physical_sync_verified": false
+}

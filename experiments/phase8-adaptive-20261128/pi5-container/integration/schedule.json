@@ -1,0 +1,1 @@
+{"t0": 1795921299.3845334, "data_at_s": 8.0, "trial_start_tau": 33.0, "trial_end_tau": 63.0, "schedule": [[8.0, "plug", "radar1"], [8.0, "plug", "radar2"], [75.0, "unplug", "radar1"], [90.0, "plug", "radar1"], [129.0, "unplug", "radar1"], [129.0, "unplug", "radar2"]]}

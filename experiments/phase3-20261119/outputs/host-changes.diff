@@ -1,0 +1,563 @@
+--- phase2/csi_dataset.py
++++ phase3/csi_dataset.py
+@@ -6,7 +6,7 @@
+ 
+ from csi_collect import ALL_LABELS, read_jsonl, recording_status, usable
+ from csi_features import WINDOW_S, WINDOW_CHOICES, build_reference, select, threshold_baseline, window_features
+-from live_csi import decode
++from csi_packet import decode
+ 
+ HOP_S = 2.0
+ 
+@@ -55,8 +55,16 @@
+         point = decode(row)
+         if not math.isfinite(record['t']) or (packets and record['t'] <= packets[-1]['t']):
+             raise AlignmentError(f'{recording_dir}: non-increasing or invalid host time at row {index}')
++        clock = record.get('device_unwrapped_us')
++        if type(clock) is not int or clock % 2**32 != point['device_us']:
++            raise AlignmentError(f'{recording_dir}: unwrapped clock does not match raw timestamp at row {index}')
+         packets.append({'t': record['t'], 'id': point['id'], 'rssi': point['rssi'], 'channel': point['channel'],
+-                        'device_unwrapped_us': record['device_unwrapped_us'], 'spectrum': point['spectrum']})
++                        'device_unwrapped_us': clock, 'spectrum': point['spectrum'],
++                        'device_us': point['device_us'], 'first_word_invalid': point['first_word_invalid'],
++                        'amplitudes': point['amplitudes'],
++                        'receiver_id': record.get('receiver_id'), 'source_mac': row['mac'].lower(),
++                        'host_monotonic_ns': record.get('host_monotonic_ns'),
++                        'packet_format': {k: int(row[k]) for k in ('sig_mode', 'bandwidth', 'len', 'stbc')}})
+     return packets
+ 
+ 
+@@ -197,6 +205,7 @@
+                                                     spatial=spatial)
+                 baseline = threshold_baseline(packets, start, end, reference) if features else (None, None)
+                 out.append({'session_id': session_id, 'recording_id': record['recording_id'], 'label': record['label'],
++                            'source': str((Path(root)/record['recording_dir']).resolve()),
+                             'person_id': record['person_id'], 'position': record['position'], 'start_t': start,
+                             'scenario': record.get('scenario'), 'speed': record.get('speed'),
+                             'participant_ids': record.get('participant_ids', [record['person_id']]),
+--- phase2/csi_cnn.py
++++ phase3/csi_cnn.py
+@@ -132,6 +132,8 @@
+             model.eval()
+             with torch.no_grad():
+                 value = float(loss_fn(model(val[0]), val[1]))
++            if not np.isfinite(value):
++                raise ValueError('Non-finite validation loss')
+             val_history.append(value)
+             if value < best - min_delta:
+                 best, best_epoch, bad = value, len(history), 0
+@@ -190,8 +192,24 @@
+             or set(config['train_sessions']) & set(config['validation_sessions'])
+             or not meta.get('training_diagnostics', {}).get('restored_best')):
+         raise ValueError('CNN bundle lacks real training provenance; refusing to present it as trained')
++    if not research_only:
++        from csi_dataset import validate_intervals
++        from csi_evaluation import validate_source_separation
++        fit, validation = meta['train_intervals'], meta.get('validation_intervals', [])
++        frozen = set(meta.get('frozen_test_sessions', []))
++        if (not frozen or not validation or meta.get('window_s') not in (2., 4., 8., 12.)
++                or frozen & set(config['train_sessions'] + config['validation_sessions'])
++                or {r['session_id'] for r in fit} != set(config['train_sessions'])
++                or {r['session_id'] for r in validation} != set(config['validation_sessions'])):
++            raise ValueError('CNN source/session/frozen-split provenance incomplete')
++        validate_intervals(fit + validation)
++        validate_source_separation(fit, validation)
+     model = build_model(len(classes), **meta['model_config'])
+     torch = _torch()
+     model.load_state_dict(torch.load(folder/'cnn.pt', weights_only=True, map_location='cpu'))
++    if any(not torch.isfinite(p).all() for p in model.parameters()):
++        raise ValueError('Non-finite CNN weights')
++    model.training_config = copy.deepcopy(meta['training_config'])
++    model.training_diagnostics = copy.deepcopy(meta['training_diagnostics'])
+     model.eval()
+     return model, meta
+--- phase2/presence_cnn.py
++++ phase3/presence_cnn.py
+@@ -17,6 +17,8 @@
+ from csi_features import FEATURE_SETS, vector, WINDOW_CHOICES
+ from csi_provenance import dataset_cohort
+ from presence_ml import metrics
++from csi_temporal import temporal_matrix
++from csi_evaluation import validate_partition, recording_report
+ 
+ CLASSES = ['EMPTY', 'PERSON_STANDING', 'PERSON_WALKING']
+ 
+@@ -44,6 +46,7 @@
+         raise ValueError('Need three populated non-frozen sessions for fit/stop/assessment')
+     names = FEATURE_SETS['enhanced+spatial+reference']
+     x = np.array([vector(r['features'], names) for r in rows])
++    temporal_x = np.asarray(temporal_matrix(rows, names))
+     y = np.array([CLASSES.index(r['label']) for r in rows])
+     reports = []
+     for index, held in enumerate(ids):
+@@ -52,20 +55,34 @@
+         val, test = groups == validation, groups == held
+         if any(set(y[mask]) != set(range(len(CLASSES))) for mask in (train, val, test)):
+             raise ValueError('Each partition must contain every class')
++        # Production rows include raw sources. Synthetic plumbing fixtures may not.
++        if all(r.get('source') for r in rows):
++            partition = lambda mask: [r for r, include in zip(rows, mask) if include]
++            validate_partition(partition(train), partition(val))
++            validate_partition(partition(train | val), partition(test))
+         cnn = csi_cnn.build_model(len(CLASSES), seed=0)
+         csi_cnn.fit(cnn, tensors[train], y[train], epochs=epochs,
+                     validation=(tensors[val], y[val]),
+                     train_sessions=sorted(set(groups[train])), validation_sessions=[validation])
+         rf = RandomForestClassifier(n_estimators=300, class_weight='balanced_subsample',
+                                     random_state=0, n_jobs=1).fit(x[train], y[train])
++        temporal_rf = RandomForestClassifier(n_estimators=300, class_weight='balanced_subsample',
++                                             random_state=0, n_jobs=1).fit(temporal_x[train], y[train])
+         truth = np.array(CLASSES)[y[test]]
++        predictions = {
++            'cnn': np.array(CLASSES)[csi_cnn.probabilities(cnn, tensors[test]).argmax(axis=1)],
++            'rf': np.array(CLASSES)[rf.predict(x[test])],
++            'temporal_rf': np.array(CLASSES)[temporal_rf.predict(temporal_x[test])]}
+         reports.append({
+             'held_session': held, 'early_stopping_session': validation,
+             'fit_sessions': sorted(set(groups[train])),
+             'fit_windows': int(train.sum()), 'validation_windows': int(val.sum()),
+             'assessment_windows': int(test.sum()),
+-            'cnn': metrics(truth, np.array(CLASSES)[csi_cnn.probabilities(cnn, tensors[test]).argmax(axis=1)], CLASSES),
+-            'rf': metrics(truth, np.array(CLASSES)[rf.predict(x[test])], CLASSES),
++            **{name: metrics(truth, pred, CLASSES) for name, pred in predictions.items()},
++            'recording_results': {name: recording_report([r for r, flag in zip(rows, test) if flag],
++                                                        pred, CLASSES)
++                                  for name, pred in predictions.items()},
++            'recording_scope': 'All models fit/evaluate identical sessions and windows; temporal history resets per recording.',
+             'cnn_training': cnn.training_config, 'early_stopping': cnn.training_diagnostics})
+     return reports
+ 
+@@ -86,14 +103,16 @@
+     split_path = args.dataset/'split.json'
+     split = json.loads(split_path.read_text()) if split_path.exists() else None
+     frozen = split['test_sessions'] if split else ['S05', 'S06']
+-    ids = [sid for sid in sessions if sid not in frozen and any(usable(r) for r in sessions[sid]['recordings'])]
++    calibration = ['S04']
++    ids = [sid for sid in sessions if sid not in frozen + calibration
++           and any(usable(r) for r in sessions[sid]['recordings'])]
+     reasons = []
+     if not split:
+         reasons.append('No dataset-specific frozen split; S05/S06 reserved, never read for tuning')
+     if len(ids) < 3:
+         reasons.append('Need at least three populated sessions for fit, early stopping, and assessment')
+     out = {'cohort': dataset_cohort(args.dataset), 'populated_training_sessions': ids,
+-           'frozen_test_sessions': frozen, 'blocked_reasons': reasons,
++           'frozen_test_sessions': frozen, 'calibration_sessions': calibration, 'blocked_reasons': reasons,
+            'status': 'blocked' if reasons else 'ready', 'checkpoint_created': False,
+            'normalization': csi_cnn.NORMALIZATION,
+            'normalization_caveat': 'Per-window global scaling removes absolute response magnitude; '
+--- phase2/live_csi.html
++++ phase3/live_csi.html
+@@ -299,6 +299,12 @@
+       <p class="sub muted" id="session">—</p>
+     </div>
+   </header>
++  <section class="panel">
++    <h2 id="acquisition-mode">LIVE · awaiting receiver</h2>
++    <p id="signal-health" role="status">Signal quality unavailable.</p>
++    <p class="muted">UNKNOWN means insufficient evidence. Baseline shifts may reflect occupancy,
++      environmental changes or receiver effects; the software does not silently recalibrate.</p>
++  </section>
+   <section class="panel" id="signal-panel">
+     <h2>Provisional signal-based motion · NOT a trained prediction</h2>
+     <p id="motion-label" class="big" role="status">Waiting for fresh CSI</p>
+@@ -618,14 +624,27 @@
+       }
+       $(id).innerHTML = svg;
+     }
++    function renderHealth(s) {
++      const mode = (s.mode || "live").toUpperCase(), h = s.signal_health;
++      $("acquisition-mode").textContent = mode +
++        (mode === "SIMULATION" ? " · injected fixtures, NOT physical evidence" :
++         mode === "REPLAY" ? " · saved observations, read-only" : " · physical receiver stream");
++      $("signal-health").textContent = h
++        ? `${h.status.toUpperCase()} · receiver ${h.connected ? "connected" : "disconnected"} · ` +
++          `${h.packets}/${fmt(h.expected_packets, 0)} expected packets · loss ${fmt(h.missing_fraction*100, 0)}% · ` +
++          `baseline ${h.baseline_status}${h.baseline_age_s == null ? "" : " · age " + fmt(h.baseline_age_s, 1) + " s"} · ` +
++          `pipeline ${fmt(s.inference_latency_ms, 1)} ms · ` + [...h.reasons, ...h.warnings].join("; ")
++        : "Signal quality unavailable. UNKNOWN until fresh, valid evidence exists.";
++    }
+     function render(s) {
++      renderHealth(s);
+       let pts = s.points,
+         last = pts.at(-1),
+         cal = s.calibration,
+         live = s.status === "Receiving" && s.age_s != null && s.age_s < 2,
+         c = live ? last?.comparison : null;
+       $("status").textContent = live
+-        ? `● LIVE · ${fmt(s.age_s)} s ago`
++        ? `${(s.mode || "live").toUpperCase()} · ${fmt(s.age_s)} s ago`
+         : s.status === "Stopped"
+           ? "■ CAPTURE STOPPED"
+           : "○ NO FRESH PACKETS";
+@@ -710,6 +729,11 @@
+       $("ml-train").disabled = !!s.dataset?.active || job.status === "running";
+       $("ml-evaluate").disabled = !s.inference || !!s.dataset?.active || job.status === "running";
+       $("ml-job").textContent = `${job.status}${job.target ? " · " + job.target : ""}\n${job.message || ""}`;
++      if (s.read_only || (s.mode && s.mode !== "live")) {
++        document.querySelectorAll("button").forEach(b => { if (b.id !== "pause") b.disabled = true; });
++        $("ds-auto").checked = false;
++        clearTimeout(autoTimer); autoTimer = null;
++      }
+       if (paused) return;
+       let end = last?.t ?? 30,
+         recent = pts.filter((p) => p.t >= end - 30),
+@@ -1012,13 +1036,14 @@
+             : L?.label
+               ? L.label === "UNCERTAIN"
+                 ? "UNKNOWN (UNCERTAIN)"
+-                : `${L.label} · ${fmt(100 * Math.max(...L.smoothed), 0)}%`
++                : `${L.label} · score ${fmt(100 * Math.max(...L.smoothed), 0)}% (uncalibrated)`
+               : "Waiting for a full window";
+       $("model-label").style.color =
+         live && L?.label ? CLASS_COLORS[L.label] : "#a9bace";
+       $("model-detail").textContent = L
+         ? [
+             L.detail,
++            L.confidence_warning,
+             L.quality &&
+               `newest window ${L.quality.packets}/${L.quality.required_packets} required packets, max gap ${fmt(L.quality.max_gap_s, 2)} s`,
+             L.latency_ms != null && `features + model ${fmt(L.latency_ms, 0)} ms`,
+@@ -1134,6 +1159,10 @@
+       if (await action("/trial/record")) await update();
+     };
+     async function action(path, body) {
++      if (lastState?.read_only || (lastState?.mode && lastState.mode !== "live")) {
++        $("error").textContent = "Replay/simulation is read-only.";
++        return false;
++      }
+       try {
+         let r = await fetch(
+           path,
+@@ -1191,6 +1220,7 @@
+                          "model-load", "ml-train", "ml-evaluate", "trial-new", "trial-record"])
+           $(id).disabled = true;
+         $("status").textContent = "■ DISCONNECTED";
++        $("signal-health").textContent = "UNKNOWN · dashboard disconnected; last signal quality is stale.";
+         $("status").className = "status warn";
+         for (let id of ["score", "level", "rate", "rssi"])
+           $(id).textContent = "—";
+--- phase2/live_csi.py
++++ phase3/live_csi.py
+@@ -17,24 +17,12 @@
+ from csi_collect import Collection, ID_PATTERN
+ from csi_signal import MotionIndicator
+ from csi_trial import PlacementTrial
+-from csi_metrics import CARRIERS as ALL_CARRIERS, Calibration, spectrum
++from csi_metrics import CARRIERS as ALL_CARRIERS, Calibration
+ from csi_serial import MAC, RX1_MAC, open_no_reset, receiver_mac
+ from csi_provenance import dataset_cohort
+-
+-CARRIERS = (-20, -10, 10, 20)
+-TX = '1a:00:00:00:00:00'
+-
+-
+-def decode(row):
+-    if row['mac'].lower() != TX or any(int(row[k]) != v for k, v in [('sig_mode', 1), ('bandwidth', 0), ('secondary_channel', 0), ('stbc', 0), ('len', 256)]):
+-        raise ValueError('Unsupported source or CSI layout')
+-    payload = json.loads(row['data'])
+-    if len(payload) != 256 or any(type(v) is not int or not -128 <= v <= 127 for v in payload):
+-        raise ValueError('Invalid signed CSI bytes')
+-    return {'id': int(row['id']), 'device_us': int(row['local_timestamp']), 'rssi': int(row['rssi']),
+-            'channel': int(row['channel']), 'first_word_invalid': bool(int(row['first_word'])),
+-            'amplitudes': [math.hypot(payload[2*(64+k%64)], payload[2*(64+k%64)+1]) for k in CARRIERS],
+-            'spectrum': spectrum(payload)}
++from csi_packet import CARRIERS, TX, decode
++from csi_quality import approved_baseline
++from csi_runtime import inference_step
+ 
+ 
+ def main():
+@@ -65,8 +53,9 @@
+     state = {'status': 'Connecting', 'port': args.port, 'count': 0, 'rejected': 0, 'missing_ids': 0,
+              'resets': 0, 'last_host': None, 'points': deque(maxlen=600), 'error': None, 'reference_source': None,
+              'cohort': cohort, 'receiver_mac_expected': args.receiver_mac, 'receiver_mac_verified': None,
+-             'open_attempt': 0, 'recording_state': 'connecting'}
++             'open_attempt': 0, 'recording_state': 'connecting', 'mode': 'live', 'signal_health': None}
+     calibration = Calibration()
++    health_baseline = None
+     motion = MotionIndicator()
+     ml_job = {'status': 'idle'}
+     trial = PlacementTrial()
+@@ -85,13 +74,16 @@
+         collection.start_session({**meta, 'resume': True}, time.monotonic()-start)
+ 
+     def reference_lost(reason, now):
++        nonlocal health_baseline
+         collection.reference_lost(reason, now)
+         state['reference_source'] = None
++        health_baseline = None
+         if classifier:
+             with model_lock:
+                 classifier.clear_reference()
+ 
+     def reference_ready(now):
++        nonlocal health_baseline
+         samples = calibration.samples
+         info = {'start_t': samples[0][0], 'end_t': samples[-1][0], 'packets': len(samples),
+                 'noise_db': calibration.noise, 'threshold_db': calibration.limit,
+@@ -102,8 +94,9 @@
+             state['reference_source'] = 'empty_room_dataset'
+         else:
+             state['reference_source'] = 'manual'
++        packets = [p for p in state['points'] if info['start_t'] <= p['t'] <= info['end_t']]
++        health_baseline = approved_baseline(packets, state['reference_source'], calibration.baseline_quality)
+         if classifier:
+-            packets = [p for p in state['points'] if info['start_t'] <= p['t'] <= info['end_t']]
+             with model_lock:
+                 classifier.set_reference(packets, state['reference_source'])
+ 
+@@ -184,7 +177,8 @@
+                         if last_id is not None and point['id'] < last_id:
+                             reset = True
+                         previous_us = point['device_us']
+-                        point.update(t=now-start, device_unwrapped_us=epoch+point['device_us'])
++                        point.update(t=now-start, device_unwrapped_us=epoch+point['device_us'],
++                                     receiver_id=state['receiver_mac_verified'])
+                         writer.writerow(values)
+                         # Explicit join key: data row index in packets.csv, independent of header rows.
+                         record = {'host_monotonic_ns': time.monotonic_ns(), 'row': row, **point}
+@@ -257,12 +251,17 @@
+             with lock:
+                 points = [p for p in state['points'] if p['t'] >= now - 13]
+                 receiving = state['status'] == 'Receiving'
++                baseline = health_baseline
++                receiver_id = state['receiver_mac_verified']
+             try:
+                 with model_lock:
+-                    provisional = motion.update(points if receiving else [], now)
+-                    prediction = classifier.update(points if receiving else [], now) if classifier else None
++                    result = inference_step(points, now, motion, classifier, baseline, receiving,
++                                            receiver_id=receiver_id, mode='live')
++                with lock:
++                    state['signal_health'] = result['health']
++                    state['inference_latency_ms'] = result['latency_ms']
+                 with (output/'predictions.jsonl').open('a') as file:
+-                    file.write(json.dumps({'t': now, 'provisional': provisional, 'trained': prediction})+'\n')
++                    file.write(json.dumps(result, allow_nan=False)+'\n')
+             except Exception as exc:
+                 with model_lock:
+                     if classifier:
+--- phase2/README.md
++++ phase3/README.md
+@@ -1,6 +1,28 @@
+ # PHANTOM hardware bring-up
+ 
+ Local workspace, separate from both PHANTOM research and PHANTOM-Agent repositories. Do not publish flash backups or raw recordings. These may contain private device configuration. No building Wi-Fi credentials are required: the examples exchange ESP-NOW packets directly.
++
++## Current status: Phase 3 offline validation
++
++See `PHASE3_PRE_HARDWARE_RESULTS.md` and
++`experiments/phase3-20261119/COLLECTION_PROTOCOL.md` for the current conclusions.
++Historical setup/reset commands below are **not authorization to run them**.
++The current live collector does not deliberately reset the board and requires
++passive receiver identity verification. Fixed-scale firmware remains unchanged.
++No model was deployed; stationary presence and people counting remain unvalidated.
++Phase 3 reserves **S04 for calibration**, adds DEV03 development, and keeps S05/S06
++untouched. Legacy training commands do not yet reserve S04 automatically.
++
++Offline replay, no serial port opened:
++
++```bash
++python3 csi_replay.py --recording /absolute/saved-recording --output /absolute/new-replay-directory
++python3 replay_dashboard.py --replay-dir /absolute/new-replay-directory --http-port 8767
++```
++
++The dashboard explicitly labels REPLAY or SIMULATION and rejects all POST actions.
++Port 8766 remains reserved for an operator-approved real restart. New replay output
++directories never overwrite previous results.
+ 
+ ## Device assignment (verified by chip/MAC read)
+ 
+--- phase2/csi_live_model.py
++++ phase3/csi_live_model.py
+@@ -54,20 +54,31 @@
+     return bundle
+ 
+ 
+-def smooth(entries, classes):
++def smooth(entries, classes, min_confidence=MIN_CONFIDENCE):
+     """Mean of recent valid window probabilities; returns label or UNCERTAIN."""
+     probabilities = np.mean([e['probabilities'] for e in entries], axis=0)
+     best = int(np.argmax(probabilities))
+     newest = entries[-1]['probabilities']
+-    label = classes[best] if (probabilities[best] >= MIN_CONFIDENCE
+-                             and max(newest) >= MIN_CONFIDENCE
++    label = classes[best] if (probabilities[best] >= min_confidence
++                             and max(newest) >= min_confidence
+                              and int(np.argmax(newest)) == best) else 'UNCERTAIN'
+     return [float(p) for p in probabilities], label
+ 
+ 
+ class LiveClassifier:
+-    def __init__(self, bundle):
++    def __init__(self, bundle, policy=None):
+         self.bundle = bundle
++        self.policy = {'smoothing_windows': SMOOTH_WINDOWS, 'max_age_s': SMOOTH_MAX_AGE_S,
++                       'min_confidence': MIN_CONFIDENCE, 'confirm_switches': 2}
++        if policy:
++            if set(policy)-set(self.policy):
++                raise ValueError('Unknown temporal policy option')
++            self.policy.update(policy)
++        if (type(self.policy['smoothing_windows']) is not int or not 1 <= self.policy['smoothing_windows'] <= 10
++                or type(self.policy['confirm_switches']) is not int or not 1 <= self.policy['confirm_switches'] <= 10
++                or not 0 < self.policy['max_age_s'] <= 10
++                or not .5 <= self.policy['min_confidence'] <= 1):
++            raise ValueError('Invalid temporal policy')
+         self.model = bundle['model']
+         self.classes = list(bundle['classes'])
+         self.recent = deque()
+@@ -81,10 +92,12 @@
+         self._challenger_count = 0
+ 
+     def set_reference(self, packets, source):
++        if self.bundle['uses_reference'] and source != 'empty_room_dataset':
++            self.clear_reference()
++            return
++        candidate = build_reference(packets, duration_s=self.bundle.get('baseline_s'))
+         self.clear_reference()
+-        if self.bundle['uses_reference'] and source != 'empty_room_dataset':
+-            return
+-        self.reference = build_reference(packets, duration_s=self.bundle.get('baseline_s'))
++        self.reference = candidate
+         self.reference_source = source
+         self.recent.clear()
+         self.latest = None
+@@ -119,7 +132,7 @@
+         else:
+             self._challenger = raw_label
+             self._challenger_count = 1
+-        if self._challenger_count >= 2:
++        if self._challenger_count >= self.policy['confirm_switches']:
+             self._displayed = raw_label
+             self._challenger = None
+             self._challenger_count = 0
+@@ -158,10 +171,11 @@
+             self.recent.clear()
+             self._displayed = self._challenger = None
+             self._challenger_count = 0
+-        while self.recent and (now - self.recent[0]['t'] > SMOOTH_MAX_AGE_S or len(self.recent) > SMOOTH_WINDOWS):
++        while self.recent and (now - self.recent[0]['t'] > self.policy['max_age_s']
++                               or len(self.recent) > self.policy['smoothing_windows']):
+             self.recent.popleft()
+         if self.recent:
+-            result['smoothed'], raw_label = smooth(self.recent, self.classes)
++            result['smoothed'], raw_label = smooth(self.recent, self.classes, self.policy['min_confidence'])
+             result['smoothed_windows'] = len(self.recent)
+             result['smoothed_label_raw'] = raw_label
+             result['label'] = self._hysteresis(raw_label)
+@@ -172,6 +186,8 @@
+             self.history.popleft()
+         self.latest = result
+         result['reference_age_s'] = max(0, now - self.reference['end_t']) if self.reference else None
++        result['confidence_kind'] = 'uncalibrated_model_score'
++        result['confidence_warning'] = 'Model votes are not a validated probability of correctness.'
+         return result
+ 
+     def state(self):
+@@ -182,5 +198,6 @@
+                 'baseline_s': b.get('baseline_s'), 'feature_set': b.get('feature_set'), 'architecture': b.get('architecture', 'flat'),
+                 'uses_reference': b['uses_reference'], 'reference_source': self.reference_source,
+                 'trained_sessions': b['train_sessions'], 'validation': b.get('validation_summary'),
+-                'latest_evaluation': b['latest_evaluation'], 'min_confidence': MIN_CONFIDENCE,
+-                'smooth_windows': SMOOTH_WINDOWS, 'latest': self.latest, 'history': list(self.history)}
++                'latest_evaluation': b['latest_evaluation'], 'min_confidence': self.policy['min_confidence'],
++                'smooth_windows': self.policy['smoothing_windows'], 'policy': dict(self.policy),
++                'latest': self.latest, 'history': list(self.history)}
+--- phase2/presence_compare.py
++++ phase3/presence_compare.py
+@@ -17,6 +17,7 @@
+ from csi_features import FEATURE_SETS, FEATURE_VERSION, vector, window_features
+ from csi_live_model import load_bundle
+ from csi_provenance import dataset_cohort
++from csi_evaluation import validate_source_separation
+ from presence_ml import (ROOT, DATASET, TASKS, load_split, loso, fit_model, matrix, metrics,
+                          baseline_report, activity_diagnostics, replay_report, now_tag, excluded_recordings)
+ 
+@@ -146,6 +147,7 @@
+     reports = []
+     for item, config, rows, q in zip(plan['candidates'], configs, rows_by_config, quality):
+         bundle = load_bundle(args.experiment/item['candidate'], expected_cohort=dataset_cohort(args.dataset))
++        validate_source_separation(bundle['train_intervals'], interval_manifest(sessions, ids, args.root))
+         validate_intervals(bundle['train_intervals'] + interval_manifest(sessions, ids, args.root))
+         predicted = bundle['model'].predict(matrix(rows, bundle['feature_names']))
+         replay = windows(sessions, ids, args.root, window_s=config['window_s'], baseline_s=config['baseline_s'],
+--- phase2/csi_features.py
++++ phase3/csi_features.py
+@@ -12,6 +12,7 @@
+ 
+ from csi_metrics import compare, median, reference_from
+ from csi_baseline import assess_baseline, robust_stats
++from csi_packet import packet_error
+ 
+ FEATURE_VERSION = 3
+ WINDOW_CHOICES = (2.0, 4.0, 8.0, 12.0)
+@@ -67,6 +68,8 @@
+ 
+ def build_reference(packets, duration_s=None):
+     """Empty-room reference from packets recorded before any labeled interval."""
++    if any(not isinstance(p, dict) or packet_error(dict(p, channel=p.get('channel', 11))) for p in packets):
++        raise ValueError('Malformed reference packets')
+     if duration_s is not None:
+         packets = baseline_subset(packets, duration_s)
+         quality = assess_baseline(packets, duration_s)
+@@ -102,6 +105,8 @@
+     quality = {'packets': len(packets), 'expected_packets': expected, 'required_packets': required,
+                'missing_fraction': max(0.0, 1 - len(packets) / expected), 'counter_gaps': 0,
+                'counter_resets': 0, 'max_gap_s': end - start, 'reasons': []}
++    if any(not isinstance(p, dict) or packet_error(dict(p, channel=p.get('channel', 11))) for p in packets):
++        return {**quality, 'valid': False, 'reasons': ['malformed packet fields']}
+     if packets:
+         gaps = [packets[0]['t'] - start, end - packets[-1]['t']]
+         for a, b in zip(packets, packets[1:]):
+@@ -279,7 +284,7 @@
+         'mad_tstd_median_db': float(np.median(mad)),
+         'longest_exceed_run_s': float(longest),
+         'score_autocorr1': float(np.corrcoef(scores[:-1], scores[1:])[0, 1])
+-        if len(scores) > 3 and scores.std() > 1e-12 else 0.0,
++        if len(scores) > 3 and scores[:-1].std() > 1e-12 and scores[1:].std() > 1e-12 else 0.0,
+         'score_iqr_db': float(np.percentile(scores, 75) - np.percentile(scores, 25)) if len(scores) else 0.0,
+     }
+ 
+--- phase2/test_csi_dashboard.cjs
++++ phase3/test_csi_dashboard.cjs
+@@ -56,7 +56,19 @@
+ sandbox.fixture = {latest: {label: "LOW_MOTION", reasons: []}, history: []};
+ vm.runInContext("renderMotion(fixture, false)", sandbox);
+ assert.match(element("motion-label").textContent, /UNAVAILABLE/);
+-console.log(JSON.stringify({passed: true, assertions: 13,
++for (const mode of ["live", "replay", "simulation"]) {
++  sandbox.fixture = {mode, inference_latency_ms: 3, signal_health: {
++    status: "invalid", connected: false, packets: 0, expected_packets: 20,
++    missing_fraction: 1, baseline_status: "missing", baseline_age_s: null,
++    reasons: ["receiver disconnected"], warnings: [],
++  }};
++  vm.runInContext("renderHealth(fixture)", sandbox);
++  assert.match(element("acquisition-mode").textContent, new RegExp(mode.toUpperCase()));
++  assert.match(element("signal-health").textContent, /disconnected/);
++  assert.match(element("signal-health").textContent, /baseline missing/);
++}
++console.log(JSON.stringify({passed: true, assertions: 22,
+   coverage: ["not trained", "class probabilities", "model ID/cohort", "baseline age/quality",
+-    "pending transition", "unknown", "stale probabilities hidden", "reference needed", "provisional stale"],
++    "pending transition", "unknown", "stale probabilities hidden", "reference needed", "provisional stale",
++    "live/replay/simulation labels", "signal health", "disconnected and missing baseline"],
+   limitation: "Node DOM harness, not browser layout or end-to-end rendering"}, null, 2));
+--- phase2/presence_ml.py
++++ phase3/presence_ml.py
+@@ -27,6 +27,7 @@
+ from csi_hierarchy import HierarchicalRF, motion_labels
+ from csi_live_model import LiveClassifier, load_bundle
+ from csi_provenance import dataset_cohort
++from csi_evaluation import validate_source_separation
+ 
+ ROOT = Path(__file__).resolve().parent
+ DATASET = ROOT/'datasets'/'presence'
+@@ -375,6 +376,7 @@
+     if missing:
+         raise SystemExit(f'Test sessions not collected yet: {missing}')
+     test_intervals = interval_manifest(sessions, test_ids, args.root)
++    validate_source_separation(bundle['train_intervals'], test_intervals)
+     validate_intervals(bundle['train_intervals'] + test_intervals)
+     classes = TASKS[bundle['task']]
+     rows, invalid = task_windows(sessions, test_ids, bundle['task'], PacketCache(args.root),

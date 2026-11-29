@@ -1,0 +1,10 @@
+{
+  "status": "BLOCKED",
+  "accepted_static_recordings": 0,
+  "counts": {},
+  "complete_sessions": [],
+  "required": "At least 5 independent visits, >=3 accepted trials of each static class per visit; 2 train + validation + calibration + held-out test",
+  "excluded": [],
+  "metrics": null,
+  "trained": false
+}

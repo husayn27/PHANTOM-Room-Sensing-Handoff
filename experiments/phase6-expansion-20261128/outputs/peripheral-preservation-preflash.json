@@ -1,0 +1,10 @@
+{
+  "protected_files_unchanged": 7559,
+  "host_backups_verified": 79,
+  "intentional_original_changes": [
+    "phantom_commission.py"
+  ],
+  "radio_and_radar_source_preserved": true,
+  "new_image_bytes": 783552,
+  "new_image_sha256": "55a63c61e13c6dee14123aa609ff4e6966a7d8202e1f11dfc3108d5b660a1a14"
+}

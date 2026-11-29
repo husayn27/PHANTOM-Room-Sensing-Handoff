@@ -1,0 +1,26 @@
+{
+  "verified": true,
+  "streams": {
+    "radar1": {
+      "schema": "phantom-commissioning-v1",
+      "verified": true,
+      "frames": 994,
+      "csi_frames": 0,
+      "epochs": 17,
+      "peripheral_samples": 0,
+      "training_ready": false,
+      "prediction": "UNKNOWN"
+    },
+    "radar2": {
+      "schema": "phantom-commissioning-v1",
+      "verified": true,
+      "frames": 1170,
+      "csi_frames": 580,
+      "epochs": 11,
+      "peripheral_samples": 1164,
+      "training_ready": false,
+      "prediction": "UNKNOWN"
+    }
+  },
+  "training_ready": false
+}

@@ -1,0 +1,29 @@
+backups/
+recordings/
+*.bin
+*.log
+tools-venv/
+esp-idf/
+esp-csi/
+__pycache__/
+datasets/
+models/
+dist/
+.venv/
+.DS_Store
+# Raw sensor journals: large, and the collector may still be appending to them
+events.jsonl
+timing.jsonl
+# Rebuildable firmware output
+build/
+*.elf
+*.map
+# Phone photos carry GPS location metadata
+**/hardware-identification/*.jpg
+**/hardware-identification/*.png
+**/peripheral-identification/*.jpg
+# The deployed phase 8 experts and the phase 7 baseline they are compared against
+!experiments/phase8-adaptive-20261128/run-01/models/
+!experiments/phase7-prelim-20261128/run-02/models/
+# Phase 8 evidence logs are small and are kept
+!experiments/phase8-adaptive-20261128/**/*.log

@@ -1,0 +1,45 @@
+{
+ "G0_within+reference": {
+  "features": 38,
+  "macro_f1": 0.8425006526441411,
+  "recall_EMPTY": 0.7,
+  "recall_STANDING": 0.8333333333333334,
+  "recall_WALKING": 1.0
+ },
+ "G1_enhanced+spatial+reference": {
+  "features": 61,
+  "macro_f1": 0.84375,
+  "recall_EMPTY": 0.7,
+  "recall_STANDING": 0.8333333333333334,
+  "recall_WALKING": 1.0
+ },
+ "G2_G1+robust_z": {
+  "features": 64,
+  "macro_f1": 0.8379775123961171,
+  "recall_EMPTY": 0.6833333333333333,
+  "recall_STANDING": 0.8333333333333334,
+  "recall_WALKING": 1.0
+ },
+ "G3_G1+band_edge_excluded": {
+  "features": 64,
+  "macro_f1": 0.8549107142857143,
+  "recall_EMPTY": 0.7166666666666667,
+  "recall_STANDING": 0.85,
+  "recall_WALKING": 1.0
+ },
+ "G4_G1+covariance": {
+  "features": 63,
+  "macro_f1": 0.8491514770584537,
+  "recall_EMPTY": 0.7,
+  "recall_STANDING": 0.85,
+  "recall_WALKING": 1.0
+ },
+ "G5_enhanced_no_reference": {
+  "features": 36,
+  "macro_f1": 0.7986486878352906,
+  "recall_EMPTY": 0.75,
+  "recall_STANDING": 0.65,
+  "recall_WALKING": 1.0
+ },
+ "note": "15-fold LORO on S01 only; no significance threshold established; single session, one person/room: screening, not validation"
+}

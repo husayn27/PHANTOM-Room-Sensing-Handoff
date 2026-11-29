@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "assertions": 13,
+  "coverage": [
+    "not trained",
+    "class probabilities",
+    "model ID/cohort",
+    "baseline age/quality",
+    "pending transition",
+    "unknown",
+    "stale probabilities hidden",
+    "reference needed",
+    "provisional stale"
+  ],
+  "limitation": "Node DOM harness, not browser layout or end-to-end rendering"
+}

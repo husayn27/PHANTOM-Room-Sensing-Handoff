@@ -1,0 +1,30 @@
+{
+  "cohort": "rx-fixed-scale-v1",
+  "dataset": "/Users/shivam/esp/phantom-hardware/datasets/presence-fixed-scale",
+  "split_present": false,
+  "frozen_test_sessions": [
+    "S05",
+    "S06"
+  ],
+  "calibration_sessions": [
+    "S04"
+  ],
+  "development_sessions": [
+    "S01"
+  ],
+  "validated_intervals": 2,
+  "counts": {
+    "S01": {
+      "PERSON_STANDING": 1
+    }
+  },
+  "provenance_sha256": {
+    "S01/labels.jsonl": "887c4449089a40806583eb88a17616f06dece0882b1fbd9a5edf693330eaa909",
+    "S01/session.json": "93a8b8f269dea15b45a39bdd9744e849baef5d2e739c8beda45a49bd17f79c6a"
+  },
+  "independent_session_calibration_ready": false,
+  "final_ready": false,
+  "default_model_changed": false,
+  "protocol_sha256": "1f0836d6ad13c53a1d360c6efa2a693a3e4c6febdd2d18d2b862961accc1d708",
+  "mode": "audit"
+}

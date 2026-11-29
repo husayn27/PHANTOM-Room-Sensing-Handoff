@@ -1,0 +1,72 @@
+diff --git a/examples/get-started/csi_recv/main/app_main.c b/examples/get-started/csi_recv/main/app_main.c
+index 4932cd2..9fca603 100644
+--- a/examples/get-started/csi_recv/main/app_main.c
++++ b/examples/get-started/csi_recv/main/app_main.c
+@@ -34,10 +34,10 @@
+ #define CONFIG_WIFI_2G_PROTOCOL             WIFI_PROTOCOL_11N
+ #define CONFIG_WIFI_5G_PROTOCOL             WIFI_PROTOCOL_11N
+ #else
+-#define CONFIG_WIFI_BANDWIDTH           WIFI_BW_HT40
++#define CONFIG_WIFI_BANDWIDTH           WIFI_BW_HT20
+ #endif
+ 
+-#define CONFIG_ESP_NOW_PHYMODE           WIFI_PHY_MODE_HT40
++#define CONFIG_ESP_NOW_PHYMODE           WIFI_PHY_MODE_HT20
+ #define CONFIG_ESP_NOW_RATE             WIFI_PHY_RATE_MCS0_LGI
+ #define CONFIG_FORCE_GAIN                   0
+ 
+@@ -116,7 +116,7 @@ static void wifi_init()
+     }
+ #endif
+ 
+-    ESP_ERROR_CHECK(esp_wifi_set_mac(WIFI_IF_STA, CONFIG_CSI_SEND_MAC));
++    /* Preserve the receiver factory MAC; filter packets by TX MAC in callback. */
+ }
+ 
+ static void wifi_esp_now_init(esp_now_peer_info_t peer)
+diff --git a/examples/get-started/csi_recv/sdkconfig.defaults b/examples/get-started/csi_recv/sdkconfig.defaults
+index c4e654d..0082169 100644
+--- a/examples/get-started/csi_recv/sdkconfig.defaults
++++ b/examples/get-started/csi_recv/sdkconfig.defaults
+@@ -3,8 +3,10 @@
+ #
+ CONFIG_PARTITION_TABLE_OFFSET=0xa000
+ CONFIG_ESP_CONSOLE_UART_CUSTOM=y
+-CONFIG_ESP_CONSOLE_UART_BAUDRATE=921600
++CONFIG_ESP_CONSOLE_UART_BAUDRATE=115200
+ CONFIG_ESP_TASK_WDT_TIMEOUT_S=30
+ CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=128
+ CONFIG_ESP_WIFI_CSI_ENABLED=y
+ CONFIG_ESP_WIFI_AMPDU_TX_ENABLED=n
++
++CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+diff --git a/examples/get-started/csi_send/main/app_main.c b/examples/get-started/csi_send/main/app_main.c
+index e26ee5b..9b3ea77 100644
+--- a/examples/get-started/csi_send/main/app_main.c
++++ b/examples/get-started/csi_send/main/app_main.c
+@@ -33,12 +33,12 @@
+ #define CONFIG_WIFI_2G_PROTOCOL             WIFI_PROTOCOL_11N
+ #define CONFIG_WIFI_5G_PROTOCOL             WIFI_PROTOCOL_11N
+ #else
+-#define CONFIG_WIFI_BANDWIDTH           WIFI_BW_HT40
++#define CONFIG_WIFI_BANDWIDTH           WIFI_BW_HT20
+ #endif
+ 
+-#define CONFIG_ESP_NOW_PHYMODE           WIFI_PHY_MODE_HT40
++#define CONFIG_ESP_NOW_PHYMODE           WIFI_PHY_MODE_HT20
+ #define CONFIG_ESP_NOW_RATE             WIFI_PHY_RATE_MCS0_LGI
+-#define CONFIG_SEND_FREQUENCY               100
++#define CONFIG_SEND_FREQUENCY               5
+ 
+ #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(6, 0, 0)
+ #define ESP_IF_WIFI_STA ESP_MAC_WIFI_STA
+diff --git a/examples/get-started/csi_send/sdkconfig.defaults b/examples/get-started/csi_send/sdkconfig.defaults
+index 5b90ed9..5751102 100644
+--- a/examples/get-started/csi_send/sdkconfig.defaults
++++ b/examples/get-started/csi_send/sdkconfig.defaults
+@@ -6,3 +6,5 @@ CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=128
+ CONFIG_ESP_WIFI_CSI_ENABLED=y
+ CONFIG_ESP_WIFI_AMPDU_TX_ENABLED=n
+ CONFIG_FREERTOS_HZ=1000
++
++CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y

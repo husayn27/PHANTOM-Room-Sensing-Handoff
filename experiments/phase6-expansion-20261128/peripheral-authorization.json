@@ -1,0 +1,22 @@
+{
+  "approved": true,
+  "scope": "Fresh verified backup, reset and application-only second-board update for ADXL345 and TEMT6000",
+  "board_mac": "e0:8c:fe:e6:79:d0",
+  "first_board_firmware_changes": false,
+  "mass_erase": false,
+  "radar_configuration_writes": false,
+  "supplies": "Breadboard and jumper wires",
+  "wiring": {
+    "ADXL345": {
+      "VIN": "3V3",
+      "GND": "GND",
+      "SDA": 21,
+      "SCL": 22
+    },
+    "TEMT6000": {
+      "VCC": "3V3",
+      "GND": "GND",
+      "OUT": 34
+    }
+  }
+}

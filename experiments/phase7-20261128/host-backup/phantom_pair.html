@@ -1,0 +1,88 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>PHANTOM · Live sensor commissioning</title>
+<style>
+body{font:16px system-ui;background:#101720;color:#e7edf5;max-width:1200px;margin:auto;padding:24px}
+h1{font-size:28px}h2{font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+section{background:#1c2836;border:1px solid #4e6176;padding:20px;border-radius:10px;margin-bottom:16px}
+.value{font-size:24px;font-weight:700}p{line-height:1.5}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+button{font:inherit;padding:10px}#error{color:#ffb6b6}
+</style></head><body>
+<h1>PHANTOM · Live sensor commissioning</h1>
+<p id="status" role="status">Connecting…</p><p id="error" role="alert"></p>
+<p>Independent receive-only LD2410C streams. Radar reports are not verified people or occupancy predictions.
+Distances for inactive target types may be retained values.</p>
+<div class="grid">
+<section><h2>Radar 1 · TX board</h2><p id="radar1-state" class="value">Unavailable</p>
+<pre id="radar1-values"></pre><pre id="radar1-health"></pre>
+<button id="radar1-reconnect" disabled>Reconnect radar 1</button></section>
+<section><h2>Radar 2 · RX board</h2><p id="radar2-state" class="value">Unavailable</p>
+<pre id="radar2-values"></pre><pre id="radar2-health"></pre>
+<button id="radar2-reconnect" disabled>Reconnect radar 2</button></section>
+</div>
+<section><h2>Wi-Fi CSI receiver</h2><p id="csi-state" class="value">Unavailable</p><pre id="csi-values"></pre>
+<p>Existing channel 11, fixed-scale receiver. Simultaneous arrival is not proof of physical synchronization or unchanged measurement quality.</p></section>
+<div class="grid">
+<section><h2>ADXL345 accelerometer · RX board</h2>
+<p id="accelerometer1-state" class="value">Unavailable</p><pre id="accelerometer1-values"></pre>
+<pre id="accelerometer1-health"></pre>
+<p>Acceleration includes gravity. Nominal datasheet scale, not physically calibrated.
+25 Hz sensor output, sampled at approximately 10 Hz; not a vibration-analysis stream.</p></section>
+<section><h2>TEMT6000 light sensor · RX board</h2>
+<p id="light1-state" class="value">Unavailable</p><pre id="light1-values"></pre>
+<pre id="light1-health"></pre>
+<p>Raw 12-bit ADC1 reading, not lux or calibrated voltage.
+Availability means fresh ADC reads; an unplugged analog sensor cannot be detected reliably.
+Wiring and cover/uncover response require operator confirmation.</p></section>
+</div>
+<section><h2>Occupancy prediction</h2><p class="value">UNKNOWN · confidence unavailable</p>
+<p>No approved model. Do not add radar targets to infer a person count.</p></section>
+<section><h2>Other sensors</h2><pre id="unavailable"></pre></section>
+<section><h2>Recording</h2><pre id="root"></pre><button id="stop">Stop both and seal recordings</button>
+<p id="sealed"></p><p>Each board has its own raw bytes, timestamps, journal, counters and connection segments.
+Reconnect only the failed stream. A new USB name requires updating the explicit port map, not guessing from serial number 0001.</p></section>
+<script nonce="__TOKEN__">
+const $=id=>document.getElementById(id),token="__TOKEN__";let pollBusy=false,actionBusy=false,actionError="";
+function clear(){
+ for(const id of ["radar1","radar2"]){$(id+"-state").textContent="Unavailable";$(id+"-values").textContent="";$(id+"-health").textContent="";$(id+"-reconnect").disabled=true;}
+ $("csi-state").textContent="Unavailable";$("csi-values").textContent="";
+ for(const id of ["accelerometer1","light1"]){$(id+"-state").textContent="Unavailable";$(id+"-values").textContent="";$(id+"-health").textContent="";}
+}
+function number(v,unit){return v===null||v===undefined?"unavailable":v.toFixed(2)+unit;}
+function render(s){
+ $("status").textContent="LIVE · "+(s.sealed?"recordings sealed":"recording physical streams");$("error").textContent=actionError;
+ for(const [id,r] of Object.entries(s.radars)){
+  const v=r.values;
+  $(id+"-state").textContent=r.status+(v?" · "+v.reported_state:"");
+  $(id+"-values").textContent=v?`Moving: ${v.moving_target?"reported":"not reported"} · ${v.moving_distance_cm} cm · energy ${v.moving_energy}/100\nStationary: ${v.stationary_target?"reported":"not reported"} · ${v.stationary_distance_cm} cm · energy ${v.stationary_energy}/100\nDetection distance: ${v.detection_distance_cm} cm`:"No fresh radar measurement";
+  $(id+"-health").textContent=`Board: ${r.bridge_mac}\nPort: ${r.serial_port}\nFrames: ${r.frames} · segment ${r.epoch}\nRate: ${number(r.report_hz," Hz")} · age: ${number(r.age_s," s")}\nBad frames: ${r.bad_frames} · discarded bytes: ${r.discarded_bytes}\nBridge gaps: ${r.bridge_chunk_gaps} · rejected lines: ${r.rejected}`+(r.error?"\nFault: "+r.error:"");
+  $(id+"-reconnect").disabled=!r.can_reconnect;
+ }
+ const c=s.csi;
+ $("csi-state").textContent=c.status;
+ $("csi-values").textContent=`RX: ${c.receiver_mac}\nFrames: ${c.frames} · counter gaps: ${c.sequence_gaps}\nRate: ${number(c.report_hz," Hz")} · age: ${number(c.age_s," s")}`+(c.values?`\nChannel: ${c.values.channel} · RSSI: ${c.values.rssi} dBm · amplitudes: ${c.values.spectrum.length}`:"");
+ for(const id of ["accelerometer1","light1"]){
+  const p=(s.peripherals||{})[id]||{status:"UNAVAILABLE",values:null,frames:0,sequence_gaps:0};
+  const v=p.values;
+  $(id+"-state").textContent=p.status;
+  $(id+"-health").textContent=`Valid reads: ${p.frames} · telemetry gaps: ${p.sequence_gaps}\nRate: ${number(p.report_hz," Hz")} · age: ${number(p.age_s," s")}`+(p.error?"\nFault: "+p.error:"");
+  $(id+"-values").textContent=!v?"No fresh valid measurement":id==="accelerometer1"
+   ?`X / Y / Z: ${v.xyz_m_s2.map(x=>number(x," m/s²")).join(" / ")}\nMagnitude: ${number(v.magnitude_m_s2," m/s²")}\nRaw XYZ: ${v.raw_xyz.join(", ")}`+(v.at_range_limit?"\nWarning: acceleration at range limit":"")
+   :`ADC: ${v.adc_raw} / ${v.adc_max}\nLux: unavailable · voltage: uncalibrated`+(v.at_adc_rail?"\nAt ADC rail: darkness or saturation/wiring may apply":"");
+ }
+ $("unavailable").textContent=Object.entries(s.unavailable).map(([k,v])=>`${k}: UNAVAILABLE · ${v}`).join("\n")||"All configured interfaces enabled; see individual health above.";
+ $("root").textContent=s.root;$("stop").disabled=s.sealed;$("sealed").textContent=s.sealed?"Sealed; serial ports closed.":"Raw recording in progress.";
+}
+async function request(action,body={}){
+ if(action?actionBusy:(pollBusy||actionBusy))return;
+ if(action)actionBusy=true;else pollBusy=true;
+ try{
+ const r=await fetch(action?"/api/"+action:"/api/state",action?{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":token},body:JSON.stringify(body)}:{});
+ const s=await r.json();if(!r.ok)throw Error(s.error||"Request failed");
+ if(action)actionError="";render(s);
+ }catch(e){if(action)actionError=e.message;clear();$("status").textContent="Collector unavailable or action rejected";$("error").textContent=actionError||e.message;}
+ finally{if(action)actionBusy=false;else pollBusy=false;}
+}
+for(const sensor of ["radar1","radar2"])$(sensor+"-reconnect").onclick=()=>request("reconnect",{sensor});
+$("stop").onclick=()=>request("stop");
+request();setInterval(()=>request(),500);
+</script></body></html>

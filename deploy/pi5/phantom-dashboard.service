@@ -1,0 +1,26 @@
+[Unit]
+Description=PHANTOM adaptive fusion dashboard (read-only journal tail, never opens serial ports)
+Documentation=file://@APP_DIR@/deploy/pi5/README.md
+After=phantom-collector.service
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@APP_DIR@
+EnvironmentFile=/etc/phantom/phantom.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=@APP_DIR@/deploy/pi5/start-dashboard.sh
+# Also covers the deliberate exit when the collector starts a new acquisition folder.
+Restart=always
+RestartSec=5
+Nice=5
+NoNewPrivileges=yes
+# Whole file system read-only and no device nodes: the dashboard cannot write the journals
+# or open a serial port, so it can never become a second reader.
+ProtectSystem=strict
+PrivateDevices=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

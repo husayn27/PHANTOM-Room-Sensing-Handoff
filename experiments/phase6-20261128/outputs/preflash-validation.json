@@ -1,0 +1,11 @@
+{
+  "backup_sha256": "039e4a96c8cbef55590838ad97cccfb7ac07e0f78f24fce37ed3d3eaab7567b8",
+  "image_sha256": "88340e81222797d5b136b6a40b544eb0c74d94ce4847618f948b6720b7bcf53e",
+  "image_bytes": 759456,
+  "write_offset": 131072,
+  "partition_bytes": 1048576,
+  "partition_table_match": true,
+  "write_bootloader": false,
+  "write_partition_table": false,
+  "write_nvs": false
+}

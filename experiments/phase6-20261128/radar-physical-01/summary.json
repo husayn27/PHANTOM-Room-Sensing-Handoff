@@ -1,0 +1,21 @@
+{
+  "mode": "LIVE",
+  "seconds": 20,
+  "serial_lines": 138,
+  "valid_radar_frames": 0,
+  "reported_states": {},
+  "uart_faults": 0,
+  "bad_frames": 0,
+  "discarded_bytes": 0,
+  "unsupported_frames": 0,
+  "first": null,
+  "last": null,
+  "error": null,
+  "physical_truth_labels": null,
+  "prediction": "UNKNOWN",
+  "files": {
+    "serial.bin": "b76f6e25d404d3f59a547aef96df6ccaf5b34b54ed670962fa25de7cdc2c5643",
+    "receipts.jsonl": "a579970b2b7de94cbbc491366c0dd12ab6da65b77547bd5be2c7b9c71b86dd2e",
+    "frames.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

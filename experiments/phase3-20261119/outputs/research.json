@@ -1,0 +1,1760 @@
+{
+  "cohort": "original-auto-scale-v1",
+  "dataset": "/Users/shivam/esp/phantom-hardware/datasets/presence",
+  "split_present": true,
+  "frozen_test_sessions": [
+    "S05",
+    "S06"
+  ],
+  "calibration_sessions": [
+    "S04"
+  ],
+  "development_sessions": [
+    "S01"
+  ],
+  "validated_intervals": 30,
+  "counts": {
+    "S01": {
+      "PERSON_STANDING": 5,
+      "EMPTY": 5,
+      "PERSON_WALKING": 5
+    },
+    "S02": {}
+  },
+  "provenance_sha256": {
+    "S01/labels.jsonl": "fc7118496510372b1b95d987984507cad7ad3461864556fafec6583ca7ec1edb",
+    "S01/session.json": "926c07b56ee4598fb8daa74841bddfa81a68fc49986dd8b8af0cdaaa7e3663df",
+    "S02/labels.jsonl": "269c328c373b31387552d4d9385016348e3201a0f479195fe84f7a593b66affa",
+    "S02/session.json": "f130524d2cae168f3135e201735057751e9f4d4580b08e78a0a8b55d86eda757",
+    "split.json": "d6f5a2686f63c0e7d29643df33509c397f258a28dceee8a9ffba9c249b0490ce"
+  },
+  "independent_session_calibration_ready": false,
+  "final_ready": false,
+  "default_model_changed": false,
+  "protocol_sha256": "1f0836d6ad13c53a1d360c6efa2a693a3e4c6febdd2d18d2b862961accc1d708",
+  "mode": "research",
+  "research": {
+    "scope": "Single-session exploratory LORO, not independent validation",
+    "windows": 345,
+    "records": 15,
+    "rf_seed": 0,
+    "bootstrap_seed": 1729,
+    "feature_set": "enhanced+spatial+reference",
+    "results": {
+      "flat_raw": {
+        "windows": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              79,
+              36,
+              0,
+              0
+            ],
+            [
+              17,
+              98,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              115,
+              0
+            ]
+          ],
+          "n": 345,
+          "macro_f1": 0.8453212534180957,
+          "per_class": {
+            "EMPTY": {
+              "precision": 0.8229166666666666,
+              "recall": 0.6869565217391305,
+              "f1": 0.7488151658767772,
+              "support": 115,
+              "false_positive_rate": 0.07391304347826087,
+              "false_negative_rate": 0.31304347826086953
+            },
+            "PERSON_STANDING": {
+              "precision": 0.7313432835820896,
+              "recall": 0.8521739130434782,
+              "f1": 0.7871485943775101,
+              "support": 115,
+              "false_positive_rate": 0.1565217391304348,
+              "false_negative_rate": 0.14782608695652177
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 115,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.0,
+          "empty_false_positive_rate": 0.3130434782608696,
+          "empty_unknown_rate": 0.0
+        },
+        "recordings": [
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R001",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R002",
+            "truth": "EMPTY",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R003",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R004",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R005",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R006",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R007",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R008",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.5652173913043478,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R009",
+            "truth": "EMPTY",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.4782608695652174,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R010",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R011",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.9565217391304348,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R012",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.6956521739130435,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R013",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R014",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R015",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          }
+        ],
+        "recording_metrics": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              3,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "n": 15,
+          "macro_f1": 0.8611111111111112,
+          "per_class": {
+            "EMPTY": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.4
+            },
+            "PERSON_STANDING": {
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333334,
+              "support": 5,
+              "false_positive_rate": 0.2,
+              "false_negative_rate": 0.0
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.0,
+          "empty_false_positive_rate": 0.4,
+          "empty_unknown_rate": 0.0
+        },
+        "macro_f1_recording_bootstrap_95": [
+          0.6825396825396824,
+          1.0
+        ],
+        "sessions": [
+          "S01"
+        ],
+        "bootstrap_seed": 1729,
+        "uncertainty_caveat": "Within-session recording clusters are still dependent. Not a cross-session population interval.",
+        "latency": null,
+        "latency_reason": "No operator-annotated transitions provided."
+      },
+      "temporal_rf": {
+        "windows": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              78,
+              37,
+              0,
+              0
+            ],
+            [
+              13,
+              102,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              115,
+              0
+            ]
+          ],
+          "n": 345,
+          "macro_f1": 0.8534770532324236,
+          "per_class": {
+            "EMPTY": {
+              "precision": 0.8571428571428571,
+              "recall": 0.6782608695652174,
+              "f1": 0.7572815533980582,
+              "support": 115,
+              "false_positive_rate": 0.05652173913043478,
+              "false_negative_rate": 0.32173913043478264
+            },
+            "PERSON_STANDING": {
+              "precision": 0.7338129496402878,
+              "recall": 0.8869565217391304,
+              "f1": 0.8031496062992126,
+              "support": 115,
+              "false_positive_rate": 0.1608695652173913,
+              "false_negative_rate": 0.11304347826086958
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 115,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.0,
+          "empty_false_positive_rate": 0.3217391304347826,
+          "empty_unknown_rate": 0.0
+        },
+        "recordings": [
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R001",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R002",
+            "truth": "EMPTY",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R003",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R004",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R005",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R006",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R007",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R008",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.7391304347826086,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R009",
+            "truth": "EMPTY",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.391304347826087,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R010",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R011",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R012",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.6956521739130435,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R013",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R014",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R015",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          }
+        ],
+        "recording_metrics": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              3,
+              2,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "n": 15,
+          "macro_f1": 0.8611111111111112,
+          "per_class": {
+            "EMPTY": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.4
+            },
+            "PERSON_STANDING": {
+              "precision": 0.7142857142857143,
+              "recall": 1.0,
+              "f1": 0.8333333333333334,
+              "support": 5,
+              "false_positive_rate": 0.2,
+              "false_negative_rate": 0.0
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.0,
+          "empty_false_positive_rate": 0.4,
+          "empty_unknown_rate": 0.0
+        },
+        "macro_f1_recording_bootstrap_95": [
+          0.6825396825396824,
+          1.0
+        ],
+        "sessions": [
+          "S01"
+        ],
+        "bootstrap_seed": 1729,
+        "uncertainty_caveat": "Within-session recording clusters are still dependent. Not a cross-session population interval.",
+        "latency": null,
+        "latency_reason": "No operator-annotated transitions provided."
+      },
+      "normalized_rf": {
+        "windows": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              80,
+              35,
+              0,
+              0
+            ],
+            [
+              17,
+              98,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              115,
+              0
+            ]
+          ],
+          "n": 345,
+          "macro_f1": 0.8483465205924122,
+          "per_class": {
+            "EMPTY": {
+              "precision": 0.8247422680412371,
+              "recall": 0.6956521739130435,
+              "f1": 0.7547169811320755,
+              "support": 115,
+              "false_positive_rate": 0.07391304347826087,
+              "false_negative_rate": 0.30434782608695654
+            },
+            "PERSON_STANDING": {
+              "precision": 0.7368421052631579,
+              "recall": 0.8521739130434782,
+              "f1": 0.7903225806451613,
+              "support": 115,
+              "false_positive_rate": 0.15217391304347827,
+              "false_negative_rate": 0.14782608695652177
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 115,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.0,
+          "empty_false_positive_rate": 0.30434782608695654,
+          "empty_unknown_rate": 0.0
+        },
+        "recordings": [
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R001",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R002",
+            "truth": "EMPTY",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R003",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R004",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R005",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R006",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R007",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R008",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.5652173913043478,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R009",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.5217391304347826,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R010",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R011",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.9565217391304348,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R012",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.6956521739130435,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R013",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R014",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R015",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          }
+        ],
+        "recording_metrics": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              4,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              5,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "n": 15,
+          "macro_f1": 0.9326599326599326,
+          "per_class": {
+            "EMPTY": {
+              "precision": 1.0,
+              "recall": 0.8,
+              "f1": 0.8888888888888888,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.19999999999999996
+            },
+            "PERSON_STANDING": {
+              "precision": 0.8333333333333334,
+              "recall": 1.0,
+              "f1": 0.9090909090909091,
+              "support": 5,
+              "false_positive_rate": 0.1,
+              "false_negative_rate": 0.0
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.0,
+          "empty_false_positive_rate": 0.2,
+          "empty_unknown_rate": 0.0
+        },
+        "macro_f1_recording_bootstrap_95": [
+          0.7802197802197802,
+          1.0
+        ],
+        "sessions": [
+          "S01"
+        ],
+        "bootstrap_seed": 1729,
+        "uncertainty_caveat": "Within-session recording clusters are still dependent. Not a cross-session population interval.",
+        "latency": null,
+        "latency_reason": "No operator-annotated transitions provided."
+      },
+      "default": {
+        "windows": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              72,
+              34,
+              0,
+              9
+            ],
+            [
+              6,
+              76,
+              0,
+              33
+            ],
+            [
+              0,
+              0,
+              115,
+              0
+            ]
+          ],
+          "n": 345,
+          "macro_f1": 0.8072231817309538,
+          "per_class": {
+            "EMPTY": {
+              "precision": 0.9230769230769231,
+              "recall": 0.6260869565217392,
+              "f1": 0.7461139896373057,
+              "support": 115,
+              "false_positive_rate": 0.02608695652173913,
+              "false_negative_rate": 0.3739130434782608
+            },
+            "PERSON_STANDING": {
+              "precision": 0.6909090909090909,
+              "recall": 0.6608695652173913,
+              "f1": 0.6755555555555556,
+              "support": 115,
+              "false_positive_rate": 0.14782608695652175,
+              "false_negative_rate": 0.33913043478260874
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 115,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.12173913043478261,
+          "empty_false_positive_rate": 0.2956521739130435,
+          "empty_unknown_rate": 0.0782608695652174
+        },
+        "recordings": [
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R001",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R002",
+            "truth": "EMPTY",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R003",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R004",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.9130434782608695,
+            "window_unknown_fraction": 0.08695652173913043
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R005",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R006",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.9565217391304348,
+            "window_unknown_fraction": 0.043478260869565216
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R007",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R008",
+            "truth": "PERSON_STANDING",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.17391304347826086,
+            "window_unknown_fraction": 0.6521739130434783
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R009",
+            "truth": "EMPTY",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.34782608695652173,
+            "window_unknown_fraction": 0.17391304347826086
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R010",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R011",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.8260869565217391,
+            "window_unknown_fraction": 0.17391304347826086
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R012",
+            "truth": "PERSON_STANDING",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.21739130434782608,
+            "window_unknown_fraction": 0.6956521739130435
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R013",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R014",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R015",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          }
+        ],
+        "recording_metrics": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "n": 15,
+          "macro_f1": 0.8055555555555555,
+          "per_class": {
+            "EMPTY": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.4
+            },
+            "PERSON_STANDING": {
+              "precision": 0.75,
+              "recall": 0.6,
+              "f1": 0.6666666666666666,
+              "support": 5,
+              "false_positive_rate": 0.1,
+              "false_negative_rate": 0.4
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.2,
+          "empty_false_positive_rate": 0.2,
+          "empty_unknown_rate": 0.2
+        },
+        "macro_f1_recording_bootstrap_95": [
+          0.5833333333333334,
+          0.9629629629629629
+        ],
+        "sessions": [
+          "S01"
+        ],
+        "bootstrap_seed": 1729,
+        "uncertainty_caveat": "Within-session recording clusters are still dependent. Not a cross-session population interval.",
+        "latency": null,
+        "latency_reason": "No operator-annotated transitions provided."
+      },
+      "fast": {
+        "windows": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              74,
+              34,
+              0,
+              7
+            ],
+            [
+              10,
+              86,
+              0,
+              19
+            ],
+            [
+              0,
+              0,
+              115,
+              0
+            ]
+          ],
+          "n": 345,
+          "macro_f1": 0.8252111621939484,
+          "per_class": {
+            "EMPTY": {
+              "precision": 0.8809523809523809,
+              "recall": 0.6434782608695652,
+              "f1": 0.7437185929648241,
+              "support": 115,
+              "false_positive_rate": 0.043478260869565216,
+              "false_negative_rate": 0.35652173913043483
+            },
+            "PERSON_STANDING": {
+              "precision": 0.7166666666666667,
+              "recall": 0.7478260869565218,
+              "f1": 0.7319148936170212,
+              "support": 115,
+              "false_positive_rate": 0.14782608695652175,
+              "false_negative_rate": 0.25217391304347825
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 115,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.07536231884057971,
+          "empty_false_positive_rate": 0.2956521739130435,
+          "empty_unknown_rate": 0.06086956521739131
+        },
+        "recordings": [
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R001",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R002",
+            "truth": "EMPTY",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R003",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R004",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.9130434782608695,
+            "window_unknown_fraction": 0.08695652173913043
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R005",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R006",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.9565217391304348,
+            "window_unknown_fraction": 0.043478260869565216
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R007",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R008",
+            "truth": "PERSON_STANDING",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.391304347826087,
+            "window_unknown_fraction": 0.43478260869565216
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R009",
+            "truth": "EMPTY",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.391304347826087,
+            "window_unknown_fraction": 0.13043478260869565
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R010",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R011",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.8695652173913043,
+            "window_unknown_fraction": 0.13043478260869565
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R012",
+            "truth": "PERSON_STANDING",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.43478260869565216,
+            "window_unknown_fraction": 0.30434782608695654
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R013",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R014",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R015",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          }
+        ],
+        "recording_metrics": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              3,
+              1,
+              0,
+              1
+            ],
+            [
+              0,
+              3,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "n": 15,
+          "macro_f1": 0.8055555555555555,
+          "per_class": {
+            "EMPTY": {
+              "precision": 1.0,
+              "recall": 0.6,
+              "f1": 0.75,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.4
+            },
+            "PERSON_STANDING": {
+              "precision": 0.75,
+              "recall": 0.6,
+              "f1": 0.6666666666666666,
+              "support": 5,
+              "false_positive_rate": 0.1,
+              "false_negative_rate": 0.4
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.2,
+          "empty_false_positive_rate": 0.2,
+          "empty_unknown_rate": 0.2
+        },
+        "macro_f1_recording_bootstrap_95": [
+          0.5833333333333334,
+          0.9629629629629629
+        ],
+        "sessions": [
+          "S01"
+        ],
+        "bootstrap_seed": 1729,
+        "uncertainty_caveat": "Within-session recording clusters are still dependent. Not a cross-session population interval.",
+        "latency": null,
+        "latency_reason": "No operator-annotated transitions provided."
+      },
+      "conservative": {
+        "windows": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              43,
+              16,
+              0,
+              56
+            ],
+            [
+              1,
+              48,
+              0,
+              66
+            ],
+            [
+              0,
+              0,
+              114,
+              1
+            ]
+          ],
+          "n": 345,
+          "macro_f1": 0.6909421800265303,
+          "per_class": {
+            "EMPTY": {
+              "precision": 0.9772727272727273,
+              "recall": 0.3739130434782609,
+              "f1": 0.5408805031446541,
+              "support": 115,
+              "false_positive_rate": 0.004347826086956522,
+              "false_negative_rate": 0.6260869565217391
+            },
+            "PERSON_STANDING": {
+              "precision": 0.75,
+              "recall": 0.41739130434782606,
+              "f1": 0.5363128491620112,
+              "support": 115,
+              "false_positive_rate": 0.06956521739130435,
+              "false_negative_rate": 0.5826086956521739
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 0.991304347826087,
+              "f1": 0.9956331877729258,
+              "support": 115,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.008695652173912993
+            }
+          },
+          "unknown_rate": 0.3565217391304348,
+          "empty_false_positive_rate": 0.1391304347826087,
+          "empty_unknown_rate": 0.48695652173913045
+        },
+        "recordings": [
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R001",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.9565217391304348,
+            "window_unknown_fraction": 0.043478260869565216
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R002",
+            "truth": "EMPTY",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.0,
+            "window_unknown_fraction": 0.6521739130434783
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R003",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R004",
+            "truth": "PERSON_STANDING",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.13043478260869565,
+            "window_unknown_fraction": 0.8695652173913043
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R005",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R006",
+            "truth": "EMPTY",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.43478260869565216,
+            "window_unknown_fraction": 0.5652173913043478
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R007",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 0.9565217391304348,
+            "window_unknown_fraction": 0.043478260869565216
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R008",
+            "truth": "PERSON_STANDING",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.13043478260869565,
+            "window_unknown_fraction": 0.8695652173913043
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R009",
+            "truth": "EMPTY",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.2608695652173913,
+            "window_unknown_fraction": 0.391304347826087
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R010",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R011",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.6521739130434783,
+            "window_unknown_fraction": 0.34782608695652173
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R012",
+            "truth": "PERSON_STANDING",
+            "prediction": "UNKNOWN",
+            "windows": 23,
+            "window_correct_fraction": 0.0,
+            "window_unknown_fraction": 0.9565217391304348
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R013",
+            "truth": "PERSON_WALKING",
+            "prediction": "PERSON_WALKING",
+            "windows": 23,
+            "window_correct_fraction": 1.0,
+            "window_unknown_fraction": 0.0
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R014",
+            "truth": "PERSON_STANDING",
+            "prediction": "PERSON_STANDING",
+            "windows": 23,
+            "window_correct_fraction": 0.8695652173913043,
+            "window_unknown_fraction": 0.13043478260869565
+          },
+          {
+            "session_id": "S01",
+            "recording_id": "S01-R015",
+            "truth": "EMPTY",
+            "prediction": "EMPTY",
+            "windows": 23,
+            "window_correct_fraction": 0.5217391304347826,
+            "window_unknown_fraction": 0.4782608695652174
+          }
+        ],
+        "recording_metrics": {
+          "classes": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING"
+          ],
+          "columns": [
+            "EMPTY",
+            "PERSON_STANDING",
+            "PERSON_WALKING",
+            "UNKNOWN"
+          ],
+          "confusion": [
+            [
+              2,
+              0,
+              0,
+              3
+            ],
+            [
+              0,
+              2,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              5,
+              0
+            ]
+          ],
+          "n": 15,
+          "macro_f1": 0.7142857142857143,
+          "per_class": {
+            "EMPTY": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.6
+            },
+            "PERSON_STANDING": {
+              "precision": 1.0,
+              "recall": 0.4,
+              "f1": 0.5714285714285714,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.6
+            },
+            "PERSON_WALKING": {
+              "precision": 1.0,
+              "recall": 1.0,
+              "f1": 1.0,
+              "support": 5,
+              "false_positive_rate": 0.0,
+              "false_negative_rate": 0.0
+            }
+          },
+          "unknown_rate": 0.4,
+          "empty_false_positive_rate": 0.0,
+          "empty_unknown_rate": 0.6
+        },
+        "macro_f1_recording_bootstrap_95": [
+          0.4444444444444444,
+          0.8796296296296297
+        ],
+        "sessions": [
+          "S01"
+        ],
+        "bootstrap_seed": 1729,
+        "uncertainty_caveat": "Within-session recording clusters are still dependent. Not a cross-session population interval.",
+        "latency": null,
+        "latency_reason": "No operator-annotated transitions provided."
+      }
+    },
+    "uncalibrated_scores": {
+      "brier_multiclass": 0.2337658615136876,
+      "log_loss": 0.3786073950081434,
+      "ece_10_bins": 0.0313140096618358,
+      "reliability_bins": [
+        {
+          "lo": 0.4,
+          "weight": 0.008695652173913044,
+          "accuracy": 0.6666666666666666,
+          "confidence": 0.48777777777777775
+        },
+        {
+          "lo": 0.5,
+          "weight": 0.06666666666666668,
+          "accuracy": 0.6521739130434783,
+          "confidence": 0.5426086956521737
+        },
+        {
+          "lo": 0.6000000000000001,
+          "weight": 0.08405797101449276,
+          "accuracy": 0.7241379310344828,
+          "confidence": 0.6524137931034483
+        },
+        {
+          "lo": 0.7000000000000001,
+          "weight": 0.15072463768115943,
+          "accuracy": 0.6923076923076923,
+          "confidence": 0.7537179487179487
+        },
+        {
+          "lo": 0.8,
+          "weight": 0.2521739130434783,
+          "accuracy": 0.8275862068965516,
+          "confidence": 0.8558620689655172
+        },
+        {
+          "lo": 0.9,
+          "weight": 0.4376811594202899,
+          "accuracy": 0.966887417218543,
+          "confidence": 0.9667991169977924
+        }
+      ]
+    },
+    "confidence_calibration": "Not fitted to these folds; dedicated calibration session required.",
+    "checkpoint_created": false,
+    "default_model_changed": false
+  }
+}

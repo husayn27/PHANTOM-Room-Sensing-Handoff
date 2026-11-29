@@ -1,0 +1,13 @@
+{
+  "research_metric_reproduction": true,
+  "invalid_research_windows": 0,
+  "faults_v3": {
+    "decisions": 944,
+    "health": {
+      "invalid": 902,
+      "warning": 42
+    },
+    "malformed_decisions": 475,
+    "terminal_unknown": true
+  }
+}

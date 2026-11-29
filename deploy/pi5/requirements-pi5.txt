@@ -1,0 +1,11 @@
+# Raspberry Pi 5 (64-bit Raspberry Pi OS, Python 3.11 or newer).
+# Same versions that trained the phase 8 models. phantom_adaptive.load_engine
+# refuses a different scikit-learn major.minor; retrain on the device instead of
+# loosening that check. torch is intentionally absent: it is only needed for the
+# optional phase 7 CNN baseline, which the Pi services do not run.
+numpy==2.4.2
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+threadpoolctl==3.6.0
+pyserial==3.5

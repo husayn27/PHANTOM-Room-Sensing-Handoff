@@ -1,0 +1,7 @@
+[Unit]
+Description=Stop the PHANTOM collector cleanly before the data disk fills
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/phantom/phantom.env
+ExecStart=/usr/local/sbin/phantom-diskguard enforce

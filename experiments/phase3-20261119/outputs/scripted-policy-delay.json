@@ -1,0 +1,91 @@
+{
+  "scope": "Scripted scores only, not physical motion latency or accuracy",
+  "upstream_window_s": 4,
+  "update_s": 1,
+  "policies": {
+    "default": {
+      "one-update burst": {
+        "labels": [
+          "EMPTY",
+          "EMPTY",
+          "EMPTY",
+          "UNCERTAIN",
+          "EMPTY",
+          "EMPTY",
+          "EMPTY",
+          "EMPTY"
+        ],
+        "delay_after_score_change_s": null
+      },
+      "persistent switch": {
+        "labels": [
+          "EMPTY",
+          "EMPTY",
+          "EMPTY",
+          "UNCERTAIN",
+          "UNCERTAIN",
+          "PERSON_WALKING",
+          "PERSON_WALKING",
+          "PERSON_WALKING"
+        ],
+        "delay_after_score_change_s": 2
+      }
+    },
+    "fast": {
+      "one-update burst": {
+        "labels": [
+          "EMPTY",
+          "EMPTY",
+          "EMPTY",
+          "PERSON_WALKING",
+          "EMPTY",
+          "EMPTY",
+          "EMPTY",
+          "EMPTY"
+        ],
+        "delay_after_score_change_s": 0
+      },
+      "persistent switch": {
+        "labels": [
+          "EMPTY",
+          "EMPTY",
+          "EMPTY",
+          "PERSON_WALKING",
+          "PERSON_WALKING",
+          "PERSON_WALKING",
+          "PERSON_WALKING",
+          "PERSON_WALKING"
+        ],
+        "delay_after_score_change_s": 0
+      }
+    },
+    "conservative": {
+      "one-update burst": {
+        "labels": [
+          "EMPTY",
+          "EMPTY",
+          "EMPTY",
+          "UNCERTAIN",
+          "UNCERTAIN",
+          "UNCERTAIN",
+          "EMPTY",
+          "EMPTY"
+        ],
+        "delay_after_score_change_s": null
+      },
+      "persistent switch": {
+        "labels": [
+          "EMPTY",
+          "EMPTY",
+          "EMPTY",
+          "UNCERTAIN",
+          "UNCERTAIN",
+          "UNCERTAIN",
+          "PERSON_WALKING",
+          "PERSON_WALKING"
+        ],
+        "delay_after_score_change_s": 3
+      }
+    }
+  }
+}

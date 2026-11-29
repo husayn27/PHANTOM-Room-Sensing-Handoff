@@ -1,0 +1,21 @@
+{
+  "before": {
+    "rows": 345,
+    "shape": [
+      345,
+      61
+    ],
+    "sha256": "583043c08f659e12b8445803a7c38785933b0c155ac70f3750ab167fbbb873db",
+    "finite": true
+  },
+  "after": {
+    "rows": 345,
+    "shape": [
+      345,
+      61
+    ],
+    "sha256": "583043c08f659e12b8445803a7c38785933b0c155ac70f3750ab167fbbb873db",
+    "finite": true
+  },
+  "exact_match": true
+}

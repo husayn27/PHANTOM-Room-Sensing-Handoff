@@ -1,0 +1,1278 @@
+{
+ "2s": {
+  "windows": {
+   "PERSON_STANDING": 65,
+   "EMPTY": 65,
+   "PERSON_WALKING": 65
+  },
+  "auc": {
+   "acceleration_rms_db_s2": {
+    "WALKING_vs_EMPTY": 0.682603550295858,
+    "STANDING_vs_EMPTY": 0.616094674556213,
+    "WALKING_vs_STANDING": 0.5313609467455621
+   },
+   "adj_diff_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.8641420118343195,
+    "STANDING_vs_EMPTY": 0.8300591715976331,
+    "WALKING_vs_STANDING": 0.5408284023668639
+   },
+   "adj_diff_tstd_max_db": {
+    "WALKING_vs_EMPTY": 0.5666272189349112,
+    "STANDING_vs_EMPTY": 0.4833136094674556,
+    "WALKING_vs_STANDING": 0.5867455621301775
+   },
+   "adj_diff_tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.7128994082840237,
+    "STANDING_vs_EMPTY": 0.6390532544378699,
+    "WALKING_vs_STANDING": 0.6016568047337278
+   },
+   "autocorr_lag1": {
+    "WALKING_vs_EMPTY": 0.5429585798816569,
+    "STANDING_vs_EMPTY": 0.47668639053254436,
+    "WALKING_vs_STANDING": 0.5886390532544379
+   },
+   "autocorr_lag2": {
+    "WALKING_vs_EMPTY": 0.5081656804733727,
+    "STANDING_vs_EMPTY": 0.3950295857988166,
+    "WALKING_vs_STANDING": 0.6047337278106509
+   },
+   "autocorr_lag5": {
+    "WALKING_vs_EMPTY": 0.3966863905325444,
+    "STANDING_vs_EMPTY": 0.5237869822485207,
+    "WALKING_vs_STANDING": 0.37136094674556214
+   },
+   "cand_exceed_fraction": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_longest_exceed_run_s": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_mad_tstd_median_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.682603550295858,
+    "WALKING_vs_STANDING": 0.9981065088757396
+   },
+   "cand_max_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.8009467455621302,
+    "STANDING_vs_EMPTY": 0.8158579881656804,
+    "WALKING_vs_STANDING": 0.5266272189349113
+   },
+   "cand_profile_smoothness_db": {
+    "WALKING_vs_EMPTY": 0.9415384615384615,
+    "STANDING_vs_EMPTY": 0.7668639053254438,
+    "WALKING_vs_STANDING": 0.8066272189349113
+   },
+   "cand_score_autocorr1": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_score_iqr_db": {
+    "WALKING_vs_EMPTY": 0.8108875739644971,
+    "STANDING_vs_EMPTY": 0.6168047337278106,
+    "WALKING_vs_STANDING": 0.7214201183431953
+   },
+   "cand_spatial_selectivity_db": {
+    "WALKING_vs_EMPTY": 0.7640236686390532,
+    "STANDING_vs_EMPTY": 0.8035502958579882,
+    "WALKING_vs_STANDING": 0.44189349112426035
+   },
+   "cand_tdiff_median_db": {
+    "WALKING_vs_EMPTY": 0.9983431952662722,
+    "STANDING_vs_EMPTY": 0.62698224852071,
+    "WALKING_vs_STANDING": 0.9995266272189349
+   },
+   "cand_tdiff_p90_db": {
+    "WALKING_vs_EMPTY": 0.9931360946745562,
+    "STANDING_vs_EMPTY": 0.6407100591715976,
+    "WALKING_vs_STANDING": 0.9988165680473373
+   },
+   "cand_top10_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.7902958579881657,
+    "STANDING_vs_EMPTY": 0.8071005917159764,
+    "WALKING_vs_STANDING": 0.4972781065088757
+   },
+   "cand_top5_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.8002366863905326,
+    "STANDING_vs_EMPTY": 0.8198816568047337,
+    "WALKING_vs_STANDING": 0.5155029585798817
+   },
+   "common_std_db": {
+    "WALKING_vs_EMPTY": 0.7271005917159763,
+    "STANDING_vs_EMPTY": 0.6215384615384615,
+    "WALKING_vs_STANDING": 0.5370414201183432
+   },
+   "derivative_p90_db_s": {
+    "WALKING_vs_EMPTY": 0.7124260355029586,
+    "STANDING_vs_EMPTY": 0.6411834319526627,
+    "WALKING_vs_STANDING": 0.5287573964497041
+   },
+   "derivative_rms_db_s": {
+    "WALKING_vs_EMPTY": 0.7282840236686391,
+    "STANDING_vs_EMPTY": 0.6430769230769231,
+    "WALKING_vs_STANDING": 0.527810650887574
+   },
+   "fft_band0_frac": {
+    "WALKING_vs_EMPTY": 0.5654437869822485,
+    "STANDING_vs_EMPTY": 0.5110059171597633,
+    "WALKING_vs_STANDING": 0.5571597633136095
+   },
+   "fft_band1_frac": {
+    "WALKING_vs_EMPTY": 0.549585798816568,
+    "STANDING_vs_EMPTY": 0.541301775147929,
+    "WALKING_vs_STANDING": 0.4887573964497041
+   },
+   "fft_band2_frac": {
+    "WALKING_vs_EMPTY": 0.43502958579881656,
+    "STANDING_vs_EMPTY": 0.4634319526627219,
+    "WALKING_vs_STANDING": 0.4816568047337278
+   },
+   "fft_centroid_hz": {
+    "WALKING_vs_EMPTY": 0.4165680473372781,
+    "STANDING_vs_EMPTY": 0.45680473372781066,
+    "WALKING_vs_STANDING": 0.46816568047337276
+   },
+   "fft_energy_per_sample": {
+    "WALKING_vs_EMPTY": 0.7263905325443787,
+    "STANDING_vs_EMPTY": 0.6222485207100592,
+    "WALKING_vs_STANDING": 0.5555029585798816
+   },
+   "fft_entropy": {
+    "WALKING_vs_EMPTY": 0.49846153846153846,
+    "STANDING_vs_EMPTY": 0.4880473372781065,
+    "WALKING_vs_STANDING": 0.5114792899408284
+   },
+   "fft_log_power": {
+    "WALKING_vs_EMPTY": 0.7119526627218935,
+    "STANDING_vs_EMPTY": 0.6317159763313609,
+    "WALKING_vs_STANDING": 0.5351479289940828
+   },
+   "fft_pc1_band0_frac": {
+    "WALKING_vs_EMPTY": 0.5649704142011834,
+    "STANDING_vs_EMPTY": 0.5119526627218934,
+    "WALKING_vs_STANDING": 0.554792899408284
+   },
+   "fft_pc1_band1_frac": {
+    "WALKING_vs_EMPTY": 0.539171597633136,
+    "STANDING_vs_EMPTY": 0.5384615384615384,
+    "WALKING_vs_STANDING": 0.47763313609467456
+   },
+   "fft_pc1_band2_frac": {
+    "WALKING_vs_EMPTY": 0.437396449704142,
+    "STANDING_vs_EMPTY": 0.46650887573964495,
+    "WALKING_vs_STANDING": 0.4771597633136095
+   },
+   "fft_peak_hz": {
+    "WALKING_vs_EMPTY": 0.4280473372781065,
+    "STANDING_vs_EMPTY": 0.5250887573964497,
+    "WALKING_vs_STANDING": 0.3915976331360947
+   },
+   "lin_cv_mean": {
+    "WALKING_vs_EMPTY": 0.7528994082840237,
+    "STANDING_vs_EMPTY": 0.6383431952662721,
+    "WALKING_vs_STANDING": 0.5510059171597633
+   },
+   "pc1_ratio": {
+    "WALKING_vs_EMPTY": 0.17088757396449705,
+    "STANDING_vs_EMPTY": 0.6030769230769231,
+    "WALKING_vs_STANDING": 0.1753846153846154
+   },
+   "pc1_std_db": {
+    "WALKING_vs_EMPTY": 0.730887573964497,
+    "STANDING_vs_EMPTY": 0.6248520710059171,
+    "WALKING_vs_STANDING": 0.5394082840236687
+   },
+   "ref_band0_db": {
+    "WALKING_vs_EMPTY": 0.13183431952662722,
+    "STANDING_vs_EMPTY": 0.12260355029585798,
+    "WALKING_vs_STANDING": 0.5583431952662722
+   },
+   "ref_band1_db": {
+    "WALKING_vs_EMPTY": 0.3162130177514793,
+    "STANDING_vs_EMPTY": 0.12544378698224853,
+    "WALKING_vs_STANDING": 0.7031952662721893
+   },
+   "ref_band2_db": {
+    "WALKING_vs_EMPTY": 0.637396449704142,
+    "STANDING_vs_EMPTY": 0.47597633136094675,
+    "WALKING_vs_STANDING": 0.6203550295857988
+   },
+   "ref_band3_db": {
+    "WALKING_vs_EMPTY": 0.9533727810650887,
+    "STANDING_vs_EMPTY": 0.8615384615384616,
+    "WALKING_vs_STANDING": 0.41775147928994083
+   },
+   "ref_band4_db": {
+    "WALKING_vs_EMPTY": 0.6272189349112426,
+    "STANDING_vs_EMPTY": 0.8127810650887574,
+    "WALKING_vs_STANDING": 0.29325443786982247
+   },
+   "ref_band5_db": {
+    "WALKING_vs_EMPTY": 0.45585798816568046,
+    "STANDING_vs_EMPTY": 0.6762130177514792,
+    "WALKING_vs_STANDING": 0.2828402366863905
+   },
+   "ref_band6_db": {
+    "WALKING_vs_EMPTY": 0.2958579881656805,
+    "STANDING_vs_EMPTY": 0.4340828402366864,
+    "WALKING_vs_STANDING": 0.35763313609467456
+   },
+   "ref_band_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.7510059171597633,
+    "STANDING_vs_EMPTY": 0.7992899408284023,
+    "WALKING_vs_STANDING": 0.41396449704142013
+   },
+   "ref_changed_fraction": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "ref_level_db": {
+    "WALKING_vs_EMPTY": 0.338698224852071,
+    "STANDING_vs_EMPTY": 0.2989349112426036,
+    "WALKING_vs_STANDING": 0.5614201183431953
+   },
+   "ref_rssi_delta_db": {
+    "WALKING_vs_EMPTY": 0.6189349112426036,
+    "STANDING_vs_EMPTY": 0.5466272189349113,
+    "WALKING_vs_STANDING": 0.5491124260355029
+   },
+   "ref_shape_max_db": {
+    "WALKING_vs_EMPTY": 0.9749112426035503,
+    "STANDING_vs_EMPTY": 0.7424852071005917,
+    "WALKING_vs_STANDING": 0.9559763313609467
+   },
+   "ref_shape_median_db": {
+    "WALKING_vs_EMPTY": 0.9086390532544378,
+    "STANDING_vs_EMPTY": 0.8063905325443786,
+    "WALKING_vs_STANDING": 0.792189349112426
+   },
+   "ref_shape_over_limit": {
+    "WALKING_vs_EMPTY": 0.9086390532544378,
+    "STANDING_vs_EMPTY": 0.8063905325443786,
+    "WALKING_vs_STANDING": 0.792189349112426
+   },
+   "rolling_std_mean_db": {
+    "WALKING_vs_EMPTY": 0.7415384615384616,
+    "STANDING_vs_EMPTY": 0.6397633136094675,
+    "WALKING_vs_STANDING": 0.5486390532544378
+   },
+   "rolling_std_p90_db": {
+    "WALKING_vs_EMPTY": 0.7299408284023668,
+    "STANDING_vs_EMPTY": 0.6378698224852071,
+    "WALKING_vs_STANDING": 0.5538461538461539
+   },
+   "rssi_range_db": {
+    "WALKING_vs_EMPTY": 0.9465088757396449,
+    "STANDING_vs_EMPTY": 0.7642603550295858,
+    "WALKING_vs_STANDING": 0.829112426035503
+   },
+   "rssi_std_db": {
+    "WALKING_vs_EMPTY": 0.9576331360946746,
+    "STANDING_vs_EMPTY": 0.794792899408284,
+    "WALKING_vs_STANDING": 0.7312426035502959
+   },
+   "shape_derivative_rms_db_s": {
+    "WALKING_vs_EMPTY": 0.9796449704142012,
+    "STANDING_vs_EMPTY": 0.525680473372781,
+    "WALKING_vs_STANDING": 0.9737278106508875
+   },
+   "shape_tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.9995266272189349,
+    "STANDING_vs_EMPTY": 0.6480473372781065,
+    "WALKING_vs_STANDING": 0.9992899408284024
+   },
+   "step_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.7150295857988166,
+    "STANDING_vs_EMPTY": 0.6407100591715976,
+    "WALKING_vs_STANDING": 0.5254437869822485
+   },
+   "trange_mean_db": {
+    "WALKING_vs_EMPTY": 0.7263905325443787,
+    "STANDING_vs_EMPTY": 0.6165680473372781,
+    "WALKING_vs_STANDING": 0.5346745562130177
+   },
+   "tstd_max_db": {
+    "WALKING_vs_EMPTY": 0.7753846153846153,
+    "STANDING_vs_EMPTY": 0.6359763313609468,
+    "WALKING_vs_STANDING": 0.5848520710059172
+   },
+   "tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.7403550295857988,
+    "STANDING_vs_EMPTY": 0.6253254437869823,
+    "WALKING_vs_STANDING": 0.5455621301775148
+   },
+   "tstd_median_db": {
+    "WALKING_vs_EMPTY": 0.7365680473372781,
+    "STANDING_vs_EMPTY": 0.6236686390532544,
+    "WALKING_vs_STANDING": 0.5434319526627219
+   },
+   "tstd_p90_db": {
+    "WALKING_vs_EMPTY": 0.7768047337278107,
+    "STANDING_vs_EMPTY": 0.6305325443786982,
+    "WALKING_vs_STANDING": 0.5820118343195266
+   }
+  }
+ },
+ "4s": {
+  "windows": {
+   "PERSON_STANDING": 60,
+   "EMPTY": 60,
+   "PERSON_WALKING": 60
+  },
+  "auc": {
+   "acceleration_rms_db_s2": {
+    "WALKING_vs_EMPTY": 0.7111111111111111,
+    "STANDING_vs_EMPTY": 0.6794444444444444,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "adj_diff_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.9236111111111112,
+    "STANDING_vs_EMPTY": 0.8822222222222222,
+    "WALKING_vs_STANDING": 0.57
+   },
+   "adj_diff_tstd_max_db": {
+    "WALKING_vs_EMPTY": 0.5805555555555556,
+    "STANDING_vs_EMPTY": 0.44666666666666666,
+    "WALKING_vs_STANDING": 0.6369444444444444
+   },
+   "adj_diff_tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.7736111111111111,
+    "STANDING_vs_EMPTY": 0.6733333333333333,
+    "WALKING_vs_STANDING": 0.6447222222222222
+   },
+   "autocorr_lag1": {
+    "WALKING_vs_EMPTY": 0.5505555555555556,
+    "STANDING_vs_EMPTY": 0.4305555555555556,
+    "WALKING_vs_STANDING": 0.6422222222222222
+   },
+   "autocorr_lag2": {
+    "WALKING_vs_EMPTY": 0.4583333333333333,
+    "STANDING_vs_EMPTY": 0.3736111111111111,
+    "WALKING_vs_STANDING": 0.6066666666666667
+   },
+   "autocorr_lag5": {
+    "WALKING_vs_EMPTY": 0.35805555555555557,
+    "STANDING_vs_EMPTY": 0.4988888888888889,
+    "WALKING_vs_STANDING": 0.3586111111111111
+   },
+   "cand_exceed_fraction": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_longest_exceed_run_s": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_mad_tstd_median_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.7044444444444444,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "cand_max_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.8011111111111111,
+    "STANDING_vs_EMPTY": 0.8188888888888889,
+    "WALKING_vs_STANDING": 0.5133333333333333
+   },
+   "cand_profile_smoothness_db": {
+    "WALKING_vs_EMPTY": 0.9758333333333333,
+    "STANDING_vs_EMPTY": 0.9069444444444444,
+    "WALKING_vs_STANDING": 0.7775
+   },
+   "cand_score_autocorr1": {
+    "WALKING_vs_EMPTY": 0.5375,
+    "STANDING_vs_EMPTY": 0.5333333333333333,
+    "WALKING_vs_STANDING": 0.5036111111111111
+   },
+   "cand_score_iqr_db": {
+    "WALKING_vs_EMPTY": 0.955,
+    "STANDING_vs_EMPTY": 0.7080555555555555,
+    "WALKING_vs_STANDING": 0.8236111111111111
+   },
+   "cand_spatial_selectivity_db": {
+    "WALKING_vs_EMPTY": 0.7344444444444445,
+    "STANDING_vs_EMPTY": 0.8022222222222222,
+    "WALKING_vs_STANDING": 0.3352777777777778
+   },
+   "cand_tdiff_median_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.6725,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "cand_tdiff_p90_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.6786111111111112,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "cand_top10_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.7641666666666667,
+    "STANDING_vs_EMPTY": 0.8088888888888889,
+    "WALKING_vs_STANDING": 0.4152777777777778
+   },
+   "cand_top5_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.7933333333333333,
+    "STANDING_vs_EMPTY": 0.8211111111111111,
+    "WALKING_vs_STANDING": 0.4722222222222222
+   },
+   "common_std_db": {
+    "WALKING_vs_EMPTY": 0.785,
+    "STANDING_vs_EMPTY": 0.6825,
+    "WALKING_vs_STANDING": 0.5030555555555556
+   },
+   "derivative_p90_db_s": {
+    "WALKING_vs_EMPTY": 0.7502777777777778,
+    "STANDING_vs_EMPTY": 0.6872222222222222,
+    "WALKING_vs_STANDING": 0.5152777777777777
+   },
+   "derivative_rms_db_s": {
+    "WALKING_vs_EMPTY": 0.7505555555555555,
+    "STANDING_vs_EMPTY": 0.6983333333333334,
+    "WALKING_vs_STANDING": 0.5158333333333334
+   },
+   "fft_band0_frac": {
+    "WALKING_vs_EMPTY": 0.5127777777777778,
+    "STANDING_vs_EMPTY": 0.4136111111111111,
+    "WALKING_vs_STANDING": 0.6158333333333333
+   },
+   "fft_band1_frac": {
+    "WALKING_vs_EMPTY": 0.5138888888888888,
+    "STANDING_vs_EMPTY": 0.5513888888888889,
+    "WALKING_vs_STANDING": 0.4625
+   },
+   "fft_band2_frac": {
+    "WALKING_vs_EMPTY": 0.45472222222222225,
+    "STANDING_vs_EMPTY": 0.5405555555555556,
+    "WALKING_vs_STANDING": 0.41944444444444445
+   },
+   "fft_centroid_hz": {
+    "WALKING_vs_EMPTY": 0.44805555555555554,
+    "STANDING_vs_EMPTY": 0.5530555555555555,
+    "WALKING_vs_STANDING": 0.38305555555555554
+   },
+   "fft_energy_per_sample": {
+    "WALKING_vs_EMPTY": 0.7505555555555555,
+    "STANDING_vs_EMPTY": 0.675,
+    "WALKING_vs_STANDING": 0.5338888888888889
+   },
+   "fft_entropy": {
+    "WALKING_vs_EMPTY": 0.44916666666666666,
+    "STANDING_vs_EMPTY": 0.5022222222222222,
+    "WALKING_vs_STANDING": 0.44416666666666665
+   },
+   "fft_log_power": {
+    "WALKING_vs_EMPTY": 0.7572222222222222,
+    "STANDING_vs_EMPTY": 0.6722222222222223,
+    "WALKING_vs_STANDING": 0.5488888888888889
+   },
+   "fft_pc1_band0_frac": {
+    "WALKING_vs_EMPTY": 0.51,
+    "STANDING_vs_EMPTY": 0.4113888888888889,
+    "WALKING_vs_STANDING": 0.6094444444444445
+   },
+   "fft_pc1_band1_frac": {
+    "WALKING_vs_EMPTY": 0.5083333333333333,
+    "STANDING_vs_EMPTY": 0.5516666666666666,
+    "WALKING_vs_STANDING": 0.45861111111111114
+   },
+   "fft_pc1_band2_frac": {
+    "WALKING_vs_EMPTY": 0.4572222222222222,
+    "STANDING_vs_EMPTY": 0.5425,
+    "WALKING_vs_STANDING": 0.42138888888888887
+   },
+   "fft_peak_hz": {
+    "WALKING_vs_EMPTY": 0.46847222222222223,
+    "STANDING_vs_EMPTY": 0.5858333333333333,
+    "WALKING_vs_STANDING": 0.38819444444444445
+   },
+   "lin_cv_mean": {
+    "WALKING_vs_EMPTY": 0.8136111111111111,
+    "STANDING_vs_EMPTY": 0.6952777777777778,
+    "WALKING_vs_STANDING": 0.5272222222222223
+   },
+   "pc1_ratio": {
+    "WALKING_vs_EMPTY": 0.06138888888888889,
+    "STANDING_vs_EMPTY": 0.6319444444444444,
+    "WALKING_vs_STANDING": 0.08972222222222222
+   },
+   "pc1_std_db": {
+    "WALKING_vs_EMPTY": 0.7891666666666667,
+    "STANDING_vs_EMPTY": 0.6838888888888889,
+    "WALKING_vs_STANDING": 0.5097222222222222
+   },
+   "ref_band0_db": {
+    "WALKING_vs_EMPTY": 0.06972222222222223,
+    "STANDING_vs_EMPTY": 0.12666666666666668,
+    "WALKING_vs_STANDING": 0.5594444444444444
+   },
+   "ref_band1_db": {
+    "WALKING_vs_EMPTY": 0.25083333333333335,
+    "STANDING_vs_EMPTY": 0.10888888888888888,
+    "WALKING_vs_STANDING": 0.7344444444444445
+   },
+   "ref_band2_db": {
+    "WALKING_vs_EMPTY": 0.6997222222222222,
+    "STANDING_vs_EMPTY": 0.46694444444444444,
+    "WALKING_vs_STANDING": 0.6713888888888889
+   },
+   "ref_band3_db": {
+    "WALKING_vs_EMPTY": 0.9836111111111111,
+    "STANDING_vs_EMPTY": 0.8641666666666666,
+    "WALKING_vs_STANDING": 0.3938888888888889
+   },
+   "ref_band4_db": {
+    "WALKING_vs_EMPTY": 0.6808333333333333,
+    "STANDING_vs_EMPTY": 0.8222222222222222,
+    "WALKING_vs_STANDING": 0.29194444444444445
+   },
+   "ref_band5_db": {
+    "WALKING_vs_EMPTY": 0.4263888888888889,
+    "STANDING_vs_EMPTY": 0.6844444444444444,
+    "WALKING_vs_STANDING": 0.2536111111111111
+   },
+   "ref_band6_db": {
+    "WALKING_vs_EMPTY": 0.2313888888888889,
+    "STANDING_vs_EMPTY": 0.4330555555555556,
+    "WALKING_vs_STANDING": 0.31916666666666665
+   },
+   "ref_band_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.7211111111111111,
+    "STANDING_vs_EMPTY": 0.8008333333333333,
+    "WALKING_vs_STANDING": 0.2980555555555556
+   },
+   "ref_changed_fraction": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "ref_level_db": {
+    "WALKING_vs_EMPTY": 0.23833333333333334,
+    "STANDING_vs_EMPTY": 0.22138888888888889,
+    "WALKING_vs_STANDING": 0.5722222222222222
+   },
+   "ref_rssi_delta_db": {
+    "WALKING_vs_EMPTY": 0.6931944444444444,
+    "STANDING_vs_EMPTY": 0.5380555555555555,
+    "WALKING_vs_STANDING": 0.5741666666666667
+   },
+   "ref_shape_max_db": {
+    "WALKING_vs_EMPTY": 0.9777777777777777,
+    "STANDING_vs_EMPTY": 0.7152777777777778,
+    "WALKING_vs_STANDING": 0.9705555555555555
+   },
+   "ref_shape_median_db": {
+    "WALKING_vs_EMPTY": 0.93,
+    "STANDING_vs_EMPTY": 0.8080555555555555,
+    "WALKING_vs_STANDING": 0.8411111111111111
+   },
+   "ref_shape_over_limit": {
+    "WALKING_vs_EMPTY": 0.93,
+    "STANDING_vs_EMPTY": 0.8080555555555555,
+    "WALKING_vs_STANDING": 0.8411111111111111
+   },
+   "rolling_std_mean_db": {
+    "WALKING_vs_EMPTY": 0.7619444444444444,
+    "STANDING_vs_EMPTY": 0.6847222222222222,
+    "WALKING_vs_STANDING": 0.5233333333333333
+   },
+   "rolling_std_p90_db": {
+    "WALKING_vs_EMPTY": 0.7263888888888889,
+    "STANDING_vs_EMPTY": 0.6511111111111111,
+    "WALKING_vs_STANDING": 0.5466666666666666
+   },
+   "rssi_range_db": {
+    "WALKING_vs_EMPTY": 0.9472222222222222,
+    "STANDING_vs_EMPTY": 0.7516666666666667,
+    "WALKING_vs_STANDING": 0.86875
+   },
+   "rssi_std_db": {
+    "WALKING_vs_EMPTY": 0.9877777777777778,
+    "STANDING_vs_EMPTY": 0.8394444444444444,
+    "WALKING_vs_STANDING": 0.7325
+   },
+   "shape_derivative_rms_db_s": {
+    "WALKING_vs_EMPTY": 0.9988888888888889,
+    "STANDING_vs_EMPTY": 0.5105555555555555,
+    "WALKING_vs_STANDING": 0.9944444444444445
+   },
+   "shape_tstd_mean_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.6958333333333333,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "step_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.7427777777777778,
+    "STANDING_vs_EMPTY": 0.6888888888888889,
+    "WALKING_vs_STANDING": 0.5255555555555556
+   },
+   "trange_mean_db": {
+    "WALKING_vs_EMPTY": 0.8375,
+    "STANDING_vs_EMPTY": 0.645,
+    "WALKING_vs_STANDING": 0.5516666666666666
+   },
+   "tstd_max_db": {
+    "WALKING_vs_EMPTY": 0.8188888888888889,
+    "STANDING_vs_EMPTY": 0.6936111111111111,
+    "WALKING_vs_STANDING": 0.5694444444444444
+   },
+   "tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.7991666666666667,
+    "STANDING_vs_EMPTY": 0.6863888888888889,
+    "WALKING_vs_STANDING": 0.5191666666666667
+   },
+   "tstd_median_db": {
+    "WALKING_vs_EMPTY": 0.7952777777777778,
+    "STANDING_vs_EMPTY": 0.6858333333333333,
+    "WALKING_vs_STANDING": 0.5125
+   },
+   "tstd_p90_db": {
+    "WALKING_vs_EMPTY": 0.8144444444444444,
+    "STANDING_vs_EMPTY": 0.6902777777777778,
+    "WALKING_vs_STANDING": 0.5561111111111111
+   }
+  }
+ },
+ "8s": {
+  "windows": {
+   "PERSON_STANDING": 50,
+   "EMPTY": 50,
+   "PERSON_WALKING": 50
+  },
+  "auc": {
+   "acceleration_rms_db_s2": {
+    "WALKING_vs_EMPTY": 0.704,
+    "STANDING_vs_EMPTY": 0.6844,
+    "WALKING_vs_STANDING": 0.4648
+   },
+   "adj_diff_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.9648,
+    "STANDING_vs_EMPTY": 0.92,
+    "WALKING_vs_STANDING": 0.5852
+   },
+   "adj_diff_tstd_max_db": {
+    "WALKING_vs_EMPTY": 0.6092,
+    "STANDING_vs_EMPTY": 0.4072,
+    "WALKING_vs_STANDING": 0.6868
+   },
+   "adj_diff_tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.7476,
+    "STANDING_vs_EMPTY": 0.6272,
+    "WALKING_vs_STANDING": 0.6976
+   },
+   "autocorr_lag1": {
+    "WALKING_vs_EMPTY": 0.5996,
+    "STANDING_vs_EMPTY": 0.4272,
+    "WALKING_vs_STANDING": 0.6984
+   },
+   "autocorr_lag2": {
+    "WALKING_vs_EMPTY": 0.4168,
+    "STANDING_vs_EMPTY": 0.3484,
+    "WALKING_vs_STANDING": 0.5916
+   },
+   "autocorr_lag5": {
+    "WALKING_vs_EMPTY": 0.3464,
+    "STANDING_vs_EMPTY": 0.4504,
+    "WALKING_vs_STANDING": 0.3704
+   },
+   "cand_exceed_fraction": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_longest_exceed_run_s": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_mad_tstd_median_db": {
+    "WALKING_vs_EMPTY": 0.9992,
+    "STANDING_vs_EMPTY": 0.7552,
+    "WALKING_vs_STANDING": 0.9992
+   },
+   "cand_max_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.8288,
+    "STANDING_vs_EMPTY": 0.8272,
+    "WALKING_vs_STANDING": 0.5512
+   },
+   "cand_profile_smoothness_db": {
+    "WALKING_vs_EMPTY": 0.9612,
+    "STANDING_vs_EMPTY": 0.9036,
+    "WALKING_vs_STANDING": 0.7028
+   },
+   "cand_score_autocorr1": {
+    "WALKING_vs_EMPTY": 0.5792,
+    "STANDING_vs_EMPTY": 0.6392,
+    "WALKING_vs_STANDING": 0.4396
+   },
+   "cand_score_iqr_db": {
+    "WALKING_vs_EMPTY": 0.992,
+    "STANDING_vs_EMPTY": 0.7644,
+    "WALKING_vs_STANDING": 0.89
+   },
+   "cand_spatial_selectivity_db": {
+    "WALKING_vs_EMPTY": 0.734,
+    "STANDING_vs_EMPTY": 0.8016,
+    "WALKING_vs_STANDING": 0.1524
+   },
+   "cand_tdiff_median_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.7232,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "cand_tdiff_p90_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.7188,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "cand_top10_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.7664,
+    "STANDING_vs_EMPTY": 0.806,
+    "WALKING_vs_STANDING": 0.2832
+   },
+   "cand_top5_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.7944,
+    "STANDING_vs_EMPTY": 0.8164,
+    "WALKING_vs_STANDING": 0.4104
+   },
+   "common_std_db": {
+    "WALKING_vs_EMPTY": 0.7808,
+    "STANDING_vs_EMPTY": 0.7056,
+    "WALKING_vs_STANDING": 0.4836
+   },
+   "derivative_p90_db_s": {
+    "WALKING_vs_EMPTY": 0.8036,
+    "STANDING_vs_EMPTY": 0.7104,
+    "WALKING_vs_STANDING": 0.5192
+   },
+   "derivative_rms_db_s": {
+    "WALKING_vs_EMPTY": 0.734,
+    "STANDING_vs_EMPTY": 0.6976,
+    "WALKING_vs_STANDING": 0.5148
+   },
+   "fft_band0_frac": {
+    "WALKING_vs_EMPTY": 0.5572,
+    "STANDING_vs_EMPTY": 0.4204,
+    "WALKING_vs_STANDING": 0.6456
+   },
+   "fft_band1_frac": {
+    "WALKING_vs_EMPTY": 0.6016,
+    "STANDING_vs_EMPTY": 0.602,
+    "WALKING_vs_STANDING": 0.4888
+   },
+   "fft_band2_frac": {
+    "WALKING_vs_EMPTY": 0.4068,
+    "STANDING_vs_EMPTY": 0.552,
+    "WALKING_vs_STANDING": 0.3516
+   },
+   "fft_centroid_hz": {
+    "WALKING_vs_EMPTY": 0.4332,
+    "STANDING_vs_EMPTY": 0.5864,
+    "WALKING_vs_STANDING": 0.3172
+   },
+   "fft_energy_per_sample": {
+    "WALKING_vs_EMPTY": 0.7332,
+    "STANDING_vs_EMPTY": 0.6544,
+    "WALKING_vs_STANDING": 0.5508
+   },
+   "fft_entropy": {
+    "WALKING_vs_EMPTY": 0.4748,
+    "STANDING_vs_EMPTY": 0.5304,
+    "WALKING_vs_STANDING": 0.4292
+   },
+   "fft_log_power": {
+    "WALKING_vs_EMPTY": 0.7312,
+    "STANDING_vs_EMPTY": 0.6476,
+    "WALKING_vs_STANDING": 0.552
+   },
+   "fft_pc1_band0_frac": {
+    "WALKING_vs_EMPTY": 0.548,
+    "STANDING_vs_EMPTY": 0.4188,
+    "WALKING_vs_STANDING": 0.6396
+   },
+   "fft_pc1_band1_frac": {
+    "WALKING_vs_EMPTY": 0.6008,
+    "STANDING_vs_EMPTY": 0.604,
+    "WALKING_vs_STANDING": 0.488
+   },
+   "fft_pc1_band2_frac": {
+    "WALKING_vs_EMPTY": 0.4152,
+    "STANDING_vs_EMPTY": 0.5524,
+    "WALKING_vs_STANDING": 0.3568
+   },
+   "fft_peak_hz": {
+    "WALKING_vs_EMPTY": 0.491,
+    "STANDING_vs_EMPTY": 0.634,
+    "WALKING_vs_STANDING": 0.3208
+   },
+   "lin_cv_mean": {
+    "WALKING_vs_EMPTY": 0.8156,
+    "STANDING_vs_EMPTY": 0.7232,
+    "WALKING_vs_STANDING": 0.512
+   },
+   "pc1_ratio": {
+    "WALKING_vs_EMPTY": 0.0044,
+    "STANDING_vs_EMPTY": 0.598,
+    "WALKING_vs_STANDING": 0.0668
+   },
+   "pc1_std_db": {
+    "WALKING_vs_EMPTY": 0.7876,
+    "STANDING_vs_EMPTY": 0.7032,
+    "WALKING_vs_STANDING": 0.4956
+   },
+   "ref_band0_db": {
+    "WALKING_vs_EMPTY": 0.018,
+    "STANDING_vs_EMPTY": 0.1012,
+    "WALKING_vs_STANDING": 0.5504
+   },
+   "ref_band1_db": {
+    "WALKING_vs_EMPTY": 0.1572,
+    "STANDING_vs_EMPTY": 0.0824,
+    "WALKING_vs_STANDING": 0.7772
+   },
+   "ref_band2_db": {
+    "WALKING_vs_EMPTY": 0.7728,
+    "STANDING_vs_EMPTY": 0.474,
+    "WALKING_vs_STANDING": 0.7296
+   },
+   "ref_band3_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.8772,
+    "WALKING_vs_STANDING": 0.3728
+   },
+   "ref_band4_db": {
+    "WALKING_vs_EMPTY": 0.7028,
+    "STANDING_vs_EMPTY": 0.8388,
+    "WALKING_vs_STANDING": 0.2768
+   },
+   "ref_band5_db": {
+    "WALKING_vs_EMPTY": 0.3552,
+    "STANDING_vs_EMPTY": 0.6832,
+    "WALKING_vs_STANDING": 0.2532
+   },
+   "ref_band6_db": {
+    "WALKING_vs_EMPTY": 0.1644,
+    "STANDING_vs_EMPTY": 0.44,
+    "WALKING_vs_STANDING": 0.3072
+   },
+   "ref_band_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.7244,
+    "STANDING_vs_EMPTY": 0.7956,
+    "WALKING_vs_STANDING": 0.1296
+   },
+   "ref_changed_fraction": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "ref_level_db": {
+    "WALKING_vs_EMPTY": 0.1944,
+    "STANDING_vs_EMPTY": 0.1832,
+    "WALKING_vs_STANDING": 0.6032
+   },
+   "ref_rssi_delta_db": {
+    "WALKING_vs_EMPTY": 0.7382,
+    "STANDING_vs_EMPTY": 0.5198,
+    "WALKING_vs_STANDING": 0.5934
+   },
+   "ref_shape_max_db": {
+    "WALKING_vs_EMPTY": 0.9632,
+    "STANDING_vs_EMPTY": 0.594,
+    "WALKING_vs_STANDING": 0.9728
+   },
+   "ref_shape_median_db": {
+    "WALKING_vs_EMPTY": 0.9416,
+    "STANDING_vs_EMPTY": 0.8136,
+    "WALKING_vs_STANDING": 0.8988
+   },
+   "ref_shape_over_limit": {
+    "WALKING_vs_EMPTY": 0.9416,
+    "STANDING_vs_EMPTY": 0.8136,
+    "WALKING_vs_STANDING": 0.8988
+   },
+   "rolling_std_mean_db": {
+    "WALKING_vs_EMPTY": 0.7852,
+    "STANDING_vs_EMPTY": 0.6972,
+    "WALKING_vs_STANDING": 0.5304
+   },
+   "rolling_std_p90_db": {
+    "WALKING_vs_EMPTY": 0.708,
+    "STANDING_vs_EMPTY": 0.638,
+    "WALKING_vs_STANDING": 0.5796
+   },
+   "rssi_range_db": {
+    "WALKING_vs_EMPTY": 0.982,
+    "STANDING_vs_EMPTY": 0.744,
+    "WALKING_vs_STANDING": 0.9418
+   },
+   "rssi_std_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.9138,
+    "WALKING_vs_STANDING": 0.743
+   },
+   "shape_derivative_rms_db_s": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.4884,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "shape_tstd_mean_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.7212,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "step_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.754,
+    "STANDING_vs_EMPTY": 0.6908,
+    "WALKING_vs_STANDING": 0.5304
+   },
+   "trange_mean_db": {
+    "WALKING_vs_EMPTY": 0.8812,
+    "STANDING_vs_EMPTY": 0.6232,
+    "WALKING_vs_STANDING": 0.5212
+   },
+   "tstd_max_db": {
+    "WALKING_vs_EMPTY": 0.8236,
+    "STANDING_vs_EMPTY": 0.7116,
+    "WALKING_vs_STANDING": 0.5712
+   },
+   "tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.796,
+    "STANDING_vs_EMPTY": 0.706,
+    "WALKING_vs_STANDING": 0.5108
+   },
+   "tstd_median_db": {
+    "WALKING_vs_EMPTY": 0.7912,
+    "STANDING_vs_EMPTY": 0.7036,
+    "WALKING_vs_STANDING": 0.502
+   },
+   "tstd_p90_db": {
+    "WALKING_vs_EMPTY": 0.8168,
+    "STANDING_vs_EMPTY": 0.7096,
+    "WALKING_vs_STANDING": 0.5548
+   }
+  }
+ },
+ "12s": {
+  "windows": {
+   "PERSON_STANDING": 40,
+   "EMPTY": 40,
+   "PERSON_WALKING": 40
+  },
+  "auc": {
+   "acceleration_rms_db_s2": {
+    "WALKING_vs_EMPTY": 0.6825,
+    "STANDING_vs_EMPTY": 0.67125,
+    "WALKING_vs_STANDING": 0.438125
+   },
+   "adj_diff_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.98125,
+    "STANDING_vs_EMPTY": 0.945625,
+    "WALKING_vs_STANDING": 0.6
+   },
+   "adj_diff_tstd_max_db": {
+    "WALKING_vs_EMPTY": 0.6225,
+    "STANDING_vs_EMPTY": 0.385625,
+    "WALKING_vs_STANDING": 0.71125
+   },
+   "adj_diff_tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.71625,
+    "STANDING_vs_EMPTY": 0.550625,
+    "WALKING_vs_STANDING": 0.74
+   },
+   "autocorr_lag1": {
+    "WALKING_vs_EMPTY": 0.571875,
+    "STANDING_vs_EMPTY": 0.433125,
+    "WALKING_vs_STANDING": 0.676875
+   },
+   "autocorr_lag2": {
+    "WALKING_vs_EMPTY": 0.34,
+    "STANDING_vs_EMPTY": 0.31625,
+    "WALKING_vs_STANDING": 0.57625
+   },
+   "autocorr_lag5": {
+    "WALKING_vs_EMPTY": 0.26375,
+    "STANDING_vs_EMPTY": 0.385,
+    "WALKING_vs_STANDING": 0.350625
+   },
+   "cand_exceed_fraction": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_longest_exceed_run_s": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "cand_mad_tstd_median_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.78125,
+    "WALKING_vs_STANDING": 0.999375
+   },
+   "cand_max_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.834375,
+    "STANDING_vs_EMPTY": 0.81625,
+    "WALKING_vs_STANDING": 0.608125
+   },
+   "cand_profile_smoothness_db": {
+    "WALKING_vs_EMPTY": 0.96,
+    "STANDING_vs_EMPTY": 0.940625,
+    "WALKING_vs_STANDING": 0.503125
+   },
+   "cand_score_autocorr1": {
+    "WALKING_vs_EMPTY": 0.485625,
+    "STANDING_vs_EMPTY": 0.633125,
+    "WALKING_vs_STANDING": 0.34
+   },
+   "cand_score_iqr_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.766875,
+    "WALKING_vs_STANDING": 0.900625
+   },
+   "cand_spatial_selectivity_db": {
+    "WALKING_vs_EMPTY": 0.74875,
+    "STANDING_vs_EMPTY": 0.80125,
+    "WALKING_vs_STANDING": 0.2
+   },
+   "cand_tdiff_median_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.75125,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "cand_tdiff_p90_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.748125,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "cand_top10_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.7775,
+    "STANDING_vs_EMPTY": 0.82,
+    "WALKING_vs_STANDING": 0.323125
+   },
+   "cand_top5_abs_delta_db": {
+    "WALKING_vs_EMPTY": 0.798125,
+    "STANDING_vs_EMPTY": 0.8225,
+    "WALKING_vs_STANDING": 0.495
+   },
+   "common_std_db": {
+    "WALKING_vs_EMPTY": 0.786875,
+    "STANDING_vs_EMPTY": 0.721875,
+    "WALKING_vs_STANDING": 0.485
+   },
+   "derivative_p90_db_s": {
+    "WALKING_vs_EMPTY": 0.7875,
+    "STANDING_vs_EMPTY": 0.690625,
+    "WALKING_vs_STANDING": 0.511875
+   },
+   "derivative_rms_db_s": {
+    "WALKING_vs_EMPTY": 0.710625,
+    "STANDING_vs_EMPTY": 0.684375,
+    "WALKING_vs_STANDING": 0.48875
+   },
+   "fft_band0_frac": {
+    "WALKING_vs_EMPTY": 0.58875,
+    "STANDING_vs_EMPTY": 0.42625,
+    "WALKING_vs_STANDING": 0.675
+   },
+   "fft_band1_frac": {
+    "WALKING_vs_EMPTY": 0.6225,
+    "STANDING_vs_EMPTY": 0.555625,
+    "WALKING_vs_STANDING": 0.538125
+   },
+   "fft_band2_frac": {
+    "WALKING_vs_EMPTY": 0.381875,
+    "STANDING_vs_EMPTY": 0.57625,
+    "WALKING_vs_STANDING": 0.30375
+   },
+   "fft_centroid_hz": {
+    "WALKING_vs_EMPTY": 0.399375,
+    "STANDING_vs_EMPTY": 0.588125,
+    "WALKING_vs_STANDING": 0.286875
+   },
+   "fft_energy_per_sample": {
+    "WALKING_vs_EMPTY": 0.729375,
+    "STANDING_vs_EMPTY": 0.626875,
+    "WALKING_vs_STANDING": 0.579375
+   },
+   "fft_entropy": {
+    "WALKING_vs_EMPTY": 0.4675,
+    "STANDING_vs_EMPTY": 0.501875,
+    "WALKING_vs_STANDING": 0.451875
+   },
+   "fft_log_power": {
+    "WALKING_vs_EMPTY": 0.725625,
+    "STANDING_vs_EMPTY": 0.629375,
+    "WALKING_vs_STANDING": 0.58
+   },
+   "fft_pc1_band0_frac": {
+    "WALKING_vs_EMPTY": 0.586875,
+    "STANDING_vs_EMPTY": 0.4275,
+    "WALKING_vs_STANDING": 0.671875
+   },
+   "fft_pc1_band1_frac": {
+    "WALKING_vs_EMPTY": 0.62375,
+    "STANDING_vs_EMPTY": 0.55875,
+    "WALKING_vs_STANDING": 0.539375
+   },
+   "fft_pc1_band2_frac": {
+    "WALKING_vs_EMPTY": 0.390625,
+    "STANDING_vs_EMPTY": 0.58,
+    "WALKING_vs_STANDING": 0.314375
+   },
+   "fft_peak_hz": {
+    "WALKING_vs_EMPTY": 0.5346875,
+    "STANDING_vs_EMPTY": 0.636875,
+    "WALKING_vs_STANDING": 0.3428125
+   },
+   "lin_cv_mean": {
+    "WALKING_vs_EMPTY": 0.840625,
+    "STANDING_vs_EMPTY": 0.736875,
+    "WALKING_vs_STANDING": 0.535
+   },
+   "pc1_ratio": {
+    "WALKING_vs_EMPTY": 0.0,
+    "STANDING_vs_EMPTY": 0.573125,
+    "WALKING_vs_STANDING": 0.07
+   },
+   "pc1_std_db": {
+    "WALKING_vs_EMPTY": 0.78875,
+    "STANDING_vs_EMPTY": 0.72125,
+    "WALKING_vs_STANDING": 0.493125
+   },
+   "ref_band0_db": {
+    "WALKING_vs_EMPTY": 0.0,
+    "STANDING_vs_EMPTY": 0.093125,
+    "WALKING_vs_STANDING": 0.543125
+   },
+   "ref_band1_db": {
+    "WALKING_vs_EMPTY": 0.140625,
+    "STANDING_vs_EMPTY": 0.071875,
+    "WALKING_vs_STANDING": 0.810625
+   },
+   "ref_band2_db": {
+    "WALKING_vs_EMPTY": 0.776875,
+    "STANDING_vs_EMPTY": 0.469375,
+    "WALKING_vs_STANDING": 0.756875
+   },
+   "ref_band3_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.888125,
+    "WALKING_vs_STANDING": 0.38875
+   },
+   "ref_band4_db": {
+    "WALKING_vs_EMPTY": 0.735625,
+    "STANDING_vs_EMPTY": 0.87875,
+    "WALKING_vs_STANDING": 0.225625
+   },
+   "ref_band5_db": {
+    "WALKING_vs_EMPTY": 0.35,
+    "STANDING_vs_EMPTY": 0.715,
+    "WALKING_vs_STANDING": 0.219375
+   },
+   "ref_band6_db": {
+    "WALKING_vs_EMPTY": 0.18125,
+    "STANDING_vs_EMPTY": 0.444375,
+    "WALKING_vs_STANDING": 0.2725
+   },
+   "ref_band_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.74375,
+    "STANDING_vs_EMPTY": 0.794375,
+    "WALKING_vs_STANDING": 0.145625
+   },
+   "ref_changed_fraction": {
+    "WALKING_vs_EMPTY": 0.5,
+    "STANDING_vs_EMPTY": 0.5,
+    "WALKING_vs_STANDING": 0.5
+   },
+   "ref_level_db": {
+    "WALKING_vs_EMPTY": 0.121875,
+    "STANDING_vs_EMPTY": 0.1225,
+    "WALKING_vs_STANDING": 0.603125
+   },
+   "ref_rssi_delta_db": {
+    "WALKING_vs_EMPTY": 0.8378125,
+    "STANDING_vs_EMPTY": 0.4596875,
+    "WALKING_vs_STANDING": 0.633125
+   },
+   "ref_shape_max_db": {
+    "WALKING_vs_EMPTY": 0.965625,
+    "STANDING_vs_EMPTY": 0.48125,
+    "WALKING_vs_STANDING": 0.9725
+   },
+   "ref_shape_median_db": {
+    "WALKING_vs_EMPTY": 0.940625,
+    "STANDING_vs_EMPTY": 0.814375,
+    "WALKING_vs_STANDING": 0.9325
+   },
+   "ref_shape_over_limit": {
+    "WALKING_vs_EMPTY": 0.940625,
+    "STANDING_vs_EMPTY": 0.814375,
+    "WALKING_vs_STANDING": 0.9325
+   },
+   "rolling_std_mean_db": {
+    "WALKING_vs_EMPTY": 0.775,
+    "STANDING_vs_EMPTY": 0.69125,
+    "WALKING_vs_STANDING": 0.52625
+   },
+   "rolling_std_p90_db": {
+    "WALKING_vs_EMPTY": 0.748125,
+    "STANDING_vs_EMPTY": 0.708125,
+    "WALKING_vs_STANDING": 0.533125
+   },
+   "rssi_range_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.754375,
+    "WALKING_vs_STANDING": 0.965
+   },
+   "rssi_std_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.955625,
+    "WALKING_vs_STANDING": 0.7575
+   },
+   "shape_derivative_rms_db_s": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.4325,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "shape_tstd_mean_db": {
+    "WALKING_vs_EMPTY": 1.0,
+    "STANDING_vs_EMPTY": 0.73375,
+    "WALKING_vs_STANDING": 1.0
+   },
+   "step_abs_mean_db": {
+    "WALKING_vs_EMPTY": 0.74375,
+    "STANDING_vs_EMPTY": 0.685,
+    "WALKING_vs_STANDING": 0.511875
+   },
+   "trange_mean_db": {
+    "WALKING_vs_EMPTY": 0.941875,
+    "STANDING_vs_EMPTY": 0.715625,
+    "WALKING_vs_STANDING": 0.575625
+   },
+   "tstd_max_db": {
+    "WALKING_vs_EMPTY": 0.835625,
+    "STANDING_vs_EMPTY": 0.726875,
+    "WALKING_vs_STANDING": 0.588125
+   },
+   "tstd_mean_db": {
+    "WALKING_vs_EMPTY": 0.800625,
+    "STANDING_vs_EMPTY": 0.72375,
+    "WALKING_vs_STANDING": 0.514375
+   },
+   "tstd_median_db": {
+    "WALKING_vs_EMPTY": 0.79625,
+    "STANDING_vs_EMPTY": 0.7225,
+    "WALKING_vs_STANDING": 0.499375
+   },
+   "tstd_p90_db": {
+    "WALKING_vs_EMPTY": 0.824375,
+    "STANDING_vs_EMPTY": 0.73,
+    "WALKING_vs_STANDING": 0.56125
+   }
+  }
+ }
+}

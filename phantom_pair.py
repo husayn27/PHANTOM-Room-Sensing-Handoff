@@ -1,0 +1,144 @@
+"""Two independent physical LD2410C streams plus existing CSI RX telemetry."""
+import argparse
+from http.server import ThreadingHTTPServer
+import json
+from pathlib import Path
+import secrets
+import signal
+
+from phantom_commission import Commission, inspect_run
+from phantom_recording import write_new, sha
+from phantom_studio import handler
+
+TX_MAC = "30:76:f5:94:40:f8"
+RX_MAC = "e0:8c:fe:e6:79:d0"
+
+
+class Pair:
+    def __init__(self, root, tx_port, rx_port, factory=None, peripherals_wired=False):
+        if str(Path(tx_port).resolve()) == str(Path(rx_port).resolve()):
+            raise ValueError("Independent serial ports required")
+        self.root = Path(root)
+        self.root.mkdir(parents=True, exist_ok=False)
+        self.closed = False
+        self.peripherals_wired = peripherals_wired
+        domain = secrets.token_hex(16)
+        self.streams = {}
+        try:
+            self.streams["radar1"] = Commission(self.root/"radar1", tx_port, factory,
+                                               expected_mac=TX_MAC, clock_domain=domain,
+                                               auto_reconnect=True)
+            self.streams["radar2"] = Commission(self.root/"radar2", rx_port, factory,
+                                               expected_mac=RX_MAC, sensor_id="radar2",
+                                               csi_enabled=True,
+                                               cohort="rx-fixed-scale-aux-v1" if peripherals_wired else "rx-fixed-scale-radar-v1",
+                                               clock_domain=domain, peripherals_enabled=peripherals_wired,
+                                               auto_reconnect=True)
+            write_new(self.root/"session.json", dict(
+                schema="phantom-radar-pair-v1", mode="LIVE", clock_domain=domain,
+                boards=[dict(sensor=s, mac=c.expected_mac, port=c.serial_port)
+                        for s, c in self.streams.items()],
+                unavailable=[] if peripherals_wired else ["accelerometer1", "light1"],
+                peripherals_wiring_operator_confirmed=peripherals_wired,
+                physical_sync_verified=False, model=None, training_ready=False))
+        except Exception:
+            for stream in self.streams.values():
+                stream.close()
+            raise
+
+    def connect(self):
+        for stream in self.streams.values():
+            stream.connect()
+
+    def state(self):
+        states = {sid: c.state() for sid, c in self.streams.items()}
+        return dict(mode="LIVE", schema="phantom-radar-pair-v1", radars=states,
+                    csi=states["radar2"]["csi"], prediction="UNKNOWN", confidence=None,
+                    peripherals=states["radar2"]["peripherals"],
+                    sealed=self.closed, root=str(self.root.resolve()),
+                    unavailable={} if self.peripherals_wired else
+                    dict(accelerometer1="Not commissioned", light1="Not commissioned"))
+
+    def action(self, action, body):
+        if self.closed:
+            raise ValueError("Pair recording is sealed")
+        if action == "reconnect":
+            sensor = body.get("sensor")
+            if sensor not in self.streams:
+                raise ValueError("Explicit radar1 or radar2 required")
+            self.streams[sensor].connect()
+        elif action == "stop":
+            self.close()
+        else:
+            raise ValueError("Unsupported pair action")
+        return self.state()
+
+    def close(self):
+        if self.closed:
+            return
+        for stream in self.streams.values():
+            stream.close()
+        self.closed = True
+        write_new(self.root/"manifest.json", dict(
+            schema="phantom-radar-pair-v1", session_sha256=sha(self.root/"session.json"),
+            children={sid: sha(c.root/"manifest.json") for sid, c in self.streams.items()},
+            training_ready=False))
+
+
+def inspect_pair(root):
+    root = Path(root)
+    m = json.loads((root/"manifest.json").read_text())
+    if m["schema"] != "phantom-radar-pair-v1" or set(m["children"]) != {"radar1", "radar2"}:
+        raise ValueError("Invalid pair manifest")
+    if sha(root/"session.json") != m["session_sha256"]:
+        raise ValueError("Pair configuration changed")
+    results = {}
+    for sensor, digest in m["children"].items():
+        if sha(root/sensor/"manifest.json") != digest:
+            raise ValueError("Child manifest changed")
+        results[sensor] = inspect_run(root/sensor)
+    return dict(verified=True, streams=results, training_ready=False)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="command", required=True)
+    serve = sub.add_parser("serve")
+    serve.add_argument("root", type=Path)
+    serve.add_argument("--tx-port", required=True)
+    serve.add_argument("--rx-port", required=True)
+    serve.add_argument("--http-port", type=int, default=8772)
+    serve.add_argument("--allow-hardware-open", action="store_true")
+    serve.add_argument("--peripherals-wired", action="store_true",
+                       help="Operator confirmed second-board ADXL345/TEMT6000 wiring; ADC cannot detect disconnection")
+    check = sub.add_parser("inspect")
+    check.add_argument("root", type=Path)
+    args = p.parse_args()
+    if args.command == "inspect":
+        print(json.dumps(inspect_pair(args.root), indent=2))
+        return
+    if not args.allow_hardware_open:
+        p.error("--allow-hardware-open is required")
+    app = Pair(args.root, args.tx_port, args.rx_port, peripherals_wired=args.peripherals_wired)
+    server = None
+    def stop(*_):
+        raise KeyboardInterrupt
+    signal.signal(signal.SIGTERM, stop)
+    try:
+        server = ThreadingHTTPServer(("127.0.0.1", args.http_port),
+                                     handler(app, secrets.token_hex(24),
+                                             Path(__file__).with_name("phantom_pair.html")))
+        server.daemon_threads = True
+        app.connect()
+        print(f"PHANTOM LIVE radar pair http://127.0.0.1:{args.http_port}", flush=True)
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if server:
+            server.server_close()
+        app.close()
+
+
+if __name__ == "__main__":
+    main()

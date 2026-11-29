@@ -1,0 +1,534 @@
+{
+  "presence": {
+    "split": {
+      "test_sessions": [
+        "S05",
+        "S06"
+      ],
+      "created": "2026-11-18T22:44:01.624060-05:00",
+      "rule": "All other sessions are training/validation. Test sessions are read only by evaluate.",
+      "test_sessions_with_recordings_at_freeze": {}
+    },
+    "sessions": {
+      "S01": {
+        "usable": {
+          "PERSON_STANDING": 5,
+          "EMPTY": 5,
+          "PERSON_WALKING": 5
+        },
+        "records": 15,
+        "events": 20,
+        "last_event": "session_ended",
+        "scheduled": {
+          "PERSON_STANDING": 5,
+          "EMPTY": 5,
+          "PERSON_WALKING": 5
+        },
+        "remaining": 0,
+        "orientation_counts": {
+          "toward RX": 15
+        },
+        "recording_quality": [
+          {
+            "recording_id": "S01-R001",
+            "label": "PERSON_STANDING",
+            "packets_usable": 129,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 0,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R002",
+            "label": "EMPTY",
+            "packets_usable": 130,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 0,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R003",
+            "label": "PERSON_WALKING",
+            "packets_usable": 129,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 0,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R004",
+            "label": "PERSON_STANDING",
+            "packets_usable": 128,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 1,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R005",
+            "label": "PERSON_WALKING",
+            "packets_usable": 128,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 1,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R006",
+            "label": "EMPTY",
+            "packets_usable": 130,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 0,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R007",
+            "label": "PERSON_WALKING",
+            "packets_usable": 129,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 0,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R008",
+            "label": "PERSON_STANDING",
+            "packets_usable": 129,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 0,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R009",
+            "label": "EMPTY",
+            "packets_usable": 128,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 1,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R010",
+            "label": "PERSON_WALKING",
+            "packets_usable": 127,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 2,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R011",
+            "label": "EMPTY",
+            "packets_usable": 126,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 3,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R012",
+            "label": "PERSON_STANDING",
+            "packets_usable": 129,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 1,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R013",
+            "label": "PERSON_WALKING",
+            "packets_usable": 127,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 2,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R014",
+            "label": "PERSON_STANDING",
+            "packets_usable": 128,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 1,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          },
+          {
+            "recording_id": "S01-R015",
+            "label": "EMPTY",
+            "packets_usable": 128,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 1,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          }
+        ],
+        "schedule": [
+          {
+            "label": "PERSON_STANDING",
+            "position": "S1 midpoint, on the TX-RX line"
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside"
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W1 back and forth across the line at midpoint"
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S2 1 m from TX, on the line"
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W2 back and forth parallel to the line, 1 m away"
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside"
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W3 slow loop around both boards"
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S3 1 m from RX, on the line"
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside"
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W1 back and forth across the line at midpoint"
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside"
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S4 midpoint, 1 m to the left of the line"
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W2 back and forth parallel to the line, 1 m away"
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S5 midpoint, 1 m to the right of the line"
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside"
+          }
+        ]
+      },
+      "S02": {
+        "usable": {},
+        "records": 0,
+        "events": 7,
+        "last_event": "reference_failed",
+        "scheduled": {
+          "PERSON_STANDING": 5,
+          "PERSON_WALKING": 5,
+          "EMPTY": 5
+        },
+        "remaining": 15,
+        "orientation_counts": {},
+        "recording_quality": [],
+        "schedule": [
+          {
+            "label": "PERSON_STANDING",
+            "position": "S2 1 m from TX, on the line",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W2 back and forth parallel to the line, 1 m away",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W3 loop around both boards",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S3 1 m from RX, on the line",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W1 back and forth across the line at midpoint",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S4 midpoint, 1 m to the left of the line",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S5 midpoint, 1 m to the right of the line",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W2 back and forth parallel to the line, 1 m away",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S1 midpoint, on the TX-RX line",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W3 loop around both boards",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          }
+        ]
+      }
+    }
+  },
+  "presence-fixed-scale": {
+    "split": null,
+    "sessions": {
+      "S01": {
+        "usable": {
+          "PERSON_STANDING": 1
+        },
+        "records": 1,
+        "events": 6,
+        "last_event": "reference_invalidated",
+        "scheduled": {
+          "PERSON_STANDING": 5,
+          "EMPTY": 5,
+          "PERSON_WALKING": 5
+        },
+        "remaining": 14,
+        "orientation_counts": {
+          "toward RX": 1
+        },
+        "recording_quality": [
+          {
+            "recording_id": "S01-R001",
+            "label": "PERSON_STANDING",
+            "packets_usable": 126,
+            "expected_packets_usable": 130.0,
+            "counter_gaps": 3,
+            "guard_seconds": 2,
+            "quality_ok": true,
+            "flagged": null
+          }
+        ],
+        "schedule": [
+          {
+            "label": "PERSON_STANDING",
+            "position": "S1 midpoint, on the TX-RX line",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W1 back and forth across the line at midpoint",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S2 1 m from TX, on the line",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W2 back and forth parallel to the line, 1 m away",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W3 loop around both boards",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S3 1 m from RX, on the line",
+            "speed": "brisk",
+            "orientation": "sideways to link",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S4 midpoint, 1 m to the left of the line",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W1 back and forth across the line at midpoint",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "slow",
+            "orientation": "toward RX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_WALKING",
+            "position": "W2 back and forth parallel to the line, 1 m away",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "PERSON_STANDING",
+            "position": "S5 midpoint, 1 m to the right of the line",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          },
+          {
+            "label": "EMPTY",
+            "position": "none: room empty, operator outside",
+            "speed": "normal",
+            "orientation": "toward TX",
+            "scenario": null
+          }
+        ]
+      }
+    }
+  },
+  "raw_verification": [
+    {
+      "recording": "/Users/shivam/esp/phantom-hardware/recordings/live-20261118-231101",
+      "serial_csi_lines": 5824,
+      "csv_rows": 5822,
+      "timed_packets": 5822,
+      "rows_identical_to_serial": 5822,
+      "rejected_serial_lines": 2,
+      "iq_values_per_row": 256,
+      "ok": true
+    },
+    {
+      "recording": "/Users/shivam/esp/phantom-hardware/recordings/live-20261118-235845",
+      "serial_csi_lines": 4643,
+      "csv_rows": 4642,
+      "timed_packets": 4642,
+      "rows_identical_to_serial": 4642,
+      "rejected_serial_lines": 1,
+      "iq_values_per_row": 256,
+      "ok": true
+    }
+  ],
+  "adjacent_span_warning": "R001 comparison span 483.199-498.199 overlaps prep beginning 494.615 by 3.584 s. Occupancy is not labeled during that span; it must not be described as verified EMPTY.",
+  "immutable_data": "No captures, labels, split files, firmware or checkpoints modified."
+}

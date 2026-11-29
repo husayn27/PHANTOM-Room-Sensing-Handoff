@@ -1,0 +1,11 @@
+{
+  "mac": "e0:8c:fe:e6:79:d0",
+  "bytes": 4194304,
+  "sha256": "59c0595dc7ee73fb829d4e417159c83a2ed14ce32462d35314e1e75b0b2ba16c",
+  "md5": "499e331f41f3b6585561d273e9e8b36b",
+  "device_digest_verified": true,
+  "full_flash": true,
+  "baud": 115200,
+  "block_size": 1024,
+  "max_in_flight": 1
+}

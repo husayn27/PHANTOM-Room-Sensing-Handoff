@@ -1,0 +1,27 @@
+[Unit]
+Description=PHANTOM five-stream collector (two LD2410C radars, CSI, ADXL345, TEMT6000)
+Documentation=file:///home/pi/phantom/deploy/pi5/README.md
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=pi
+SupplementaryGroups=dialout
+WorkingDirectory=/home/pi/phantom
+EnvironmentFile=/etc/phantom/phantom.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=/home/pi/phantom/deploy/pi5/start-collector.sh
+# SIGTERM lets the collector seal both manifests before it exits.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+Restart=on-failure
+RestartSec=5
+# 75 = data disk below the guard threshold: stay stopped instead of retrying.
+RestartPreventExitStatus=75
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/home/pi/phantom-data
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

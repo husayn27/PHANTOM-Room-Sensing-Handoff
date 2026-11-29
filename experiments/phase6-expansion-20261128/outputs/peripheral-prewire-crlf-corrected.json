@@ -1,0 +1,17 @@
+{
+  "correction": "The original check incorrectly assumed peripherals were disconnected; wiring remains operator-unconfirmed. CRLF parsing was corrected host-side without reflashing.",
+  "raw_source": "peripheral-prewire-check/radar2/serial.bin",
+  "samples": 113,
+  "sequence_gaps": 0,
+  "accelerometer_errors": {
+    "0": 113
+  },
+  "adc_errors": {
+    "0": 113
+  },
+  "adc_raw_range": [
+    0,
+    0
+  ],
+  "physical_light_response_verified": false
+}

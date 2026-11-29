@@ -1,0 +1,24 @@
+{
+  "protocol_version": 1,
+  "seed": 1729,
+  "cohorts": ["original-auto-scale-v1", "rx-fixed-scale-v1"],
+  "frozen_test_sessions": ["S05", "S06"],
+  "calibration_sessions": ["S04"],
+  "development_rule": "All other independently collected sessions; never S04/S05/S06 for feature or architecture selection.",
+  "window_s": 4.0,
+  "hop_s": 1.0,
+  "default_feature_set": "enhanced+reference",
+  "default_policy": {"smoothing_windows": 3, "max_age_s": 5.0, "min_confidence": 0.6, "confirm_switches": 2},
+  "experimental_policies": [
+    {"smoothing_windows": 1, "max_age_s": 5.0, "min_confidence": 0.6, "confirm_switches": 1},
+    {"smoothing_windows": 3, "max_age_s": 5.0, "min_confidence": 0.8, "confirm_switches": 2}
+  ],
+  "calibration_method": "scalar temperature on recording-weighted probabilities from a dedicated calibration session",
+  "threshold_candidates": [0.6, 0.7, 0.8, 0.9],
+  "threshold_selection": "Maximum coverage with calibration recording-level empty FPR <= 0.05, then higher threshold; reject if none.",
+  "final_evaluation": "Explicit test-exposure command only, after checkpoint/config hashes are frozen; never select from test results.",
+  "partition_rules": ["disjoint sessions", "disjoint recording IDs", "disjoint raw source paths", "no overlapping intervals", "whole-recording aggregation"],
+  "uncertainty": {"bootstrap_unit": "recording", "repetitions": 2000, "confidence": 0.95},
+  "promotion": {"min_independent_test_sessions": 2, "min_test_recordings_per_class": 10, "max_empty_fpr": 0.05, "min_standing_recall": 0.9, "min_walking_recall": 0.9, "requires_explicit_approval": true},
+  "limitations": "One calibration session cannot certify probability calibration generalization. Bootstrap intervals within one session are descriptive, not population intervals. No window-wise random split."
+}

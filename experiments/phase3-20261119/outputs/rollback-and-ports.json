@@ -1,0 +1,10 @@
+{
+  "ports": {
+    "8766": "closed",
+    "8767": "closed",
+    "8768": "closed"
+  },
+  "rollback_fixture_preview_apply_edit_refusal": "passed in prior standalone fixture run before port assertion",
+  "real_rollback_applied": false,
+  "pip_check": "No broken requirements found"
+}

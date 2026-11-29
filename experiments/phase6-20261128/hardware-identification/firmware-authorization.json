@@ -1,0 +1,23 @@
+{
+  "source": "Explicit user answers in commissioning conversation",
+  "board": "CSI TX identified by station MAC 30:76:f5:94:40:f8",
+  "signal_wiring_user_confirmed": {
+    "radar_TX": "ESP32 RX2",
+    "radar_GND": "ESP32 GND",
+    "radar_RX": "disconnected",
+    "radar_OUT": "disconnected"
+  },
+  "approved": {
+    "reset": true,
+    "read_and_verify_fresh_full_flash_backup": true,
+    "application_only_firmware_update": true
+  },
+  "constraints": [
+    "Preserve existing CSI TX settings",
+    "Verify fresh backup before application write",
+    "No mass erase",
+    "No radar configuration writes",
+    "Safe wiring and power confirmation before flashing"
+  ],
+  "power_verification": "Pending user multimeter reading; radar VCC to remain disconnected during unloaded VIN measurement"
+}

@@ -1,0 +1,47 @@
+{
+  "radar1": {
+    "events": {
+      "start": 1,
+      "connection": 2,
+      "raw_receipt": 32047,
+      "health": 3,
+      "packet": 5538,
+      "stop": 1
+    },
+    "radar_reports": 5538,
+    "radar_states": {
+      "STATIONARY": 2356,
+      "MOVING_AND_STATIONARY": 2512,
+      "MOVING": 9,
+      "NONE": 661
+    },
+    "radar_span_s": 553.688617916,
+    "csi_packets": 0,
+    "csi_counter_gaps": 0,
+    "csi_channels": []
+  },
+  "radar2": {
+    "events": {
+      "start": 1,
+      "connection": 2,
+      "raw_receipt": 170774,
+      "health": 3,
+      "packet": 5540,
+      "csi_packet": 2659,
+      "stop": 1
+    },
+    "radar_reports": 5540,
+    "radar_states": {
+      "MOVING_AND_STATIONARY": 1535,
+      "STATIONARY": 1827,
+      "NONE": 2170,
+      "MOVING": 8
+    },
+    "radar_span_s": 553.881942209,
+    "csi_packets": 2659,
+    "csi_counter_gaps": 96,
+    "csi_channels": [
+      11
+    ]
+  }
+}

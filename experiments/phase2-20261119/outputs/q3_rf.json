@@ -1,0 +1,2046 @@
+{
+  "scope": "S01 original cohort only; LORO is selection-biased, not session validation",
+  "configs": [
+    {
+      "name": "base",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.84375,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 5.1811533339787275,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.5,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.6666666666666666,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "max_depth=4",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": 4,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.8653198653198654,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          6,
+          54,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          6,
+          54,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          6,
+          54,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.745606250013225,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.75,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.75,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "max_depth=8",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": 8,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.84375,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.850223375018686,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.5,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.6666666666666666,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "max_depth=12",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": 12,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.84375,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.781681042048149,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.5,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.6666666666666666,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "min_samples_leaf=2",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 2,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.84375,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.733936666045338,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.5,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.6666666666666666,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "min_samples_leaf=4",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 4,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.8657342657342658,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          43,
+          17,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          43,
+          17,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.850818292004988,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.6666666666666666,
+        "S01-R009": 0.5833333333333334,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.75,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "min_samples_leaf=8",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 8,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.8657342657342658,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          43,
+          17,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          43,
+          17,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 5.064306666958146,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.6666666666666666,
+        "S01-R009": 0.5833333333333334,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.75,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "n_estimators=100",
+      "config": {
+        "n_estimators": 100,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.864826809349479,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          41,
+          19,
+          0
+        ],
+        [
+          5,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          41,
+          19,
+          0
+        ],
+        [
+          5,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          55,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 1.7788452920503914,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.8333333333333334,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 0.9166666666666666,
+        "S01-R012": 0.75,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "n_estimators=600",
+      "config": {
+        "n_estimators": 600,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.8494878405686016,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          43,
+          17,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          43,
+          17,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          10,
+          50,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 10.676955083035864,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.5,
+        "S01-R009": 0.5833333333333334,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.6666666666666666,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "class_weight=None",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": null,
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.8491514770584537,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          9,
+          51,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          9,
+          51,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          51,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.218882750021294,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.5,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.75,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "class_weight=balanced",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": "sqrt",
+        "class_weight": "balanced",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.859934169059458,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          53,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.337244166061282,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.6666666666666666,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.75,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "max_features=0.5",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 0.5,
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.8433566433566434,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          41,
+          19,
+          0
+        ],
+        [
+          9,
+          51,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          41,
+          19,
+          0
+        ],
+        [
+          9,
+          51,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          9,
+          51,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 9.440425375010818,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 0.9166666666666666,
+        "S01-R007": 1.0,
+        "S01-R008": 0.8333333333333334,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.4166666666666667,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "max_features=1.0",
+      "config": {
+        "n_estimators": 300,
+        "max_depth": null,
+        "min_samples_leaf": 1,
+        "max_features": 1.0,
+        "class_weight": "balanced_subsample",
+        "random_state": 0,
+        "n_jobs": 1
+      },
+      "macro_f1": 0.8329156223893066,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          12,
+          48,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          12,
+          48,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          12,
+          48,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 9.20890170801431,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 0.9166666666666666,
+        "S01-R007": 1.0,
+        "S01-R008": 0.5833333333333334,
+        "S01-R009": 0.5833333333333334,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.4166666666666667,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "within",
+      "macro_f1": 0.8160406940282906,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          47,
+          13,
+          0
+        ],
+        [
+          20,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          47,
+          13,
+          0
+        ],
+        [
+          20,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          40,
+          0
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.631381165934727,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 0.5833333333333334,
+        "S01-R002": 0.8333333333333334,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 0.75,
+        "S01-R007": 1.0,
+        "S01-R008": 0.3333333333333333,
+        "S01-R009": 0.75,
+        "S01-R010": 1.0,
+        "S01-R011": 0.8333333333333334,
+        "S01-R012": 0.4166666666666667,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 0.75
+      }
+    },
+    {
+      "name": "within+reference",
+      "macro_f1": 0.8425006526441411,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          7,
+          50,
+          3
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          42,
+          18,
+          0
+        ],
+        [
+          7,
+          50,
+          3
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          7,
+          50,
+          3
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.8833834999240935,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 1.0,
+        "S01-R002": 0.0,
+        "S01-R003": 1.0,
+        "S01-R004": 0.8333333333333334,
+        "S01-R005": 1.0,
+        "S01-R006": 1.0,
+        "S01-R007": 1.0,
+        "S01-R008": 0.6666666666666666,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 1.0,
+        "S01-R012": 0.6666666666666666,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 1.0
+      }
+    },
+    {
+      "name": "enhanced",
+      "macro_f1": 0.7986486878352906,
+      "classes": [
+        "EMPTY",
+        "PERSON_STANDING",
+        "PERSON_WALKING"
+      ],
+      "confusion": [
+        [
+          45,
+          15,
+          0
+        ],
+        [
+          20,
+          39,
+          1
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "empty_standing": [
+        [
+          45,
+          15,
+          0
+        ],
+        [
+          20,
+          39,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "standing_walking": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          20,
+          39,
+          1
+        ],
+        [
+          0,
+          0,
+          60
+        ]
+      ],
+      "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+      "seconds": 4.94448716705665,
+      "windows": 180,
+      "per_recording_accuracy": {
+        "S01-R001": 0.5833333333333334,
+        "S01-R002": 0.8333333333333334,
+        "S01-R003": 1.0,
+        "S01-R004": 1.0,
+        "S01-R005": 1.0,
+        "S01-R006": 0.75,
+        "S01-R007": 1.0,
+        "S01-R008": 0.3333333333333333,
+        "S01-R009": 0.5,
+        "S01-R010": 1.0,
+        "S01-R011": 0.8333333333333334,
+        "S01-R012": 0.3333333333333333,
+        "S01-R013": 1.0,
+        "S01-R014": 1.0,
+        "S01-R015": 0.8333333333333334
+      }
+    }
+  ],
+  "paired_windows": {
+    "2.0": {
+      "flat": {
+        "macro_f1": 0.8908503274516346,
+        "classes": [
+          "EMPTY",
+          "PERSON_STANDING",
+          "PERSON_WALKING"
+        ],
+        "confusion": [
+          [
+            31,
+            9,
+            0
+          ],
+          [
+            3,
+            36,
+            1
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "empty_standing": [
+          [
+            31,
+            9,
+            0
+          ],
+          [
+            3,
+            36,
+            1
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "standing_walking": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            36,
+            1
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+        "seconds": 4.604600499966182,
+        "windows": 120,
+        "per_recording_accuracy": {
+          "S01-R001": 1.0,
+          "S01-R002": 0.0,
+          "S01-R003": 1.0,
+          "S01-R004": 1.0,
+          "S01-R005": 1.0,
+          "S01-R006": 1.0,
+          "S01-R007": 1.0,
+          "S01-R008": 0.875,
+          "S01-R009": 0.875,
+          "S01-R010": 1.0,
+          "S01-R011": 1.0,
+          "S01-R012": 0.625,
+          "S01-R013": 1.0,
+          "S01-R014": 1.0,
+          "S01-R015": 1.0
+        }
+      },
+      "presence_then_motion": {
+        "macro_f1": 0.8820507972521586,
+        "classes": [
+          "EMPTY",
+          "PERSON_STANDING",
+          "PERSON_WALKING"
+        ],
+        "confusion": [
+          [
+            30,
+            10,
+            0
+          ],
+          [
+            2,
+            36,
+            2
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "empty_standing": [
+          [
+            30,
+            10,
+            0
+          ],
+          [
+            2,
+            36,
+            2
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "standing_walking": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            36,
+            2
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+        "seconds": 8.307139209005982,
+        "windows": 120,
+        "per_recording_accuracy": {
+          "S01-R001": 1.0,
+          "S01-R002": 0.0,
+          "S01-R003": 1.0,
+          "S01-R004": 1.0,
+          "S01-R005": 1.0,
+          "S01-R006": 1.0,
+          "S01-R007": 1.0,
+          "S01-R008": 1.0,
+          "S01-R009": 0.75,
+          "S01-R010": 1.0,
+          "S01-R011": 1.0,
+          "S01-R012": 0.5,
+          "S01-R013": 1.0,
+          "S01-R014": 1.0,
+          "S01-R015": 1.0
+        }
+      }
+    },
+    "4.0": {
+      "flat": {
+        "macro_f1": 0.8994343180389692,
+        "classes": [
+          "EMPTY",
+          "PERSON_STANDING",
+          "PERSON_WALKING"
+        ],
+        "confusion": [
+          [
+            31,
+            9,
+            0
+          ],
+          [
+            3,
+            37,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "empty_standing": [
+          [
+            31,
+            9,
+            0
+          ],
+          [
+            3,
+            37,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "standing_walking": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            37,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+        "seconds": 4.292953707976267,
+        "windows": 120,
+        "per_recording_accuracy": {
+          "S01-R001": 1.0,
+          "S01-R002": 0.0,
+          "S01-R003": 1.0,
+          "S01-R004": 1.0,
+          "S01-R005": 1.0,
+          "S01-R006": 1.0,
+          "S01-R007": 1.0,
+          "S01-R008": 0.875,
+          "S01-R009": 0.875,
+          "S01-R010": 1.0,
+          "S01-R011": 1.0,
+          "S01-R012": 0.75,
+          "S01-R013": 1.0,
+          "S01-R014": 1.0,
+          "S01-R015": 1.0
+        }
+      },
+      "presence_then_motion": {
+        "macro_f1": 0.8908308402876187,
+        "classes": [
+          "EMPTY",
+          "PERSON_STANDING",
+          "PERSON_WALKING"
+        ],
+        "confusion": [
+          [
+            30,
+            10,
+            0
+          ],
+          [
+            3,
+            37,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "empty_standing": [
+          [
+            30,
+            10,
+            0
+          ],
+          [
+            3,
+            37,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "standing_walking": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            37,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+        "seconds": 8.804675000021234,
+        "windows": 120,
+        "per_recording_accuracy": {
+          "S01-R001": 1.0,
+          "S01-R002": 0.0,
+          "S01-R003": 1.0,
+          "S01-R004": 1.0,
+          "S01-R005": 1.0,
+          "S01-R006": 1.0,
+          "S01-R007": 1.0,
+          "S01-R008": 0.875,
+          "S01-R009": 0.75,
+          "S01-R010": 1.0,
+          "S01-R011": 1.0,
+          "S01-R012": 0.75,
+          "S01-R013": 1.0,
+          "S01-R014": 1.0,
+          "S01-R015": 1.0
+        }
+      }
+    },
+    "8.0": {
+      "flat": {
+        "macro_f1": 0.8496240601503761,
+        "classes": [
+          "EMPTY",
+          "PERSON_STANDING",
+          "PERSON_WALKING"
+        ],
+        "confusion": [
+          [
+            29,
+            11,
+            0
+          ],
+          [
+            7,
+            33,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "empty_standing": [
+          [
+            29,
+            11,
+            0
+          ],
+          [
+            7,
+            33,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "standing_walking": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            7,
+            33,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+        "seconds": 4.970002791029401,
+        "windows": 120,
+        "per_recording_accuracy": {
+          "S01-R001": 1.0,
+          "S01-R002": 0.0,
+          "S01-R003": 1.0,
+          "S01-R004": 1.0,
+          "S01-R005": 1.0,
+          "S01-R006": 1.0,
+          "S01-R007": 1.0,
+          "S01-R008": 0.625,
+          "S01-R009": 0.625,
+          "S01-R010": 1.0,
+          "S01-R011": 1.0,
+          "S01-R012": 0.5,
+          "S01-R013": 1.0,
+          "S01-R014": 1.0,
+          "S01-R015": 1.0
+        }
+      },
+      "presence_then_motion": {
+        "macro_f1": 0.8740355849472524,
+        "classes": [
+          "EMPTY",
+          "PERSON_STANDING",
+          "PERSON_WALKING"
+        ],
+        "confusion": [
+          [
+            29,
+            11,
+            0
+          ],
+          [
+            4,
+            36,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "empty_standing": [
+          [
+            29,
+            11,
+            0
+          ],
+          [
+            4,
+            36,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "standing_walking": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            36,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+        "seconds": 11.681375166983344,
+        "windows": 120,
+        "per_recording_accuracy": {
+          "S01-R001": 1.0,
+          "S01-R002": 0.0,
+          "S01-R003": 1.0,
+          "S01-R004": 1.0,
+          "S01-R005": 1.0,
+          "S01-R006": 1.0,
+          "S01-R007": 1.0,
+          "S01-R008": 0.875,
+          "S01-R009": 0.625,
+          "S01-R010": 1.0,
+          "S01-R011": 1.0,
+          "S01-R012": 0.625,
+          "S01-R013": 1.0,
+          "S01-R014": 1.0,
+          "S01-R015": 1.0
+        }
+      }
+    },
+    "12.0": {
+      "flat": {
+        "macro_f1": 0.8491514770584537,
+        "classes": [
+          "EMPTY",
+          "PERSON_STANDING",
+          "PERSON_WALKING"
+        ],
+        "confusion": [
+          [
+            28,
+            12,
+            0
+          ],
+          [
+            6,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "empty_standing": [
+          [
+            28,
+            12,
+            0
+          ],
+          [
+            6,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "standing_walking": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+        "seconds": 6.248117874958552,
+        "windows": 120,
+        "per_recording_accuracy": {
+          "S01-R001": 1.0,
+          "S01-R002": 0.0,
+          "S01-R003": 1.0,
+          "S01-R004": 1.0,
+          "S01-R005": 1.0,
+          "S01-R006": 1.0,
+          "S01-R007": 1.0,
+          "S01-R008": 0.75,
+          "S01-R009": 0.5,
+          "S01-R010": 1.0,
+          "S01-R011": 1.0,
+          "S01-R012": 0.5,
+          "S01-R013": 1.0,
+          "S01-R014": 1.0,
+          "S01-R015": 1.0
+        }
+      },
+      "presence_then_motion": {
+        "macro_f1": 0.8404450742665196,
+        "classes": [
+          "EMPTY",
+          "PERSON_STANDING",
+          "PERSON_WALKING"
+        ],
+        "confusion": [
+          [
+            27,
+            13,
+            0
+          ],
+          [
+            6,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "empty_standing": [
+          [
+            27,
+            13,
+            0
+          ],
+          [
+            6,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ],
+        "standing_walking": [
+          [
+            0,
+            0,
+            0
+          ],
+          [
+            6,
+            34,
+            0
+          ],
+          [
+            0,
+            0,
+            40
+          ]
+        ],
+        "pair_note": "All three prediction columns retained, including out-of-pair misses.",
+        "seconds": 9.425918667111546,
+        "windows": 120,
+        "per_recording_accuracy": {
+          "S01-R001": 1.0,
+          "S01-R002": 0.0,
+          "S01-R003": 1.0,
+          "S01-R004": 1.0,
+          "S01-R005": 1.0,
+          "S01-R006": 1.0,
+          "S01-R007": 1.0,
+          "S01-R008": 0.75,
+          "S01-R009": 0.375,
+          "S01-R010": 1.0,
+          "S01-R011": 1.0,
+          "S01-R012": 0.5,
+          "S01-R013": 1.0,
+          "S01-R014": 1.0,
+          "S01-R015": 1.0
+        }
+      }
+    }
+  },
+  "best_is_not_deployment_choice": true,
+  "selection_note": "One-factor sensitivity, not exhaustive grid or nested validation. Same-session feature selection and repeated comparisons remain optimistic."
+}

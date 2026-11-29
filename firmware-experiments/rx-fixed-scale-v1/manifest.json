@@ -1,0 +1,84 @@
+{
+  "experiment": "rx-fixed-scale-v1",
+  "status": "success_reference_gates_pass",
+  "receiver_mac": "e0:8c:fe:e6:79:d0",
+  "receiver_port": "/dev/cu.usbserial-0001",
+  "backup_file": "/Users/shivam/esp/phantom-hardware/backups/rx-e08cfee679d0-pre-fixed-scale-20261118-234707-115200.bin",
+  "backup_sha256": "d65bcf793302ebe088edd7c6b7f8856a20fd3baa8ef635c7047f8fba52ba290c",
+  "backup_bytes": 4194304,
+  "original_app": "/Users/shivam/esp/phantom-hardware/esp-csi/examples/get-started/csi_recv/build/csi_recv.bin",
+  "original_app_sha256": "4eeb3d72494c71882788d7b45e90d77c4a1733f7dec8904029be7c979844a72e",
+  "app_offset": "0x20000",
+  "original_sdkconfig_sha256": "f52289ea706a28f1cd69bc589f9396ed750d7c618271a4b362f47978a39d0639",
+  "planned_change": {
+    "manu_scale": true,
+    "shift": 0
+  },
+  "unchanged": "TX, channel, packet rate, UART format, detection/quality thresholds",
+  "data_policy": "Separate fixed-scaling cohort; do not pool with original sessions.",
+  "flashed_app_sha256": "b0fcdaf83d01f7087eb35608b3fff9c5c3fa374b3685254e8bb9a891719ebefa",
+  "flash": {
+    "partition": "app only",
+    "offset": "0x20000",
+    "baud": 115200,
+    "write": "hash verified by esptool",
+    "verify_flash": "digest matched",
+    "identity_reconfirmed_mac": "e0:8c:fe:e6:79:d0"
+  },
+  "diagnostics_empty_room": {
+    "comparison": "recordings/live-20261118-233836 (auto scale) vs live-20261118-235845 (manu_scale shift=0)",
+    "per_subcarrier_std_median": [
+      9.408,
+      2.618
+    ],
+    "packet_mean_2x_half_jumps_pct": [
+      18.19,
+      1.28
+    ],
+    "level_step_p90_amp_units": [
+      24.128,
+      5.028
+    ],
+    "raw_int8_range": [
+      "-62..63",
+      "-36..47"
+    ],
+    "clipping_pct": [
+      0.0,
+      0.0
+    ],
+    "note": "Baseline gates not yet re-tested; reference capture pending user-confirmed empty room."
+  },
+  "reference_gate_test": {
+    "dataset": "datasets/presence-fixed-scale/S01",
+    "event": "reference_completed 2026-11-19T00:03:52-05:00",
+    "duration_s": 30,
+    "packets": 150,
+    "gates": {
+      "shape_temporal_std_db": [
+        0.151,
+        "limit 2"
+      ],
+      "step_p90_db": [
+        0.292,
+        "limit 2"
+      ],
+      "max_shape_step_db": [
+        0.434,
+        "limit 6"
+      ],
+      "level_step_p90_db": [
+        2.515,
+        "limit 4; auto-scale S02 failed at 5.87-6.22"
+      ],
+      "shape_drift_db": [
+        0.078
+      ],
+      "level_drift_db": [
+        0.112
+      ]
+    },
+    "verdict": "PASS with margin. Automatic CSI scaling was the cause of the S02 reference rejections."
+  },
+  "rollback": "esptool write_flash 0x20000 with esp-csi/examples/get-started/csi_recv/build/csi_recv.bin (sha256 4eeb3d72...), or full restore from backups/rx-e08cfee679d0-pre-fixed-scale-20261118-234707-115200.bin"
+}

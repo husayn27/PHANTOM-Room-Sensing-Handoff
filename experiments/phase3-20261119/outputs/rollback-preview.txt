@@ -1,0 +1,2 @@
+Would restore: csi_dataset.py, csi_cnn.py, presence_cnn.py, live_csi.html, live_csi.py, README.md, csi_live_model.py, presence_compare.py, csi_features.py, test_csi_dashboard.cjs, presence_ml.py
+New modules, tests and evidence retained. No firmware/reset, dataset or checkpoint action.

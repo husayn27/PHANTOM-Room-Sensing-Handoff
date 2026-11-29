@@ -1,0 +1,10 @@
+{
+  "operator_confirmed": true,
+  "scope": "Both sensors wired exactly to supplied 3.3V map and second-board USB reconnected",
+  "receiver_mac": "e0:8c:fe:e6:79:d0",
+  "receiver_port": "/dev/cu.usbserial-4",
+  "receiver_usb_location": "2-1",
+  "transmitter_port": "/dev/cu.usbserial-0001",
+  "transmitter_usb_location": "1-1",
+  "light_response_verified": false
+}

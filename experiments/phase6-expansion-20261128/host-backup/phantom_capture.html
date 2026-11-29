@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHANTOM guided acquisition</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui;background:#111923;color:#ecf2fa}
+body{max-width:1100px;margin:24px auto;padding:16px}section,article{border:1px solid #6e8097;padding:16px;border-radius:8px;margin:14px 0}
+label{display:inline-block;margin:8px}input,select,button{font:inherit;background:#24364a;color:inherit;padding:8px;border:1px solid #8ea0b7;border-radius:4px}
+button{margin:8px;cursor:pointer}button:disabled{opacity:.5}#error{color:#ffb6ab}pre{white-space:pre-wrap;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+</style>
+<h1>PHANTOM first-day recording</h1>
+<p id="status" role="status">Connecting…</p><p id="error" role="alert"></p>
+<p><strong id="mode"></strong> · <strong id="phase"></strong> · <span id="remaining"></span></p>
+<p id="guidance"></p>
+<p id="nextTrial"></p><button id="next">Schedule next protocol trial</button>
+<p>LD2450 reports targets, not verified people. No physical accuracy or synchronization is certified. Research predictions are not deployed models.</p>
+<section><h2>Ground truth and timing</h2>
+<label>Recording ID <input id="recording" value="R001"></label>
+<label>Session ID <input id="session" value="D1-S01"></label>
+<label>Room ID <input id="room" value="ROOM01"></label>
+<label>Operator ID <input id="operator" value="OP01"></label>
+<label>Firmware cohort <input id="cohort" value="fixed-scale-shift0"></label>
+<label>Activity <select id="activity"><option>EMPTY</option><option>STANDING</option><option>WALKING</option><option>TWO_PEOPLE</option><option>MULTIPLE_PEOPLE</option><option>MOVING_FURNITURE</option></select></label>
+<label>Human count <input id="count" type="number" min="0" max="20" value="0"></label>
+<label>Participant IDs, comma separated <input id="participants" placeholder="P01,P02"></label>
+<label>Scenario ID <input id="scenario" value="EMPTY_CONTROL"></label>
+<label>Duration, seconds <input id="duration" type="number" min="8" max="3600" value="34"></label>
+<label>Preparation, seconds <input id="prep" type="number" min="0" max="300" value="15"></label>
+<label>Boundary guards, seconds <input id="guard" type="number" min="0" max="30" value="2"></label>
+<label><input id="reference" type="checkbox"> Operator-declared empty reference</label>
+<label>Notes <input id="notes" placeholder="Layout, orientation, furniture/operator details"></label>
+<p>Furniture movement must include the actual human movers in the participant list. A person pushing furniture is not an empty-room control.</p>
+<button id="start">Schedule guided recording</button><button id="cancel" disabled>Cancel, preserve incomplete</button>
+</section>
+<section><h2>Research inference</h2><p id="prediction">UNKNOWN</p><pre id="contributions"></pre></section>
+<div id="sensors" class="grid" role="region" aria-label="Six stream acquisition health"></div>
+<section><h2>Explicit reference approval</h2>
+<label>New profile version <input id="profileName" value="ROOM01-ref-v1"></label><button id="approve">Approve completed EMPTY reference</button>
+<p id="profile"></p><h2>Completed captures</h2><pre id="completed"></pre></section>
+<script nonce="__TOKEN__">
+"use strict";
+const $=id=>document.getElementById(id),token="__TOKEN__";let current=null,actionBusy=false,pollBusy=false,actionError="";
+function render(s){
+ if(current===null&&s.mode==="SIMULATION")$("cohort").value="SOFTWARE-FIXTURE-NOT-HARDWARE";
+ current=s;$("mode").textContent=s.mode;$("phase").textContent=s.phase;
+ $("remaining").textContent=s.remaining_s===null?"":s.remaining_s.toFixed(1)+" s remaining";
+ $("status").textContent="Connected to local acquisition";$("guidance").textContent=s.guidance;
+ $("nextTrial").textContent=s.next_trial?"Next planned: "+s.next_trial.recording+" · "+s.next_trial.activity+" · "+s.next_trial.scenario:"No remaining protocol trial";
+ const active=["PREPARING","RECORDING"].includes(s.phase);
+ $("start").disabled=active||Boolean(s.fatal_fault);$("cancel").disabled=!active;$("approve").disabled=s.phase!=="COMPLETE";
+ $("next").disabled=active||Boolean(s.fatal_fault)||!s.next_trial;
+ const d=s.decision;$("prediction").textContent=d.label+" · "+(d.confidence===null?"confidence unavailable":(100*d.confidence).toFixed(1)+"% research confidence")+" · "+(d.reason||"");
+ $("contributions").textContent=JSON.stringify(d.sensor_contributions||"No defensible per-sensor attribution available",null,2);
+ $("sensors").replaceChildren();
+ for(const [id,h] of Object.entries(s.sensors)){
+  const card=document.createElement("article"),title=document.createElement("h3"),p=document.createElement("p");
+  title.textContent=id+" · "+(h.valid?"READY":"NOT READY");card.append(title);
+  p.textContent="Age "+(h.age_s===null?"absent":h.age_s.toFixed(2)+" s")+" · arrival coverage "+(h.arrival_coverage*100).toFixed(0)+"% · CSI counter gaps "+(h.counter_gaps===null?"not observable":h.counter_gaps)+" · drift "+(h.device_host_drift_ppm===null?"not observable":h.device_host_drift_ppm.toFixed(0)+" ppm");card.append(p);
+  const note=document.createElement("p");note.textContent=[...h.reasons,...h.warnings].join("; ");card.append(note);$("sensors").append(card);
+ }
+ $("completed").textContent=JSON.stringify(s.completed,null,2);$("profile").textContent=s.profile||"No approved reference";
+ if(s.fatal_fault)$("error").textContent=s.fatal_fault;
+}
+async function request(action,body){
+ if(action&&actionBusy)return;
+ if(!action&&(pollBusy||actionBusy))return;
+ if(action)actionBusy=true;else pollBusy=true;
+ try{
+  const response=await fetch(action?"/api/"+action:"/api/state",action?{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":token},body:JSON.stringify(body)}:{});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");
+  if(action)actionError="";
+  $("error").textContent=actionError;render(data);
+ }catch(e){
+  if(action)actionError=e.message;
+  $("error").textContent=actionError||e.message;$("status").textContent="Request failed or disconnected";
+  $("prediction").textContent="UNKNOWN · confidence unavailable";$("contributions").textContent="";
+  $("sensors").replaceChildren();
+ }finally{if(action)actionBusy=false;else pollBusy=false;}
+}
+$("start").onclick=()=>request("start",{metadata:{recording:$("recording").value,session:$("session").value,room:$("room").value,operator:$("operator").value,cohort:$("cohort").value,activity:$("activity").value,count:Number($("count").value),participants:$("participants").value.split(",").map(x=>x.trim()).filter(Boolean),scenario:$("scenario").value,duration_s:Number($("duration").value),prep_s:Number($("prep").value),guard_s:Number($("guard").value),empty_reference:$("reference").checked,notes:$("notes").value}});
+$("cancel").onclick=()=>request("cancel",{reason:"Operator cancelled via dashboard"});
+$("next").onclick=()=>request("next",{});
+$("approve").onclick=()=>request("reference",{name:$("profileName").value,operator:$("operator").value});
+request();setInterval(()=>request(),500);
+</script></html>

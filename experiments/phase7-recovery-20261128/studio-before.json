@@ -1,0 +1,485 @@
+{
+  "aligned": {
+    "host_grid_ns": 1117220600000000,
+    "physical_sync_verified": false,
+    "receipt_age_ms": {
+      "accelerometer1": 58.13225,
+      "csi1": 957232.301375,
+      "light1": 58.13225,
+      "radar1": 391896.301334,
+      "radar2": 66.555167
+    },
+    "tolerance_ms": 250.0,
+    "valid": false,
+    "values": {
+      "accelerometer1": {
+        "at_range_limit": false,
+        "calibrated": false,
+        "includes_gravity": true,
+        "magnitude_m_s2": 9.307602279579564,
+        "raw_xyz": [
+          224,
+          93,
+          20
+        ],
+        "xyz_m_s2": [
+          8.567089439999998,
+          3.5568719549999996,
+          0.7649187
+        ]
+      },
+      "csi1": null,
+      "light1": {
+        "adc_max": 4095,
+        "adc_raw": 78,
+        "at_adc_rail": false,
+        "calibrated": false,
+        "lux": null,
+        "voltage_v": null
+      },
+      "radar1": null,
+      "radar2": {
+        "detection_distance_cm": 369,
+        "energy_unit": "manufacturer_relative_0_to_100",
+        "moving_distance_cm": 380,
+        "moving_energy": 0,
+        "moving_target": false,
+        "physical_count": null,
+        "reported_presence": false,
+        "reported_state": "NONE",
+        "reported_target_state": 0,
+        "stationary_distance_cm": 380,
+        "stationary_energy": 9,
+        "stationary_target": false
+      }
+    }
+  },
+  "block": 2,
+  "completed": [
+    {
+      "activity": "EMPTY",
+      "quality": {
+        "aborted": null,
+        "alignment": "causal host receipt, 5Hz, <=250ms age",
+        "alignment_coverage": 1.0,
+        "faults": [],
+        "physical_sync_verified": false,
+        "streams": {
+          "accelerometer1": {
+            "clock_residual_s": 0.010195867495406574,
+            "coverage": 0.9966666666666667,
+            "device_host_drift_ppm": 35.957607853909224,
+            "exact_radar_loss": 0,
+            "max_gap_s": 0.122696167,
+            "rate_hz": 9.951267438515572,
+            "reasons": [],
+            "samples": 299,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "csi1": {
+            "clock_residual_s": 0.017187104780946427,
+            "coverage": 1.0,
+            "device_host_drift_ppm": 15.315319401576488,
+            "exact_radar_loss": 0,
+            "max_gap_s": 0.221340625,
+            "rate_hz": 4.975863229916515,
+            "reasons": [],
+            "samples": 150,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "light1": {
+            "clock_residual_s": 0.010195867495406574,
+            "coverage": 0.9966666666666667,
+            "device_host_drift_ppm": 35.957607853909224,
+            "exact_radar_loss": 0,
+            "max_gap_s": 0.122696167,
+            "rate_hz": 9.951267438515572,
+            "reasons": [],
+            "samples": 299,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "radar1": {
+            "clock_residual_s": 0.012248325334857313,
+            "coverage": 1.0,
+            "device_host_drift_ppm": -10.7512003216792,
+            "exact_radar_loss": null,
+            "max_gap_s": 0.112489458,
+            "rate_hz": 10.000453978133763,
+            "reasons": [],
+            "samples": 300,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "radar2": {
+            "clock_residual_s": 0.07232664771282948,
+            "coverage": 1.0,
+            "device_host_drift_ppm": -332.73163186287036,
+            "exact_radar_loss": null,
+            "max_gap_s": 0.196863333,
+            "rate_hz": 10.016528760911678,
+            "reasons": [],
+            "samples": 301,
+            "sequence_gaps": 0,
+            "valid": true
+          }
+        },
+        "valid": true
+      },
+      "recording": "B01-01-EMPTY-A01",
+      "status": "ACCEPTED"
+    },
+    {
+      "activity": "STATIONARY",
+      "quality": {
+        "aborted": null,
+        "alignment": "causal host receipt, 5Hz, <=250ms age",
+        "alignment_coverage": 0.9923076923076923,
+        "faults": [],
+        "physical_sync_verified": false,
+        "streams": {
+          "accelerometer1": {
+            "clock_residual_s": 0.03317089306575127,
+            "coverage": 0.9933333333333333,
+            "device_host_drift_ppm": -32.959677794486275,
+            "exact_radar_loss": 0,
+            "max_gap_s": 0.136732375,
+            "rate_hz": 9.945492825115165,
+            "reasons": [],
+            "samples": 298,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "csi1": {
+            "clock_residual_s": 0.041098375416478206,
+            "coverage": 0.9866666666666667,
+            "device_host_drift_ppm": -72.10310784577788,
+            "exact_radar_loss": 1,
+            "max_gap_s": 0.393944458,
+            "rate_hz": 4.939705151099074,
+            "reasons": [],
+            "samples": 148,
+            "sequence_gaps": 1,
+            "valid": true
+          },
+          "light1": {
+            "clock_residual_s": 0.03317089306575127,
+            "coverage": 0.9933333333333333,
+            "device_host_drift_ppm": -32.959677794486275,
+            "exact_radar_loss": 0,
+            "max_gap_s": 0.136732375,
+            "rate_hz": 9.945492825115165,
+            "reasons": [],
+            "samples": 298,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "radar1": {
+            "clock_residual_s": 0.005119009406692854,
+            "coverage": 1.0,
+            "device_host_drift_ppm": -15.926062265192442,
+            "exact_radar_loss": null,
+            "max_gap_s": 0.105268333,
+            "rate_hz": 10.000148748031963,
+            "reasons": [],
+            "samples": 300,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "radar2": {
+            "clock_residual_s": 0.07104592619682215,
+            "coverage": 1.0,
+            "device_host_drift_ppm": 27.970025568757606,
+            "exact_radar_loss": null,
+            "max_gap_s": 0.180438375,
+            "rate_hz": 10.023741390723968,
+            "reasons": [],
+            "samples": 300,
+            "sequence_gaps": 0,
+            "valid": true
+          }
+        },
+        "valid": true
+      },
+      "recording": "B01-02-STATIONARY-A01",
+      "status": "ACCEPTED"
+    },
+    {
+      "activity": "WALKING",
+      "quality": {
+        "aborted": null,
+        "alignment": "causal host receipt, 5Hz, <=250ms age",
+        "alignment_coverage": 0.9923076923076923,
+        "faults": [],
+        "physical_sync_verified": false,
+        "streams": {
+          "accelerometer1": {
+            "clock_residual_s": 0.010829344582604428,
+            "coverage": 0.9966666666666667,
+            "device_host_drift_ppm": 16.580735551219306,
+            "exact_radar_loss": 0,
+            "max_gap_s": 0.130190084,
+            "rate_hz": 9.953346056451105,
+            "reasons": [],
+            "samples": 299,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "csi1": {
+            "clock_residual_s": 0.016510047507573233,
+            "coverage": 0.9866666666666667,
+            "device_host_drift_ppm": -17.675268868089233,
+            "exact_radar_loss": 1,
+            "max_gap_s": 0.395982208,
+            "rate_hz": 4.943077381589176,
+            "reasons": [],
+            "samples": 148,
+            "sequence_gaps": 1,
+            "valid": true
+          },
+          "light1": {
+            "clock_residual_s": 0.010829344582604428,
+            "coverage": 0.9966666666666667,
+            "device_host_drift_ppm": 16.580735551219306,
+            "exact_radar_loss": 0,
+            "max_gap_s": 0.130190084,
+            "rate_hz": 9.953346056451105,
+            "reasons": [],
+            "samples": 299,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "radar1": {
+            "clock_residual_s": 0.012863709841626658,
+            "coverage": 1.0,
+            "device_host_drift_ppm": -18.460832567068763,
+            "exact_radar_loss": null,
+            "max_gap_s": 0.113230208,
+            "rate_hz": 10.000118075307205,
+            "reasons": [],
+            "samples": 300,
+            "sequence_gaps": 0,
+            "valid": true
+          },
+          "radar2": {
+            "clock_residual_s": 0.07445214257515076,
+            "coverage": 1.0,
+            "device_host_drift_ppm": 17.991083387070006,
+            "exact_radar_loss": null,
+            "max_gap_s": 0.180820167,
+            "rate_hz": 10.0254618229827,
+            "reasons": [],
+            "samples": 300,
+            "sequence_gaps": 0,
+            "valid": true
+          }
+        },
+        "valid": true
+      },
+      "recording": "B01-03-WALKING-A01",
+      "status": "ACCEPTED"
+    },
+    {
+      "activity": "TWO_PEOPLE",
+      "block": 1,
+      "status": "SKIPPED"
+    },
+    {
+      "activity": "ENTRY_EXIT",
+      "block": 1,
+      "status": "SKIPPED"
+    },
+    {
+      "activity": "ENVIRONMENT",
+      "block": 1,
+      "status": "SKIPPED"
+    }
+  ],
+  "configured": true,
+  "cue": "One person walks normally back and forth along the marked path. Everyone else stays outside.",
+  "decision": {
+    "confidence": null,
+    "label": "UNKNOWN",
+    "reason": "No trained/validated five-stream model; do not infer count by summing radar targets",
+    "sensor_contributions": null
+  },
+  "mode": "LIVE",
+  "next_trial": {
+    "activity": "EMPTY",
+    "duration_s": 30,
+    "instruction": "Leave the sensing area completely, including the operator. Stay outside until recording ends.",
+    "title": "Empty room"
+  },
+  "pending": {
+    "activity": "WALKING",
+    "block": 1,
+    "count": 1,
+    "duration_s": 30,
+    "end_ns": 1115520999770291,
+    "guard_s": 2,
+    "instruction": "One person walks normally back and forth along the marked path. Everyone else stays outside.",
+    "notes": "",
+    "operator": "OP01",
+    "participants": [
+      "P01"
+    ],
+    "prep_s": 20,
+    "recording": "B01-03-WALKING-A01",
+    "room": "ROOM01",
+    "session": "P7-S01",
+    "start_ns": 1115490999770291,
+    "static_label": "WALKING",
+    "transition_timing": "planned cues only; not measured crossing times"
+  },
+  "phase": "COMPLETE",
+  "placement": "Keep both USB-powered ESP32s fixed, about 2\u20133 m apart with the occupied area between them. Place the two radars about 1\u20131.5 m high, pointing into the same area from different sides, not directly at each other. Keep antennas clear of metal. Secure the accelerometer to a fixed table/support, not a person. Keep the light sensor exposed to room light, away from the monitor and direct sunlight. Mark a standing spot and a short walking path. Do not move sensors between trials.",
+  "ready": false,
+  "remaining_s": null,
+  "root": "/Users/shivam/esp/phantom-hardware/recordings/phase7/P7-S01",
+  "sensors": {
+    "accelerometer1": {
+      "age_s": 0.045267042,
+      "clock_residual_s": 0.06188667563749917,
+      "coverage": 0.9999999998,
+      "device_host_drift_ppm": -16.59288432831474,
+      "exact_radar_loss": 0,
+      "max_gap_s": 0.11934575,
+      "rate_hz": 9.924356739268159,
+      "reasons": [],
+      "samples": 50,
+      "sequence_gaps": 0,
+      "valid": true,
+      "values": {
+        "at_range_limit": false,
+        "calibrated": false,
+        "includes_gravity": true,
+        "magnitude_m_s2": 9.354395911367936,
+        "raw_xyz": [
+          225,
+          94,
+          19
+        ],
+        "xyz_m_s2": [
+          8.605335375,
+          3.5951178899999996,
+          0.726672765
+        ]
+      }
+    },
+    "csi1": {
+      "age_s": 957.536903375,
+      "clock_residual_s": null,
+      "coverage": 0.0,
+      "device_host_drift_ppm": null,
+      "exact_radar_loss": 0,
+      "max_gap_s": 5.000000001,
+      "rate_hz": null,
+      "reasons": [
+        "Less than 90% expected arrivals",
+        "Missing data or gap over 750 ms",
+        "Stale or missing"
+      ],
+      "samples": 0,
+      "sequence_gaps": 0,
+      "valid": false,
+      "values": null
+    },
+    "light1": {
+      "age_s": 0.045267042,
+      "clock_residual_s": 0.06188667563749917,
+      "coverage": 0.9999999998,
+      "device_host_drift_ppm": -16.59288432831474,
+      "exact_radar_loss": 0,
+      "max_gap_s": 0.11934575,
+      "rate_hz": 9.924356739268159,
+      "reasons": [],
+      "samples": 50,
+      "sequence_gaps": 0,
+      "valid": true,
+      "values": {
+        "adc_max": 4095,
+        "adc_raw": 80,
+        "at_adc_rail": false,
+        "calibrated": false,
+        "lux": null,
+        "voltage_v": null
+      }
+    },
+    "radar1": {
+      "age_s": 392.200903334,
+      "clock_residual_s": null,
+      "coverage": 0.0,
+      "device_host_drift_ppm": null,
+      "exact_radar_loss": null,
+      "max_gap_s": 5.000000001,
+      "rate_hz": null,
+      "reasons": [
+        "Less than 90% expected arrivals",
+        "Missing data or gap over 750 ms",
+        "Stale or missing"
+      ],
+      "samples": 0,
+      "sequence_gaps": 0,
+      "valid": false,
+      "values": null
+    },
+    "radar2": {
+      "age_s": 0.048766834,
+      "clock_residual_s": 0.09405887517597122,
+      "coverage": 0.9999999998,
+      "device_host_drift_ppm": -92.48938296257947,
+      "exact_radar_loss": null,
+      "max_gap_s": 0.126274334,
+      "rate_hz": 9.95585054506837,
+      "reasons": [],
+      "samples": 50,
+      "sequence_gaps": 0,
+      "valid": true,
+      "values": {
+        "detection_distance_cm": 369,
+        "energy_unit": "manufacturer_relative_0_to_100",
+        "moving_distance_cm": 380,
+        "moving_energy": 0,
+        "moving_target": false,
+        "physical_count": null,
+        "reported_presence": false,
+        "reported_state": "NONE",
+        "reported_target_state": 0,
+        "stationary_distance_cm": 380,
+        "stationary_energy": 9,
+        "stationary_target": false
+      }
+    }
+  },
+  "session": "P7-S01",
+  "setup": {
+    "operator": "OP01",
+    "participants": [
+      "P01"
+    ],
+    "placement_confirmed": true,
+    "room": "ROOM01"
+  },
+  "source_caught_up": {
+    "radar1": true,
+    "radar2": true
+  },
+  "source_errors": {},
+  "source_rejects": {
+    "radar1": 2,
+    "radar2": 4708
+  },
+  "training": {
+    "available_static_classes": [
+      "EMPTY",
+      "STATIONARY",
+      "WALKING",
+      "TWO_PEOPLE"
+    ],
+    "event_and_disturbance": "Collected as separate robustness/event experiments, not falsely labeled static occupancy",
+    "reason": "Need accepted real trials across >=5 independent sessions: 2 train, validation, calibration, held-out test. No random window split.",
+    "status": "BLOCKED"
+  }
+}

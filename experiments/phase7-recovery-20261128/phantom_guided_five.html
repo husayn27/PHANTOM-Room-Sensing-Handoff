@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHANTOM · Guided real recordings</title>
+<style>
+:root{font-family:system-ui;color-scheme:dark;background:#111923;color:#ecf2fa}
+body{max-width:1200px;margin:auto;padding:24px}section,article{background:#1c2836;border:1px solid #6e8097;border-radius:10px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}h1{font-size:28px}h2{font-size:22px}
+label{display:inline-block;margin:8px}input,select,button{font:inherit;padding:10px;border:1px solid #8ea0b7;background:#24364a;color:inherit;border-radius:5px}
+button{margin:8px;cursor:pointer}button:disabled{opacity:.55;cursor:default}p{line-height:1.6}
+#countdown{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums}#cue{font-size:24px;font-weight:700}#error{color:#ffb6ab}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}.muted{color:#c3cfdd}
+</style></head><body>
+<h1>PHANTOM · Guided real recordings</h1>
+<p id="status" role="status">Connecting to the existing collector…</p><p id="error" role="alert"></p>
+<section id="setupSection"><h2>1. Place sensors, then confirm once</h2>
+<p id="placement"></p>
+<p>Use anonymous IDs. A session is one recording visit with unchanged placement, not a new ID for each trial.
+For independent evaluation, collect later sessions on separate visits. Do not rename this visit to manufacture a test set.</p>
+<label>Room <input id="room" value="ROOM01" maxlength="80"></label>
+<label>Operator <input id="operator" value="OP01" maxlength="80"></label>
+<label>Participants, comma-separated <input id="participants" value="P01" maxlength="160"></label>
+<label><input type="checkbox" id="placed"> Sensors fixed as described; both radars, CSI, accelerometer and light wired</label>
+<button id="setup">Confirm setup</button><p id="session"></p>
+<p>A second person is optional now. Skip the two-person trial if unavailable; it will remain missing, not mislabeled.</p>
+</section>
+<section><h2>2. Follow the next trial</h2>
+<p id="nextTrial"></p><p id="nextInstruction"></p>
+<label>Disturbance: actual people inside <select id="environmentCount"><option value="1">1</option><option value="0">0</option><option value="2">2</option></select></label>
+<label>Notes / disturbance description <input id="notes" maxlength="2048" placeholder="For example: one person remains seated; lights switched"></label>
+<p>Press Start, then use the 20-second preparation countdown. A short tone marks recording start/end if your browser permits audio.
+Keep the browser awake and visible or audible. Automatic timestamps describe the protocol, not independently verified ground truth.</p>
+<button id="next" disabled>Start next trial</button><button id="skip" disabled>Skip this trial</button>
+<button id="cancel" disabled>Cancel, preserve excluded trial</button>
+<p id="phase" role="status"></p><div id="countdown">—</div><p id="cue" aria-live="polite"></p>
+<p id="reviewPrompt"></p><button id="accept" disabled>I followed the instructions</button>
+<button id="reject" disabled>Something differed, exclude and retry</button>
+<p id="completed"></p>
+</section>
+<section><h2>3. Acquisition and alignment</h2>
+<p>Source data are read from the existing recorder, never by a second serial reader.
+Health requires at least 90% expected arrivals and no gap over 750 ms. All raw bytes and rejected-line evidence during each trial are retained.</p>
+<p id="alignment"></p><p class="muted">Alignment uses a common host receipt clock on a 5 Hz grid, with causal samples no older than 250 ms.
+This is not verified physical measurement-time synchronization. Radar measurement timestamps and exact radar packet loss are unavailable.</p>
+<div id="sensors" class="grid" role="region" aria-label="Five stream acquisition health"></div>
+<pre id="faults"></pre>
+</section>
+<section><h2>Occupancy prediction and training</h2><p id="prediction">UNKNOWN · confidence unavailable</p>
+<p id="contributions">No defensible per-sensor attribution available.</p><p id="training"></p>
+<p>Models will compare CSI only, each single radar, dual radar and all modalities using Random Forest and 1D CNN.
+Accelerometer and light are context/disturbance sensors, not direct people counters. Entry/exit and environmental trials are saved separately from static occupancy labels.</p>
+</section>
+<section><h2>Saved trials</h2><pre id="history"></pre><pre id="root"></pre>
+<p>Files are sealed and checked automatically. Confirming a trial never overrides failed acquisition quality.
+Do not stop the existing collector during a trial. Finish or cancel before closing the studio.</p></section>
+<script nonce="__TOKEN__">
+"use strict";
+const $=id=>document.getElementById(id),token="__TOKEN__";
+let current=null,pollBusy=false,actionBusy=false,actionError="",generation=0,audio=null;
+function tone(){if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain();g.gain.value=.08;o.frequency.value=660;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.25);}catch(e){}}
+function fmt(v,unit=""){return v===null||v===undefined?"unavailable":Number(v).toFixed(2)+unit;}
+function disable(){for(const id of ["setup","next","skip","cancel","accept","reject"])$(id).disabled=true;}
+function render(s){
+ if(current&&current.phase!==s.phase&&["RECORDING","REVIEW"].includes(s.phase))tone();
+ current=s;$("status").textContent="LIVE · "+(s.ready?"all five streams READY":"acquisition not ready");
+ $("placement").textContent=s.placement;$("session").textContent="Session "+s.session+" · block "+Math.min(s.block,3)+" of 3";
+ $("setup").disabled=s.configured;$("placed").disabled=s.configured;
+ for(const id of ["room","operator","participants"])$(id).disabled=s.configured;
+ const idle=["IDLE","COMPLETE","ABORTED"].includes(s.phase),active=["PREPARING","RECORDING","FINALIZING"].includes(s.phase);
+ $("next").disabled=!s.configured||!s.ready||!idle||!s.next_trial;
+ $("skip").disabled=!s.configured||!idle||!s.next_trial;$("cancel").disabled=!active||s.phase==="FINALIZING";
+ $("accept").disabled=s.phase!=="REVIEW";$("reject").disabled=s.phase!=="REVIEW";
+ $("nextTrial").textContent=s.next_trial?`${s.next_trial.title} · ${s.next_trial.duration_s} seconds`:"Session protocol complete. Later sessions must be independent visits.";
+ $("nextInstruction").textContent=s.next_trial?s.next_trial.instruction:"";
+ $("phase").textContent=s.phase;$("countdown").textContent=s.remaining_s===null?"—":String(Math.ceil(s.remaining_s));
+ $("cue").textContent=s.cue;$("reviewPrompt").textContent=s.phase==="REVIEW"?"Capture saved and checked. Did the actual activity match the instructions?":"";
+ $("completed").textContent=s.completed.filter(x=>x.status==="ACCEPTED").length+" accepted trials";
+ $("alignment").textContent=(s.aligned.valid?"All five streams aligned":"Alignment incomplete, no missing values filled")+` · receipt-time tolerance ${s.aligned.tolerance_ms} ms`;
+ $("sensors").replaceChildren();
+ for(const [id,h] of Object.entries(s.sensors)){
+  const card=document.createElement("article"),title=document.createElement("h3"),text=document.createElement("pre");
+  title.textContent=id+" · "+(h.valid?"READY":"NOT READY");
+  text.textContent=`Rate: ${fmt(h.rate_hz," Hz")} · age: ${fmt(h.age_s," s")}\nCoverage: ${fmt(h.coverage*100,"%")} · sequence gaps: ${h.sequence_gaps}\nClock slope: ${fmt(h.device_host_drift_ppm," ppm")} · residual: ${fmt(h.clock_residual_s," s")}\n${h.reasons.join("; ")}\nLatest: ${JSON.stringify(h.values)}\nAligned: ${JSON.stringify(s.aligned.values[id])}`;
+  card.append(title,text);$("sensors").append(card);
+ }
+ $("faults").textContent=JSON.stringify({source_errors:s.source_errors,source_rejected_lines:s.source_rejects},null,2);
+ $("prediction").textContent=s.decision.label+" · confidence unavailable · "+s.decision.reason;
+ $("contributions").textContent="No defensible per-sensor attribution available.";
+ $("training").textContent=s.training.status+" · "+s.training.reason;
+ $("history").textContent=JSON.stringify(s.completed.map(x=>({recording:x.recording||x.activity,status:x.status,quality:x.quality?x.quality.valid:null,reasons:x.reason||x.quality?.faults})),null,2);
+ $("root").textContent=s.root;$("error").textContent=actionError;
+}
+async function request(action,body={}){
+ if(action?actionBusy:(pollBusy||actionBusy))return;
+ if(action){actionBusy=true;generation++;}else pollBusy=true;
+ const version=generation;
+ try{
+  const r=await fetch(action?"/api/"+action:"/api/state",action?{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":token},body:JSON.stringify(body)}:{});
+  const s=await r.json();if(!r.ok)throw Error(s.error||"Request failed");
+  if(!action&&version!==generation)return;
+  if(action)actionError="";render(s);
+ }catch(e){
+  if(!action&&version!==generation)return;
+  if(action)actionError=e.message;
+  disable();$("error").textContent=actionError||e.message;$("status").textContent="Request failed; measurements unavailable";
+  $("sensors").replaceChildren();$("countdown").textContent="—";$("alignment").textContent="Unavailable";
+  $("prediction").textContent="UNKNOWN · confidence unavailable";$("cue").textContent="Check collector connection before proceeding";
+ }finally{if(action)actionBusy=false;else pollBusy=false;}
+}
+$("setup").onclick=()=>request("setup",{room:$("room").value,operator:$("operator").value,participants:$("participants").value.split(",").map(x=>x.trim()).filter(Boolean),placement_confirmed:$("placed").checked});
+$("next").onclick=()=>{try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();}catch(e){}request("next",{environment_count:Number($("environmentCount").value),notes:$("notes").value});};
+$("skip").onclick=()=>request("skip");$("cancel").onclick=()=>request("cancel");
+$("accept").onclick=()=>request("review",{followed:true});$("reject").onclick=()=>request("review",{followed:false});
+request();setInterval(()=>request(),250);
+</script></body></html>

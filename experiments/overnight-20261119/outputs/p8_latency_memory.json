@@ -1,0 +1,39 @@
+{
+ "machine": "darwin",
+ "python": "3.14.2",
+ "extract_within": {
+  "median_ms": 1.7377495532855392,
+  "p95_ms": 1.9336711964569986,
+  "max_ms": 12.187834014184773,
+  "repeats": 50
+ },
+ "extract_enhanced": {
+  "median_ms": 2.2619584342464805,
+  "p95_ms": 2.4923065560869873,
+  "max_ms": 2.5659590028226376,
+  "repeats": 50
+ },
+ "extract_enhanced+spatial": {
+  "median_ms": 3.0421874835155904,
+  "p95_ms": 3.2853228331077844,
+  "max_ms": 3.3993329852819443,
+  "repeats": 50
+ },
+ "rf_predict_proba": {
+  "median_ms": 11.286708526313305,
+  "p95_ms": 11.865610792301593,
+  "max_ms": 13.503041001968086,
+  "repeats": 200
+ },
+ "rf_300_tree_artifact_mb": 10.696562,
+ "cnn_forward": {
+  "median_ms": 0.1828954555094242,
+  "p95_ms": 0.26527298614382744,
+  "max_ms": 28.457958018407226,
+  "repeats": 100
+ },
+ "cnn_params": 14243,
+ "cnn_note": "synthetic weights; architecture-level timing only, not a trained model",
+ "extract_plus_predict_peak_mb": 0.204619,
+ "pi5_note": "MacBook-class CPU. A Raspberry Pi 5 is roughly 5-15x slower; even a 15x multiplier keeps one 4 s-window decision far below the 1 s update interval."
+}

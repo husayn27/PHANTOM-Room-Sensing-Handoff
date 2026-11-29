@@ -1,0 +1,1 @@
+{"boards":[{"mac":"30:76:f5:94:40:f8","port":"/dev/cu.usbserial-0001","sensor":"radar1"},{"mac":"e0:8c:fe:e6:79:d0","port":"/dev/cu.usbserial-4","sensor":"radar2"}],"clock_domain":"b8954ad7a6b17d5fd0b5e38f193faf03","mode":"LIVE","model":null,"physical_sync_verified":false,"schema":"phantom-radar-pair-v1","training_ready":false,"unavailable":["accelerometer1","light1"]}

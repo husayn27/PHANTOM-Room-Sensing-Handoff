@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>PHANTOM live radar commissioning</title>
+<style>
+body{font:16px system-ui;background:#101720;color:#e7edf5;max-width:1000px;margin:auto;padding:24px}
+h1{font-size:26px}h2{font-size:20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+section,.card{background:#1c2836;border:1px solid #4e6176;padding:18px;border-radius:10px;margin-bottom:16px}
+.value{font-size:28px;font-weight:700}small,p{line-height:1.5}button,input,select{font:inherit;padding:8px;margin:6px}
+label{display:block}#error{color:#ffb6b6}pre{white-space:pre-wrap;overflow-wrap:anywhere}button:disabled{opacity:.5}
+</style></head><body>
+<h1>PHANTOM · LIVE radar commissioning</h1>
+<p>HLK-LD2410C · PCB V1.1 · receive-only ESP32 bridge. Actual hardware, no simulation.</p>
+<p id="connection" role="status">Connecting to local collector…</p><p id="error" role="alert"></p>
+<section><h2>Radar-reported telemetry</h2>
+<p class="value" id="target">Unavailable</p>
+<p>These are radar returns, not verified people or ground-truth labels. Energy is a relative radar score, not speed.</p>
+<div class="grid">
+<div><strong>Moving return</strong><p id="moving">Unavailable</p></div>
+<div><strong>Stationary return</strong><p id="stationary">Unavailable</p></div>
+<div><strong>Detection distance</strong><p id="distance">Unavailable</p></div>
+</div></section>
+<section><h2>Acquisition health</h2><pre id="health"></pre>
+<button id="reconnect" disabled>Reconnect into a new segment</button>
+<p>Disconnects do not automatically reopen the port. A new segment records resets separately.
+The radar supplies no device timestamp or sequence counter; exact radar loss/drift are unknown.</p></section>
+<section><h2>PHANTOM occupancy prediction</h2><p class="value">UNKNOWN</p>
+<p>No approved occupancy model. Confidence unavailable. Radar target flags are not model predictions.</p></section>
+<section><h2>Other streams</h2><pre id="unavailable"></pre></section>
+<section><h2>Optional operator annotation</h2>
+<p>Raw capture remains unlabeled unless you explicitly record an observation. These annotations do not establish classifier accuracy.</p>
+<label>Room ID <input id="room" value="ROOM01"></label>
+<label>Activity <select id="activity"><option>UNLABELED</option><option>EMPTY</option><option>STANDING</option><option>WALKING</option><option>TWO_PEOPLE</option><option>MOVING_FURNITURE</option></select></label>
+<label>Human count (blank if unknown) <input id="count" type="number" min="0" max="20"></label>
+<label>Participant IDs, comma separated <input id="participants" placeholder="P01,P02"></label>
+<label>Notes, including entry/exit or disturbances <input id="notes"></label>
+<button id="annotate">Record timestamped observation</button><p id="saved" role="status"></p>
+</section>
+<section><h2>Recording</h2><pre id="root"></pre><p>Raw USB bytes, monotonic receipt timestamps, radar frames and a PHANTOM hash-chained journal are saved locally.</p>
+<button id="stop">Stop capture and seal recording</button><p id="sealed" role="status"></p>
+<p>Stopping closes the serial port. A later capture must use a new output directory; old data is never overwritten.</p></section>
+<script nonce="__TOKEN__">
+const $=id=>document.getElementById(id),token="__TOKEN__";let actionBusy=false,pollBusy=false,actionError="";
+function clear(){for(const id of ["target","moving","stationary","distance"])$(id).textContent="Unavailable";$("health").textContent="Unavailable";$("reconnect").disabled=true;}
+function render(s){
+ $("connection").textContent=`LIVE · radar1 ${s.status} · segment ${s.epoch}`;
+ $("error").textContent=actionError||s.error||"";$("root").textContent=s.root;
+ $("unavailable").textContent=Object.entries(s.unavailable).map(([k,v])=>`${k}: UNAVAILABLE · ${v}`).join("\n");
+ $("health").textContent=`Accepted frames: ${s.frames}\nRecent rate: ${s.report_hz===null?"unavailable":s.report_hz.toFixed(2)+" Hz"}\nLast report age: ${s.age_s===null?"unavailable":s.age_s.toFixed(2)+" s"}\nMalformed reports: ${s.bad_frames}; unsupported: ${s.unsupported_frames}\nDiscarded bytes: ${s.discarded_bytes}; rejected lines: ${s.rejected}\nBridge chunk gaps: ${s.bridge_chunk_gaps} (not radar packet loss)`;
+ $("reconnect").disabled=!s.can_reconnect;
+ $("stop").disabled=s.sealed;$("annotate").disabled=s.sealed;
+ $("sealed").textContent=s.sealed?"Recording sealed and serial port closed.":"Recording raw physical data.";
+ const v=s.values;
+ $("target").textContent=v?v.reported_state:"Unavailable";
+ $("moving").textContent=v?`${v.moving_target?"Reported":"Not reported"} · ${v.moving_distance_cm} cm · energy ${v.moving_energy}/100`:"Unavailable";
+ $("stationary").textContent=v?`${v.stationary_target?"Reported":"Not reported"} · ${v.stationary_distance_cm} cm · energy ${v.stationary_energy}/100`:"Unavailable";
+ $("distance").textContent=v?`${v.detection_distance_cm} cm (reported)`:"Unavailable";
+}
+async function request(action,body={}){
+ if(action?actionBusy:(pollBusy||actionBusy))return;
+ if(action)actionBusy=true;else pollBusy=true;
+ try{
+ const r=await fetch(action?"/api/"+action:"/api/state",action?{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":token},body:JSON.stringify(body)}:{});
+ const s=await r.json();if(!r.ok)throw Error(s.error||"Request failed");if(action)actionError="";render(s);
+ if(action==="annotate")$("saved").textContent="Observation recorded.";
+ }catch(e){if(action)actionError=e.message;clear();$("connection").textContent="Collector unavailable or request rejected";$("error").textContent=actionError||e.message;}
+ finally{if(action)actionBusy=false;else pollBusy=false;}
+}
+$("reconnect").onclick=()=>request("reconnect");
+$("stop").onclick=()=>request("stop");
+$("annotate").onclick=()=>request("annotate",{room:$("room").value,activity:$("activity").value,
+count:$("count").value===""?null:Number($("count").value),participants:$("participants").value.split(",").map(v=>v.trim()).filter(Boolean),notes:$("notes").value});
+request();setInterval(()=>request(),500);
+</script></body></html>

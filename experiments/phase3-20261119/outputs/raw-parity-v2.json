@@ -1,0 +1,21 @@
+{
+  "compared_decisions": 994,
+  "max_abs_probability_difference": 0.0,
+  "passed": true,
+  "source_sha256": {
+    "serial.txt": "db4ea3b3a62388cce7341d125736c856165563845a9d4d7fe59320d427ad6241",
+    "packets.csv": "77b7193bdfaa521d96cf35b01a71bb6f16c1f53467157988ee5b77148c4f6809",
+    "timing.jsonl": "b0e8ed695a5732333e7643b874769585245f83ddfbda7c0322d85053fffd4a77",
+    "events.jsonl": "70b1c77d353891f167ae02daccdbb2e104ecdd112762356245326b59610493ac"
+  },
+  "training_session": "original S01",
+  "scope": "In-memory research RF replay on its training source, parity only, NOT held-out accuracy.",
+  "checkpoint_saved": false,
+  "deployed": false,
+  "code_sha256": {
+    "csi_replay.py": "d8ffd912324265a27ee2eec3c191f4c69039ac9733d06a5b52c7d22df11e820b",
+    "csi_runtime.py": "f9e686139a0a1f0ada7ef3204240cd4fbd5a2841c3497619a9e25d6c29a3651b",
+    "csi_features.py": "de8221dfa2391b7e49cbf505778c66fd5627010864c4fc45a6fbd74e3c13cffb",
+    "csi_dataset.py": "76295fe8ee28bb48f2df1e80a863086e021de6656555a5629dc9973b2d283cb1"
+  }
+}

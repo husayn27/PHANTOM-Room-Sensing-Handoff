@@ -1,0 +1,494 @@
+{
+  "verified": true,
+  "protected_files_unchanged": 7559,
+  "host_backups_verified": 79,
+  "additional_host_backups_verified": 4,
+  "intentional_original_root_changes": [
+    "phantom_commission.py"
+  ],
+  "python_syntax_files": 63,
+  "python_tests": 167,
+  "python_seconds": 105.519,
+  "node_tests": {
+    "test_csi_dashboard.cjs": {
+      "passed": true,
+      "assertions": 22,
+      "coverage": [
+        "not trained",
+        "class probabilities",
+        "model ID/cohort",
+        "baseline age/quality",
+        "pending transition",
+        "unknown",
+        "stale probabilities hidden",
+        "reference needed",
+        "provisional stale",
+        "live/replay/simulation labels",
+        "signal health",
+        "disconnected and missing baseline"
+      ],
+      "limitation": "Node DOM harness, not browser layout or end-to-end rendering"
+    },
+    "test_phantom_studio.cjs": {
+      "passed": true,
+      "assertions": 20,
+      "limitation": "Fake DOM logic tests, not browser rendering"
+    },
+    "test_phantom_capture.cjs": {
+      "passed": true,
+      "assertions": 16,
+      "scope": "DOM logic, not hardware or browser layout"
+    },
+    "test_phantom_commission.cjs": {
+      "passed": true,
+      "assertions": 12,
+      "scope": "Commissioning DOM logic, not physical hardware"
+    },
+    "test_phantom_pair.cjs": {
+      "passed": true,
+      "assertions": 40,
+      "scope": "Synthetic pair/peripheral DOM logic"
+    }
+  },
+  "live_accessibility": {
+    "inapplicable": 49,
+    "incomplete": 0,
+    "passes": 11,
+    "violations": 0
+  },
+  "sealed_recordings": {
+    "first_sealed": {
+      "schema": "phantom-commissioning-v1",
+      "verified": true,
+      "frames": 17748,
+      "csi_frames": 0,
+      "epochs": 1,
+      "peripheral_samples": 0,
+      "training_ready": false,
+      "prediction": "UNKNOWN"
+    },
+    "pair_baseline": {
+      "verified": true,
+      "streams": {
+        "radar1": {
+          "schema": "phantom-commissioning-v1",
+          "verified": true,
+          "frames": 5538,
+          "csi_frames": 0,
+          "epochs": 1,
+          "peripheral_samples": 0,
+          "training_ready": false,
+          "prediction": "UNKNOWN"
+        },
+        "radar2": {
+          "schema": "phantom-commissioning-v1",
+          "verified": true,
+          "frames": 5540,
+          "csi_frames": 2659,
+          "epochs": 1,
+          "peripheral_samples": 0,
+          "training_ready": false,
+          "prediction": "UNKNOWN"
+        }
+      },
+      "training_ready": false
+    },
+    "peripheral_response": {
+      "verified": true,
+      "streams": {
+        "radar1": {
+          "schema": "phantom-commissioning-v1",
+          "verified": true,
+          "frames": 2968,
+          "csi_frames": 0,
+          "epochs": 1,
+          "peripheral_samples": 0,
+          "training_ready": false,
+          "prediction": "UNKNOWN"
+        },
+        "radar2": {
+          "schema": "phantom-commissioning-v1",
+          "verified": true,
+          "frames": 2969,
+          "csi_frames": 1457,
+          "epochs": 1,
+          "peripheral_samples": 2954,
+          "training_ready": false,
+          "prediction": "UNKNOWN"
+        }
+      },
+      "training_ready": false
+    }
+  },
+  "active_recording_is_unsealed": true,
+  "active_recording_snapshot": {
+    "confidence": null,
+    "csi": {
+      "age_s": 0.312078084,
+      "frames": 601,
+      "receiver_mac": "e0:8c:fe:e6:79:d0",
+      "report_hz": 4.982805890208466,
+      "sequence_gaps": 4,
+      "status": "AVAILABLE",
+      "values": {
+        "channel": 11,
+        "rssi": -70,
+        "spectrum": [
+          14.317821063276353,
+          13.892443989449804,
+          14.422205101855956,
+          14.212670403551895,
+          14.866068747318506,
+          14.866068747318506,
+          14.866068747318506,
+          14.212670403551895,
+          13.601470508735444,
+          13.892443989449804,
+          13.416407864998739,
+          13.92838827718412,
+          13.601470508735444,
+          13.341664064126334,
+          13.152946437965905,
+          13.038404810405298,
+          13.0,
+          13.038404810405298,
+          13.038404810405298,
+          13.038404810405298,
+          13.152946437965905,
+          14.317821063276353,
+          14.317821063276353,
+          15.524174696260024,
+          16.492422502470642,
+          17.46424919657298,
+          18.681541692269406,
+          18.681541692269406,
+          19.6468827043885,
+          19.924858845171276,
+          19.924858845171276,
+          20.615528128088304,
+          20.615528128088304,
+          20.396078054371138,
+          20.223748416156685,
+          20.09975124224178,
+          20.024984394500787,
+          20.024984394500787,
+          20.0,
+          21.02379604162864,
+          21.095023109728988,
+          22.20360331117452,
+          22.360679774997898,
+          23.53720459187964,
+          23.769728648009426,
+          22.80350850198276,
+          23.08679276123039,
+          23.40939982143925,
+          23.40939982143925,
+          22.47220505424423,
+          23.40939982143925,
+          23.08679276123039,
+          23.08679276123039,
+          24.041630560342615,
+          23.769728648009426,
+          23.53720459187964
+        ]
+      }
+    },
+    "mode": "LIVE",
+    "peripherals": {
+      "accelerometer1": {
+        "age_s": 0.0116415,
+        "error": null,
+        "frames": 1214,
+        "report_hz": 9.977669448383418,
+        "samples": 1214,
+        "sequence_gaps": 0,
+        "status": "AVAILABLE",
+        "values": {
+          "at_range_limit": false,
+          "calibrated": false,
+          "includes_gravity": true,
+          "magnitude_m_s2": 9.373687774722985,
+          "raw_xyz": [
+            226,
+            92,
+            23
+          ],
+          "xyz_m_s2": [
+            8.643581309999998,
+            3.5186260199999997,
+            0.8796565049999999
+          ]
+        }
+      },
+      "light1": {
+        "age_s": 0.0116415,
+        "error": null,
+        "frames": 1214,
+        "report_hz": 9.977669448383418,
+        "samples": 1214,
+        "sequence_gaps": 0,
+        "status": "AVAILABLE",
+        "values": {
+          "adc_max": 4095,
+          "adc_raw": 166,
+          "at_adc_rail": false,
+          "calibrated": false,
+          "lux": null,
+          "voltage_v": null
+        }
+      }
+    },
+    "prediction": "UNKNOWN",
+    "radars": {
+      "radar1": {
+        "age_s": 0.076001333,
+        "bad_frames": 0,
+        "bridge_chunk_gaps": 0,
+        "bridge_mac": "30:76:f5:94:40:f8",
+        "can_reconnect": false,
+        "confidence": null,
+        "csi": {
+          "age_s": null,
+          "frames": 0,
+          "receiver_mac": null,
+          "report_hz": null,
+          "sequence_gaps": 0,
+          "status": "UNAVAILABLE",
+          "values": null
+        },
+        "discarded_bytes": 0,
+        "epoch": 1,
+        "error": null,
+        "exact_radar_packet_loss": null,
+        "frames": 1220,
+        "mode": "LIVE",
+        "peripherals": {
+          "accelerometer1": {
+            "age_s": null,
+            "error": null,
+            "frames": 0,
+            "report_hz": null,
+            "samples": 0,
+            "sequence_gaps": 0,
+            "status": "UNAVAILABLE",
+            "values": null
+          },
+          "light1": {
+            "age_s": null,
+            "error": null,
+            "frames": 0,
+            "report_hz": null,
+            "samples": 0,
+            "sequence_gaps": 0,
+            "status": "UNAVAILABLE",
+            "values": null
+          }
+        },
+        "prediction": "UNKNOWN",
+        "radar_clock_drift": null,
+        "rejected": 1,
+        "report_hz": 10.0003779061175,
+        "root": "/Users/shivam/esp/phantom-hardware/experiments/phase6-expansion-20261128/peripheral-live-02/radar1",
+        "schema": "phantom-commissioning-v1",
+        "sealed": false,
+        "sensor": "radar1",
+        "serial_port": "/dev/cu.usbserial-0001",
+        "status": "AVAILABLE",
+        "unavailable": {
+          "accelerometer1": "Not commissioned",
+          "csi1": "Connected ESP32 transmits CSI packets; no CSI receiver is connected to this run",
+          "light1": "Not commissioned",
+          "radar2": "Not commissioned"
+        },
+        "unsupported_frames": 0,
+        "values": {
+          "detection_distance_cm": 503,
+          "energy_unit": "manufacturer_relative_0_to_100",
+          "moving_distance_cm": 426,
+          "moving_energy": 0,
+          "moving_target": false,
+          "physical_count": null,
+          "reported_presence": false,
+          "reported_state": "NONE",
+          "reported_target_state": 0,
+          "stationary_distance_cm": 522,
+          "stationary_energy": 23,
+          "stationary_target": false
+        }
+      },
+      "radar2": {
+        "age_s": 0.0299805,
+        "bad_frames": 0,
+        "bridge_chunk_gaps": 0,
+        "bridge_mac": "e0:8c:fe:e6:79:d0",
+        "can_reconnect": false,
+        "confidence": null,
+        "csi": {
+          "age_s": 0.312078084,
+          "frames": 601,
+          "receiver_mac": "e0:8c:fe:e6:79:d0",
+          "report_hz": 4.982805890208466,
+          "sequence_gaps": 4,
+          "status": "AVAILABLE",
+          "values": {
+            "channel": 11,
+            "rssi": -70,
+            "spectrum": [
+              14.317821063276353,
+              13.892443989449804,
+              14.422205101855956,
+              14.212670403551895,
+              14.866068747318506,
+              14.866068747318506,
+              14.866068747318506,
+              14.212670403551895,
+              13.601470508735444,
+              13.892443989449804,
+              13.416407864998739,
+              13.92838827718412,
+              13.601470508735444,
+              13.341664064126334,
+              13.152946437965905,
+              13.038404810405298,
+              13.0,
+              13.038404810405298,
+              13.038404810405298,
+              13.038404810405298,
+              13.152946437965905,
+              14.317821063276353,
+              14.317821063276353,
+              15.524174696260024,
+              16.492422502470642,
+              17.46424919657298,
+              18.681541692269406,
+              18.681541692269406,
+              19.6468827043885,
+              19.924858845171276,
+              19.924858845171276,
+              20.615528128088304,
+              20.615528128088304,
+              20.396078054371138,
+              20.223748416156685,
+              20.09975124224178,
+              20.024984394500787,
+              20.024984394500787,
+              20.0,
+              21.02379604162864,
+              21.095023109728988,
+              22.20360331117452,
+              22.360679774997898,
+              23.53720459187964,
+              23.769728648009426,
+              22.80350850198276,
+              23.08679276123039,
+              23.40939982143925,
+              23.40939982143925,
+              22.47220505424423,
+              23.40939982143925,
+              23.08679276123039,
+              23.08679276123039,
+              24.041630560342615,
+              23.769728648009426,
+              23.53720459187964
+            ]
+          }
+        },
+        "discarded_bytes": 0,
+        "epoch": 1,
+        "error": null,
+        "exact_radar_packet_loss": null,
+        "frames": 1220,
+        "mode": "LIVE",
+        "peripherals": {
+          "accelerometer1": {
+            "age_s": 0.0116415,
+            "error": null,
+            "frames": 1214,
+            "report_hz": 9.977669448383418,
+            "samples": 1214,
+            "sequence_gaps": 0,
+            "status": "AVAILABLE",
+            "values": {
+              "at_range_limit": false,
+              "calibrated": false,
+              "includes_gravity": true,
+              "magnitude_m_s2": 9.373687774722985,
+              "raw_xyz": [
+                226,
+                92,
+                23
+              ],
+              "xyz_m_s2": [
+                8.643581309999998,
+                3.5186260199999997,
+                0.8796565049999999
+              ]
+            }
+          },
+          "light1": {
+            "age_s": 0.0116415,
+            "error": null,
+            "frames": 1214,
+            "report_hz": 9.977669448383418,
+            "samples": 1214,
+            "sequence_gaps": 0,
+            "status": "AVAILABLE",
+            "values": {
+              "adc_max": 4095,
+              "adc_raw": 166,
+              "at_adc_rail": false,
+              "calibrated": false,
+              "lux": null,
+              "voltage_v": null
+            }
+          }
+        },
+        "prediction": "UNKNOWN",
+        "radar_clock_drift": null,
+        "rejected": 0,
+        "report_hz": 10.02464195086079,
+        "root": "/Users/shivam/esp/phantom-hardware/experiments/phase6-expansion-20261128/peripheral-live-02/radar2",
+        "schema": "phantom-commissioning-v1",
+        "sealed": false,
+        "sensor": "radar2",
+        "serial_port": "/dev/cu.usbserial-4",
+        "status": "AVAILABLE",
+        "unavailable": {},
+        "unsupported_frames": 0,
+        "values": {
+          "detection_distance_cm": 353,
+          "energy_unit": "manufacturer_relative_0_to_100",
+          "moving_distance_cm": 360,
+          "moving_energy": 0,
+          "moving_target": false,
+          "physical_count": null,
+          "reported_presence": false,
+          "reported_state": "NONE",
+          "reported_target_state": 0,
+          "stationary_distance_cm": 360,
+          "stationary_energy": 5,
+          "stationary_target": false
+        }
+      }
+    },
+    "root": "/Users/shivam/esp/phantom-hardware/experiments/phase6-expansion-20261128/peripheral-live-02",
+    "schema": "phantom-radar-pair-v1",
+    "sealed": false,
+    "unavailable": {}
+  },
+  "current_source_sha256": {
+    "phantom_commission.py": "8a2734f5cbc9c06fb022874271127bfa6a0098255c1d940cfbbc5a1877ec8cc1",
+    "phantom_pair.py": "d3155a205356a92184c8b16d31a73a6020476c968bbd0a143446be1effe2036c",
+    "phantom_pair.html": "715e1e9a456026e47628829572e374c42906434432717d3fc6fd121662d59656",
+    "phantom_peripherals.py": "ae077fc5a1c54d0ceb3d31f34500c2fcde6733ea33690361f1aceb3aa82dc1cb",
+    "test_phantom_pair.py": "a7204fb72cf994b0d266d8bc4fd3b1ad7f8366e9cb28f5d16db17531be6e8db3",
+    "test_phantom_pair.cjs": "631ecf279ff5ad982628aa2304cf8701902534c0ff03116c717e51d10c9ebc9a",
+    "test_phantom_peripherals.py": "108420c4e64dcb9d8a878b1d5742f1e85a832624b5742ed6e1077c94409b8d7b",
+    "PHASE6_EXPANSION_RESULTS.md": "366fb557d34cb18c788d7699b5f0829c4e0ec4d2d58614727d06adbcfa9a8b9d"
+  },
+  "limitations": [
+    "CSI gaps and occasional malformed serial lines remain observable",
+    "No calibrated light/acceleration accuracy or physical synchronization claim",
+    "No classification or training-ready promotion"
+  ]
+}

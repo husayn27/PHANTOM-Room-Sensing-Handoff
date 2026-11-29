@@ -1,0 +1,22 @@
+{
+  "recordings/phase7/P7-S01/setup.json": "69b6a666f2ec124a839992db4b60f2ab0d0cba2b869208240bc198f2018b6d3d",
+  "recordings/phase7/P7-S01/run.json": "fea5df8bfeb6f1d15e34ca94fdeec7545c28e9933207cd44917d6f62a599a178",
+  "recordings/phase7/P7-S01/B01-01-EMPTY-A01/session.json": "f065bb5a9054b5d3413fcd838aae2973ed72c59ab4d638e5eb249b95d904b3cd",
+  "recordings/phase7/P7-S01/B01-01-EMPTY-A01/events.jsonl": "2b82cb77fe4bc39c8d3c156157539af6703f0705bd9eece180b5dd072c9ba696",
+  "recordings/phase7/P7-S01/B01-01-EMPTY-A01/radar2.bin": "4e531c9eac5b2eefa7eaa6116a6d4a3e042fca38c39ba78c2a93374d6b116aee",
+  "recordings/phase7/P7-S01/B01-01-EMPTY-A01/manifest.json": "b82376dfb7be25f7a15ca89ba442163e9ec8b10be38923730531225d7f578881",
+  "recordings/phase7/P7-S01/B01-01-EMPTY-A01/radar1.bin": "ee5dc7509f6e9889e197f30246f22e3440170a7e8eca695d195638d154f94178",
+  "recordings/phase7/P7-S01/B01-01-EMPTY-A01/review.json": "a3455d847f950858f499a45b794ca472cc03e596a304034a2c406e88a51450e7",
+  "recordings/phase7/P7-S01/B01-03-WALKING-A01/session.json": "2a807f52a9d7842ae0ce343ea9d24c7887676476742f34d685fbaf1bc3947ad4",
+  "recordings/phase7/P7-S01/B01-03-WALKING-A01/events.jsonl": "86165a54c6ee3f1e789c3d3fb3d62bbad4f2d11d8d11c74307253c9a5b0d3653",
+  "recordings/phase7/P7-S01/B01-03-WALKING-A01/radar2.bin": "a602a33ac6c4a31b26237a37eef47b09c05c597214341d62bdeb954d2b7e12ee",
+  "recordings/phase7/P7-S01/B01-03-WALKING-A01/manifest.json": "5336c7095ad96a86799e84281c69a23ae1fe141da5767d2db010c46085b4a862",
+  "recordings/phase7/P7-S01/B01-03-WALKING-A01/radar1.bin": "424425ba3489d9c1d77822eb8fee7a5019c8e7b63f840002eaa6d7558b532831",
+  "recordings/phase7/P7-S01/B01-03-WALKING-A01/review.json": "d5c75b5728e9a0b9962133e71a74ecc7a0913129cee683f50a01fa7c0fc49f34",
+  "recordings/phase7/P7-S01/B01-02-STATIONARY-A01/session.json": "d94aa666779144abeaec164b249410923df3ea1b66efb18ae32600c358daaeca",
+  "recordings/phase7/P7-S01/B01-02-STATIONARY-A01/events.jsonl": "541c617d610a0d00bc4ef4ab9266b66a1faf28407c7a067214da5585c8a12541",
+  "recordings/phase7/P7-S01/B01-02-STATIONARY-A01/radar2.bin": "1d427f6d9a435cf8e5a8aefb104d8e5d9207e424a8ae9ab32d7aea874d691528",
+  "recordings/phase7/P7-S01/B01-02-STATIONARY-A01/manifest.json": "fd33f5ca8ce558aa2719de4e9eb1d187638552308b4d04cfe0729c084f266450",
+  "recordings/phase7/P7-S01/B01-02-STATIONARY-A01/radar1.bin": "b169a358da67d3a32896b3561d6d48e23fd8b568257c576bf4af1cce46b725b9",
+  "recordings/phase7/P7-S01/B01-02-STATIONARY-A01/review.json": "b3ef7000ac45dcad5d2d97d3d039f2a4e7f446be2872583643c5ab8ccdae03f1"
+}

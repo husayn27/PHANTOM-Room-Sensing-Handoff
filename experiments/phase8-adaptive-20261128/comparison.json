@@ -1,0 +1,1015 @@
+{
+ "source": "run-01/results.json",
+ "status": "EXPLORATORY_WITHIN_SESSION",
+ "independently_validated": false,
+ "static": {
+  "recorded": {
+   "p7_dual_cnn": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.9444444444444444,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_context_missing": {
+   "p7_dual_cnn": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.9444444444444444,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_csi_drop_30": {
+   "p7_dual_cnn": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.9444444444444444,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 0.9814671814671815,
+    "occupancy_accuracy": 0.9814814814814815,
+    "false_empty_rate": 0.027777777777777776,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_csi_drop_50": {
+   "p7_dual_cnn": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.9444444444444444,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_csi_missing": {
+   "p7_dual_cnn": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.9444444444444444,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_radar1_blind": {
+   "p7_dual_cnn": {
+    "macro_f1": 0.16666666666666666,
+    "occupancy_accuracy": 0.3333333333333333,
+    "false_empty_rate": 1.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.9444444444444444,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 0.8441558441558442,
+    "occupancy_accuracy": 0.8518518518518519,
+    "false_empty_rate": 0.2222222222222222,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 0.9431441010388378,
+    "occupancy_accuracy": 0.9814814814814815,
+    "false_empty_rate": 0.027777777777777776,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 0.962374138844727,
+    "occupancy_accuracy": 0.9814814814814815,
+    "false_empty_rate": 0.027777777777777776,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_radar1_missing": {
+   "p7_dual_cnn": {
+    "macro_f1": 0.0,
+    "occupancy_accuracy": 0.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 1.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.9444444444444444,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 0.9814671814671815,
+    "occupancy_accuracy": 0.9814814814814815,
+    "false_empty_rate": 0.027777777777777776,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 0.9431441010388378,
+    "occupancy_accuracy": 0.9814814814814815,
+    "false_empty_rate": 0.027777777777777776,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 0.962374138844727,
+    "occupancy_accuracy": 0.9814814814814815,
+    "false_empty_rate": 0.027777777777777776,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_radar2_blind": {
+   "p7_dual_cnn": {
+    "macro_f1": 0.535499800876145,
+    "occupancy_accuracy": 0.7407407407407407,
+    "false_empty_rate": 0.3888888888888889,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.9444444444444444,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 0.8441558441558442,
+    "occupancy_accuracy": 0.8518518518518519,
+    "false_empty_rate": 0.2222222222222222,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_radar2_missing": {
+   "p7_dual_cnn": {
+    "macro_f1": 0.0,
+    "occupancy_accuracy": 0.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 1.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 1.0,
+    "occupancy_accuracy": 1.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  },
+  "sim_radars_missing": {
+   "p7_dual_cnn": {
+    "macro_f1": 0.0,
+    "occupancy_accuracy": 0.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 1.0,
+    "n": 54
+   },
+   "firmware_or": {
+    "macro_f1": null,
+    "occupancy_accuracy": 0.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 1.0,
+    "n": 54
+   },
+   "mean": {
+    "macro_f1": 0.7538847117794486,
+    "occupancy_accuracy": 0.7962962962962963,
+    "false_empty_rate": 0.1388888888888889,
+    "unknown_rate": 0.0,
+    "n": 54
+   },
+   "any_radar": {
+    "macro_f1": 0.0,
+    "occupancy_accuracy": 0.0,
+    "false_empty_rate": 0.0,
+    "unknown_rate": 1.0,
+    "n": 54
+   },
+   "adaptive": {
+    "macro_f1": 0.7538847117794486,
+    "occupancy_accuracy": 0.7962962962962963,
+    "false_empty_rate": 0.1388888888888889,
+    "unknown_rate": 0.0,
+    "n": 54
+   }
+  }
+ },
+ "events": {
+  "recorded": [
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 0.0,
+     "mean": 0.6666666666666666,
+     "any_radar": 0.5555555555555556,
+     "adaptive": 0.5555555555555556
+    }
+   },
+   {
+    "recording_id": "B02-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 0.6666666666666666,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 0.5,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.8888888888888888,
+     "firmware_or": 0.0,
+     "mean": 0.5555555555555556,
+     "any_radar": 0.5555555555555556,
+     "adaptive": 0.5555555555555556
+    }
+   },
+   {
+    "recording_id": "B03-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   }
+  ],
+  "sim_radar1_missing": [
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 0.5555555555555556,
+     "any_radar": 0.5555555555555556,
+     "adaptive": 0.5555555555555556
+    }
+   },
+   {
+    "recording_id": "B02-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.5,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 0.4444444444444444,
+     "any_radar": 0.5555555555555556,
+     "adaptive": 0.5555555555555556
+    }
+   },
+   {
+    "recording_id": "B03-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   }
+  ],
+  "sim_radar2_missing": [
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.2222222222222222,
+     "mean": 0.6666666666666666,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.16666666666666666,
+     "mean": 0.16666666666666666,
+     "any_radar": 0.0,
+     "adaptive": 0.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.3333333333333333,
+     "mean": 0.6666666666666666,
+     "any_radar": 0.7777777777777778,
+     "adaptive": 0.8888888888888888
+    }
+   },
+   {
+    "recording_id": "B03-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   }
+  ],
+  "sim_radars_missing": [
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 0.75,
+     "any_radar": 0.0,
+     "adaptive": 0.75
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 1.0,
+     "any_radar": 0.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 0.6666666666666666,
+     "any_radar": 0.0,
+     "adaptive": 0.6666666666666666
+    }
+   },
+   {
+    "recording_id": "B02-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 0.8333333333333334,
+     "any_radar": 0.0,
+     "adaptive": 0.8333333333333334
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 1.0,
+     "any_radar": 0.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 1.0,
+     "any_radar": 0.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 0.2222222222222222,
+     "any_radar": 0.0,
+     "adaptive": 0.2222222222222222
+    }
+   },
+   {
+    "recording_id": "B03-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 0.0,
+     "mean": 1.0,
+     "any_radar": 0.0,
+     "adaptive": 1.0
+    }
+   }
+  ],
+  "sim_csi_missing": [
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 0.0,
+     "mean": 0.5555555555555556,
+     "any_radar": 0.5555555555555556,
+     "adaptive": 0.5555555555555556
+    }
+   },
+   {
+    "recording_id": "B02-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 0.16666666666666666,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 0.5,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.8888888888888888,
+     "firmware_or": 0.0,
+     "mean": 0.6666666666666666,
+     "any_radar": 0.5555555555555556,
+     "adaptive": 0.5555555555555556
+    }
+   },
+   {
+    "recording_id": "B03-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   }
+  ],
+  "sim_csi_drop_50": [
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B02-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 0.0,
+     "mean": 0.5555555555555556,
+     "any_radar": 0.5555555555555556,
+     "adaptive": 0.5555555555555556
+    }
+   },
+   {
+    "recording_id": "B02-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 0.0,
+     "firmware_or": 1.0,
+     "mean": 0.5,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 0,
+    "reference": "VACANT",
+    "windows": 4,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 0.5,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 1,
+    "reference": "OCCUPIED",
+    "windows": 13,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   },
+   {
+    "recording_id": "B03-05-ENTRY_EXIT-A01",
+    "phase": 2,
+    "reference": "VACANT",
+    "windows": 9,
+    "agreement": {
+     "p7_dual_cnn": 0.8888888888888888,
+     "firmware_or": 0.0,
+     "mean": 0.6666666666666666,
+     "any_radar": 0.5555555555555556,
+     "adaptive": 0.5555555555555556
+    }
+   },
+   {
+    "recording_id": "B03-06-ENVIRONMENT-A01",
+    "phase": 0,
+    "reference": "OCCUPIED",
+    "windows": 6,
+    "agreement": {
+     "p7_dual_cnn": 1.0,
+     "firmware_or": 1.0,
+     "mean": 1.0,
+     "any_radar": 1.0,
+     "adaptive": 1.0
+    }
+   }
+  ]
+ }
+}

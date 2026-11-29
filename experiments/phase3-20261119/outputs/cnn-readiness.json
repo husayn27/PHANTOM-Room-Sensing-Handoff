@@ -1,0 +1,27 @@
+{
+  "cohort": "rx-fixed-scale-v1",
+  "populated_training_sessions": [
+    "S01"
+  ],
+  "frozen_test_sessions": [
+    "S05",
+    "S06"
+  ],
+  "calibration_sessions": [
+    "S04"
+  ],
+  "blocked_reasons": [
+    "No dataset-specific frozen split; S05/S06 reserved, never read for tuning",
+    "Need at least three populated sessions for fit, early stopping, and assessment"
+  ],
+  "status": "blocked",
+  "checkpoint_created": false,
+  "normalization": "per_timestep_median_then_window_global_std_v1",
+  "normalization_caveat": "Per-window global scaling removes absolute response magnitude; shape is retained. Not assumed equivalent to reference-relative RF.",
+  "config": {
+    "window_s": 4.0,
+    "epochs": 30,
+    "seed": 0,
+    "device": "cpu"
+  }
+}

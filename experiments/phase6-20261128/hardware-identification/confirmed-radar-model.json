@@ -1,0 +1,17 @@
+{
+  "model": "HLK-LD2410C",
+  "pcb_revision": "V1.1",
+  "identity_basis": "Readable rear-board silkscreen in user photograph",
+  "radar_firmware_version": null,
+  "photo": "radar-back-view.jpg",
+  "photo_sha256": "bfe45482b1fec8311fdc29c1cc4508fd6956e2f1c78e9aafb9e253c609357f15",
+  "decoder_compatibility": "Existing HLK-LD2450 decoder is incompatible; separate LD2410C decoder required",
+  "documented_supply_v": 5,
+  "documented_supply_capacity_ma": "greater than 200",
+  "documented_io_output_v": 3.3,
+  "documented_default_uart_baud": 256000,
+  "actual_uart_settings_verified": false,
+  "esp32_vin_voltage_measured": false,
+  "physical_wiring_confirmed": false,
+  "firmware_write_approved": false
+}

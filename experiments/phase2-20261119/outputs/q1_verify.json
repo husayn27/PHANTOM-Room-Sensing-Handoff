@@ -1,0 +1,216 @@
+{
+ "r001_significance": {
+  "mannwhitney_bonferroni_significant_of_56": 51,
+  "welch_bonferroni_significant_of_56": 52,
+  "claim_51": true,
+  "standing_packets": 126,
+  "empty_packets": 75,
+  "standing_shape_db_median": 0.6508442190880515,
+  "note": "Packet-level tests reproduce, but both assume independent samples. Autocorrelated packets and a single pair of spans do not establish person detection."
+ },
+ "temporal_block_sensitivity": {
+  "1": {
+   "empty_blocks": 15,
+   "standing_blocks": 26,
+   "bonferroni_significant": 48
+  },
+  "2": {
+   "empty_blocks": 7,
+   "standing_blocks": 13,
+   "bonferroni_significant": 38
+  },
+  "4": {
+   "empty_blocks": 3,
+   "standing_blocks": 6,
+   "bonferroni_significant": 0
+  }
+ },
+ "temporal_dependence_note": "Disjoint time blocks can still be dependent. There is only one contiguous standing span and one unverified adjacent comparison span; no independent-session significance or causal inference is available.",
+ "profile_smoothness_auc_12s": {
+  "auc": 0.940625,
+  "n_standing": 40,
+  "n_empty": 40,
+  "matches_original_12s": true,
+  "caveat": "single session, overlapping windows: exploratory rank only"
+ },
+ "reference_drift_db": {
+  "ref30_to_ref10": {
+   "median": 0.18777152396856955,
+   "max": 0.35666638803914097,
+   "elapsed_s": 166.43991404096596
+  },
+  "ref10_to_cal": {
+   "median": 0.3003501528462067,
+   "max": 1.4488541828714254,
+   "elapsed_s": 299.8710768750683
+  },
+  "claim_0.19_0.30": true
+ },
+ "loro_hop2_overlap": {
+  "windows": 180,
+  "macro_f1": 0.84375,
+  "per_recording_accuracy_min": 0.0,
+  "per_recording_accuracy_max": 1.0,
+  "per_recording_accuracy_spread": 1.0,
+  "per_recording_accuracy": {
+   "S01-R001": 1.0,
+   "S01-R002": 0.0,
+   "S01-R003": 1.0,
+   "S01-R004": 1.0,
+   "S01-R005": 1.0,
+   "S01-R006": 1.0,
+   "S01-R007": 1.0,
+   "S01-R008": 0.5,
+   "S01-R009": 0.5,
+   "S01-R010": 1.0,
+   "S01-R011": 1.0,
+   "S01-R012": 0.6666666666666666,
+   "S01-R013": 1.0,
+   "S01-R014": 1.0,
+   "S01-R015": 1.0
+  },
+  "labels_by_recording": {
+   "S01-R001": [
+    "PERSON_STANDING"
+   ],
+   "S01-R002": [
+    "EMPTY"
+   ],
+   "S01-R003": [
+    "PERSON_WALKING"
+   ],
+   "S01-R004": [
+    "PERSON_STANDING"
+   ],
+   "S01-R005": [
+    "PERSON_WALKING"
+   ],
+   "S01-R006": [
+    "EMPTY"
+   ],
+   "S01-R007": [
+    "PERSON_WALKING"
+   ],
+   "S01-R008": [
+    "PERSON_STANDING"
+   ],
+   "S01-R009": [
+    "EMPTY"
+   ],
+   "S01-R010": [
+    "PERSON_WALKING"
+   ],
+   "S01-R011": [
+    "EMPTY"
+   ],
+   "S01-R012": [
+    "PERSON_STANDING"
+   ],
+   "S01-R013": [
+    "PERSON_WALKING"
+   ],
+   "S01-R014": [
+    "PERSON_STANDING"
+   ],
+   "S01-R015": [
+    "EMPTY"
+   ]
+  }
+ },
+ "loro_hop4_disjoint": {
+  "windows": 90,
+  "macro_f1": 0.84375,
+  "per_recording_accuracy_min": 0.0,
+  "per_recording_accuracy_max": 1.0,
+  "per_recording_accuracy_spread": 1.0,
+  "per_recording_accuracy": {
+   "S01-R001": 1.0,
+   "S01-R002": 0.0,
+   "S01-R003": 1.0,
+   "S01-R004": 1.0,
+   "S01-R005": 1.0,
+   "S01-R006": 1.0,
+   "S01-R007": 1.0,
+   "S01-R008": 0.3333333333333333,
+   "S01-R009": 0.5,
+   "S01-R010": 1.0,
+   "S01-R011": 1.0,
+   "S01-R012": 0.8333333333333334,
+   "S01-R013": 1.0,
+   "S01-R014": 1.0,
+   "S01-R015": 1.0
+  },
+  "labels_by_recording": {
+   "S01-R001": [
+    "PERSON_STANDING"
+   ],
+   "S01-R002": [
+    "EMPTY"
+   ],
+   "S01-R003": [
+    "PERSON_WALKING"
+   ],
+   "S01-R004": [
+    "PERSON_STANDING"
+   ],
+   "S01-R005": [
+    "PERSON_WALKING"
+   ],
+   "S01-R006": [
+    "EMPTY"
+   ],
+   "S01-R007": [
+    "PERSON_WALKING"
+   ],
+   "S01-R008": [
+    "PERSON_STANDING"
+   ],
+   "S01-R009": [
+    "EMPTY"
+   ],
+   "S01-R010": [
+    "PERSON_WALKING"
+   ],
+   "S01-R011": [
+    "EMPTY"
+   ],
+   "S01-R012": [
+    "PERSON_STANDING"
+   ],
+   "S01-R013": [
+    "PERSON_WALKING"
+   ],
+   "S01-R014": [
+    "PERSON_STANDING"
+   ],
+   "S01-R015": [
+    "EMPTY"
+   ]
+  }
+ },
+ "overlap_inflation": {
+  "macro_f1_delta": 0.0,
+  "interpretation": "Hop sensitivity only; whole-capture folds prevent shared windows, but same-session/reference dependence remains."
+ },
+ "multiplicity": {
+  "feature_counts_by_window": {
+   "2s": 62,
+   "4s": 62,
+   "8s": 62,
+   "12s": 62
+  },
+  "auc_comparisons": 744,
+  "note": "AUC rankings are not p-values. Searching features, signs and windows requires nested session selection or independent validation, not a retroactive alpha."
+ },
+ "reference_contamination": {
+  "presence": {
+   "spans": 30,
+   "valid": true
+  },
+  "presence-fixed-scale": {
+   "spans": 2,
+   "valid": true
+  },
+  "note": "interval_manifest requires reference < capture ordering and validate_intervals rejects any reference/capture overlap; recording_reference raises if a reference reaches into capture"
+ }
+}

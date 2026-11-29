@@ -1,0 +1,9 @@
+{
+  "schema": "phantom-commissioning-v1",
+  "verified": true,
+  "frames": 17748,
+  "csi_frames": 0,
+  "epochs": 1,
+  "training_ready": false,
+  "prediction": "UNKNOWN"
+}

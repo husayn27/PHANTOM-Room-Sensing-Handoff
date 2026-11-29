@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHANTOM recording studio</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui;background:#10151e;color:#e6edf5}
+body{max-width:1200px;margin:24px auto;padding:0 20px}h1{font-size:1.6rem}
+section,.sensor{border:1px solid #485569;border-radius:8px;padding:16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}
+label{display:inline-block;margin:8px}input,select,button{font:inherit;padding:8px;background:#202c3c;color:inherit;border:1px solid #77869b;border-radius:4px}
+button{cursor:pointer;margin:6px}button:disabled{opacity:.45;cursor:not-allowed}
+.ok{color:#a0e8c6}.warn{color:#ffcd82}#error{color:#ffb9ae;white-space:pre-wrap}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+small{color:#bcc8d8}input[type=range]{width:90%}
+</style>
+<h1>PHANTOM recording studio</h1>
+<p id="status" role="status">Connecting to local studio…</p>
+<p><strong id="mode">REPLAY</strong> · Decision: <strong id="decision">UNKNOWN</strong> · <span id="confidence">No trained model</span></p>
+<p class="warn">Canonical stream integration only. mmWave hardware protocol and physical synchronization remain unverified. Simulation is not sensor accuracy evidence.</p>
+<p id="error" role="alert"></p>
+<section>
+<h2>Recording</h2>
+<label>Name <input id="name" value="studio-recording-01"></label>
+<label>Session <input id="session" value="DEV01"></label>
+<label>Room <input id="room" value="room1"></label>
+<label>Operator <input id="operator" value="operator"></label>
+<label>Cohort <input id="cohort" value="SOFTWARE-FIXTURE-NOT-HARDWARE"></label>
+<label>Mode <select id="captureMode"><option>SIMULATION</option><option>LIVE</option></select></label>
+<label>Activity <select id="activity"><option>EMPTY</option><option>STANDING</option><option>WALKING</option><option>TWO_PEOPLE</option><option>UNLABELED</option></select></label>
+<label>Count <input id="count" type="number" min="0" max="20" value="0"></label>
+<label><input id="reference" type="checkbox"> Explicit empty reference</label>
+<label>Notes <input id="notes" value=""></label>
+<div><button id="start">Start new recording</button><button id="simulate" disabled>Add 1 s software fixture</button><button id="stop" disabled>Stop and seal manifest</button></div>
+<small>LIVE accepts authenticated canonical JSON batches only. This application never opens, flashes, or resets a device. New names are mandatory; overwrite is refused.</small>
+</section>
+<div id="sensors" class="grid" role="region" aria-label="Six sensor health cards"></div>
+<section>
+<h2>Replay and review</h2>
+<label>Recording <select id="recordings"></select></label><button id="select">Review recording</button>
+<label>Room profile <select id="profiles"></select></label><button id="profile">Use explicit profile</button>
+<div><label>Replay time <input id="seek" type="range" min="0" max="1" step=".2" value="0"></label><span id="time"></span></div>
+<p id="summary"></p><pre id="metadata"></pre>
+<label>New profile version <input id="profileName" value="approved-room-v1"></label>
+<button id="calibrate">Approve selected EMPTY reference</button>
+<p><small>Requires a completed, explicitly declared EMPTY reference with ≥10 seconds per stream. Creates a new profile; never changes weights or an existing profile.</small></p>
+<label>Correction reason <input id="reason" placeholder="Required operator explanation"></label>
+<button id="correct">Append activity/count correction</button>
+<p><small>Uses activity/count/operator fields above. Original labels remain unchanged.</small></p>
+<label>Export name <input id="exportName" value="reviewed-export-01"></label><button id="export">Export verified derivative</button>
+</section>
+<script nonce="__TOKEN__">
+"use strict";
+const $=id=>document.getElementById(id), token="__TOKEN__";
+let state=null, busy=false;
+function choices(id,values){
+ const previous=$(id).value;$(id).replaceChildren();
+ for(const value of values){const option=document.createElement("option");option.value=value;option.textContent=value;$(id).append(option);}
+ if(values.includes(previous))$(id).value=previous;
+}
+function render(s){
+ state=s;$("mode").textContent=s.mode+(s.source_mode?" (source "+s.source_mode+")":"");
+ $("decision").textContent=s.label;$("confidence").textContent="No trained model; confidence unavailable";
+ $("status").textContent=s.recording_active?"Recording, append-only journal active":"Connected, offline recording/review ready";
+ $("start").disabled=s.recording_active;$("stop").disabled=!s.recording_active;
+ $("simulate").disabled=!s.recording_active||s.mode!=="SIMULATION";
+ for(const id of ["select","profile","seek","calibrate","correct","export"])$(id).disabled=s.recording_active;
+ choices("recordings",s.recordings);choices("profiles",s.profiles);
+ $("sensors").replaceChildren();
+ for(const sensor of s.sensors){
+  const card=document.createElement("article");card.className="sensor";
+  const title=document.createElement("h3");title.textContent=sensor.id+" · "+sensor.kind;card.append(title);
+  const health=document.createElement("p");health.className=sensor.valid?"ok":"warn";
+  health.textContent=(sensor.valid?"READY":"NOT READY")+" · aligned coverage "+(100*sensor.coverage).toFixed(0)+"%";card.append(health);
+  const detail=document.createElement("p");detail.textContent="Packets "+sensor.packets+" · counter gaps "+sensor.counter_gaps+" · age "+(sensor.age_s===null?"absent":sensor.age_s.toFixed(2)+" s")+" · uncertainty "+sensor.uncertainty_s+" s";card.append(detail);
+  const reasons=document.createElement("p");reasons.textContent=[...sensor.reasons,...sensor.warnings].join("; ")||"No quality warnings";card.append(reasons);
+  const reference=document.createElement("small");reference.textContent="Reference age: "+(sensor.reference_age_s===null?"missing":sensor.reference_age_s.toFixed(1)+" s")+"; automatic recalibration OFF";card.append(reference);
+  $("sensors").append(card);
+ }
+ $("summary").textContent=s.recording?`${s.recording} · ${s.complete?"sealed":"incomplete/active"} · corrections ${s.corrections} · profile ${s.profile||"none"}`:"No recording selected";
+ $("metadata").textContent=JSON.stringify(s.effective_metadata||{},null,2);
+ if(s.first_ns&&s.last_ns){$("seek").max=Math.max(0,(s.last_ns-s.first_ns)/1e9);$("seek").value=Math.max(0,(s.end_ns-s.first_ns)/1e9);$("time").textContent=((s.end_ns-s.first_ns)/1e9).toFixed(1)+" s";}
+}
+async function request(action,body){
+ if(busy)return;busy=true;
+ try{
+  const response=await fetch(action?"/api/"+action:"/api/state",action?{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":token},body:JSON.stringify(body)}:{});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"Request failed");
+  $("error").textContent="";render(data);
+ }catch(error){$("error").textContent=error.message;$("status").textContent="Request failed or server disconnected";$("decision").textContent="UNKNOWN";$("confidence").textContent="Unavailable";for(const card of $("sensors").children){card.replaceChildren();const warning=document.createElement("p");warning.className="warn";warning.textContent="Sensor health unavailable. Previous READY state cleared.";card.append(warning);}}
+ finally{busy=false;}
+}
+$("start").onclick=()=>request("start",{name:$("name").value,metadata:{session:$("session").value,room:$("room").value,recording:$("name").value,operator:$("operator").value,cohort:$("cohort").value,mode:$("captureMode").value,activity:$("activity").value,count:$("count").value===""?null:Number($("count").value),empty_reference:$("reference").checked,notes:$("notes").value}});
+$("simulate").onclick=()=>request("simulate",{});
+$("stop").onclick=()=>request("stop",{});
+$("select").onclick=()=>request("select",{name:$("recordings").value});
+$("profile").onclick=()=>request("profile",{name:$("profiles").value});
+$("calibrate").onclick=()=>request("calibrate",{name:$("profileName").value,operator:$("operator").value});
+$("correct").onclick=()=>request("correct",{activity:$("activity").value,count:$("count").value===""?null:Number($("count").value),operator:$("operator").value,reason:$("reason").value,expected_head:state.review_head});
+$("export").onclick=()=>request("export",{name:$("exportName").value});
+$("seek").onchange=()=>{if(state&&state.first_ns)request("seek",{host_ns:Math.round(state.first_ns+Number($("seek").value)*1e9)});};
+request();setInterval(()=>request(),2000);
+</script>
+</html>

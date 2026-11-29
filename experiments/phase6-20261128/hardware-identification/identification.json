@@ -1,0 +1,33 @@
+{
+  "photos": {
+    "photo-1.jpeg": "6f52bf161e74c17c044a8313580be517d9d1dc9e259e763581b26bed8e1bdbf1",
+    "photo-2.jpeg": "3ce03354d889eedf5341923d24abf0cad9c3a239df6f13161636a7431c841f0d",
+    "photo-3.jpeg": "8de9bf78918c5fce618028ea530c14cd06823c49f0e7a01ed025faacd6a73edf"
+  },
+  "user_reported": {
+    "wiring": "tx to txx2 rx to rx2 vcc to vin gnd to gnd",
+    "separate_usb_uart": false,
+    "sensors_already_wired": true
+  },
+  "photo_observed": {
+    "radar_pin_labels": [
+      "TX",
+      "RX",
+      "OUT",
+      "GND",
+      "VCC"
+    ],
+    "radar_model_marking_visible": false,
+    "radar_identification": "Appearance consistent with LD2410C, NOT confirmed",
+    "esp32_uart_labels": [
+      "RX2",
+      "TX2"
+    ],
+    "power_led_lit": true,
+    "continuous_wire_end_to_end_mapping_verified": false
+  },
+  "blocking_request": "Power disconnected; need rear radar photo or exact model/revision markings",
+  "radar_access_authorized_after_wiring_confirmation": false,
+  "firmware_change_approved": false,
+  "baseline_test_attempt": "Canceled by user; not a passing run"
+}

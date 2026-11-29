@@ -1,0 +1,142 @@
+{
+ "A_drift_controlled": {
+  "r001_person_profile_rms_db": 0.5599022605055963,
+  "objects_person_profile_rms_db": 0.22138058344000358,
+  "r001_raw_profile_rms_db": 0.6436234632919792,
+  "objects_raw_profile_rms_db": 0.18218887646446522,
+  "person_profiles_correlation": -0.48650466433315875,
+  "interpretation": "Legacy person/drift-controlled keys denote subtraction of a noncontemporaneous control, NOT causal isolation. Adjacent-span occupancy is not independently verified; drift and transitions remain confounded."
+ },
+ "B_temporal_evolution": {
+  "r001_shape_db_thirds": [
+   0.7015190262381603,
+   0.6185567140177466,
+   0.6953979714354217
+  ],
+  "objects_shape_db_thirds": [
+   0.20586289930748364,
+   0.22424410485773477,
+   0.26475204881789105
+  ],
+  "clear_shape_db_thirds": [
+   0.15558037275672715,
+   0.14799401287350866,
+   0.15843677342959375
+  ],
+  "r001_empty_shape_db_thirds": [
+   0.1583203470520663,
+   0.31476104283876893,
+   0.32755593962222906
+  ],
+  "interpretation": "Third medians describe time variation only. R001 is not monotonically rising in this summary; motion, drift and body effects cannot be separated."
+ },
+ "C_drift_alignment": {
+  "r001_raw_vs_drift_early_r": -0.5171216507199183,
+  "r001_raw_vs_drift_late_r": 0.9870444480563882,
+  "r001_person_vs_drift_early_r": -0.35664991179840794,
+  "objects_raw_vs_drift_late_r": 0.005799095086220443,
+  "objects_person_vs_drift_late_r": -0.20805557882585865,
+  "clear_vs_drift_late_r": 0.5986394482135542,
+  "interpretation": "High correlation flags a possible confound, not proof of a shared cause. These residual-profile correlations use a different transform from p1c."
+ },
+ "D_noise_exceedance": {
+  "r001": {
+   "subcarriers_above_2x_empty_mad": 45,
+   "person_rms_db": 0.5599022605055963
+  },
+  "objects": {
+   "subcarriers_above_2x_empty_mad": 27,
+   "person_rms_db": 0.22138058344000358
+  }
+ },
+ "E_stability": {
+  "r001": {
+   "rms_db": 0.6436234632919792,
+   "top5_energy_fraction": 0.46401026565468656,
+   "split_half_correlation": 0.9977850265071729,
+   "temporal_mad_median_db": 0.14892381960610201,
+   "temporal_mad_max_db": 0.27038810702886984,
+   "unstable_subcarriers": [
+    1,
+    55,
+    54,
+    3,
+    0
+   ],
+   "strongest_subcarriers": [
+    54,
+    53,
+    55,
+    52,
+    51
+   ]
+  },
+  "objects": {
+   "rms_db": 0.18218887646446522,
+   "top5_energy_fraction": 0.31825465561163313,
+   "split_half_correlation": 0.961986947915971,
+   "temporal_mad_median_db": 0.09694266928145012,
+   "temporal_mad_max_db": 0.14847788962102104,
+   "unstable_subcarriers": [
+    55,
+    1,
+    54,
+    0,
+    37
+   ],
+   "strongest_subcarriers": [
+    55,
+    3,
+    53,
+    1,
+    54
+   ]
+  },
+  "clear_empty_control": {
+   "rms_db": 0.07864888060229562,
+   "top5_energy_fraction": 0.45360180480751466,
+   "split_half_correlation": 0.8770833664410592,
+   "temporal_mad_median_db": 0.08631252774918652,
+   "temporal_mad_max_db": 0.19174085585611333,
+   "unstable_subcarriers": [
+    0,
+    1,
+    52,
+    54,
+    2
+   ],
+   "strongest_subcarriers": [
+    0,
+    53,
+    49,
+    39,
+    40
+   ]
+  },
+  "r001_empty_control": {
+   "rms_db": 0.1424650752311166,
+   "top5_energy_fraction": 0.7230373486785444,
+   "split_half_correlation": 0.7871394847375593,
+   "temporal_mad_median_db": 0.12019667208580742,
+   "temporal_mad_max_db": 0.4542495955843986,
+   "unstable_subcarriers": [
+    55,
+    54,
+    53,
+    52,
+    51
+   ],
+   "strongest_subcarriers": [
+    54,
+    55,
+    53,
+    52,
+    51
+   ]
+  },
+  "rssi": {
+   "r001_median": -57.0,
+   "objects_median": -58.0
+  }
+ }
+}

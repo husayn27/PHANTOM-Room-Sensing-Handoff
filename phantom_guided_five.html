@@ -1,0 +1,203 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHANTOM · Guided real recordings</title>
+<style>
+:root{font-family:system-ui;color-scheme:dark;background:#111923;color:#ecf2fa}
+body{max-width:1200px;margin:auto;padding:24px}section,article{background:#1c2836;border:1px solid #6e8097;border-radius:10px;padding:18px;margin:16px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:12px}h1{font-size:28px}h2{font-size:22px}
+label{display:inline-block;margin:8px}input,select,button{font:inherit;padding:10px;border:1px solid #8ea0b7;background:#24364a;color:inherit;border-radius:5px}
+button{margin:8px;cursor:pointer}button:disabled{opacity:.55;cursor:default}p{line-height:1.6}
+#countdown{font-size:64px;font-weight:800;font-variant-numeric:tabular-nums}#cue{font-size:24px;font-weight:700}#error{color:#ffb6ab}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}.muted{color:#c3cfdd}
+.big{font-size:34px;font-weight:800;margin:4px 0}.warn{color:#ffd27a;font-weight:600}
+progress{width:100%;height:14px;accent-color:#7fb7ff}#probabilities label{display:block;margin:6px 0}
+</style></head><body>
+<h1>PHANTOM · Guided real recordings</h1>
+<p id="status" role="status">Connecting to the existing collector…</p><p id="error" role="alert"></p>
+<section aria-labelledby="modelHeading"><h2 id="modelHeading">Live occupancy (preliminary model)</h2>
+<p id="modelCaveat" class="warn" role="note">No preliminary model loaded. Sensor readings only.</p>
+<div class="grid">
+<article><h3>Occupancy</h3><p id="occupancy" class="big">UNKNOWN</p></article>
+<article><h3>Predicted activity</h3><p id="prediction" class="big">UNKNOWN · confidence unavailable</p><p id="confidence"></p></article>
+<article><h3>Class scores</h3><div id="probabilities"></div></article>
+</div>
+<p id="agreement" role="status"></p>
+<h3>Single-sensor evidence (separate preliminary models)</h3><div id="evidence" class="grid"></div>
+<h3>Sensor readings (latest)</h3><div id="readings" class="grid"></div>
+<p id="contributions">No defensible per-sensor attribution available.</p>
+<p id="modelInfo" class="muted"></p><p id="training"></p>
+<p class="muted">Classes are empty, one stationary person and one walking person. Two-person detection is a future extension.
+Radar target flags are not person counts. Accelerometer and light are context sensors, not people counters.</p>
+</section>
+<section id="setupSection"><h2>1. Place sensors, then confirm once</h2>
+<p id="placement"></p>
+<p>Use anonymous IDs. A session is one recording visit with unchanged placement, not a new ID for each trial.
+For independent evaluation, collect later sessions on separate visits. Do not rename this visit to manufacture a test set.</p>
+<label>Room <input id="room" value="ROOM01" maxlength="80"></label>
+<label>Operator <input id="operator" value="OP01" maxlength="80"></label>
+<label>Participants, comma-separated <input id="participants" value="P01" maxlength="160"></label>
+<label><input type="checkbox" id="placed"> Sensors fixed as described; both radars, CSI, accelerometer and light wired</label>
+<button id="setup">Confirm setup</button><p id="session"></p>
+<p>A second person is optional now. Skip the two-person trial if unavailable; it will remain missing, not mislabeled.</p>
+</section>
+<section><h2>2. Follow the next trial</h2>
+<p id="nextTrial"></p><p id="nextInstruction"></p>
+<label>Disturbance: actual people inside <select id="environmentCount"><option value="1">1</option><option value="0">0</option><option value="2">2</option></select></label>
+<label>Notes / disturbance description <input id="notes" maxlength="2048" placeholder="For example: one person remains seated; lights switched"></label>
+<p>Press Start, then use the 20-second preparation countdown. A short tone marks recording start/end if your browser permits audio.
+Keep the browser awake and visible or audible. Automatic timestamps describe the protocol, not independently verified ground truth.</p>
+<button id="next" disabled>Start next trial</button><button id="skip" disabled>Skip this trial</button>
+<p id="startReason" role="status"></p>
+<div id="skipPanel" hidden><p id="skipWarning"></p>
+<button id="skipConfirm">Confirm skip of this trial only</button><button id="skipCancel">Keep this trial</button></div>
+<button id="cancel" disabled>Cancel, preserve excluded trial</button>
+<p id="phase" role="status"></p><div id="countdown">—</div><p id="cue" aria-live="polite"></p>
+<p id="reviewPrompt"></p><button id="accept" disabled>I followed the instructions</button>
+<button id="reject" disabled>Something differed, exclude and retry</button>
+<p id="completed"></p>
+</section>
+<section><h2>3. Acquisition and alignment</h2>
+<p>Source data are read from the existing recorder, never by a second serial reader.
+Health requires at least 90% expected arrivals and no gap over 750 ms. All raw bytes and rejected-line evidence during each trial are retained.</p>
+<p id="alignment"></p><p class="muted">Alignment uses a common host receipt clock on a 5 Hz grid, with causal samples no older than 250 ms.
+This is not verified physical measurement-time synchronization. Radar measurement timestamps and exact radar packet loss are unavailable.</p>
+<div id="sensors" class="grid" role="region" aria-label="Five stream acquisition health"></div>
+<pre id="faults"></pre>
+</section>
+<section><h2>Saved trials</h2>
+<label>Missed or failed trial <select id="retryChoice"></select></label>
+<button id="retry" disabled>Prepare selected retry</button>
+<button id="resume" disabled>Return to normal trial order</button>
+<p>Retries create new attempts without replacing any saved data. After an accepted retry, normal trial order resumes.</p>
+<pre id="history"></pre><pre id="root"></pre>
+<p>Files are sealed and checked automatically. Confirming a trial never overrides failed acquisition quality.
+Do not stop the existing collector during a trial. Finish or cancel before closing the studio.</p></section>
+<script nonce="__TOKEN__">
+"use strict";
+const $=id=>document.getElementById(id),token="__TOKEN__";
+let current=null,pollBusy=false,actionBusy=false,actionError="",generation=0,audio=null,skipTarget=null,retrySignature="";
+function tone(){if(!audio)return;try{const o=audio.createOscillator(),g=audio.createGain();g.gain.value=.08;o.frequency.value=660;o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.25);}catch(e){}}
+function fmt(v,unit=""){return v===null||v===undefined?"unavailable":Number(v).toFixed(2)+unit;}
+function disable(){for(const id of ["setup","next","skip","cancel","accept","reject","retry","resume","skipConfirm"])$(id).disabled=true;}
+function startReason(s){
+ const reasons=[...(s.start_disabled_reasons||[])];
+ if(s.next_trial?.activity==="ENVIRONMENT"&&!$("notes").value.trim())reasons.push("Describe the disturbance and actual people present in Notes");
+ if(s.next_trial?.activity==="ENVIRONMENT"&&Number($("environmentCount").value)>(s.setup?.participants?.length||0))reasons.push("People count exceeds declared participants");
+ $("next").disabled=actionBusy||!s.configured||!s.ready||!["IDLE","COMPLETE","ABORTED"].includes(s.phase)||!s.next_trial||reasons.length>0;
+ $("startReason").textContent=reasons.length?"Start unavailable: "+reasons.join(" · "):"Ready. Press Start when you can follow the next trial.";
+}
+function pct(v){return v===null||v===undefined?"unavailable":Math.round(100*v)+"%";}
+function num(v,digits=0){return v===null||v===undefined?"–":Number(v).toFixed(digits);}
+const EVIDENCE={radar1_only:"Radar 1 only",radar2_only:"Radar 2 only",dual_radar:"Both radars",csi_only:"Wi-Fi CSI only"};
+function reading(id,v){
+ if(!v)return "Stale or missing";
+ if(id.startsWith("radar"))return `Presence: ${v.reported_presence?"yes":"no"} · moving target: ${v.moving_target?"yes":"no"} · stationary target: ${v.stationary_target?"yes":"no"}\nMoving: ${num(v.moving_distance_cm)} cm, energy ${num(v.moving_energy)}\nStationary: ${num(v.stationary_distance_cm)} cm, energy ${num(v.stationary_energy)}\nDetection distance: ${num(v.detection_distance_cm)} cm`;
+ if(id==="csi1"){const a=v.spectrum||[];return `RSSI: ${num(v.rssi)} dBm · channel ${num(v.channel)}\nMean subcarrier amplitude: ${num(a.reduce((x,y)=>x+y,0)/(a.length||1),1)} over ${a.length} subcarriers`;}
+ if(id==="accelerometer1"){const a=v.xyz_m_s2||[];return `x ${num(a[0],2)} · y ${num(a[1],2)} · z ${num(a[2],2)} m/s² (uncalibrated, includes gravity)`;}
+ if(id==="light1")return `ADC ${num(v.adc_raw)} of ${num(v.adc_max)} (raw, not lux)`;
+ return JSON.stringify(v);
+}
+function card(title,body){const c=document.createElement("article"),h=document.createElement("h4"),t=document.createElement("pre");h.textContent=title;t.textContent=body;c.append(h,t);return c;}
+function renderModel(s){
+ const d=s.decision||{},known=d.label&&d.label!=="UNKNOWN"&&d.confidence!==null&&d.confidence!==undefined;
+ $("modelCaveat").textContent=d.status?`${d.status.replaceAll("_"," ")}: ${d.caveat}`:"No preliminary model loaded. Sensor readings only.";
+ $("occupancy").textContent=d.occupancy||"UNKNOWN";
+ $("prediction").textContent=known?d.label:"UNKNOWN · confidence unavailable · "+(d.reason||"");
+ $("confidence").textContent=known?`Confidence ${pct(d.confidence)} (uncalibrated model score)${d.low_confidence?" · LOW CONFIDENCE":""}`:"";
+ $("probabilities").replaceChildren();
+ for(const [c,v] of Object.entries(d.probabilities||{})){
+  const l=document.createElement("label"),bar=document.createElement("progress");
+  l.textContent=`${c} ${pct(v)} `;bar.max=1;bar.value=v;l.append(bar);$("probabilities").append(l);
+ }
+ const g=d.radar_agreement;
+ $("agreement").textContent=!g?"":g.disagree?`WARNING: radars disagree on occupancy (radar 1 ${g.radar1}, radar 2 ${g.radar2}). Treat the result as uncertain; a person may be visible to only one radar.`:`Radars agree on occupancy (radar 1 ${g.radar1}, radar 2 ${g.radar2}).`;
+ $("agreement").className=g&&g.disagree?"warn":"muted";
+ $("evidence").replaceChildren();
+ for(const [k,e] of Object.entries(d.sensor_evidence||{}))
+  $("evidence").append(card(EVIDENCE[k]||k,e.confidence===null?"UNKNOWN · "+(e.reason||""):`${e.label} · ${e.occupancy} · ${pct(e.confidence)}`));
+ $("readings").replaceChildren();
+ for(const [id,h] of Object.entries(s.sensors||{}))$("readings").append(card(id,reading(id,h.values)));
+ $("contributions").textContent="No defensible per-sensor attribution of the fused decision. Single-sensor evidence comes from separate models.";
+ const cv=d.cross_validation;
+ $("modelInfo").textContent=d.model?`Model ${d.model} · within-session leave-one-block-out window macro F1 ${num(cv?.window_macro_f1,2)} · trained on ${(d.training_trials||[]).length} trials · updated ${num(d.age_s,1)} s ago · ${num(d.compute_ms,0)} ms compute`:"";
+ $("training").textContent="Independent validation: "+s.training.status+" · "+s.training.reason;
+}
+function render(s){
+ if(current&&current.phase!==s.phase&&["RECORDING","REVIEW"].includes(s.phase))tone();
+ current=s;$("status").textContent="LIVE · "+(s.ready?"all five streams READY":"acquisition not ready");
+ $("placement").textContent=s.placement;$("session").textContent="Session "+s.session+" · block "+Math.min(s.block,3)+" of 3";
+ $("setup").disabled=s.configured;$("placed").disabled=s.configured;
+ if(s.configured&&s.setup){
+  $("placed").checked=s.setup.placement_confirmed===true;
+  $("room").value=s.setup.room;$("operator").value=s.setup.operator;
+  $("participants").value=s.setup.participants.join(", ");
+ }
+ for(const id of ["room","operator","participants"])$(id).disabled=s.configured;
+ const idle=["IDLE","COMPLETE","ABORTED"].includes(s.phase),active=["PREPARING","RECORDING","FINALIZING"].includes(s.phase);
+ startReason(s);
+ $("skip").disabled=!s.configured||!idle||!s.next_trial;$("cancel").disabled=!active||s.phase==="FINALIZING";
+ if(skipTarget&&(skipTarget.revision!==s.revision||skipTarget.trial_key!==s.trial_key))skipTarget=null;
+ $("skipPanel").hidden=!skipTarget;$("skipConfirm").disabled=!skipTarget||actionBusy;
+ $("retry").disabled=!idle||!(s.retry_candidates||[]).length;
+ $("resume").disabled=!idle||!s.retry_target;
+ const signature=JSON.stringify(s.retry_candidates||[]);
+ if(signature!==retrySignature){
+  retrySignature=signature;$("retryChoice").replaceChildren();
+  for(const x of s.retry_candidates||[]){const o=document.createElement("option");o.value=String(x.history_index);o.textContent=`Block ${x.block} · ${x.activity} · ${x.status}`;$("retryChoice").append(o);}
+ }
+ $("accept").disabled=s.phase!=="REVIEW";$("reject").disabled=s.phase!=="REVIEW";
+ $("accept").hidden=s.phase!=="REVIEW";$("reject").hidden=s.phase!=="REVIEW";
+ $("nextTrial").textContent=s.next_trial?`Block ${s.next_trial.block||s.block} · ${s.next_trial.title} · ${s.next_trial.duration_s} seconds${s.retry_target?" · RETRY":""}`:"Session protocol complete. Retry missed trials below, or collect a later independent visit.";
+ $("nextInstruction").textContent=s.next_trial?s.next_trial.instruction:"";
+ $("phase").textContent=s.phase==="COMPLETE"?"Previous trial finished · ready for next instructions":s.phase;$("countdown").textContent=s.remaining_s===null?"—":String(Math.ceil(s.remaining_s));
+ $("cue").textContent=s.cue;$("reviewPrompt").textContent=s.phase==="REVIEW"?"Capture saved and checked. Did the actual activity match the instructions?":"";
+ $("completed").textContent=s.completed.filter(x=>x.status==="ACCEPTED").length+" accepted trials";
+ $("alignment").textContent=(s.aligned.valid?"All five streams aligned":"Alignment incomplete, no missing values filled")+` · receipt-time tolerance ${s.aligned.tolerance_ms} ms`;
+ $("sensors").replaceChildren();
+ for(const [id,h] of Object.entries(s.sensors)){
+  const card=document.createElement("article"),title=document.createElement("h3"),text=document.createElement("pre");
+  title.textContent=id+" · "+(h.valid?"READY":"NOT READY");
+  text.textContent=`Rate: ${fmt(h.rate_hz," Hz")} · age: ${fmt(h.age_s," s")}\nCoverage: ${fmt(h.coverage*100,"%")} · sequence gaps: ${h.sequence_gaps}\nClock slope: ${fmt(h.device_host_drift_ppm," ppm")} · residual: ${fmt(h.clock_residual_s," s")}\n${h.reasons.join("; ")}\nLatest: ${JSON.stringify(h.values)}\nAligned: ${JSON.stringify(s.aligned.values[id])}`;
+  card.append(title,text);$("sensors").append(card);
+ }
+ $("faults").textContent=JSON.stringify({source_errors:s.source_errors,source_rejected_lines:s.source_rejects},null,2);
+ renderModel(s);
+ $("history").textContent=JSON.stringify(s.completed.map(x=>({recording:x.recording||x.activity,status:x.status,quality:x.quality?x.quality.valid:null,reasons:x.reason||x.quality?.faults})),null,2);
+ $("root").textContent=s.root;$("error").textContent=actionError;
+}
+async function request(action,body={}){
+ if(action?actionBusy:(pollBusy||actionBusy))return;
+ if(action){actionBusy=true;generation++;disable();}else pollBusy=true;
+ const version=generation;
+ try{
+  const r=await fetch(action?"/api/"+action:"/api/state",action?{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":token},body:JSON.stringify(body)}:{});
+  const s=await r.json();if(!r.ok)throw Error(s.error||"Request failed");
+  if(!action&&version!==generation)return;
+  if(action){actionError="";actionBusy=false;}render(s);
+ }catch(e){
+  if(!action&&version!==generation)return;
+  if(action)actionError=e.message;
+  disable();$("error").textContent=actionError||e.message;$("status").textContent="Request failed; measurements unavailable";
+  $("sensors").replaceChildren();$("countdown").textContent="—";$("alignment").textContent="Unavailable";
+  $("prediction").textContent="UNKNOWN · confidence unavailable";$("occupancy").textContent="UNKNOWN";$("confidence").textContent="";
+  for(const id of ["probabilities","evidence","readings"])$(id).replaceChildren();$("agreement").textContent="";
+  $("cue").textContent="Check collector connection before proceeding";
+  $("startReason").textContent="Start unavailable: "+(actionError||e.message);
+ }finally{if(action)actionBusy=false;else pollBusy=false;}
+}
+$("setup").onclick=()=>request("setup",{room:$("room").value,operator:$("operator").value,participants:$("participants").value.split(",").map(x=>x.trim()).filter(Boolean),placement_confirmed:$("placed").checked});
+$("next").onclick=()=>{try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume();}catch(e){}request("next",{environment_count:Number($("environmentCount").value),notes:$("notes").value});};
+$("skip").onclick=()=>{
+ if(!current||actionBusy)return;
+ skipTarget={trial_key:current.trial_key,revision:current.revision,confirmed:true};
+ $("skipWarning").textContent=`Skip Block ${current.next_trial.block||current.block}: ${current.next_trial.title}? No data will be recorded. You can retry it later.`;
+ $("skipPanel").hidden=false;$("skipConfirm").disabled=false;
+};
+$("skipConfirm").onclick=()=>{if(!skipTarget||actionBusy)return;const target=skipTarget;skipTarget=null;$("skipPanel").hidden=true;request("skip",target);};
+$("skipCancel").onclick=()=>{skipTarget=null;$("skipPanel").hidden=true;};
+$("retry").onclick=()=>request("retry",{history_index:Number($("retryChoice").value),revision:current.revision});
+$("resume").onclick=()=>request("resume");
+$("notes").oninput=()=>{if(current)startReason(current);};$("environmentCount").onchange=()=>{if(current)startReason(current);};
+$("cancel").onclick=()=>request("cancel");
+$("accept").onclick=()=>request("review",{followed:true});$("reject").onclick=()=>request("review",{followed:false});
+request();setInterval(()=>request(),250);
+</script></body></html>

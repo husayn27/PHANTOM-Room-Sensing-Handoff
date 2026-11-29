@@ -1,0 +1,11 @@
+{
+  "mac": "e0:8c:fe:e6:79:d0",
+  "port": "/dev/cu.usbserial-4",
+  "image_sha256": "55a63c61e13c6dee14123aa609ff4e6966a7d8202e1f11dfc3108d5b660a1a14",
+  "backup_sha256": "59c0595dc7ee73fb829d4e417159c83a2ed14ce32462d35314e1e75b0b2ba16c",
+  "app_offset": 131072,
+  "image_bytes": 783552,
+  "device_app_digest_verified": true,
+  "outside_app_erase_region_unchanged": true,
+  "first_board_touched": false
+}

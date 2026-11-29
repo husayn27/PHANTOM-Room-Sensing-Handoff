@@ -1,0 +1,45 @@
+{
+  "mode": "LIVE",
+  "port": "/dev/cu.usbserial-0001",
+  "valid_radar_frames": 114,
+  "bridge_chunks": 114,
+  "reported_states": {
+    "MOVING_AND_STATIONARY": 114
+  },
+  "uart_faults": 0,
+  "bad_frames": 0,
+  "discarded_bytes": 0,
+  "unsupported_frames": 0,
+  "observed_report_hz": 10.002326831554047,
+  "last": {
+    "sensor": "radar1",
+    "model": "HLK-LD2410C",
+    "mode": "LIVE",
+    "host_ns": 1110051742586125,
+    "bridge_chunk_sequence": 113,
+    "bridge_receipt_us": 11615440,
+    "radar_device_time": null,
+    "raw_hex": "f4f3f2f10d0002aa0338006438006426005500f8f7f6f5",
+    "values": {
+      "reported_target_state": 3,
+      "reported_state": "MOVING_AND_STATIONARY",
+      "reported_presence": true,
+      "moving_target": true,
+      "stationary_target": true,
+      "moving_distance_cm": 56,
+      "stationary_distance_cm": 56,
+      "detection_distance_cm": 38,
+      "moving_energy": 100,
+      "stationary_energy": 100,
+      "energy_unit": "manufacturer_relative_0_to_100",
+      "physical_count": null
+    }
+  },
+  "physical_truth_labels": null,
+  "prediction": "UNKNOWN",
+  "files": {
+    "serial.bin": "baafef8eef18aca6247816a7ecbf6da71ad5e312655cd1e3e94a50da10bf4bc6",
+    "receipts.jsonl": "aae14f4f6c40fef48925dc76673c9be86486dff31a322227e6ebd1f2c96fe3bb",
+    "frames.jsonl": "d3bc75b56b03004c65d2525e10d78cbbef9fd8fc4bb2103119bfaeb63e376916"
+  }
+}

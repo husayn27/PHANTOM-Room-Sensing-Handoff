@@ -1,0 +1,7 @@
+{"tau": 8.01, "action": "plug", "board": "radar1", "pts": "/dev/pts/0"}
+{"tau": 8.012, "action": "plug", "board": "radar2", "pts": "/dev/pts/1"}
+{"tau": 75.004, "action": "unplug", "board": "radar1", "written": 54302, "dropped": 0}
+{"tau": 90.005, "action": "plug", "board": "radar1", "pts": "/dev/pts/0"}
+{"tau": 129.017, "action": "unplug", "board": "radar1", "written": 85082, "dropped": 12150}
+{"tau": 129.02, "action": "unplug", "board": "radar2", "written": 678501, "dropped": 0}
+{"tau": 129.02, "action": "end", "radar1": {"written": 85082, "dropped": 12150}, "radar2": {"written": 678501, "dropped": 0}}

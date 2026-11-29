@@ -1,0 +1,313 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHANTOM · Adaptive fusion</title>
+<style>
+:root{font-family:system-ui;color-scheme:dark;background:#111923;color:#ecf2fa}
+body{max-width:1280px;margin:auto;padding:20px}section,article,figure{background:#1c2836;border:1px solid #6e8097;border-radius:10px;padding:14px;margin:12px 0}
+figure{margin:0;min-width:0}figcaption{font-size:14px;color:#c3cfdd;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:12px}
+h1{font-size:26px;margin:4px 0}h2{font-size:20px;margin:4px 0 10px}h3{font-size:16px;margin:2px 0 8px}
+label{display:inline-block;margin:6px 10px 6px 0}input,select,button{font:inherit;padding:8px;border:1px solid #8ea0b7;background:#24364a;color:inherit;border-radius:5px}
+button{margin:6px 8px 6px 0;cursor:pointer}button:disabled{opacity:.55;cursor:default}p{line-height:1.5;margin:6px 0}
+canvas{display:block;width:100%;max-width:100%;min-width:0;height:150px;border-radius:6px}#timeline{height:96px}
+.muted{color:#c3cfdd}.warn{color:#ffd27a;font-weight:600}.bad{color:#ffb6ab;font-weight:600}
+.big{font-size:32px;font-weight:800;margin:2px 0}.OCCUPIED{color:#4cc38a}.VACANT{color:#7fb7ff}.UNKNOWN{color:#c3cfdd}
+.HIGH{color:#4cc38a}.MEDIUM{color:#ffd27a}.LOW,.NONE{color:#ffb6ab}
+#simBanner{background:#5a2a12;border:2px solid #ff9e5e;color:#ffe2cc;padding:10px 14px;border-radius:8px;font-weight:700}
+progress{width:100%;height:12px;accent-color:#7fb7ff}#probabilities label{display:block;margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border-bottom:1px solid #3c4f66;padding:6px;text-align:left;vertical-align:top}
+th{color:#c3cfdd}dl{display:grid;grid-template-columns:max-content 1fr;gap:4px 14px;margin:0}dt{color:#c3cfdd}dd{margin:0}
+.key{display:inline-block;width:12px;height:12px;border-radius:2px;margin:0 4px -1px 10px}
+ul{margin:6px 0;padding-left:22px}li{margin:3px 0}fieldset{border:1px solid #6e8097;border-radius:8px;padding:8px 12px;min-width:0}
+select{max-width:100%}#sourceHealth{white-space:pre-line}.block{display:block;margin-right:0}.block select{display:block;width:100%;margin-top:4px}
+</style></head><body>
+<header><h1>PHANTOM · Adaptive five-sensor fusion</h1>
+<p id="status" role="status">Connecting…</p><p id="sourceHealth" class="muted"></p>
+<p id="caveat" class="warn">EXPLORATORY WITHIN-SESSION · not independently validated.</p>
+<p id="simBanner" role="alert" hidden></p><p id="error" class="bad" role="alert"></p></header>
+<main>
+
+<section aria-labelledby="controlsHeading"><h2 id="controlsHeading">Controls</h2>
+<div class="grid">
+<fieldset><legend>Data source</legend>
+<label>Mode <select id="mode"><option value="LIVE">Live sensors</option><option value="REPLAY">Replay a recorded trial</option></select></label>
+<label class="block">Trial <select id="trial"></select></label>
+<label>Speed <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+<br><button id="applyMode">Apply source</button><button id="pause" disabled>Pause replay</button>
+<p id="replayInfo" class="muted"></p></fieldset>
+<fieldset><legend>Simulate failures (SIMULATED, in memory only)</legend>
+<label><input type="checkbox" id="sim_radar1"> Radar 1 missing</label>
+<label><input type="checkbox" id="sim_radar2"> Radar 2 missing</label>
+<label><input type="checkbox" id="sim_csi1"> Wi-Fi CSI missing</label>
+<label><input type="checkbox" id="sim_accelerometer1"> Accelerometer missing</label>
+<label><input type="checkbox" id="sim_light1"> Light missing</label>
+<label>CSI packet drop <select id="csiDrop"><option value="0">None</option><option value="0.3">30%</option><option value="0.5">50%</option></select></label>
+<label>Blind radar (replay only) <select id="blind"><option value="">None</option><option value="radar1">Radar 1 sees empty room</option><option value="radar2">Radar 2 sees empty room</option></select></label>
+<br><button id="applySim">Apply simulation</button><button id="clearSim">Clear simulation</button>
+<p class="muted">Simulations never modify recordings or the collector. Blind radar replaces one radar with its same-block empty-room recording.</p></fieldset>
+</div></section>
+
+<section aria-labelledby="decisionHeading"><h2 id="decisionHeading">Decision (phase 8 adaptive fusion)</h2>
+<div class="grid">
+<article><h3>Occupancy</h3><p id="occupancy" class="big UNKNOWN" aria-live="polite">UNKNOWN</p><p id="reliability"></p></article>
+<article><h3>Activity</h3><p id="activity" class="big UNKNOWN">UNKNOWN</p><p id="confidence" class="muted"></p></article>
+<article><h3>Class scores</h3><div id="probabilities"></div></article>
+<article><h3>Original phase 7 model</h3><p id="baseline" class="big UNKNOWN">–</p><p id="baselineInfo" class="muted"></p></article>
+<article id="referenceCard"><h3>Replay reference</h3><p id="reference" class="big UNKNOWN">–</p><p id="referenceInfo" class="muted"></p><p id="tally"></p></article>
+</div>
+<p id="disagreement"></p>
+<h3>Why this decision</h3><ul id="explanation"></ul>
+<figure><canvas id="timeline" role="img" aria-label="Decision timeline"></canvas>
+<figcaption id="timelineCaption"><span id="timelineSpan">Occupancy over the last 150 s.</span><span class="key" style="background:#3aa873"></span>Occupied<span class="key" style="background:#4d78a8"></span>Vacant<span class="key" style="background:#3a4656"></span>Unknown<span class="key" style="background:#ff9e5e"></span>Radars disagree</figcaption></figure>
+</section>
+
+<section aria-labelledby="evidenceHeading"><h2 id="evidenceHeading">Sensor evidence</h2>
+<p class="muted">Radar 1, radar 2 and Wi-Fi CSI each have a separate expert model. Light and accelerometer are context only and never vote on occupancy. Radar target flags are not person counts.</p>
+<div id="experts" class="grid"></div></section>
+
+<section aria-labelledby="graphsHeading"><h2 id="graphsHeading">Real-time sensor graphs (last 30 s)</h2>
+<div class="charts">
+<figure><canvas id="chart_radar1" role="img" aria-label="Radar 1 energy"></canvas><figcaption id="cap_radar1">Radar 1</figcaption></figure>
+<figure><canvas id="chart_radar2" role="img" aria-label="Radar 2 energy"></canvas><figcaption id="cap_radar2">Radar 2</figcaption></figure>
+<figure><canvas id="chart_csi" role="img" aria-label="Wi-Fi CSI motion index"></canvas><figcaption id="cap_csi">Wi-Fi CSI motion</figcaption></figure>
+<figure><canvas id="chart_rssi" role="img" aria-label="Wi-Fi RSSI"></canvas><figcaption id="cap_rssi">Wi-Fi RSSI</figcaption></figure>
+<figure><canvas id="chart_accel" role="img" aria-label="Accelerometer magnitude"></canvas><figcaption id="cap_accel">Accelerometer</figcaption></figure>
+<figure><canvas id="chart_light" role="img" aria-label="Light level"></canvas><figcaption id="cap_light">Light</figcaption></figure>
+</div></section>
+
+<section aria-labelledby="strategyHeading"><h2 id="strategyHeading">Fusion strategies on this window</h2>
+<table><thead><tr><th scope="col">Strategy</th><th scope="col">Occupancy</th><th scope="col">Activity</th><th scope="col">Confidence</th><th scope="col">Basis</th></tr></thead><tbody id="strategies"></tbody></table>
+<p class="muted">Fixed rules on the same expert outputs, not learned weights. Firmware OR uses the radars' own presence flags and gives occupancy only.</p></section>
+
+<section aria-labelledby="perfHeading"><h2 id="perfHeading">Performance</h2><dl id="performance"></dl></section>
+
+<section aria-labelledby="evalHeading"><h2 id="evalHeading">Offline evaluation: original versus improved</h2>
+<p id="evalInfo" class="muted"></p>
+<table><thead><tr><th scope="col">Scenario</th><th scope="col">Phase 7 dual-radar CNN (original)</th><th scope="col">Phase 7 full five-stream RF</th><th scope="col">Phase 8 adaptive</th></tr></thead><tbody id="evalStatic"></tbody></table>
+<h3>Event trials (never used for training)</h3>
+<table><thead><tr><th scope="col">Trial</th><th scope="col">Reference</th><th scope="col">Windows</th><th scope="col">Phase 7 CNN agreement</th><th scope="col">Phase 8 adaptive agreement</th></tr></thead><tbody id="evalEvents"></tbody></table>
+<p id="evalCaveat" class="warn"></p></section>
+</main>
+<script nonce="__TOKEN__">
+"use strict";
+const $=id=>document.getElementById(id),token="__TOKEN__";
+const NAMES={radar1:"Radar 1",radar2:"Radar 2",csi1:"Wi-Fi CSI",accelerometer1:"Accelerometer",light1:"Light"};
+const FILL={OCCUPIED:"#3aa873",VACANT:"#4d78a8",UNKNOWN:"#3a4656"};
+const SIMS=["radar1","radar2","csi1","accelerometer1","light1"];
+let current=null,pollBusy=false,actionBusy=false,actionError="",generation=0,synced=-1,trialSignature="",evalSignature="";
+function pct(v){return v===null||v===undefined?"–":Math.round(100*v)+"%";}
+function num(v,d=0){return v===null||v===undefined||Number.isNaN(v)?"–":Number(v).toFixed(d);}
+function el(tag,text,cls){const e=document.createElement(tag);if(text!==undefined&&text!==null)e.textContent=text;if(cls)e.className=cls;return e;}
+function present(a){return (a||[]).filter(x=>x!==null&&x!==undefined);}
+function last(a){const v=present(a);return v.length?v[v.length-1]:null;}
+function median(a){const v=present(a).slice().sort((x,y)=>x-y);return v.length?v[Math.floor(v.length/2)]:null;}
+function axis(v){const a=Math.abs(v);return a>=100?v.toFixed(0):a>=10?v.toFixed(1):a>=1?v.toFixed(2):v.toFixed(3);}
+function context2d(c){try{return c&&c.getContext?c.getContext("2d"):null;}catch(e){return null;}}
+function size(c,height){
+ const ctx=context2d(c);if(!ctx)return null;
+ const dpr=(typeof window!=="undefined"&&window.devicePixelRatio)||1,W=c.clientWidth||600;
+ c.width=Math.round(W*dpr);c.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ return {ctx,W,H:height};
+}
+function chart(id,lines,o={}){
+ const s=size($(id),150);if(!s)return;
+ const {ctx,W,H}=s,L=50,R=8,T=8,B=20,pw=W-L-R,ph=H-T-B,span=o.span||30;
+ const ys=[];for(const l of lines)for(const y of present(l.y))ys.push(y);
+ let lo=o.min!==undefined?o.min:ys.length?Math.min(...ys):0,hi=o.max!==undefined?o.max:ys.length?Math.max(...ys):1;
+ if(o.threshold!==undefined){lo=Math.min(lo,o.threshold);hi=Math.max(hi,o.threshold);}
+ if(hi-lo<(o.minRange||1e-6)){const m=(hi+lo)/2,r=o.minRange||1;lo=o.min!==undefined?o.min:m-r/2;hi=lo+r;}
+ if(o.min===undefined){const p=(hi-lo)*.08;lo-=p;hi+=p;}
+ const X=t=>L+(Math.max(-span,t)+span)/span*pw,Y=v=>T+(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo))*ph;
+ ctx.clearRect(0,0,W,H);ctx.fillStyle="#142030";ctx.fillRect(L,T,pw,ph);
+ ctx.font="11px system-ui";ctx.lineWidth=1;ctx.strokeStyle="#33475e";ctx.fillStyle="#c3cfdd";
+ for(let i=0;i<=2;i++){const v=lo+(hi-lo)*i/2,y=Y(v);ctx.beginPath();ctx.moveTo(L,y);ctx.lineTo(L+pw,y);ctx.stroke();ctx.fillText(axis(v),2,y+4);}
+ for(let k=0;k<=span;k+=10){const x=X(-k);ctx.beginPath();ctx.moveTo(x,T);ctx.lineTo(x,T+ph);ctx.stroke();ctx.fillText(k?`-${k} s`:"now",Math.min(Math.max(x-14,L),W-28),H-5);}
+ if(o.bands){ctx.fillStyle="rgba(76,195,138,.2)";const b=o.bands;
+  for(let i=0;i<b.t.length;i++)if(b.y[i]){const x0=X(b.t[i]),x1=i+1<b.t.length&&b.t[i+1]-b.t[i]<1?X(b.t[i+1]):X(b.t[i]+.1);ctx.fillRect(x0,T,Math.max(1,x1-x0),ph);}}
+ if(o.threshold!==undefined){ctx.save();ctx.setLineDash([5,4]);ctx.strokeStyle="#ffd27a";ctx.beginPath();ctx.moveTo(L,Y(o.threshold));ctx.lineTo(L+pw,Y(o.threshold));ctx.stroke();ctx.restore();}
+ for(const l of lines){
+  ctx.strokeStyle=l.color;ctx.lineWidth=1.8;ctx.beginPath();let pen=false;
+  for(let i=0;i<l.t.length;i++){
+   const y=l.y[i];if(y===null||y===undefined||l.t[i]<-span){pen=false;continue;}
+   if(pen&&l.t[i]-l.t[i-1]>(o.gap||1))pen=false;
+   if(pen)ctx.lineTo(X(l.t[i]),Y(y));else{ctx.moveTo(X(l.t[i]),Y(y));pen=true;}
+  }
+  ctx.stroke();
+ }
+ if(!ys.length){ctx.fillStyle="#ffd27a";ctx.fillText(o.empty||"No data in the last 30 s",L+10,T+20);}
+}
+function timeline(h,interval,span){
+ const s=size($("timeline"),96);if(!s)return;
+ const {ctx,W,H}=s,L=128,R=8,rows=[["Replay reference","reference"],["Phase 8 adaptive","occupancy"],["Phase 7 original","baseline"]],rh=22;
+ const X=t=>L+(Math.max(-span,t)+span)/span*(W-L-R);
+ ctx.clearRect(0,0,W,H);ctx.font="12px system-ui";
+ rows.forEach(([name,key],r)=>{
+  const y=6+r*(rh+6);ctx.fillStyle="#142030";ctx.fillRect(L,y,W-L-R,rh);ctx.fillStyle="#c3cfdd";ctx.fillText(name,4,y+15);
+  for(const e of h){const v=e[key];if(!v||e.t<-span)continue;const x0=X(e.t-interval),x1=X(e.t);ctx.fillStyle=FILL[v]||FILL.UNKNOWN;ctx.fillRect(x0,y,Math.max(1,x1-x0+.5),rh);}
+  if(key==="occupancy"){ctx.fillStyle="#ff9e5e";for(const e of h)if(e.disagree&&e.t>=-span)ctx.fillRect(X(e.t-interval),y,Math.max(2,X(e.t)-X(e.t-interval)),4);}
+ });
+}
+function setLabel(id,text){const c=$(id);if(c.setAttribute)c.setAttribute("aria-label",text);}
+function drawCharts(s){
+ const g=s.series||{},sim=s.simulation||{missing:[]};
+ const gone=id=>(sim.missing||[]).includes(id)?"SIMULATED: stream removed":"No data in the last 30 s";
+ for(const r of ["radar1","radar2"]){
+  const d=g[r]||{t:[],moving:[],stationary:[],presence:[]};
+  chart("chart_"+r,[{t:d.t,y:d.moving,color:"#7fb7ff"},{t:d.t,y:d.stationary,color:"#ffb86b"}],{min:0,max:100,bands:{t:d.t,y:d.presence},empty:gone(r)});
+  const blind=sim.blind===r?" · SIMULATED blind (empty-room recording)":"";
+  const text=d.t.length?`${NAMES[r]} energy, last 30 s: latest moving ${num(last(d.moving))}, stationary ${num(last(d.stationary))}, firmware presence ${last(d.presence)?"yes":"no"}${blind}`:`${NAMES[r]}: ${gone(r)}`;
+  $("cap_"+r).textContent=text+" · blue moving energy, orange stationary energy, green band firmware presence";setLabel("chart_"+r,text);
+ }
+ const c=g.csi1||{t:[],motion:[],rssi:[]};
+ chart("chart_csi",[{t:c.t,y:c.motion,color:"#c9a6ff"}],{min:0,minRange:.05,gap:1.5,empty:gone("csi1")});
+ const ct=c.t.length?`Wi-Fi CSI motion index (1 minus packet-to-packet correlation): latest ${num(last(c.motion),3)}, 30 s median ${num(median(c.motion),3)}, ${c.t.length} packets${sim.csi_drop?` · SIMULATED ${pct(sim.csi_drop)} drop`:""}`:`Wi-Fi CSI: ${gone("csi1")}`;
+ $("cap_csi").textContent=ct;setLabel("chart_csi",ct);
+ chart("chart_rssi",[{t:c.t,y:c.rssi,color:"#6fd3a8"}],{minRange:4,gap:1.5,empty:gone("csi1")});
+ const rt=c.t.length?`Wi-Fi RSSI: latest ${num(last(c.rssi))} dBm, 30 s median ${num(median(c.rssi))} dBm`:`Wi-Fi RSSI: ${gone("csi1")}`;
+ $("cap_rssi").textContent=rt;setLabel("chart_rssi",rt);
+ const a=g.accelerometer1||{t:[],magnitude:[],tilt_deg:[]};
+ chart("chart_accel",[{t:a.t,y:a.magnitude,color:"#ff8fa3"}],{minRange:.2,empty:gone("accelerometer1")});
+ const at=a.t.length?`Accelerometer magnitude (uncalibrated, includes gravity): latest ${num(last(a.magnitude),3)} m/s², tilt from training placement ${num(last(a.tilt_deg),2)}°`:`Accelerometer: ${gone("accelerometer1")}`;
+ $("cap_accel").textContent=at+" · context only";setLabel("chart_accel",at);
+ const l=g.light1||{t:[],adc:[],dark_threshold:null};
+ chart("chart_light",[{t:l.t,y:l.adc,color:"#ffd27a"}],{min:0,minRange:20,threshold:l.dark_threshold??undefined,empty:gone("light1")});
+ const lt=l.t.length?`Light ADC (raw, not lux): latest ${num(last(l.adc))}, dashed line dark threshold ${num(l.dark_threshold)}`:`Light: ${gone("light1")}`;
+ $("cap_light").textContent=lt+" · context only";setLabel("chart_light",lt);
+}
+function expertCard(id,e,s){
+ const a=el("article"),masked=(s.simulation?.missing||[]).includes(id);
+ a.append(el("h3",NAMES[id]+(masked?" · SIMULATED unavailable":s.simulation?.blind===id?" · SIMULATED blind":"")));
+ if(!e||e.label===null){a.append(el("p","Not used: "+(e?.reason||"unavailable"),"warn"));return a;}
+ a.append(el("p",`${e.label} · P(occupied) ${num(e.p_occupied,2)} · confidence ${pct(e.confidence)}`,e.p_occupied>=.5?"OCCUPIED":"VACANT"));
+ const i=e.info||{};
+ a.append(el("p",id==="csi1"?`${i.packets}/${i.expected} packets · motion index ${num(i.motion,3)} · RSSI ${num(i.rssi,1)} dBm`:
+  `${i.steps}/20 fresh samples · firmware presence ${pct(i.presence)} · moving energy ${num(i.moving_energy)} · stationary energy ${num(i.stationary_energy)}`,"muted"));
+ return a;
+}
+function contextCard(id,c,s){
+ const a=el("article"),masked=(s.simulation?.missing||[]).includes(id);
+ a.append(el("h3",NAMES[id]+" (context)"+(masked?" · SIMULATED unavailable":"")));
+ if(id==="light1"){
+  if(!c){a.append(el("p","Unavailable; decision continues without lighting context","warn"));return a;}
+  a.append(el("p",`${c.state} · ADC ${num(c.level_adc)} · dark fraction ${pct(c.dark_fraction)}`,c.state==="STABLE"?"muted":"warn"));
+ }else{
+  if(!c){a.append(el("p","Unavailable; decision continues without vibration or placement check","warn"));return a;}
+  a.append(el("p",`Vibration ${num(c.vibration_std,3)} m/s² · tilt ${num(c.tilt_deg,2)}°${c.disturbed?" · VIBRATION":""}${c.moved?" · PLACEMENT CHANGED":""}`,c.disturbed||c.moved?"warn":"muted"));
+ }
+ a.append(el("p","Never votes on occupancy","muted"));return a;
+}
+function row(cells){const tr=el("tr");for(const c of cells)tr.append(typeof c==="object"&&c?c:el("td",c));return tr;}
+function metric(m){if(!m)return "–";if(m.unknown_rate>=.999)return "No decision: UNKNOWN for 100% of windows";return `F1 ${num(m.macro_f1,2)} · false-empty ${pct(m.false_empty_rate)} · unknown ${pct(m.unknown_rate)}`;}
+function renderEvaluation(e){
+ const sig=JSON.stringify(e);if(sig===evalSignature)return;evalSignature=sig;
+ $("evalStatic").replaceChildren();$("evalEvents").replaceChildren();
+ if(!e){$("evalInfo").textContent="No phase 8 results file found next to the deployment.";$("evalCaveat").textContent="";return;}
+ $("evalInfo").textContent=`${e.basis}. ${e.windows} held-out windows per scenario · CSI features: ${e.csi_variant} · engine latency ${num(e.latency_ms,1)} ms median on ${e.latency_host.machine} · ${e.run}`;
+ for(const r of e.static){
+  const th=el("th",r.simulated&&!r.description.startsWith("SIMULATED")?"SIMULATED: "+r.description:r.description);th.scope="row";
+  $("evalStatic").append(row([th,metric(r.methods.p7_dual_cnn),metric(r.methods.p7_full_rf),metric(r.methods.adaptive)]));
+ }
+ for(const v of e.events)$("evalEvents").append(row([v.recording_id+(v.interval_s?` (${v.interval_s[0]}–${v.interval_s[1]} s planned cue)`:""),v.reference,String(v.windows),pct(v.agreement.p7_dual_cnn),pct(v.agreement.adaptive)]));
+ $("evalCaveat").textContent=`${e.status.replaceAll("_"," ")}: ${e.caveat} ${e.exploratory}`;
+}
+function perfItem(k,v){$("performance").append(el("dt",k),el("dd",v));}
+function ms(x){return x?`${num(x.last,1)} ms last · ${num(x.median,1)} median · ${num(x.p95,1)} p95 (n=${x.n})`:"–";}
+function syncControls(s){
+ const sig=JSON.stringify(s.trials||[]);
+ if(sig!==trialSignature){trialSignature=sig;$("trial").replaceChildren();
+  for(const t of s.trials||[]){const o=el("option",`${t.recording_id} · ${t.kind==="static"?"held-out block "+t.block+" experts":"final experts (event)"}`);o.value=t.recording_id;$("trial").append(o);}}
+ if(synced===s.generation)return;synced=s.generation;
+ $("mode").value=s.mode;if(s.replay){$("trial").value=s.replay.recording_id;$("speed").value=String(s.replay.speed);}
+ for(const id of SIMS)$("sim_"+id).checked=(s.simulation.missing||[]).includes(id);
+ $("csiDrop").value=String(s.simulation.csi_drop||0);$("blind").value=s.simulation.blind||"";
+}
+function render(s){
+ current=s;syncControls(s);
+ const d=s.decision,src=s.source||{},tails=Object.values(src.tails||{});
+ const live=s.mode==="LIVE"?`LIVE · read-only tail of ${src.path} · ${tails.length&&tails.every(t=>t.caught_up)?"caught up":"catching up"}`:"";
+ const rp=s.replay;
+ $("status").textContent=s.mode==="LIVE"?live:`REPLAY · ${rp.recording_id} · ${num(rp.position_s,1)} / ${num(rp.duration_s,0)} s · ${rp.speed}×${rp.paused?" · PAUSED":""}`;
+ $("caveat").textContent=`${s.status.replaceAll("_"," ")}: ${s.caveat}`;
+ const sim=s.simulation;$("simBanner").hidden=!sim.active;$("simBanner").textContent=sim.active?sim.descriptions.join(" · "):"";
+ const links=Object.values(src.links||{}),down=l=>l.state!=="connected"||l.packet_age_s===null||l.packet_age_s>2;
+ $("sourceHealth").textContent=links.map(l=>down(l)?`${l.board}: NO LIVE DATA${l.packet_age_s!==null?` for ${num(l.packet_age_s,0)} s`:""} · collector link ${l.state||"unknown"}${l.last_fault?` · last collector fault (${num(l.fault_age_s,0)} s ago): ${l.last_fault}`:""}`:`${l.board}: receiving`).join("\n")+(links.some(down)?"\nDecisions use only fresh sensors; check USB cables. The collector reconnects automatically.":"");
+ $("sourceHealth").className=links.some(down)?"warn":"muted";
+ const errs=Object.entries(src.errors||{}).map(([k,v])=>`${k}: ${v}`);if(s.error)errs.push("Engine: "+s.error);
+ $("error").textContent=[actionError,...errs].filter(Boolean).join(" · ");
+ $("mode").disabled=actionBusy;$("mode").options&&($("mode").options[0].disabled=!s.live_available);
+ $("trial").disabled=actionBusy||$("mode").value!=="REPLAY";$("speed").disabled=$("trial").disabled;
+ $("pause").disabled=actionBusy||s.mode!=="REPLAY";$("pause").textContent=rp&&rp.paused?"Resume replay":"Pause replay";
+ $("blind").disabled=actionBusy||!sim.blind_available;
+ for(const id of ["applyMode","applySim","clearSim"])$(id).disabled=actionBusy;
+ $("replayInfo").textContent=rp?`${rp.activity} · block ${rp.block} · ${rp.experts_basis} (${rp.model_set})${rp.notes?" · notes: "+rp.notes:""}`:(s.live_available?"Live decisions use the final experts trained on all accepted static trials.":"No live source configured.");
+ const occ=d?d.occupancy:"UNKNOWN";
+ $("occupancy").textContent=occ;$("occupancy").className="big "+occ;
+ $("reliability").textContent=d?`Reliability ${d.reliability} · mode ${d.mode.replaceAll("_"," ")}${d.missing.length?" · unavailable: "+d.missing.map(x=>NAMES[x]).join(", "):""}`:"Reliability NONE · "+(s.stale_reason||"");
+ $("reliability").className=d?d.reliability:"NONE";
+ $("activity").textContent=d?d.label:"UNKNOWN";$("activity").className="big "+(d&&d.label!=="UNKNOWN"?"OCCUPIED":"UNKNOWN");
+ $("confidence").textContent=d&&d.confidence!==null?`Score ${pct(d.confidence)} (uncalibrated) · ${num(d.compute_ms,1)} ms · window ended ${num(s.decision_age_s,1)} s ago`:(d?d.explanation[0]:s.stale_reason||"");
+ $("probabilities").replaceChildren();
+ for(const [k,v] of Object.entries(d?.probabilities||{})){const l=el("label",`${k} ${pct(v)} `),b=el("progress");b.max=1;b.value=v;l.append(b);$("probabilities").append(l);}
+ const b=s.baseline;
+ $("baseline").textContent=b?b.occupancy+(b.label!=="UNKNOWN"?" · "+b.label:""):s.baseline_loaded?"–":"Not loaded";$("baseline").className="big "+(b?b.occupancy:"UNKNOWN");
+ $("baselineInfo").textContent=b?`${b.model||"phase 7"} · ${b.confidence!==null?"score "+pct(b.confidence):b.reason||""}${b.in_sample?" · IN-SAMPLE: phase 7 was trained on this trial, so this is not a fair test":""}`:"Phase 7 dual-radar CNN shown side by side for comparison.";
+ $("referenceCard").hidden=s.mode!=="REPLAY";
+ const r=s.reference;
+ $("reference").textContent=r?r.occupancy+(r.label?" · "+r.label:""):"–";$("reference").className="big "+(r?r.occupancy:"UNKNOWN");
+ $("referenceInfo").textContent=r?r.basis:"No reference for this window (warm-up, boundary guard or transition)";
+ const t=rp?.tally,pt=rp?.previous_tally,score=x=>x&&x.windows?`Phase 8 ${x.adaptive}/${x.windows} · phase 7 ${x.baseline}/${x.windows}`:"no scored windows yet";
+ $("tally").textContent=rp?`Occupancy agreement this pass: ${score(t)}${pt?` · previous pass: ${score(pt)}`:""}. Replay tallies are a demonstration, not the evaluation.`:"";
+ const dis=d?.disagreement,voters=d?["radar1","radar2","csi1"].filter(m=>!d.missing.includes(m)).length:0;
+ $("disagreement").textContent=!d?"":dis.radars?"Radars disagree on occupancy. One radar detecting a person is enough for OCCUPIED because a person can be outside the other radar's coverage.":dis.csi_vs_radar?"Wi-Fi CSI disagrees with radar occupancy; radar occupancy is kept and CSI only adjusts activity.":voters<2?`${voters?"Only one":"No"} occupancy sensor available, so there is nothing to cross-check.`:"Available occupancy sensors agree.";
+ $("disagreement").className=d&&(dis.radars||dis.csi_vs_radar)?"warn":"muted";
+ $("explanation").replaceChildren();for(const line of d?d.explanation:[s.stale_reason||"No decision"])$("explanation").append(el("li",line));
+ const span=rp?Math.max(30,Math.ceil(rp.duration_s)):150;
+ timeline(s.history||[],s.performance.decision_interval_s,span);
+ $("timelineSpan").textContent=rp?`Occupancy during this replay pass (${span} s trial).`:`Occupancy over the last ${span} s.`;
+ const h=s.history||[],lastH=h[h.length-1];
+ setLabel("timeline",`Decision timeline, last ${span} s: ${h.length} decisions${lastH?", latest phase 8 "+lastH.occupancy+(lastH.baseline?", phase 7 "+lastH.baseline:"")+(lastH.reference?", reference "+lastH.reference:""):""}`);
+ $("experts").replaceChildren();
+ for(const id of ["radar1","radar2","csi1"])$("experts").append(expertCard(id,d?.experts?.[id],s));
+ $("experts").append(contextCard("light1",d?.context?.light,s),contextCard("accelerometer1",d?.context?.accelerometer,s));
+ drawCharts(s);
+ $("strategies").replaceChildren();
+ const st=s.strategies||{},NAMES2={any_radar:"Any radar",mean:"Equal-weight mean",firmware_or:"Firmware presence OR"};
+ if(d)$("strategies").append(row(["Phase 8 adaptive (selected)",d.occupancy,d.label,pct(d.confidence),d.basis]));
+ for(const [k,v] of Object.entries(st))$("strategies").append(row([NAMES2[k]||k,v.occupancy,k==="firmware_or"?"occupancy only":v.label,k==="firmware_or"?"–":pct(v.confidence),v.basis]));
+ if(b)$("strategies").append(row(["Phase 7 dual-radar CNN (original)",b.occupancy,b.label,pct(b.confidence),b.in_sample?"single fused model · in-sample on this trial":"single fused model"]));
+ const p=s.performance;$("performance").replaceChildren();
+ perfItem("Phase 8 engine",ms(p.engine_ms));perfItem("Phase 7 model",s.baseline_loaded?ms(p.baseline_ms):"not loaded");
+ perfItem("Whole decision step",ms(p.tick_ms));perfItem("Decision interval",`${num(p.decision_interval_s,1)} s of data`);
+ perfItem("Process CPU",p.cpu_percent===null?"–":`${num(p.cpu_percent,1)}% of one core (dashboard, tailers and models)`);
+ perfItem("Memory",`${num(p.memory.mb,0)} MB ${p.memory.kind}`);
+ perfItem("Host",`Python ${p.host.python} · numpy ${p.host.numpy} · scikit-learn ${p.host.sklearn} · ${p.host.machine}`);
+ if(src.streams)perfItem("Live streams",Object.entries(src.streams).map(([k,v])=>`${NAMES[k]} ${num(v.rate_hz,1)}/${num(v.expected_hz,0)} Hz, age ${num(v.age_s,2)} s`).join(" · "));
+ if(tails.length)perfItem("Journal integrity",Object.entries(src.tails).map(([k,v])=>`${k}: ${v.entries_verified} entries verified from index ${v.verified_from_index??"–"}`).join(" · "));
+ renderEvaluation(s.evaluation);
+}
+async function request(action,body={}){
+ if(action?actionBusy:(pollBusy||actionBusy))return;
+ if(action){actionBusy=true;generation++;}else pollBusy=true;
+ const version=generation;
+ try{
+  const r=await fetch(action?"/api/"+action:"/api/state",action?{method:"POST",headers:{"Content-Type":"application/json","X-Studio-Token":token},body:JSON.stringify(body)}:{});
+  const s=await r.json();if(!r.ok)throw Error(s.error||"Request failed");
+  if(!action&&version!==generation)return;
+  if(action){actionError="";actionBusy=false;}render(s);
+ }catch(e){
+  if(!action&&version!==generation)return;
+  if(action){actionError=e.message;synced=-1;if(current)render(current);return;}
+  $("status").textContent="Disconnected · decision UNKNOWN";$("error").textContent=e.message;
+  $("occupancy").textContent="UNKNOWN";$("occupancy").className="big UNKNOWN";$("activity").textContent="UNKNOWN";
+  $("reliability").textContent="Reliability NONE · dashboard disconnected";$("confidence").textContent="";
+  for(const id of ["probabilities","explanation","experts","strategies"])$(id).replaceChildren();
+ }finally{if(action)actionBusy=false;else pollBusy=false;}
+}
+function simBody(){return {missing:SIMS.filter(id=>$("sim_"+id).checked),csi_drop:Number($("csiDrop").value),blind:$("blind").value||null};}
+$("applyMode").onclick=()=>request("mode",$("mode").value==="LIVE"?{mode:"LIVE"}:{mode:"REPLAY",trial:$("trial").value,speed:Number($("speed").value)});
+$("mode").onchange=()=>{$("trial").disabled=$("mode").value!=="REPLAY";$("speed").disabled=$("trial").disabled;};
+$("pause").onclick=()=>{if(current&&current.replay)request("pause",{paused:!current.replay.paused});};
+$("applySim").onclick=()=>request("simulate",simBody());
+$("clearSim").onclick=()=>request("simulate",{missing:[],csi_drop:0,blind:null});
+request();setInterval(()=>request(),500);
+</script></body></html>

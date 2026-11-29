@@ -1,0 +1,29 @@
+{
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "python": "3.14.2",
+  "pi": "Not measured",
+  "rf": {
+    "median_pipeline_ms": 14.919645967893302,
+    "p95_pipeline_ms": 15.643262071534991,
+    "serialized_model_bytes": 10696545,
+    "peak_process_rss_mb": 259.424256,
+    "scope": "Synthetic architecture weights, real recorded input; not accuracy. Lifetime RSS includes imports/fit.",
+    "checkpoint_saved": false
+  },
+  "temporal_rf": {
+    "median_pipeline_ms": 14.50789551017806,
+    "p95_pipeline_ms": 15.634829265763983,
+    "serialized_model_bytes": 10473025,
+    "peak_process_rss_mb": 262.488064,
+    "scope": "Synthetic architecture weights, real recorded input; not accuracy. Lifetime RSS includes imports/fit.",
+    "checkpoint_saved": false
+  },
+  "cnn": {
+    "median_pipeline_ms": 0.6512914551422,
+    "p95_pipeline_ms": 0.7273065799381584,
+    "serialized_model_bytes": 59669,
+    "peak_process_rss_mb": 259.571712,
+    "scope": "Synthetic architecture weights, real recorded input; not accuracy. Lifetime RSS includes imports/fit.",
+    "checkpoint_saved": false
+  }
+}

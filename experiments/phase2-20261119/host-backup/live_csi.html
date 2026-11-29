@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>PHANTOM · Channel monitor</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #101822;
+      --panel: #192635;
+      --muted: #a9bace;
+      --line: #35475d;
+      --mint: #81e0bd;
+      --amber: #ffd080;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    [hidden] {
+      display: none !important;
+    }
+    body {
+      font:
+        16px system-ui,
+        sans-serif;
+      background: var(--bg);
+      color: #ecf2f7;
+      max-width: 1200px;
+      margin: 30px auto;
+      padding: 0 24px;
+    }
+    h1 {
+      font-size: 32px;
+      letter-spacing: -1px;
+      margin: 0;
+    }
+    h2 {
+      font-size: 20px;
+      margin: 0 0 10px;
+    }
+    p {
+      line-height: 1.5;
+    }
+    .muted,
+    small {
+      color: var(--muted);
+    }
+    header,
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid #28394c;
+      border-radius: 14px;
+      padding: 22px;
+      margin: 18px 0;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .cards .panel {
+      margin: 0;
+    }
+    .value {
+      font-size: 30px;
+      display: block;
+      font-weight: 650;
+      margin: 6px 0;
+    }
+    .label {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    button,
+    select {
+      font: inherit;
+      color: inherit;
+      border: 1px solid #607b94;
+      border-radius: 8px;
+      padding: 10px 16px;
+      background: #223447;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--mint);
+      color: #08251a;
+      border-color: var(--mint);
+      font-weight: 650;
+    }
+    button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    button:focus-visible,
+    select:focus-visible {
+      outline: 3px solid var(--amber);
+      outline-offset: 3px;
+    }
+    .status {
+      color: var(--mint);
+      font-weight: 600;
+    }
+    .tip {
+      border-left: 3px solid var(--mint);
+      padding-left: 14px;
+    }
+    #trial-report {
+      white-space: pre-line;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.55;
+    }
+    .plots {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+    .plots .panel {
+      margin: 0;
+    }
+    svg {
+      width: 100%;
+      display: block;
+    }
+    svg text {
+      fill: var(--muted);
+      font: 12px system-ui;
+    }
+    canvas {
+      width: 100%;
+      height: 190px;
+      display: block;
+    }
+    #model-history, #motion-history {
+      height: 56px;
+      margin-top: 14px;
+    }
+    .legend {
+      font-size: 13px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .scale {
+      width: 140px;
+      height: 10px;
+      background: linear-gradient(90deg, #3263af, #172535, #f7ba63);
+      display: inline-block;
+    }
+    details {
+      margin: 20px 0;
+    }
+    summary {
+      cursor: pointer;
+      padding: 10px 0;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+    }
+    .error {
+      color: #ffb1a7;
+    }
+    .good {
+      color: var(--mint);
+    }
+    .warn {
+      color: var(--amber);
+    }
+    #calibration-text {
+      max-width: 740px;
+    }
+    #assessment {
+      font-size: 21px;
+      font-weight: 600;
+    }
+    .sub {
+      margin: 6px 0 0;
+    }
+    .buttons {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    a {
+      color: #91caff;
+    }
+    input {
+      font: inherit;
+      color: inherit;
+      background: #101b28;
+      border: 1px solid #607b94;
+      border-radius: 8px;
+      padding: 8px 10px;
+      width: 100%;
+    }
+    input[type="checkbox"] {
+      width: auto;
+    }
+    .form {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      align-items: end;
+    }
+    .form label,
+    .inline {
+      font-size: 14px;
+      color: var(--muted);
+      display: block;
+    }
+    .big {
+      font-size: 24px;
+      font-weight: 650;
+      margin: 12px 0 4px;
+    }
+    .mono {
+      white-space: pre-line;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.5;
+    }
+    .bar {
+      display: grid;
+      grid-template-columns: 170px 1fr 190px;
+      gap: 12px;
+      align-items: center;
+      margin: 8px 0;
+    }
+    .track {
+      position: relative;
+      height: 18px;
+      background: #101b28;
+      border-radius: 9px;
+      overflow: hidden;
+    }
+    .fill {
+      height: 100%;
+    }
+    .tick {
+      position: absolute;
+      top: 0;
+      width: 2px;
+      height: 100%;
+      background: #ecf2f7;
+    }
+    .swatch {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      margin: 0 4px 0 10px;
+      vertical-align: -1px;
+    }
+    @media (max-width: 800px) {
+      .form {
+        grid-template-columns: 1fr;
+      }
+      .bar {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 800px) {
+      .plots {
+        grid-template-columns: 1fr;
+      }
+      .cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      body {
+        padding: 0 16px;
+      }
+      .panel {
+        padding: 16px;
+      }
+      h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <h1>PHANTOM · Channel monitor</h1>
+      <p class="muted sub">
+        TX → RX1 · Yellow sticker = receiver · ESP32 · Local USB
+      </p>
+    </div>
+    <div>
+      <span id="status" class="status">Connecting…</span>
+      <p class="sub muted" id="session">—</p>
+    </div>
+  </header>
+  <section class="panel" id="signal-panel">
+    <h2>Provisional signal-based motion · NOT a trained prediction</h2>
+    <p id="motion-label" class="big" role="status">Waiting for fresh CSI</p>
+    <p id="motion-detail" class="muted"></p>
+    <canvas id="motion-history" width="720" height="56" aria-label="Provisional signal motion history"></canvas>
+    <p class="muted">Last 120 s: mint = motion likely, blue = low motion, amber = uncertain, red = insufficient data.</p>
+    <p class="tip">Fixed signal thresholds, not Random Forest probabilities. LOW_MOTION can mean an empty room
+      or a stationary person. MOTION_LIKELY can include objects or interference. This indicator cannot count people.</p>
+  </section>
+  <section class="panel">
+    <div class="row">
+      <div>
+        <h2>Measure a change in the radio path</h2>
+        <p id="calibration-text" class="muted sub">
+          Clear the path, leave both boards fixed, and stand still. Record a
+          10-second reference, then move your hand or phone into the path and
+          back out.
+        </p>
+      </div>
+      <button id="calibrate" class="primary" disabled>
+        Record 10-second reference
+      </button>
+      <label>Manual reference duration <select id="cal-duration"><option value="10">10 seconds</option><option value="30">30 seconds</option></select></label>
+    </div>
+    <p id="calibration-status" role="status">Waiting for live data.</p>
+    <div class="row">
+      <span id="assessment">Reference needed</span
+      ><span class="muted" id="noise">—</span>
+    </div>
+    <p id="cal-gates" class="muted sub"></p>
+  </section>
+  <div class="cards">
+    <div class="panel">
+      <span class="label">Pattern change</span
+      ><strong class="value" id="score">—</strong
+      ><small>56 carriers · gain offset removed</small>
+    </div>
+    <div class="panel">
+      <span class="label">Overall level shift</span
+      ><strong class="value" id="level">—</strong
+      ><small>Includes gain and signal changes · checked separately</small>
+    </div>
+    <div class="panel">
+      <span class="label">Packets / second</span
+      ><strong class="value" id="rate">—</strong><small id="quality">—</small>
+    </div>
+    <div class="panel">
+      <span class="label">Received power</span
+      ><strong class="value" id="rssi">—</strong><small id="channel">—</small>
+    </div>
+  </div>
+  <section class="panel">
+    <div class="row">
+      <h2>Change from the reference over time</h2>
+      <button id="pause">Pause charts</button
+      ><span id="chart-status" class="warn" role="status"></span>
+    </div>
+    <svg
+      id="trend"
+      viewBox="0 0 1000 240"
+      role="img"
+      aria-label="Channel pattern change in decibels over the last 30 seconds, with the reference noise threshold"
+    ></svg>
+    <div class="legend">
+      <span
+        >Mint = 1-second median pattern change · dashed amber = reference
+        threshold</span
+      ><span>Last 30 seconds · dB RMS</span>
+    </div>
+  </section>
+  <div class="plots">
+    <section class="panel">
+      <div class="row">
+        <h2>Frequency response</h2>
+        <select id="view" aria-label="Frequency response view">
+          <option value="change">Change from reference · dB</option>
+          <option value="raw">Raw amplitude · a.u.</option>
+        </select>
+      </div>
+      <svg
+        id="spectrum"
+        viewBox="0 0 500 250"
+        role="img"
+        aria-label="All 56 active HT-LTF subcarriers"
+      ></svg>
+      <p class="muted sub" id="spectrum-note">
+        Calibrate to compare the current frequency pattern.
+      </p>
+    </section>
+    <section class="panel">
+      <h2>Which frequencies changed?</h2>
+      <canvas
+        id="heat"
+        width="720"
+        height="190"
+        role="img"
+        aria-label="Gain-adjusted change for each subcarrier over the last 30 seconds"
+      ></canvas>
+      <div class="legend">
+        <span>Top −28 · bottom +28</span><span>Past → now</span>
+      </div>
+      <div class="legend">
+        <span>−12 dB <i class="scale"></i> +12 dB</span
+        ><span>Dark = near reference</span>
+      </div>
+    </section>
+  </div>
+  <section class="panel">
+    <h2>Clear path versus objects · guided test</h2>
+    <p>
+      Record a fresh reference with a clear path. Keep boards and laptop fixed.
+      Each interval allows 8 seconds to place or remove the objects and return
+      to the same standing position, then scores 15 seconds. The first
+      clear/object pair trains the comparison. Two further pairs test it using
+      the frozen model. A repeatability pass requires training separation of at
+      least 3 normalized units and at least 90% correct in every held-out
+      interval, with at least 10 valid seconds out of 15. Uncertain seconds are
+      reported separately and do not count as correct.
+    </p>
+    <div class="buttons">
+      <button id="trial-new">Start new placement test</button
+      ><button id="trial-record" class="primary" disabled>
+        Record CLEAR · training
+      </button>
+    </div>
+    <p id="trial-instruction" role="status">
+      Record a reference, then start a placement test.
+    </p>
+    <p id="trial-result" role="status"></p>
+    <p id="trial-live" class="muted"></p>
+    <div id="trial-report"></div>
+    <details>
+      <summary>Optional event markers</summary>
+      <div class="buttons">
+        <button data-mark="clear">Mark clear path</button
+        ><button data-mark="hand">Mark hand in path</button
+        ><button data-mark="phone">Mark phone in path</button>
+      </div>
+      <p id="annotation" role="status">
+        Markers are saved with recording times.
+      </p>
+    </details>
+    <p class="tip">
+      Detection combines pattern change and signal level. The test reports
+      errors and uncertain seconds. A successful trial applies to the tested
+      objects and placement. Moving either board or recalibrating requires a new
+      test.
+    </p>
+  </section>
+  <section class="panel" id="model-panel">
+    <h2>Live presence model · experimental</h2>
+    <label>Trusted local checkpoint <select id="model-select"><option value="">No checkpoints available</option></select></label>
+    <button id="model-load" disabled>Load trained checkpoint</button>
+    <details>
+      <summary>Train from real labels, then evaluate held-out sessions</summary>
+      <div class="form">
+        <label>Task <select id="ml-task"><option value="three-class">EMPTY / standing / walking</option><option value="walk-vs-empty">EMPTY / walking</option><option value="four-class">Four classes including TWO_PEOPLE</option></select></label>
+        <label>Architecture <select id="ml-architecture"><option value="flat">Flat Random Forest</option><option value="hierarchical">Hierarchical RF (four-class only)</option></select></label>
+        <label>Observation window <select id="ml-window"><option>2</option><option selected>4</option><option>8</option></select></label>
+        <label>Baseline prefix <select id="ml-baseline"><option>10</option><option>30</option></select></label>
+      </div>
+      <p>Training uses non-test sessions only, enhanced features, and a new checkpoint directory. On success it loads the model if no capture is active.
+        Keep S05/S06 untouched until models/settings are frozen. Use the paired comparison CLI before choosing a duration.</p>
+      <button id="ml-train">Train and activate real-label RF</button>
+      <button id="ml-evaluate">Evaluate loaded model on held-out sessions</button>
+      <pre id="ml-job" role="status">No ML job started.</pre>
+    </details>
+    <p id="model-info" class="muted sub"></p>
+    <p id="model-label" class="big" role="status">—</p>
+    <p id="model-detail" class="muted sub"></p>
+    <div id="model-bars"></div>
+    <canvas
+      id="model-history"
+      width="720"
+      height="56"
+      role="img"
+      aria-label="Smoothed prediction history for the last 120 seconds"
+    ></canvas>
+    <div class="legend">
+      <span id="model-legend"></span><span>Last 120 s · past → now</span>
+    </div>
+    <p class="tip">
+      Bars show the mean of up to the last three window probabilities;
+      the white tick is the newest window alone. A label is shown only when the
+      smoothed and newest probabilities are at least 60% and agree, otherwise UNCERTAIN. Windows with
+      too few packets, a gap over 1 s, or a device restart produce no
+      prediction and reset the smoothing. These outputs are not validated
+      detections until the model passes evaluation on held-out sessions.
+    </p>
+  </section>
+  <section class="panel">
+    <h2>Presence dataset · guided labeled recordings</h2>
+    <p>
+      Collect 30 recordings of 30 seconds for each class: EMPTY,
+      PERSON_STANDING and PERSON_WALKING; optionally include TWO_PEOPLE.
+      Keep both boards and the laptop fixed
+      for the whole dataset. Each session first records its own 10- or 30-second
+      empty-room reference. Each recording gives 15 seconds to get into
+      position; the first and last 2 seconds of the 30-second capture are
+      excluded as transitions. Recordings are ordered randomly within blocks of
+      classes, one of each selected class. A 30-second reference permits paired 10/30-second offline
+      comparisons, but is not assumed better. Neither duration can prove a stationary person is absent.
+    </p>
+    <div id="ds-setup" class="form">
+      <label>Session ID <input id="ds-session" value="S01" maxlength="40" /></label>
+      <label>Person ID <input id="ds-person" value="P01" maxlength="40" /></label>
+      <label>Second person ID (two-person sessions) <input id="ds-person2" maxlength="40" placeholder="P02" /></label>
+      <label><input type="checkbox" id="ds-two" /> Include TWO_PEOPLE in this new session</label>
+      <label>Layout ID <input id="ds-layout" value="layout-10ft-1" maxlength="40" /></label>
+      <label>Recordings per class in this session
+        <input id="ds-per" type="number" min="1" max="10" value="5" /></label>
+      <label>Notes (room, door, furniture, time)
+        <input id="ds-notes" maxlength="500" /></label>
+      <div>
+        <label class="inline"><input id="ds-resume" type="checkbox" /> Resume an existing session</label>
+        <button id="ds-start" class="primary">Start session</button>
+      </div>
+    </div>
+    <div id="ds-run" hidden>
+      <p id="ds-header" class="muted"></p>
+      <label>Empty-room reference duration <select id="ds-duration"><option value="10">10 seconds</option><option value="30">30 seconds, enables paired baseline comparison</option></select></label>
+      <div class="buttons">
+        <button id="ds-reference">Record empty-room reference</button
+        ><button id="ds-record" class="primary">Record next</button
+        ><button id="ds-abort">Abort step</button
+        ><button id="ds-discard">Discard last recording</button
+        ><button id="ds-end">End session</button>
+      </div>
+      <p>
+        <label class="inline">Position for the next recording
+          <select id="ds-position"></select></label>
+      </p>
+      <label class="inline"><input id="ds-voice" type="checkbox" checked /> Spoken prompts and tones</label>
+      <label class="inline"><input id="ds-auto" type="checkbox" /> Start the next recording automatically 5 s after each one</label>
+      <p id="ds-phase" class="big" role="status"></p>
+      <p id="ds-message" role="status"></p>
+      <p id="ds-next" class="muted"></p>
+    </div>
+    <p id="ds-counts" class="mono muted"></p>
+  </section>
+  <details>
+    <summary>Raw traces and connection details</summary>
+    <svg
+      id="raw"
+      viewBox="0 0 1000 220"
+      role="img"
+      aria-label="Four original unnormalized CSI amplitude traces on an automatically fitted scale"
+    ></svg>
+    <p class="muted">
+      Original carriers −20, −10, +10, +20 · automatically fitted amplitude axis
+      · gaps break the lines
+    </p>
+    <pre id="latest"></pre>
+    <p class="muted" id="counts"></p>
+    <p class="muted">
+      Receiver USB <span id="port"></span><br />Recording
+      <span id="output"></span>
+    </p>
+  </details>
+  <p id="error" class="error" role="alert"></p>
+  <p class="muted">
+    The transmitter currently sends 5 packets per second. Fast motions can fall
+    between samples. Capture stops at the configured time limit, shown above.
+  </p>
+  <script>
+    const $ = (id) => document.getElementById(id),
+      fmt = (v, n = 1) => (v == null ? "—" : v.toFixed(n)),
+      colors = ["#81e0bd", "#ffd080", "#91caff", "#d69be7"];
+    let paused = false,
+      lastState = null;
+    function linePlot(
+      id,
+      series,
+      { min = 0, max = 1, threshold = null, xLabel = "Seconds ago" } = {},
+    ) {
+      let W = 1000,
+        H = 240,
+        L = 65,
+        R = 20,
+        T = 18,
+        B = 38;
+      if (id === "spectrum") {
+        W = 500;
+        H = 250;
+        L = 45;
+      }
+      max = Math.max(min + 0.01, max);
+      let data = series.flatMap((s) => s.data);
+      const xs = data.map((p) => p[0]),
+        lo = Math.min(...xs, 0),
+        hi = Math.max(...xs, 1),
+        x = (v) => L + ((v - lo) / (hi - lo)) * (W - L - R),
+        y = (v) => H - B - ((v - min) / (max - min)) * (H - T - B);
+      let svg = "";
+      for (let i = 0; i < 5; i++) {
+        let a = min + ((max - min) * i) / 4;
+        svg += `<line x1="${L}" x2="${W - R}" y1="${y(a)}" y2="${y(a)}" stroke="#35475d"/><text x="${L - 8}" y="${y(a) + 4}" text-anchor="end">${a.toFixed(1)}</text>`;
+      }
+      for (let i = 0; i < 5; i++) {
+        let a = lo + ((hi - lo) * i) / 4;
+        svg += `<text x="${x(a)}" y="${H - 16}" text-anchor="middle">${a.toFixed(0)}</text>`;
+      }
+      if (threshold != null)
+        svg += `<line x1="${L}" x2="${W - R}" y1="${y(threshold)}" y2="${y(threshold)}" stroke="#ffd080" stroke-dasharray="5 5"/>`;
+      for (let s of series) {
+        let path = "",
+          prev = null;
+        for (let p of s.data) {
+          path +=
+            (prev && p[0] - prev[0] < s.gap ? "L" : "M") +
+            x(p[0]) +
+            "," +
+            y(p[1]);
+          prev = p;
+        }
+        svg += `<path d="${path}" fill="none" stroke="${s.color}" stroke-width="2"/>`;
+      }
+      $(id).innerHTML = svg;
+    }
+    function render(s) {
+      let pts = s.points,
+        last = pts.at(-1),
+        cal = s.calibration,
+        live = s.status === "Receiving" && s.age_s != null && s.age_s < 2,
+        c = live ? last?.comparison : null;
+      $("status").textContent = live
+        ? `● LIVE · ${fmt(s.age_s)} s ago`
+        : s.status === "Stopped"
+          ? "■ CAPTURE STOPPED"
+          : "○ NO FRESH PACKETS";
+      $("status").className = live ? "status good" : "status warn";
+      $("session").textContent =
+        `${Math.ceil(s.remaining_s / 60)} min left in recording`;
+      $("rate").textContent = live ? fmt(s.rate_hz) : "—";
+      $("quality").textContent =
+        `${s.count.toLocaleString()} received · ${s.rejected} rejected`;
+      $("rssi").textContent = live && last ? last.rssi + " dBm" : "—";
+      $("channel").textContent = `20 MHz · channel ${last?.channel ?? "—"}`;
+      $("score").textContent = c ? fmt(c.score_db) + " dB" : "—";
+      $("level").textContent = c
+        ? (c.level_db >= 0 ? "+" : "") + fmt(c.level_db) + " dB"
+        : "—";
+      $("calibrate").disabled = !live || cal.collecting;
+      document
+        .querySelectorAll("[data-mark]")
+        .forEach((b) => (b.disabled = !live));
+      $("calibrate").textContent = cal.collecting
+        ? `Recording… ${Math.floor(cal.seconds)}/${cal.duration_s ?? 10} s`
+        : `Record ${$("cal-duration").value}-second reference`;
+      $("calibration-status").textContent = cal.collecting
+        ? "Keep the scene still while the reference is recorded."
+        : cal.message ||
+          "Record a reference to measure deviations from your current setup.";
+      $("noise").textContent = cal.ready
+        ? `Reference noise ${fmt(cal.noise_db)} dB · threshold ${fmt(cal.threshold_db)} dB`
+        : "";
+      const gates = cal.baseline_quality;
+      $("cal-gates").textContent = gates
+        ? `Reference gates ${gates.accepted ? "passed" : "FAILED"} · shape std ${fmt(gates.shape_temporal_std_db, 2)} dB · ` +
+          `level step p90 ${fmt(gates.level_step_p90_db, 2)} dB (limit 4) · drift ${fmt(gates.level_drift_db, 2)} dB · ` +
+          `${gates.packets}/${gates.expected_packets} packets` +
+          (gates.reasons?.length ? ` · rejected: ${gates.reasons.join("; ")}` : "")
+        : "";
+      $("assessment").textContent = !live
+        ? "Measurement unavailable"
+        : cal.collecting
+          ? "Recording reference…"
+          : !cal.ready
+            ? "Reference needed"
+            : c?.changed
+              ? "Frequency pattern changed beyond reference variation"
+              : "Frequency pattern within reference variation";
+      $("assessment").className = c?.changed ? "warn" : "good";
+      $("error").textContent = s.error || "";
+      $("port").textContent = s.port;
+      $("output").textContent = s.output;
+      $("counts").textContent =
+        `${s.missing_ids} counter gaps · ${s.resets} counter resets`;
+      $("latest").textContent = last
+        ? JSON.stringify(
+            {
+              id: last.id,
+              device_us: last.device_us,
+              rssi: last.rssi,
+              amplitudes: last.amplitudes,
+            },
+            null,
+            2,
+          )
+        : "Waiting";
+      $("chart-status").textContent = paused
+        ? "Charts frozen · numbers still live"
+        : "";
+      renderTrial(s.trial, live, cal.ready);
+      renderDataset(s.dataset, live);
+      renderModel(s.inference, live && (!s.inference?.latest || s.server_t - s.inference.latest.t < 2.5));
+      renderMotion(s.motion, live && (!s.motion?.latest || s.server_t - s.motion.latest.t < 2.5));
+      const modelNames = s.available_models || [];
+      if ($("model-select").dataset.names !== JSON.stringify(modelNames)) {
+        $("model-select").replaceChildren(...(modelNames.length ? modelNames : [""]).map(name => {
+          const option = document.createElement("option");
+          option.value = name; option.textContent = name || "No checkpoints available"; return option;
+        }));
+        $("model-select").dataset.names = JSON.stringify(modelNames);
+      }
+      const job = s.ml_job || {status:"idle"};
+      $("model-load").disabled = !modelNames.length || !!s.dataset?.active || job.status === "running";
+      $("ml-train").disabled = !!s.dataset?.active || job.status === "running";
+      $("ml-evaluate").disabled = !s.inference || !!s.dataset?.active || job.status === "running";
+      $("ml-job").textContent = `${job.status}${job.target ? " · " + job.target : ""}\n${job.message || ""}`;
+      if (paused) return;
+      let end = last?.t ?? 30,
+        recent = pts.filter((p) => p.t >= end - 30),
+        valid = recent.filter((p) => p.comparison);
+      let trend = valid.map((p) => [p.t - end, p.comparison.score_db]);
+      linePlot("trend", [{ data: trend, color: colors[0], gap: 0.6 }], {
+        max: Math.max(
+          2,
+          (cal.threshold_db ?? 0) * 1.5,
+          ...trend.map((p) => p[1] * 1.15),
+        ),
+        threshold: cal.threshold_db,
+      });
+      let rawMode = $("view").value === "raw",
+        spectrum = rawMode ? last?.spectrum : last?.comparison?.residual_db,
+        arr = spectrum ?? [],
+        maximum = Math.max(rawMode ? 10 : 2, ...arr.map(Math.abs));
+      linePlot(
+        "spectrum",
+        [
+          {
+            data: arr.map((a, i) => [s.all_carriers[i], a]),
+            color: colors[2],
+            gap: 1.5,
+          },
+        ],
+        { min: rawMode ? 0 : -maximum * 1.1, max: maximum * 1.1 },
+      );
+      $("spectrum-note").textContent = rawMode
+        ? "Unmodified amplitude across all 56 active subcarriers."
+        : "dB change with the common level offset removed. The axis is fitted to current values.";
+      const canvas = $("heat"),
+        ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#101b28";
+      ctx.fillRect(0, 0, 720, 190);
+      for (let p of valid) {
+        let vals = p.comparison.residual_db,
+          x = ((p.t - end + 30) / 30) * 720,
+          w = 5;
+        if (x < 0) continue;
+        vals.forEach((v, i) => {
+          let a = Math.min(1, Math.abs(v) / 12),
+            rgb = v < 0 ? [50, 99, 175] : [247, 186, 99],
+            base = [23, 37, 53];
+          ctx.fillStyle = `rgb(${rgb.map((c, j) => Math.round(base[j] + a * (c - base[j]))).join(",")})`;
+          ctx.fillRect(x, (i / 56) * 190, w, 190 / 56 + 1);
+        });
+      }
+      if (!cal.ready) {
+        ctx.fillStyle = "#a9bace";
+        ctx.font = "16px system-ui";
+        ctx.fillText("Record a reference to start the heatmap", 16, 95);
+      }
+      let rawSeries = [0, 1, 2, 3].map((i) => ({
+        data: recent.map((p) => [p.t - end, p.amplitudes[i]]),
+        color: colors[i],
+        gap: 0.6,
+      }));
+      linePlot("raw", rawSeries, {
+        max:
+          Math.max(10, ...rawSeries.flatMap((s) => s.data.map((p) => p[1]))) *
+          1.1,
+      });
+    }
+    function renderTrial(t, live, ready) {
+      if (!t) return;
+      const done = t.step > t.total_steps,
+        busy = t.active;
+      $("trial-new").disabled = !live || !ready || busy;
+      $("trial-record").disabled = !live || !ready || busy || done || !!t.error;
+      $("trial-record").textContent = busy
+        ? `${t.settling ? "Get into position" : "Recording"} · ${Math.ceil(t.remaining_s)} s remaining`
+        : done
+          ? "Test finished"
+          : `Record ${t.next_label.toUpperCase()} · ${t.purpose}`;
+      $("trial-instruction").textContent =
+        t.error ||
+        (busy
+          ? t.settling
+            ? "Place/remove objects now and return to your reference position."
+            : "Stay still. Recording this condition."
+          : done
+            ? "All six intervals recorded."
+          : `Step ${t.step} of ${t.total_steps}. ${t.next_label === "clear" ? "Remove all test objects." : "Place the same objects midway between the antennas."} Click Record, then return to your resting position within ${t.settle_seconds} seconds; the next ${t.capture_seconds} seconds are scored.`);
+      const r = t.report;
+      $("trial-result").textContent = t.error
+        ? "Test needs repeating"
+        : r?.complete
+          ? r.passed
+            ? "Passed this placement test"
+            : "Conditions did not separate reliably"
+          : t.model
+            ? "Model frozen · validation in progress"
+            : "Training data needed";
+      $("trial-result").className = r?.passed ? "good" : "warn";
+      $("trial-live").textContent =
+        live && t.latest && !t.error
+          ? `Experimental combined reading: ${t.latest.label.toUpperCase()}${r?.passed ? "" : " · validation pending"}`
+          : "";
+      $("trial-report").textContent = r
+        ? [
+            `${r.complete ? (r.passed ? "PASS" : "NOT PASSED") : "VALIDATION INCOMPLETE"} · ${r.pass_rule}`,
+            ...r.intervals.map((i) => {
+              const shape = i.feature_summary?.shape_db,
+                level = i.feature_summary?.level_db,
+                summary = (value) =>
+                  value
+                    ? `median ${fmt(value.median_db)} dB, IQR ${fmt(value.iqr_db)} dB`
+                    : "no valid data";
+              return `Held-out pair ${Math.ceil(i.interval / 2)} · ${i.expected.toUpperCase()}: ${i.correct}/${i.valid_seconds} correct; ${i.wrong} wrong; ${i.uncertain} uncertain; ${i.missing_seconds}/${i.expected_seconds} missing. Pattern ${summary(shape)}; level ${summary(level)}. False alarms ${i.false_alarms}; misses ${i.misses}.`;
+            }),
+            `TOTAL · CLEAR: ${r.counts.clear.correct}/${r.counts.clear.valid_seconds} correct; ${r.counts.clear.wrong} wrong; ${r.counts.clear.uncertain} uncertain; ${r.counts.clear.missing_seconds}/${r.counts.clear.expected_seconds} missing. OBJECTS: ${r.counts.objects.correct}/${r.counts.objects.valid_seconds} correct; ${r.counts.objects.wrong} wrong; ${r.counts.objects.uncertain} uncertain; ${r.counts.objects.missing_seconds}/${r.counts.objects.expected_seconds} missing.`,
+            `False alarms during clear intervals: ${r.false_alarms}. Misses during object intervals: ${r.misses}.`,
+          ].join("\n")
+        : "";
+    }
+    const CLASS_COLORS = {
+        EMPTY: "#91caff",
+        PERSON_STANDING: "#ffd080",
+        PERSON_WALKING: "#81e0bd",
+        TWO_PEOPLE: "#d69be7",
+        UNCERTAIN: "#607b94",
+      },
+      WORDS = {
+        EMPTY: "empty room",
+        PERSON_STANDING: "person standing",
+        PERSON_WALKING: "person walking",
+        TWO_PEOPLE: "two people",
+      };
+    let dsPrev = null,
+      dsShown = null,
+      lastCompleted,
+      autoTimer = null,
+      audio = null;
+    function tone(freq, ms = 350) {
+      if (!$("ds-voice").checked) return;
+      try {
+        audio = audio || new AudioContext();
+        const o = audio.createOscillator(),
+          g = audio.createGain();
+        o.frequency.value = freq;
+        g.gain.value = 0.25;
+        o.connect(g);
+        g.connect(audio.destination);
+        o.start();
+        o.stop(audio.currentTime + ms / 1000);
+      } catch (e) {}
+    }
+    function say(text) {
+      if (!$("ds-voice").checked || !window.speechSynthesis) return;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(new SpeechSynthesisUtterance(text));
+    }
+    function announce(prev, key, a, d) {
+      if (key === "reference:prep")
+        say("Leave the room now. The empty room reference starts in fifteen seconds.");
+      else if (key === "recording:prep")
+        say(
+          `Next: ${WORDS[a.label]}. ${a.label === "EMPTY" ? "Leave the room now." : a.position + ". " + (a.scenario || "") + (a.label === "PERSON_STANDING" ? ". Face " + (a.orientation || "toward RX") + ". Keep still and breathe normally." : ". Pace " + (a.speed || "normal") + ".")} Recording starts in fifteen seconds.`,
+        );
+      else if (key.endsWith(":capture")) tone(660);
+      else if (key === "idle" && prev === "reference:capture") {
+        tone(990, 600);
+        say(d.reference ? "Reference recorded. You may return." : "Reference failed.");
+      } else if (key === "idle" && prev === "recording:capture") {
+        tone(990, 600);
+        say("Recording finished.");
+      } else if (key === "idle") say("Stopped.");
+    }
+    function renderDataset(d, live) {
+      if (!d) return;
+      const session = d.session,
+        a = d.active,
+        next = d.pending[0],
+        c = d.counts;
+      $("ds-setup").hidden = !!session;
+      $("ds-run").hidden = !session;
+      $("ds-start").disabled = !live;
+      $("ds-counts").textContent =
+        `Usable recordings in the dataset (target ${c.target_per_class} per class): ` +
+        Object.entries(c.total)
+          .map(([k, v]) => `${k} ${v}/${c.target_per_class}`)
+          .join(" · ") +
+        Object.entries(c.sessions)
+          .map(
+            ([sid, v]) =>
+              `\n${sid}: ` +
+              Object.entries(v)
+                .map(([k, n]) => `${k} ${n}`)
+                .join(", "),
+          )
+          .join("");
+      const key = a ? `${a.kind}:${a.phase}` : "idle";
+      if (!live || !session || a || !d.reference) {
+        clearTimeout(autoTimer);
+        autoTimer = null;
+      }
+      if (dsPrev !== null && key !== dsPrev) announce(dsPrev, key, a, d);
+      dsPrev = key;
+      const completed = d.last_completed?.recording_id ?? null;
+      if (lastCompleted === undefined) lastCompleted = completed;
+      if (completed && completed !== lastCompleted) {
+        lastCompleted = completed;
+        if ($("ds-auto").checked && next && d.reference && !autoTimer)
+          autoTimer = setTimeout(async () => {
+            autoTimer = null;
+            if ($("ds-auto").checked)
+              await action("/dataset/record", { position: $("ds-position").value });
+          }, 5000);
+      }
+      if (!session) return;
+      $("ds-header").textContent =
+        `Session ${session.session_id} · person ${session.person_id} · layout ${session.layout_id} · ` +
+        `${d.remaining} recordings left in this session · empty-room reference ` +
+        (d.reference
+          ? `ready (${d.reference.packets} packets, noise ${fmt(d.reference.noise_db, 2)} dB)`
+          : "NEEDED");
+      $("ds-reference").disabled = !live || !!a;
+      $("ds-duration").disabled = !!a;
+      $("ds-record").disabled = !live || !!a || !d.reference || !next;
+      $("ds-abort").disabled = !a;
+      $("ds-discard").disabled = !!a || !d.last_completed;
+      $("ds-end").disabled = !!a;
+      $("ds-record").textContent = next
+        ? `Record ${next.label}`
+        : "Session schedule complete";
+      if (next && dsShown !== next.label + next.position) {
+        const select = $("ds-position");
+        select.innerHTML = "";
+        for (const p of d.positions[next.label]) {
+          const o = document.createElement("option");
+          o.value = o.textContent = p;
+          o.selected = p === next.position;
+          select.append(o);
+        }
+        dsShown = next.label + next.position;
+      }
+      $("ds-position").disabled = !next || next.label === "EMPTY" || !!a;
+      if (a) {
+        const what = a.kind === "reference" ? "EMPTY-ROOM REFERENCE" : a.label;
+        $("ds-phase").textContent =
+          a.phase === "prep"
+            ? `${a.kind === "reference" || a.label === "EMPTY" ? "Leave the room" : "Get into position"} · ${what} starts in ${Math.ceil(a.remaining_s)} s`
+            : `RECORDING ${what}${a.kind === "recording" ? " · " + a.position : ""} · ${Math.ceil(a.remaining_s)} s left${a.in_guard ? " · transition margin, excluded" : ""}`;
+        $("ds-phase").className = a.phase === "prep" ? "big warn" : "big good";
+      } else {
+        $("ds-phase").textContent = !d.reference
+          ? "Empty-room reference needed"
+          : next
+            ? `Next: ${next.label}`
+            : "Session complete. End the session.";
+        $("ds-phase").className = "big";
+      }
+      $("ds-message").textContent = (d.message || "") + (next && !a
+        ? ` Planned: ${next.scenario || next.label}, pace ${next.speed || "normal"}, orientation ${next.orientation || "toward RX"}.` : "");
+      $("ds-next").textContent = next
+        ? `Instructions: ${next.label === "PERSON_STANDING"
+          ? "Stand at the marked position facing " + (next.orientation || "toward RX") + ", arms relaxed. Breathe normally; do not walk."
+          : next.label === "PERSON_WALKING"
+            ? "Walk the marked path continuously at the displayed " + (next.speed || "normal") + " pace until the end tone."
+            : d.instructions[next.label]}` +
+          (d.pending.length > 1
+            ? ` Then: ${d.pending
+                .slice(1)
+                .map((p) => p.label)
+                .join(", ")}…`
+            : "")
+        : "";
+    }
+    function renderModel(m, live) {
+      $("model-panel").hidden = false;
+      if (!m) {
+        $("model-label").textContent = "MODEL NOT TRAINED";
+        $("model-label").style.color = "#ffd080";
+        $("model-info").textContent = "No trained checkpoint loaded. Collect real labeled sessions, train, then load a checkpoint.";
+        $("model-detail").textContent = "Real accuracy, class probabilities, and people-counting ability are not yet measured.";
+        $("model-bars").textContent = "EMPTY: unavailable · PERSON_STANDING: unavailable · PERSON_WALKING: unavailable · TWO_PEOPLE: unavailable";
+        $("model-legend").textContent = "";
+        $("model-history").getContext("2d").clearRect(0,0,720,56);
+        return;
+      }
+      const L = m.latest,
+        ev = m.latest_evaluation,
+        v = m.validation;
+      $("model-info").textContent =
+        `${m.model_dir.split("/").pop()} · ${m.task} · trained on ${m.trained_sessions.join(", ")} · ` +
+        `validation (leave-one-session-out) macro-F1 ${fmt(v?.macro_f1, 2)}, empty FPR ${fmt(v?.empty_false_positive_rate, 3)} · ` +
+        (ev
+          ? `held-out raw-window test macro-F1 ${fmt(ev.macro_f1, 2)}, empty FPR ${fmt(ev.empty_false_positive_rate, 3)}, targets ${ev.targets_met ? "met" : "NOT met"} (see evaluation report for live-policy results)`
+          : "held-out test: NOT EVALUATED") +
+        ` · ${m.window_s} s window · reference ${m.uses_reference ? (m.reference_source ?? "missing") : "not used"}`;
+      const status = L?.status;
+      $("model-label").textContent = !live
+        ? "Measurement unavailable"
+        : status === "reference_needed"
+          ? "Empty-room reference needed"
+          : status === "insufficient"
+            ? "INSUFFICIENT DATA · no prediction"
+            : L?.label
+              ? L.label === "UNCERTAIN"
+                ? "UNCERTAIN"
+                : `${L.label} · ${fmt(100 * Math.max(...L.smoothed), 0)}%`
+              : "Waiting for a full window";
+      $("model-label").style.color =
+        live && L?.label ? CLASS_COLORS[L.label] : "#a9bace";
+      $("model-detail").textContent = L
+        ? [
+            L.detail,
+            L.quality &&
+              `newest window ${L.quality.packets}/${L.quality.required_packets} required packets, max gap ${fmt(L.quality.max_gap_s, 2)} s`,
+            L.latency_ms != null && `features + model ${fmt(L.latency_ms, 0)} ms`,
+            L.smoothed_windows && `smoothed over ${L.smoothed_windows} window(s)`,
+            L.transition_pending &&
+              `switch to ${L.transition_pending} pending one confirming window`,
+            m.uses_reference && m.reference_source === "manual" &&
+              "WARNING: reference was not recorded with the empty-room procedure",
+          ]
+            .filter(Boolean)
+            .join(" · ")
+        : "";
+      $("model-bars").innerHTML = m.classes
+        .map((c, i) => {
+          const sm = live ? L?.smoothed?.[i] : null,
+            raw = live ? L?.probabilities?.[i] : null;
+          return `<div class="bar"><span>${c}</span><div class="track"><div class="fill" style="width:${sm == null ? 0 : 100 * sm}%;background:${CLASS_COLORS[c]}"></div>${raw == null ? "" : `<div class="tick" style="left:${100 * raw}%"></div>`}</div><span>${sm == null ? "—" : fmt(100 * sm, 0) + "%"} · newest ${raw == null ? "—" : fmt(100 * raw, 0) + "%"}</span></div>`;
+        })
+        .join("");
+      $("model-legend").innerHTML = [...m.classes, "UNCERTAIN"]
+        .map((c) => `<i class="swatch" style="background:${CLASS_COLORS[c]}"></i>${c}`)
+        .join("") + '<i class="swatch" style="background:#5a2b2b"></i>NO DATA';
+      const canvas = $("model-history"),
+        ctx = canvas.getContext("2d"),
+        h = m.history,
+        end = h.at(-1)?.t ?? 0;
+      ctx.fillStyle = "#101b28";
+      ctx.fillRect(0, 0, 720, 56);
+      for (const e of h) {
+        const x = ((e.t - end + 120) / 120) * 720;
+        ctx.fillStyle = CLASS_COLORS[e.label] || "#5a2b2b";
+        ctx.fillRect(x, 0, 720 / 120 + 1, 56);
+      }
+    }
+    function renderMotion(m, live) {
+      const r = m?.latest;
+      $("motion-label").textContent = !live ? "UNAVAILABLE · no fresh motion estimate"
+        : r?.label || "Waiting for a four-second window";
+      $("motion-detail").textContent = r ? [
+        r.score_db == null ? null : `Shape variability ${fmt(r.score_db, 2)} dB`,
+        `${r.packets ?? 0}/20 expected packets`,
+        r.latency_ms == null ? null : `${fmt(r.latency_ms, 1)} ms computation`,
+        ...(r.reasons || []), "No calibrated human-class probability"
+      ].filter(Boolean).join(" · ") : "Unvalidated signal indicator only.";
+      const ctx = $("motion-history").getContext("2d"), history=m?.history || [], end=history.at(-1)?.t || 0;
+      ctx.fillStyle="#101b28"; ctx.fillRect(0,0,720,56);
+      const colors={LOW_MOTION:"#91caff", MOTION_LIKELY:"#81e0bd", UNCERTAIN:"#ffd080"};
+      for (const item of history) {
+        ctx.fillStyle=colors[item.label] || "#5a2b2b";
+        ctx.fillRect((item.t-end+120)*6,0,7,56);
+      }
+    }
+    $("signal-panel").after($("model-panel"));
+    $("model-load").onclick = async () => {
+      if (await action("/model/load", {name:$("model-select").value})) await update();
+    };
+    $("ml-train").onclick = async () => {
+      if (await action("/model/train", {task:$("ml-task").value, architecture:$("ml-architecture").value,
+        window_s:Number($("ml-window").value), baseline_s:Number($("ml-baseline").value)})) await update();
+    };
+    $("ml-evaluate").onclick = async () => {
+      if (confirm("Expose held-out results now? Do not tune models using these results.") &&
+        await action("/model/evaluate", {confirm_test_exposure:true})) await update();
+    };
+    $("ds-start").onclick = async () => {
+      if (
+        await action("/dataset/session", {
+          session_id: $("ds-session").value,
+          person_id: $("ds-person").value,
+          second_person_id: $("ds-person2").value,
+          include_two: $("ds-two").checked,
+          layout_id: $("ds-layout").value,
+          per_class: Number($("ds-per").value),
+          notes: $("ds-notes").value,
+          resume: $("ds-resume").checked,
+        })
+      )
+        await update();
+    };
+    $("ds-reference").onclick = async () => {
+      tone(440, 120);
+      if (await action("/dataset/reference", {duration_s:Number($("ds-duration").value)})) await update();
+    };
+    $("ds-record").onclick = async () => {
+      tone(440, 120);
+      if (await action("/dataset/record", { position: $("ds-position").value }))
+        await update();
+    };
+    $("ds-abort").onclick = async () => {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+      $("ds-auto").checked = false;
+      if (await action("/dataset/abort")) await update();
+    };
+    $("ds-discard").onclick = async () => {
+      const reason = prompt("Why should the last recording be excluded?", "not in position");
+      if (reason !== null && (await action("/dataset/discard", { reason })))
+        await update();
+    };
+    $("ds-end").onclick = async () => {
+      clearTimeout(autoTimer);
+      autoTimer = null;
+      $("ds-auto").checked = false;
+      if (confirm("End this session?") && (await action("/dataset/end")))
+        await update();
+    };
+    $("trial-new").onclick = async () => {
+      if (await action("/trial/new")) await update();
+    };
+    $("trial-record").onclick = async () => {
+      if (await action("/trial/record")) await update();
+    };
+    async function action(path, body) {
+      try {
+        let r = await fetch(
+          path,
+          body
+            ? {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(body),
+              }
+            : { method: "POST" },
+        );
+        if (!r.ok) throw Error((await r.json()).error || "Action failed");
+        return true;
+      } catch (e) {
+        $("error").textContent = e.message;
+        return false;
+      }
+    }
+    $("calibrate").onclick = async () => {
+      if (await action("/calibrate", {duration_s:Number($("cal-duration").value)})) {
+        $("calibration-status").textContent =
+          "Reference started. Keep the scene still.";
+        await update();
+      }
+    };
+    document.querySelectorAll("[data-mark]").forEach(
+      (b) =>
+        (b.onclick = async () => {
+          if (await action("/mark/" + b.dataset.mark))
+            $("annotation").textContent =
+              `Saved “${b.textContent.replace("Mark ", "")}” at ${new Date().toLocaleTimeString()}.`;
+        }),
+    );
+    $("pause").onclick = () => {
+      paused = !paused;
+      $("pause").textContent = paused ? "Resume charts" : "Pause charts";
+      if (lastState) render(lastState);
+    };
+    $("view").onchange = () => {
+      if (lastState) render(lastState);
+    };
+    async function update() {
+      try {
+        let r = await fetch("/state", { cache: "no-store" });
+        if (!r.ok) throw Error("Viewer unavailable");
+        lastState = await r.json();
+        render(lastState);
+      } catch (e) {
+        clearTimeout(autoTimer);
+        autoTimer = null;
+        $("ds-auto").checked = false;
+        if (lastState?.inference) renderModel(lastState.inference, false);
+        renderMotion(lastState?.motion, false);
+        for (const id of ["ds-start", "ds-reference", "ds-record", "ds-discard", "ds-abort", "ds-end",
+                         "model-load", "ml-train", "ml-evaluate", "trial-new", "trial-record"])
+          $(id).disabled = true;
+        $("status").textContent = "■ DISCONNECTED";
+        $("status").className = "status warn";
+        for (let id of ["score", "level", "rate", "rssi"])
+          $(id).textContent = "—";
+        $("assessment").textContent = "Measurement unavailable";
+        $("calibrate").disabled = true;
+        document
+          .querySelectorAll("[data-mark]")
+          .forEach((b) => (b.disabled = true));
+        $("error").textContent = e.message;
+      }
+    }
+    async function poll() {
+      await update();
+      setTimeout(poll, 500);
+    }
+    poll();
+  </script>
+</html>

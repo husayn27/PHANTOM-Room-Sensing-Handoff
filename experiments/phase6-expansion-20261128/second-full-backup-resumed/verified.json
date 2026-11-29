@@ -1,0 +1,9 @@
+{
+  "mac": "e0:8c:fe:e6:79:d0",
+  "bytes": 4194304,
+  "sha256": "7d34663325bd3a4223e6e400e48463a1a551968cf2bb4801ab3bd959e7621da8",
+  "md5": "e30114c9017290aa53e1c2056a8e0b3c",
+  "device_digest_verified": true,
+  "full_flash": true,
+  "independently_verified_prefix_bytes": 3735552
+}

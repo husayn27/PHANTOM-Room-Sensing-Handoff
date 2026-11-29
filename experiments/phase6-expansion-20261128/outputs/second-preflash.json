@@ -1,0 +1,1 @@
+{"backup_sha256":"7d34663325bd3a4223e6e400e48463a1a551968cf2bb4801ab3bd959e7621da8","expected_mac":"e0:8c:fe:e6:79:d0","image_bytes":759104,"image_sha256":"f255499b64dceff70457feb27a6c69a1c08e0c2720b518891079bfe9ea1bd8c4","partition":{"kind":0,"name":"factory","offset":131072,"size":1048576,"subtype":0},"partition_table_match":true}

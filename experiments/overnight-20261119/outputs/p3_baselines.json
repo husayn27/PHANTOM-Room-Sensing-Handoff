@@ -1,0 +1,579 @@
+{
+ "original_cohort_s01": {
+  "paired_10v30": [
+   {
+    "recording_id": "S01-R001",
+    "label": "PERSON_STANDING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R002",
+    "label": "EMPTY",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R003",
+    "label": "PERSON_WALKING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R004",
+    "label": "PERSON_STANDING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R005",
+    "label": "PERSON_WALKING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R006",
+    "label": "EMPTY",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R007",
+    "label": "PERSON_WALKING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R008",
+    "label": "PERSON_STANDING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R009",
+    "label": "EMPTY",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R010",
+    "label": "PERSON_WALKING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R011",
+    "label": "EMPTY",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R012",
+    "label": "PERSON_STANDING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R013",
+    "label": "PERSON_WALKING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R014",
+    "label": "PERSON_STANDING",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   },
+   {
+    "recording_id": "S01-R015",
+    "label": "EMPTY",
+    "ref10": {
+     "noise_db": 0.09908976032382968,
+     "limit_db": 1.0,
+     "mad_median_db": 0.27066645968166014,
+     "iqr_median_db": 1.05009231808868
+    },
+    "ref30": {
+     "noise_db": 0.1110935590520187,
+     "limit_db": 1.0,
+     "mad_median_db": 0.40377599465786673,
+     "iqr_median_db": 1.810209970480198
+    },
+    "vector_diff_median_db": 0.09118175014209484,
+    "vector_diff_max_db": 0.17033339298780703
+   }
+  ],
+  "own_capture_false_alarm": [
+   {
+    "recording_id": "S01-R001",
+    "label": "PERSON_STANDING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R002",
+    "label": "EMPTY",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R003",
+    "label": "PERSON_WALKING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R004",
+    "label": "PERSON_STANDING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R005",
+    "label": "PERSON_WALKING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R006",
+    "label": "EMPTY",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R007",
+    "label": "PERSON_WALKING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R008",
+    "label": "PERSON_STANDING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R009",
+    "label": "EMPTY",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R010",
+    "label": "PERSON_WALKING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R011",
+    "label": "EMPTY",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R012",
+    "label": "PERSON_STANDING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R013",
+    "label": "PERSON_WALKING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R014",
+    "label": "PERSON_STANDING",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   },
+   {
+    "recording_id": "S01-R015",
+    "label": "EMPTY",
+    "own_capture_fa10": 0.0,
+    "own_capture_fa30": 0.0
+   }
+  ],
+  "stale_cross_empty_false_alarm": [
+   {
+    "reference": "S01-R002",
+    "target": "S01-R006",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 287.1810520419385
+   },
+   {
+    "reference": "S01-R002",
+    "target": "S01-R009",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 438.0176445839461
+   },
+   {
+    "reference": "S01-R002",
+    "target": "S01-R011",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 538.7511739589972
+   },
+   {
+    "reference": "S01-R002",
+    "target": "S01-R015",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 740.1710215000203
+   },
+   {
+    "reference": "S01-R006",
+    "target": "S01-R002",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 85.8133807919221
+   },
+   {
+    "reference": "S01-R006",
+    "target": "S01-R009",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 438.0176445839461
+   },
+   {
+    "reference": "S01-R006",
+    "target": "S01-R011",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 538.7511739589972
+   },
+   {
+    "reference": "S01-R006",
+    "target": "S01-R015",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 740.1710215000203
+   },
+   {
+    "reference": "S01-R009",
+    "target": "S01-R002",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 85.8133807919221
+   },
+   {
+    "reference": "S01-R009",
+    "target": "S01-R006",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 287.1810520419385
+   },
+   {
+    "reference": "S01-R009",
+    "target": "S01-R011",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 538.7511739589972
+   },
+   {
+    "reference": "S01-R009",
+    "target": "S01-R015",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 740.1710215000203
+   },
+   {
+    "reference": "S01-R011",
+    "target": "S01-R002",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 85.8133807919221
+   },
+   {
+    "reference": "S01-R011",
+    "target": "S01-R006",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 287.1810520419385
+   },
+   {
+    "reference": "S01-R011",
+    "target": "S01-R009",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 438.0176445839461
+   },
+   {
+    "reference": "S01-R011",
+    "target": "S01-R015",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 740.1710215000203
+   },
+   {
+    "reference": "S01-R015",
+    "target": "S01-R002",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 85.8133807919221
+   },
+   {
+    "reference": "S01-R015",
+    "target": "S01-R006",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 287.1810520419385
+   },
+   {
+    "reference": "S01-R015",
+    "target": "S01-R009",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 438.0176445839461
+   },
+   {
+    "reference": "S01-R015",
+    "target": "S01-R011",
+    "fa30": 0.0,
+    "fa10": 0.0,
+    "age_s": 538.7511739589972
+   }
+  ],
+  "intra_reference_drift_median_db_thirds": [
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136,
+   0.392236000985136
+  ],
+  "summary": {
+   "noise10_median": 0.09908976032382968,
+   "noise30_median": 0.1110935590520187,
+   "limit10_median": 1.0,
+   "limit30_median": 1.0,
+   "stale_fa10_median": 0.0,
+   "stale_fa30_median": 0.0,
+   "own_empty_fa30_median": 0.0,
+   "intra_drift_median_db": 0.392236000985136
+  }
+ },
+ "fixed_scale_evening": {
+  "reference_summaries": {
+   "ref30_0003": {
+    "noise_db": 0.14322228234207138,
+    "limit_db": 1.0,
+    "packets": 149
+   },
+   "ref10_0006": {
+    "noise_db": 0.1449537727767876,
+    "limit_db": 1.0,
+    "packets": 50
+   },
+   "cal30_0013": {
+    "noise_db": 0.1400977065490634,
+    "limit_db": 1.0,
+    "packets": 151
+   }
+  },
+  "drift_extrapolation_test": {
+   "stale_ref10_error_median_db": 0.3003501528462067,
+   "stale_ref30_error_median_db": 0.26328938722349093,
+   "linear_extrapolation_error_median_db": 0.5896053484701707,
+   "note": "Three references, one evening; hypothesis-level evidence only."
+  },
+  "empty_span_false_alarm": {
+   "ref30_0003": {
+    "empty_815_880_fa": 0.0,
+    "empty_815_880_median_score_db": 0.5398883717385172,
+    "reference_age_s": 555.8574639370199
+   },
+   "ref10_0006": {
+    "empty_815_880_fa": 0.0,
+    "empty_815_880_median_score_db": 0.6310619707494152,
+    "reference_age_s": 369.3249571250635
+   },
+   "cal30_0013": {
+    "empty_815_880_fa": 0.0,
+    "empty_815_880_median_score_db": 0.1521282917762442,
+    "reference_age_s": 49.32999999999993
+   }
+  }
+ }
+}

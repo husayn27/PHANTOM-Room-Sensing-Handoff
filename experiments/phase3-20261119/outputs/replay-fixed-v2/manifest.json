@@ -1,0 +1,50 @@
+{
+  "receiver_id": "e0:8c:fe:e6:79:d0",
+  "source": "/Users/shivam/esp/phantom-hardware/recordings/live-20261118-235845",
+  "verification": {
+    "recording": "/Users/shivam/esp/phantom-hardware/recordings/live-20261118-235845",
+    "serial_csi_lines": 4643,
+    "csv_rows": 4642,
+    "timed_packets": 4642,
+    "rows_identical_to_serial": 4642,
+    "rejected_serial_lines": 1,
+    "iq_values_per_row": 256,
+    "ok": true
+  },
+  "sha256": {
+    "serial.txt": "ebc65c26d4217d941c902f276a6338fc291cfb8d959a2fc1f99de8a6cc51441d",
+    "packets.csv": "48b290775e6fa98e9ac09aa063e4a5f466b0875bb5d6d909e7d7cda5b561096b",
+    "timing.jsonl": "f242083bae1b7048d948a77ebbbd59f2d6e9c374b8644e93d6977696f53ba9ec",
+    "events.jsonl": "7df1555228b9deb0b04fff35030f34291378d71a00b8c92cdd977a94b0cb7c91"
+  },
+  "identity_origin": "recorded receiver boot banner and/or receiver timing metadata",
+  "mode": "replay",
+  "faults": {},
+  "decisions": 944,
+  "model_id": null,
+  "model_state": null,
+  "checkpoint_created": false,
+  "events": [
+    {
+      "t": 276.5747069589561,
+      "reason": "calibration_requested"
+    },
+    {
+      "t": 458.0014433750184,
+      "reason": "dataset_reference_invalidated"
+    },
+    {
+      "t": 473.15465845901053,
+      "reason": "calibration_requested"
+    },
+    {
+      "t": 783.067610291997,
+      "reason": "dataset_reference_invalidated"
+    },
+    {
+      "t": 783.0698622500058,
+      "reason": "calibration_requested"
+    }
+  ],
+  "note": "Virtual-clock shared inference, not physical latency evidence. Only explicit dataset empty references are restored. Legacy manual references are conservatively unavailable."
+}

@@ -1,0 +1,22 @@
+{
+  "port": {
+    "device": "/dev/cu.usbserial-0001",
+    "description": "CP2102 USB to UART Bridge Controller",
+    "hwid": "USB VID:PID=10C4:EA60 SER=0001 LOCATION=1-1"
+  },
+  "baud": 115200,
+  "mode": "PASSIVE_READ_ONLY",
+  "writes": 0,
+  "reset_requested": false,
+  "start_wall_ns": 1795902372681206000,
+  "start_host_ns": 1107637720520333,
+  "duration_target_s": 20,
+  "end_host_ns": 1107657888700500,
+  "bytes": 6807,
+  "chunks": 377,
+  "sha256": "e963e6567770df33b3f4ad194cbad880a921fb979d39d015751875a675d5ead3",
+  "csi_lines": 0,
+  "micropython_banner": false,
+  "repl_prompt": false,
+  "idf_banner": true
+}

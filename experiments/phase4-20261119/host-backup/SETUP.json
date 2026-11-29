@@ -1,0 +1,36 @@
+{
+  "status": "both boards flashed and CSI reception verified",
+  "tx": {
+    "port": "/dev/cu.usbserial-0001",
+    "factory_mac": "30:76:f5:94:40:f8",
+    "over_air_mac": "1a:00:00:00:00:00",
+    "configured_packets_per_second": 5
+  },
+  "rx": {
+    "port": "/dev/cu.usbserial-4",
+    "factory_mac": "e0:8c:fe:e6:79:d0"
+  },
+  "esp_idf_commit": "f5c3654a1c2d2a01f7f67def7a0dc48e691f63c0",
+  "esp_csi_commit": "8633d67152db2808f141cc1595970aa9cf406045",
+  "pilot": "recordings/pilot-01",
+  "backups": {
+    "tx": {
+      "file": "backups/tx-3076f59440f8-original.bin",
+      "sha256": "700826b50f332acff8f34920fd0bd734cf6381767edf85f6697088c735db8677"
+    },
+    "rx": {
+      "file": "backups/rx-e08cfee679d0-original.bin",
+      "sha256": "700826b50f332acff8f34920fd0bd734cf6381767edf85f6697088c735db8677"
+    }
+  },
+  "firmware": {
+    "tx": {
+      "file": "esp-csi/examples/get-started/csi_send/build/csi_send.bin",
+      "sha256": "8528e011000d0bc3fe919e441cb9c935360035be20cac9f6522acc01b5709218"
+    },
+    "rx": {
+      "file": "esp-csi/examples/get-started/csi_recv/build/csi_recv.bin",
+      "sha256": "4eeb3d72494c71882788d7b45e90d77c4a1733f7dec8904029be7c979844a72e"
+    }
+  }
+}

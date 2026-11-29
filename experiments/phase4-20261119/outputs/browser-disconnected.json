@@ -1,0 +1,13 @@
+{
+  "cards": [
+    "Sensor health unavailable. Previous READY state cleared.",
+    "Sensor health unavailable. Previous READY state cleared.",
+    "Sensor health unavailable. Previous READY state cleared.",
+    "Sensor health unavailable. Previous READY state cleared.",
+    "Sensor health unavailable. Previous READY state cleared.",
+    "Sensor health unavailable. Previous READY state cleared."
+  ],
+  "confidence": "Unavailable",
+  "decision": "UNKNOWN",
+  "status": "Request failed or server disconnected"
+}

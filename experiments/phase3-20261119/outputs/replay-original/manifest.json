@@ -1,0 +1,37 @@
+{
+  "receiver_id": "e0:8c:fe:e6:79:d0",
+  "source": "/Users/shivam/esp/phantom-hardware/recordings/live-20261118-231101",
+  "verification": {
+    "recording": "/Users/shivam/esp/phantom-hardware/recordings/live-20261118-231101",
+    "serial_csi_lines": 5824,
+    "csv_rows": 5822,
+    "timed_packets": 5822,
+    "rows_identical_to_serial": 5822,
+    "rejected_serial_lines": 2,
+    "iq_values_per_row": 256,
+    "ok": true
+  },
+  "sha256": {
+    "serial.txt": "db4ea3b3a62388cce7341d125736c856165563845a9d4d7fe59320d427ad6241",
+    "packets.csv": "77b7193bdfaa521d96cf35b01a71bb6f16c1f53467157988ee5b77148c4f6809",
+    "timing.jsonl": "b0e8ed695a5732333e7643b874769585245f83ddfbda7c0322d85053fffd4a77",
+    "events.jsonl": "70b1c77d353891f167ae02daccdbb2e104ecdd112762356245326b59610493ac"
+  },
+  "identity_origin": "recorded receiver boot banner and/or receiver timing metadata",
+  "mode": "replay",
+  "faults": {},
+  "decisions": 1180,
+  "model_id": null,
+  "checkpoint_created": false,
+  "events": [
+    {
+      "t": 150.0,
+      "reason": "calibration_requested"
+    },
+    {
+      "t": 1179.0,
+      "reason": "replay stream stale"
+    }
+  ],
+  "note": "Virtual-clock inference, not real-time wall-clock replay or physical latency evidence"
+}

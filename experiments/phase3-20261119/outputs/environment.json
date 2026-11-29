@@ -1,0 +1,14 @@
+{
+  "python": "3.14.2",
+  "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+  "parsed_python_files": 42,
+  "versions": {
+    "numpy": "2.4.2",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "torch": "2.10.0",
+    "joblib": "1.5.3",
+    "pyserial": "3.5"
+  },
+  "packages_installed_by_phase3": false
+}

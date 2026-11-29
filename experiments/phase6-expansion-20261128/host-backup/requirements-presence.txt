@@ -1,0 +1,6 @@
+# Tested with the existing system Python 3.14.2, separate from ESP-IDF Python.
+numpy==2.4.2
+scipy==1.17.0
+scikit-learn==1.8.0
+joblib==1.5.3
+pyserial==3.5

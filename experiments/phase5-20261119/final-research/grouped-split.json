@@ -1,0 +1,1 @@
+{"calibration":["G2-S0"],"group_by":["session","participant","room"],"index_sha256":"c0ed9f7e6e44faf4bd8cc9b34b9e29942e0f7298f5b9f2e0ea730a3705fe433d","schema":"phantom-grouped-split-v1","seed":1729,"test":["G3-S0"],"train":["G0-S0","G0-S1"],"validation":["G1-S0"]}
