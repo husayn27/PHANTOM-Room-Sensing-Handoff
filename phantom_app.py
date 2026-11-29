@@ -161,7 +161,8 @@ class SimulatedLiveFeed(threading.Thread):
 class UnifiedApp(L9.Live9):
     """Unified application backend supporting complete replay transport and explainability."""
 
-    def __init__(self, deployment_dir, recordings_dir, run9_dir=None, history_file=None, room_file=None, **kw):
+    def __init__(self, deployment_dir, recordings_dir, run9_dir=None, history_file=None, room_file=None,
+                 source=None, mode=None, baseline=None, **kw):
         deployment = Path(deployment_dir)
         engine, dep = A.load_engine(deployment, "final")
         engines = {"final": engine}
@@ -177,21 +178,36 @@ class UnifiedApp(L9.Live9):
         hist = json.loads(Path(history_file).read_text()) if history_file and Path(history_file).is_file() else None
         room_cfg = json.loads(Path(room_file).read_text()) if room_file and Path(room_file).is_file() else None
 
+        source_path = Path(source).resolve() if source else None
+        initial_mode = mode or ("LIVE" if source_path else "REPLAY")
+
+        predictor = None
+        baseline_path = Path(baseline) if baseline else (HERE / "experiments" / "phase7-prelim-20261128" / "run-02")
+        if (baseline_path / "models" / "dual_radar-cnn" / "checkpoint.json").is_file():
+            try:
+                from phantom_five_prelim import LivePredictor
+                predictor = LivePredictor(baseline_path)
+            except Exception:
+                predictor = None
+
         super().__init__(
             engines=engines,
             deployment=dep,
             trials=trials,
-            source=None,
+            source=source_path,
             evaluation=L8.evaluation_summary(deployment / "results.json"),
             training=training,
             room=room_cfg,
             room_path=room_file,
             history=L9.summarize_history(hist),
             interval_s=0.4,
-            mode="REPLAY",
-            trial="B02-05-ENTRY_EXIT-A01",
+            mode=initial_mode,
+            trial=kw.pop("trial", "B02-05-ENTRY_EXIT-A01"),
             **kw,
         )
+
+        if predictor is not None:
+            self.baseline = predictor
 
         # Cross-environment manager and modular sensor adapters
         self.modular_mgr = CrossEnvironmentManager(self.room.room)
@@ -262,6 +278,24 @@ class UnifiedApp(L9.Live9):
             feed.join(3)
             self.sim_live_feed = None
         super().close()
+
+    def decide_once(self):
+        super().decide_once()
+        if self.baseline and self.result is not None and self.last_end is not None:
+            try:
+                raw = self.window_points(self.last_end, L8.LOOKBACK_NS)
+                pts = L8.simulate(raw, dict(self.sim))
+                t0 = time.perf_counter()
+                b = self.baseline.predict(pts, self.last_end)
+                base = {k: b[k] for k in ("label", "occupancy", "confidence", "probabilities", "low_confidence",
+                                          "reason", "radar_agreement", "model", "status") if k in b}
+                base["compute_ms"] = (time.perf_counter() - t0) * 1000
+                with self.lock:
+                    self.result["baseline"] = base
+            except Exception as exc:
+                with self.lock:
+                    self.result["baseline"] = dict(label="UNKNOWN", occupancy="UNKNOWN", confidence=None,
+                                                   reason=f"Baseline model error: {exc}")
 
     def _load_cnn(self):
         cnn_dir = HERE / "experiments" / "phase7-prelim-20261128" / "run-02" / "models" / "dual_radar-cnn"
@@ -864,25 +898,46 @@ def app_handler(app: UnifiedApp, token: str, html_path: Path):
     return Handler
 
 
-def create_app(deployment=None, recordings=None, run=None, history=None, room=None, **kw):
+def create_app(deployment=None, recordings=None, run=None, history=None, room=None,
+               source=None, mode=None, baseline=None, **kw):
     dep = deployment or (HERE / "experiments" / "phase8-adaptive-20261128" / "run-01")
     rec = recordings or (HERE / "recordings" / "phase7" / "P7-S01")
     r9 = run or (HERE / "experiments" / "phase9-intelligence-20261129" / "run-01")
     hist = history or (r9 / "history" / "acquisition-01-history.json")
-    return UnifiedApp(dep, rec, r9, hist, room, **kw)
+    return UnifiedApp(dep, rec, r9, hist, room, source=source, mode=mode, baseline=baseline, **kw)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--deployment", type=Path, default=HERE / "experiments" / "phase8-adaptive-20261128" / "run-01")
     p.add_argument("--recordings", type=Path, default=HERE / "recordings" / "phase7" / "P7-S01")
+    p.add_argument("--source", type=Path, help="Running collector acquisition folder (read-only tail)")
+    p.add_argument("--mode", choices=("LIVE", "REPLAY"), help="Initial mode (LIVE or REPLAY)")
+    p.add_argument("--baseline", type=Path, default=HERE / "experiments" / "phase7-prelim-20261128" / "run-02", help="Phase 7 preliminary baseline model folder")
     p.add_argument("--run", type=Path, default=HERE / "experiments" / "phase9-intelligence-20261129" / "run-01")
     p.add_argument("--history", type=Path, default=HERE / "experiments" / "phase9-intelligence-20261129" / "run-01" / "history" / "acquisition-01-history.json")
     p.add_argument("--room", type=Path)
     p.add_argument("--http-port", type=int, default=8776, help="Port to serve the unified studio app")
     args = p.parse_args()
 
-    app = create_app(args.deployment, args.recordings, args.run, args.history, args.room)
+    # If --source not specified, check if active hardware acquisition exists
+    source_dir = args.source
+    if source_dir is None:
+        candidate = HERE / "experiments" / "phase7-recovery-20261128" / "acquisition-03"
+        if (candidate / "session.json").is_file():
+            source_dir = candidate
+
+    mode = args.mode or ("LIVE" if source_dir else "REPLAY")
+    app = create_app(
+        deployment=args.deployment,
+        recordings=args.recordings,
+        run=args.run,
+        history=args.history,
+        room=args.room,
+        source=source_dir,
+        mode=mode,
+        baseline=args.baseline,
+    )
     token = secrets.token_hex(24)
     html_file = HERE / "phantom_app.html"
 
@@ -894,7 +949,7 @@ def main():
 
     signal.signal(signal.SIGTERM, stop)
     app.launch()
-    print(f"PHANTOM Unified Offline Studio: http://127.0.0.1:{args.http_port} (Token: {token[:8]}...)", flush=True)
+    print(f"PHANTOM Unified Studio: http://127.0.0.1:{args.http_port} (Mode: {app.mode}, Token: {token[:8]}...)", flush=True)
 
     try:
         server.serve_forever()

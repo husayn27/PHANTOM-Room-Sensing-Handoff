@@ -458,6 +458,7 @@ header::after {
     <button id="btnPause">⏸ Pause</button>
     <button id="btnRestart">⏮ Restart</button>
     <button id="btnSimLive" title="Stream recorded trial into live ring buffers to exercise live intake without physical hardware">⚡ Stream as Live</button>
+    <button id="btnLiveHw" class="btn-live" style="display:none;" title="Switch to live physical hardware sensor streams">🔴 Live Hardware</button>
   </div>
 
   <div style="display:flex; align-items:center; gap:6px;">
@@ -1401,6 +1402,14 @@ $("btnSimLive").onclick = async () => {
   fetchState();
 };
 
+$("btnLiveHw").onclick = async () => {
+  if (state && state.input_source === "SIMULATED_LIVE") {
+    await request("sim_live_stop", {});
+  }
+  await request("mode", { mode: "LIVE" });
+  fetchState();
+};
+
 $("categoryPicker").onchange = () => {
   populateTrialsForCategory($("categoryPicker").value);
 };
@@ -1577,6 +1586,35 @@ function render(s) {
         const exists = Array.from($("trialPicker").options).some(o => o.value === activeTrial);
         if (exists) $("trialPicker").value = activeTrial;
       }
+    }
+  } else if (s.mode === "LIVE") {
+    const srcName = s.source && s.source.path ? s.source.path.split("/").pop() : "Physical Sensors";
+    $("currentTrialName").textContent = "Physical Hardware Stream (" + srcName + ")";
+    $("sessionTimeDisplay").textContent = "LIVE";
+    $("seekSlider").value = $("seekSlider").max;
+    $("seekTimeDisplay").textContent = "LIVE";
+    $("btnPlay").disabled = true;
+    $("btnPause").disabled = true;
+    $("seekSlider").disabled = true;
+  }
+
+  const btnLiveHw = $("btnLiveHw");
+  if (btnLiveHw) {
+    if (s.live_available) {
+      btnLiveHw.style.display = "inline-block";
+      if (s.mode === "LIVE" && !isSimLive) {
+        btnLiveHw.textContent = "🟢 Live (Hardware)";
+        btnLiveHw.style.background = "var(--good)";
+        btnLiveHw.style.color = "#000";
+        btnLiveHw.disabled = true;
+      } else {
+        btnLiveHw.textContent = "🔴 Switch to Live";
+        btnLiveHw.style.background = "";
+        btnLiveHw.style.color = "";
+        btnLiveHw.disabled = false;
+      }
+    } else {
+      btnLiveHw.style.display = "none";
     }
   }
 

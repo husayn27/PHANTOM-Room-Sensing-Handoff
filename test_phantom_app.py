@@ -288,3 +288,45 @@ def test_simulated_live_lifecycle(app_instance):
     assert st["sim_live"] is None
     assert st["mode"] == "REPLAY"
 
+
+def test_live_hardware_mode():
+    """Verifies that UnifiedApp can tail a real/active hardware acquisition in LIVE mode."""
+    source_dir = PA.HERE / "experiments" / "phase7-recovery-20261128" / "acquisition-03"
+    if not (source_dir / "session.json").is_file():
+        pytest.skip("Physical acquisition directory not found")
+
+    app = PA.create_app(source=source_dir, mode="LIVE")
+    try:
+        app.launch()
+        time.sleep(1.0)
+        st = app.state()
+        assert st["mode"] == "LIVE"
+        assert st["input_source"] == "LIVE_HARDWARE"
+        assert st["is_simulated"] is False
+        assert st["live_available"] is True
+        assert st["source"]["path"] == str(source_dir)
+
+        # Baseline CNN and adaptive decision are computed
+        assert st["baseline_loaded"] is True
+        app.decide_once()
+        assert app.error is None
+        st = app.state()
+        assert st.get("decision") is not None
+
+        # Explainability runs on the live window
+        exp = app.explain()
+        assert exp["decision"]["mode"] in ("FULL", "DUAL_RADAR", "RADAR1_ONLY", "RADAR2_ONLY")
+        assert len(exp["fusion_trace"]) == 5
+
+        # Switch to REPLAY and switch back to LIVE
+        st_rep = app.action("mode", {"mode": "REPLAY", "trial": "B02-05-ENTRY_EXIT-A01", "speed": 1.0})
+        assert st_rep["mode"] == "REPLAY"
+        assert st_rep["input_source"] == "REPLAY"
+
+        st_live = app.action("mode", {"mode": "LIVE"})
+        assert st_live["mode"] == "LIVE"
+        assert st_live["input_source"] == "LIVE_HARDWARE"
+    finally:
+        app.close()
+
+
