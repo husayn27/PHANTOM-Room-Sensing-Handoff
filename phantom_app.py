@@ -31,6 +31,7 @@ import phantom_anomaly as N
 import phantom_automation as M
 import phantom_benchmarks as B
 import phantom_calibration as C
+import phantom_uncertainty as U
 import phantom_five_prelim as P7
 import phantom_history as H
 import phantom_live8 as L8
@@ -62,6 +63,99 @@ CSI_FEATURE_NAMES = (
     [f"amp_diff_band_{i+1}" for i in range(8)] +
     ["correlation_motion_index", "subcarrier_variation", "rssi_std", "rssi_first_diff"]
 )
+
+# Default disconnection drill for simulated-live: radar1 link drops 18-26 s into the trial.
+SIM_LIVE_DEFAULT_DROP = [(18.0, 26.0, "radar1")]
+
+
+class SimulatedLiveFeed(threading.Thread):
+    """SIMULATED live acquisition: streams a recorded trial through the LIVE intake path
+    (accept -> ring buffers -> LIVE decide) with live-mapped timestamps, optional looping,
+    and scripted disconnect/reconnect drills. Exercises the physical-live code path —
+    disconnection detection, reconnection buffer resets, stale-data degradation and
+    timestamp synchronization — without hardware. Labeled SIMULATED in every output."""
+
+    def __init__(self, app, recording_id, speed=1.0, loop=True, drop_windows=None):
+        super().__init__(daemon=True)
+        self.app = app
+        self.trial = app.trials[recording_id]
+        self.speed = float(speed)
+        self.loop = bool(loop)
+        self.drop_windows = list(drop_windows if drop_windows is not None else SIM_LIVE_DEFAULT_DROP)
+        self._stop_evt = threading.Event()
+        self.stats = dict(packets=0, loops=0, disconnects=0, reconnects=0, error=None)
+
+    def stop(self):
+        self._stop_evt.set()
+
+    def _journal_events(self):
+        """Rebuilds collector-journal-like events from recorded points, preserving original
+        inter-sensor timing (all streams were recorded on the same host clock)."""
+        t = self.trial
+        items = []
+
+        def common(p):
+            return dict(index=p.get("source_index", 0), sha256=p.get("source_sha256") or "sim-live")
+
+        for board in ("radar1", "radar2"):
+            for p in t["points"][board]:
+                items.append((p["host_ns"], board, dict(kind="packet", **common(p), payload=dict(
+                    host_ns=p["host_ns"], epoch=p.get("epoch", 1),
+                    host_frame_sequence=p.get("sequence", 0), bridge_receipt_us=p.get("device_us", 0),
+                    values=p["values"], raw_hex=p.get("raw_hex")))))
+        for p in t["points"]["csi1"]:
+            items.append((p["host_ns"], "radar2", dict(kind="csi_packet", **common(p), payload=dict(
+                host_ns=p["host_ns"], epoch=p.get("epoch", 1), sequence=p.get("sequence", 0),
+                device_us=p.get("device_us", 0), values=p["values"], raw_hex=p.get("raw_hex")))))
+        acc = t["points"]["accelerometer1"]
+        light = t["points"]["light1"]
+        for i, p in enumerate(acc):
+            lv = light[i] if i < len(light) else None
+            items.append((p["host_ns"], "radar2", dict(kind="peripheral_packet", **common(p), payload=dict(
+                host_ns=p["host_ns"], epoch=p.get("epoch", 1), sequence=p.get("sequence", 0),
+                device_us=p.get("device_us", 0),
+                values={"accelerometer1": p["values"], "light1": lv["values"] if lv else None},
+                errors={"accelerometer1": None, "light1": None},
+                timing="simulated live re-emit of recorded peripheral packet"))))
+        items.sort(key=lambda x: x[0])
+        return items
+
+    def run(self):
+        try:
+            events = self._journal_events()
+            t0 = self.trial["start_ns"]
+            while not self._stop_evt.is_set():
+                origin = self.app.clock() + 300_000_000  # start 0.3 s in the future
+                dropped = set()
+                for host_ns, board, ev in events:
+                    if self._stop_evt.is_set():
+                        return
+                    rel_s = (host_ns - t0) / 1e9
+                    due = origin + int((host_ns - t0) / self.speed)
+                    in_drop = any(a <= rel_s < b and bd == board for a, b, bd in self.drop_windows)
+                    if in_drop and board not in dropped:
+                        dropped.add(board)
+                        self.stats["disconnects"] += 1
+                        self.app.accept(board, dict(kind="connection", index=-1, sha256="sim-live",
+                                                    payload=dict(state="disconnected", host_ns=due)))
+                    elif not in_drop and board in dropped:
+                        dropped.discard(board)
+                        self.stats["reconnects"] += 1
+                        self.app.accept(board, dict(kind="connection", index=-1, sha256="sim-live",
+                                                    payload=dict(state="connected", host_ns=due)))
+                    if in_drop:
+                        continue  # packet never arrives while the link is down
+                    wait = (due - self.app.clock()) / 1e9
+                    if wait > 0 and self._stop_evt.wait(wait):
+                        return
+                    ev["payload"]["host_ns"] = due  # live-mapped timestamp, original deltas preserved
+                    self.app.accept(board, ev)
+                    self.stats["packets"] += 1
+                self.stats["loops"] += 1
+                if not self.loop:
+                    return
+        except Exception as exc:
+            self.stats["error"] = f"{type(exc).__name__}: {exc}"
 
 
 class UnifiedApp(L9.Live9):
@@ -117,6 +211,57 @@ class UnifiedApp(L9.Live9):
 
         # Repeatable sensor-failure experiment results (computed on demand, cached, deterministic)
         self.failure_experiments = {}
+
+        # Uncertainty & reliability analysis report (computed on demand, cached)
+        self.uncertainty_report = None
+
+        # Simulated live acquisition (SIMULATED_LIVE input source): recorded trial streamed
+        # through the LIVE intake path. None when the studio is in REPLAY or hardware LIVE.
+        self.sim_live = None
+        self.sim_live_feed = None
+
+    def start_sim_live(self, recording_id, speed=1.0, drop_windows=None):
+        """Switches the studio to SIMULATED_LIVE: the recorded trial streams through the same
+        accept -> buffer -> LIVE decide pipeline that physical hardware uses."""
+        if self.sim_live:
+            self.stop_sim_live(to_replay=False)
+        if recording_id not in self.trials:
+            raise ValueError("Unknown recorded trial for simulated live")
+        if float(speed) not in SPEEDS:
+            raise ValueError("Unsupported simulated-live speed")
+        self.links = {b: dict(state=None, state_ns=None, fault=None, fault_ns=None, packet_ns=None)
+                      for b in A.RADARS}
+        self.source_errors = {}
+        self.mode, self.replay = "LIVE", None
+        self.engine = self.engines["final"]
+        self.reset()
+        feed = SimulatedLiveFeed(self, recording_id, speed, loop=True, drop_windows=drop_windows)
+        self.sim_live = dict(recording_id=recording_id, speed=float(speed),
+                             drop_windows=[list(w) for w in feed.drop_windows],
+                             basis="Recorded trial re-streamed through the LIVE pipeline; SIMULATED, not hardware")
+        self.sim_live_feed = feed
+        feed.start()
+        return self.state()
+
+    def stop_sim_live(self, to_replay=True):
+        feed = self.sim_live_feed
+        self.sim_live_feed = None
+        if feed is not None:
+            feed.stop()
+            feed.join(3)
+        previous = self.sim_live
+        self.sim_live = None
+        if previous and to_replay:
+            self.set_replay(previous["recording_id"], 1.0)
+        return self.state()
+
+    def close(self):
+        feed = getattr(self, "sim_live_feed", None)
+        if feed is not None:
+            feed.stop()
+            feed.join(3)
+            self.sim_live_feed = None
+        super().close()
 
     def _load_cnn(self):
         cnn_dir = HERE / "experiments" / "phase7-prelim-20261128" / "run-02" / "models" / "dual_radar-cnn"
@@ -319,14 +464,30 @@ class UnifiedApp(L9.Live9):
             elif name == "mode":
                 m = body.get("mode")
                 if m == "REPLAY":
+                    if self.sim_live:
+                        self.stop_sim_live(to_replay=False)
                     t = body.get("trial", self.replay["trial"]["recording_id"] if self.replay else self.default_trial())
                     sp = body.get("speed", 1.0)
                     self.set_replay(t, sp)
+                elif m in ("SIM_LIVE", "SIMULATED_LIVE"):
+                    t = body.get("trial", self.replay["trial"]["recording_id"] if self.replay else self.default_trial())
+                    sp = body.get("speed", 1.0)
+                    drop = body.get("drop_windows")
+                    self.start_sim_live(t, sp, drop)
                 elif m == "LIVE":
+                    if self.sim_live:
+                        self.stop_sim_live(to_replay=False)
                     self.set_live()
                 else:
-                    raise ValueError("Mode must be LIVE or REPLAY")
+                    raise ValueError("Mode must be LIVE, SIM_LIVE or REPLAY")
                 return self.state()
+            elif name in ("sim_live_start", "start_sim_live"):
+                t = body.get("trial", self.replay["trial"]["recording_id"] if self.replay else self.default_trial())
+                sp = body.get("speed", 1.0)
+                drop = body.get("drop_windows")
+                return self.start_sim_live(t, sp, drop)
+            elif name in ("sim_live_stop", "stop_sim_live"):
+                return self.stop_sim_live(to_replay=body.get("to_replay", True))
             elif name in ("simulation", "simulate"):
                 missing = body.get("missing", [])
                 drop = float(body.get("csi_drop", body.get("csi_drop_prob", 0.0)))
@@ -368,6 +529,11 @@ class UnifiedApp(L9.Live9):
                 if key not in self.failure_experiments:
                     self.failure_experiments[key] = B.run_failure_experiment(self, failure_type, severity)
                 return self.failure_experiments[key]
+            elif name == "uncertainty_report":
+                # Run (or return cached) the offline AI reliability & uncertainty analysis.
+                if self.uncertainty_report is None:
+                    self.uncertainty_report = U.run_uncertainty_report(self)
+                return self.uncertainty_report
             else:
                 return super().action(name, body)
 
@@ -569,11 +735,24 @@ class UnifiedApp(L9.Live9):
 
         base["trials_by_category"] = trials_by_category
         base["supported_speeds"] = list(SPEEDS)
-        base["is_simulated"] = self.simulated()
+        if self.sim_live:
+            base["input_source"] = "SIMULATED_LIVE"
+            base["is_simulated"] = True
+            now_clock = self.clock()
+            base["source"]["streams"] = self.live_health(now_clock)
+            base["sim_live"] = dict(
+                self.sim_live,
+                stats=dict(self.sim_live_feed.stats) if self.sim_live_feed else {},
+            )
+        else:
+            base["input_source"] = "LIVE_HARDWARE" if self.mode == "LIVE" else "REPLAY"
+            base["is_simulated"] = bool(self.simulated())
+            base["sim_live"] = None
         base["offline_studio_status"] = STATUS
         base["offline_studio_caveat"] = CAVEAT
         base["failure_experiments"] = {k: v for k, v in self.failure_experiments.items()}
         base["failure_experiment_types"] = dict(B.FAILURE_TYPES)
+        base["uncertainty_report"] = self.uncertainty_report
         return base
 
 

@@ -112,8 +112,8 @@ def test_explainability_backend(app_instance):
 
 
 def test_failure_experiment_framework(app_instance):
-    # All seven failure types must be registered
-    assert len(B.FAILURE_TYPES) == 7
+    # All eight failure types must be registered
+    assert len(B.FAILURE_TYPES) == 8
     for ft in B.FAILURE_TYPES:
         cfg = B.failure_config(ft, 0.5)
         assert set(cfg) == {"missing", "csi_drop", "blind"}
@@ -154,7 +154,7 @@ def test_failure_experiment_action_and_cache(app_instance):
     # State exposes types and cached results for the Research page
     st = app_instance.state()
     assert "failure_experiment_types" in st
-    assert len(st["failure_experiment_types"]) == 7
+    assert len(st["failure_experiment_types"]) == 8
     assert "radar1_missing@0.5" in st["failure_experiments"]
 
     # Missing failure_type is a client error
@@ -262,3 +262,29 @@ def test_http_server_endpoints():
         server.shutdown()
         server.server_close()
         app.close()
+
+
+def test_simulated_live_lifecycle(app_instance):
+    """Verifies simulated-live acquisition feeds packets through the LIVE intake pipeline."""
+    # Start simulated live on an empty trial at 4x speed for quick test
+    st = app_instance.action("sim_live_start", {"speed": 4.0})
+    assert st["input_source"] == "SIMULATED_LIVE"
+    assert st["is_simulated"] is True
+    assert st["sim_live"] is not None
+    assert st["mode"] == "LIVE"
+
+    # Let the feeder thread push packets into the live ring buffers
+    time.sleep(0.4)
+    st = app_instance.state()
+    assert st["sim_live"]["stats"]["packets"] > 0
+
+    # Live decide should process buffered packets without error
+    app_instance.decide_once()
+    assert app_instance.error is None
+
+    # Stop simulated live and verify clean return to replay mode
+    st = app_instance.action("sim_live_stop", {})
+    assert st["input_source"] == "REPLAY"
+    assert st["sim_live"] is None
+    assert st["mode"] == "REPLAY"
+

@@ -270,6 +270,7 @@ FAILURE_TYPES = {
     "csi_drop": "Fraction of CSI packets deterministically dropped (CRC32 keyed, repeatable)",
     "radar1_blind": "Radar 1 replaced by its same-block empty-room recording (person outside its FOV)",
     "radar2_blind": "Radar 2 replaced by its same-block empty-room recording (person outside its FOV)",
+    "all_missing": "Full sensor outage (radar1 + radar2 + csi1); the only configuration that escalates UNKNOWN",
 }
 
 _FAILURE_SAMPLE_STEP_NS = 2_000_000_000  # one evaluated decision per 2 s of trial data
@@ -294,6 +295,8 @@ def failure_config(failure_type: str, severity: float = 0.5) -> Dict[str, Any]:
         sim_cfg["blind"] = "radar1"
     elif failure_type == "radar2_blind":
         sim_cfg["blind"] = "radar2"
+    elif failure_type == "all_missing":
+        sim_cfg["missing"] = ["radar1", "radar2", "csi1"]
     return sim_cfg
 
 

@@ -457,6 +457,7 @@ header::after {
     <button id="btnPlay">▶ Play</button>
     <button id="btnPause">⏸ Pause</button>
     <button id="btnRestart">⏮ Restart</button>
+    <button id="btnSimLive" title="Stream recorded trial into live ring buffers to exercise live intake without physical hardware">⚡ Stream as Live</button>
   </div>
 
   <div style="display:flex; align-items:center; gap:6px;">
@@ -1147,7 +1148,7 @@ header::after {
           <option value="0.8">80% severity</option>
         </select>
         <button id="btnRunFailureExp" style="background:var(--primary); color:#fff; border:none;">Run Experiment</button>
-        <button id="btnRunAllFailureExp">Run All 7 Types</button>
+        <button id="btnRunAllFailureExp">Run All Types</button>
         <span id="failureExpStatus" style="font-size:0.8rem; color:var(--text-muted);"></span>
       </div>
       <div class="scroll-panel" style="max-height:280px;">
@@ -1167,6 +1168,42 @@ header::after {
         </table>
       </div>
       <div id="failureExpDetail" style="margin-top:12px; font-size:0.85rem;"></div>
+    </div>
+
+    <!-- AI Reliability & Uncertainty -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">AI Reliability & Uncertainty Analysis</h3>
+        <span class="tag tag-replay">Offline Calibration</span>
+      </div>
+      <p style="margin-top:0; font-size:0.85rem; color:var(--text-muted);">
+        Confidence calibration, abstention (selective prediction) policies, reliability-tier error analysis, and an
+        out-of-distribution probe, computed on the same recorded trial windows. Thresholds are selected with a
+        leakage-safe block-rotation protocol, never tuned on the full evaluation set.
+      </p>
+      <div style="display:flex; gap:8px; align-items:center; margin-bottom:12px;">
+        <button id="btnRunUncertainty" style="background:var(--primary); color:#fff; border:none;">Run Uncertainty Analysis</button>
+        <span id="uncertaintyStatus" style="font-size:0.8rem; color:var(--text-muted);"></span>
+      </div>
+      <div id="uncertaintySummary" style="display:none;">
+        <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(210px, 1fr));" id="uncertaintyCards"></div>
+        <div class="grid-2">
+          <div>
+            <h4 style="margin:0 0 6px; font-size:0.85rem; color:var(--text-muted);">Abstention Policies (Occupancy Decisions)</h4>
+            <div class="scroll-panel" style="max-height:230px;">
+              <table>
+                <thead><tr><th>Policy</th><th>Coverage</th><th>Accepted Acc</th><th>False-Vacant</th><th>False-Occ</th></tr></thead>
+                <tbody id="uncertaintyPolicyTable"></tbody>
+              </table>
+            </div>
+          </div>
+          <div>
+            <h4 style="margin:0 0 6px; font-size:0.85rem; color:var(--text-muted);">Reliability Tiers & OOD Probe</h4>
+            <div id="uncertaintyTiers" style="font-size:0.85rem;"></div>
+          </div>
+        </div>
+        <div id="uncertaintyFinding" style="margin-top:10px; font-size:0.82rem; color:var(--text-muted); background:var(--surface-alt); border:1px solid var(--border); border-radius:6px; padding:10px;"></div>
+      </div>
     </div>
 
     <!-- Phase 9 Intelligence Evaluation -->
@@ -1353,6 +1390,16 @@ async function fetchModularTelemetry() {
 $("btnPlay").onclick = async () => { await request("play", {}); fetchState(); };
 $("btnPause").onclick = async () => { await request("pause", {}); fetchState(); };
 $("btnRestart").onclick = async () => { await request("restart", {}); fetchState(); };
+$("btnSimLive").onclick = async () => {
+  if (state && state.input_source === "SIMULATED_LIVE") {
+    await request("sim_live_stop", {});
+  } else {
+    const trial = $("trialPicker").value;
+    const speed = parseFloat($("speedPicker").value || "1.0");
+    await request("sim_live_start", { trial: trial, speed: speed });
+  }
+  fetchState();
+};
 
 $("categoryPicker").onchange = () => {
   populateTrialsForCategory($("categoryPicker").value);
@@ -1469,11 +1516,41 @@ function render(s) {
 
   // Mode & Simulation Banner
   const isSim = s.is_simulated || s.simulated || false;
+  const isSimLive = s.input_source === "SIMULATED_LIVE";
   const badge = $("modeBadge");
-  badge.className = "status-pill " + (isSim ? "SIMULATED" : s.mode);
-  badge.textContent = isSim ? "SIMULATED" : s.mode;
+  if (isSimLive) {
+    badge.className = "status-pill SIMULATED";
+    badge.textContent = "SIMULATED LIVE";
+  } else if (s.mode === "LIVE") {
+    badge.className = "status-pill " + (isSim ? "SIMULATED" : "LIVE");
+    badge.textContent = isSim ? "SIMULATED" : "LIVE (HARDWARE)";
+  } else {
+    badge.className = "status-pill " + (isSim ? "SIMULATED" : "REPLAY");
+    badge.textContent = isSim ? "SIMULATED REPLAY" : "REPLAY";
+  }
 
-  $("simBanner").style.display = isSim ? "flex" : "none";
+  const btnSim = $("btnSimLive");
+  if (btnSim) {
+    if (isSimLive) {
+      btnSim.textContent = "⏹ Exit Sim Live";
+      btnSim.style.background = "var(--warn)";
+      btnSim.style.color = "#000";
+    } else {
+      btnSim.textContent = "⚡ Stream as Live";
+      btnSim.style.background = "";
+      btnSim.style.color = "";
+    }
+  }
+
+  if (isSimLive) {
+    $("simBanner").style.display = "flex";
+    $("simBannerText").textContent = "SIMULATED LIVE: Streaming recorded trial into live ring buffers (disconnection drill active at 18–26s). Labeled SIMULATED; no hardware.";
+  } else {
+    $("simBanner").style.display = isSim ? "flex" : "none";
+    if (isSim) {
+      $("simBannerText").textContent = "SIMULATION ACTIVE: Simulated sensor failure or anomaly injection in memory.";
+    }
+  }
 
   // Replay metadata
   if (s.replay) {
@@ -1536,6 +1613,7 @@ function render(s) {
   }
 
   renderFailureExperiments(s.failure_experiments || {});
+  renderUncertainty(s.uncertainty_report);
 
   // Render specific views
   renderCommandCenter(s);
@@ -2121,10 +2199,84 @@ $("btnRunAllFailureExp").onclick = async () => {
       $("failureExpStatus").textContent = `Running ${ft} (${types.indexOf(ft) + 1}/${types.length})...`;
       await request("failure_experiment", { failure_type: ft, severity: Number($("selFailureSeverity").value) });
     }
-    $("failureExpStatus").textContent = "All 7 failure types complete.";
+    $("failureExpStatus").textContent = `All ${types.length} failure types complete.`;
     await fetchState();
   } finally {
     $("btnRunAllFailureExp").disabled = false;
+  }
+};
+
+// AI Reliability & Uncertainty
+function renderUncertainty(rep) {
+  const wrap = $("uncertaintySummary");
+  if (!wrap) return;
+  if (!rep) { wrap.style.display = "none"; return; }
+  wrap.style.display = "block";
+
+  const c3 = rep.calibration_3class || {};
+  const co = rep.calibration_occupancy || {};
+  const ls = rep.leakage_safe_threshold || {};
+  const unk = rep.unknown_investigation || {};
+  const cards = [
+    { label: "3-Class Calibration (ECE)", val: num(c3.ece, 3), sub: `acc ${pct(c3.accuracy)} @ mean conf ${num(c3.mean_confidence, 2)} (underconfident if acc > conf)` },
+    { label: "Occupancy Calibration (ECE)", val: num(co.ece, 3), sub: `acc ${pct(co.accuracy)} @ mean conf ${num(co.mean_confidence, 2)}` },
+    { label: "Leakage-Safe Threshold", val: (ls.selected_taus || []).join(", ") || "–", sub: `accepted occ acc ${num(ls.mean_test_accepted_occupancy_accuracy, 3)} vs baseline ${num(ls.mean_test_baseline_occupancy_accuracy, 3)}` },
+    { label: "UNKNOWN Escalation", val: pct(unk.unknown_rate), sub: "only when all 3 experts out (structural)" },
+  ];
+  const cc = $("uncertaintyCards");
+  cc.replaceChildren();
+  cards.forEach(m => {
+    const c = document.createElement("div");
+    c.style.cssText = "background:var(--surface-alt); padding:10px; border-radius:6px;";
+    c.innerHTML = `<div style="font-size:0.78rem; color:var(--text-muted);">${m.label}</div>
+      <div style="font-size:1.35rem; font-weight:700; margin:4px 0; font-variant-numeric:tabular-nums;">${m.val}</div>
+      <div style="font-size:0.72rem; color:var(--text-muted);">${m.sub}</div>`;
+    cc.appendChild(c);
+  });
+
+  const pt = $("uncertaintyPolicyTable");
+  pt.replaceChildren();
+  (rep.selective_prediction || []).forEach(p => {
+    const row = document.createElement("tr");
+    const isBase = p.policy.startsWith("never_abstain");
+    row.innerHTML = `<td style="font-size:0.8rem;">${p.policy}${isBase ? " ★" : ""}</td>
+      <td class="text-mono">${pct(p.coverage)}</td>
+      <td class="text-mono" style="color:${(p.accepted_occupancy_accuracy ?? 0) >= 0.95 ? "var(--good)" : "var(--warn)"};">${pct(p.accepted_occupancy_accuracy)}</td>
+      <td class="text-mono">${pct(p.accepted_false_vacant_rate)}</td>
+      <td class="text-mono">${pct(p.accepted_false_occupied_rate)}</td>`;
+    pt.appendChild(row);
+  });
+
+  const tiers = (rep.reliability_error_analysis || {}).by_reliability_tier || {};
+  const ood = rep.ood_confidence || {};
+  const rec = ood["recorded"] || {};
+  const blind = ood["radar2_blind (OOD)"] || {};
+  $("uncertaintyTiers").innerHTML = `
+    <div class="trace-chips" style="margin-bottom:8px;">
+      ${Object.entries(tiers).map(([t, v]) => `<span class="trace-chip">${t}: ${pct(v.occupancy_accuracy)} acc (n=${v.n})</span>`).join("")}
+    </div>
+    <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:6px;">
+      Radar disagreement: ${pct((rep.reliability_error_analysis?.radar_disagreement || {}).occupancy_accuracy)} acc vs
+      ${pct((rep.reliability_error_analysis?.radar_agreement || {}).occupancy_accuracy)} when agreeing.
+    </div>
+    <div style="font-size:0.8rem; color:var(--text-muted);">
+      <strong>OOD probe (blind radar):</strong> errors ${rec.n_incorrect} → ${blind.n_incorrect};
+      mean confidence on wrong decisions ${num(blind.mean_occ_confidence_incorrect, 3)};
+      disagreement flag fires on ${pct(blind.disagreement_rate)} of OOD windows.
+    </div>`;
+
+  $("uncertaintyFinding").textContent = "Finding: " + (unk.finding || "");
+}
+
+$("btnRunUncertainty").onclick = async () => {
+  $("uncertaintyStatus").textContent = "Running (4 replay passes over all trials, ~40 s)...";
+  $("btnRunUncertainty").disabled = true;
+  try {
+    await request("uncertainty_report", {});
+    $("uncertaintyStatus").textContent = "Complete. Cached for this session.";
+    await fetchState();
+  } finally {
+    $("btnRunUncertainty").disabled = false;
   }
 };
 

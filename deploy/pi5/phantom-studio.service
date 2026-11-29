@@ -1,0 +1,26 @@
+[Unit]
+Description=PHANTOM Unified Studio: 8-page environmental intelligence dashboard & replay analyzer
+Documentation=file://@APP_DIR@/PHANTOM_PI5_DEPLOYMENT.md
+After=phantom-collector.service network.target
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+WorkingDirectory=@APP_DIR@
+EnvironmentFile=-/etc/phantom/phantom.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
+ExecStart=@APP_DIR@/deploy/pi5/start-studio.sh
+ExecStop=@APP_DIR@/deploy/pi5/stop-studio.sh
+Restart=always
+RestartSec=5
+Nice=5
+NoNewPrivileges=yes
+# Read-only security sandbox: cannot modify system binaries or open raw serial ports
+ProtectSystem=strict
+ReadWritePaths=@DATA_DIR@/studio
+PrivateDevices=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

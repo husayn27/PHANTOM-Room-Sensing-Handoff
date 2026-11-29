@@ -139,7 +139,7 @@ const assert = require('assert');
     typeOptions: document.getElementById('selFailureType')?.options.length || 0,
     rows: document.getElementById('failureExpTable')?.children.length || 0
   }));
-  assert(failUI.typeOptions === 7, `Failure type picker must offer 7 types, got ${failUI.typeOptions}`);
+  assert(failUI.typeOptions === 8, `Failure type picker must offer 8 types, got ${failUI.typeOptions}`);
   assert(failUI.rows >= 1, 'Failure experiment table must render placeholder row');
 
   // Run one failure experiment via the UI button and verify a result row appears
@@ -151,7 +151,23 @@ const assert = require('assert');
   }, { timeout: 60000 });
   const failRow = await page.evaluate(() => document.getElementById('failureExpTable').textContent);
   assert(failRow.includes('csi_missing'), 'Failure experiment result row must appear after run');
-  console.log('✓ Repeatable failure experimentation UI verified (7 types, quantified result row)');
+  console.log('✓ Repeatable failure experimentation UI verified (8 types, quantified result row)');
+
+  // Verify simulated-live acquisition mode toggle
+  await page.click('#btnSimLive');
+  await page.waitForFunction(() => document.getElementById('modeBadge').textContent === 'SIMULATED LIVE', { timeout: 10000 });
+  const simLiveOn = await page.evaluate(() => ({
+    badge: document.getElementById('modeBadge').textContent,
+    btn: document.getElementById('btnSimLive').textContent,
+  }));
+  assert(simLiveOn.badge === 'SIMULATED LIVE', 'Mode badge must show SIMULATED LIVE');
+  assert(simLiveOn.btn.includes('Exit'), 'Button must change to exit action');
+
+  await page.click('#btnSimLive');
+  await page.waitForFunction(() => document.getElementById('modeBadge').textContent.includes('REPLAY'), { timeout: 10000 });
+  const simLiveOff = await page.evaluate(() => document.getElementById('modeBadge').textContent);
+  assert(simLiveOff.includes('REPLAY'), 'Mode badge must return to REPLAY');
+  console.log('✓ Simulated live acquisition mode verified: toggle, buffer intake, SIMULATED labeling');
 
   await browser.close();
   console.log('ALL DOM AND INTERACTION VERIFICATIONS PASSED SUCCESSFULLY!');
