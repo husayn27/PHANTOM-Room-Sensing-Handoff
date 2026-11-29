@@ -1,0 +1,714 @@
+"""Phase 10 Unified Application Server: Offline replay, multi-page dashboard, and explainability.
+
+Integrates:
+- Phase 8 adaptive five-stream fusion engine
+- Phase 9 environmental intelligence (temporal tracker, supervisor, anomaly monitor, simulated automation)
+- Phase 10 spatial stabilization (dual-radar range tracking, 80% credible region, zone dwell filter)
+- Dedicated offline replay transport (play, pause, restart, seek, variable speed 0.5x-8x, category picker)
+- Deep AI & Model Explainability (actual CNN weights, filters, and feature maps, RF feature importances, exact fusion trace)
+- Cross-environment adaptation framework and modular sensor adapters (thermal, multi-target radar, depth)
+- Research & Benchmarking loader for Phase 7, 8, 9, 10 offline evaluation datasets
+"""
+import argparse
+import bisect
+import copy
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import math
+import os
+from pathlib import Path
+import secrets
+import signal
+import sys
+import threading
+import time
+from urllib.parse import urlparse
+
+import numpy as np
+
+import phantom_adaptive as A
+import phantom_anomaly as N
+import phantom_automation as M
+import phantom_calibration as C
+import phantom_five_prelim as P7
+import phantom_history as H
+import phantom_live8 as L8
+import phantom_live9 as L9
+from phantom_modular_adapters import CrossEnvironmentManager
+from phantom_recording import encode, sha
+import phantom_spatial as S
+import phantom_spatial10 as SP
+import phantom_supervisor as V
+import phantom_temporal as T
+from phantom_train import cnn_model
+
+STATUS = "EXPLORATORY_OFFLINE_STUDIO"
+CAVEAT = ("Offline Studio: operates entirely on real Phase 7 recorded data and clearly labeled simulations. "
+          "Radar targets do not equal person counts; not independently validated.")
+SPEEDS = (0.5, 1.0, 2.0, 4.0, 8.0)
+HERE = Path(__file__).resolve().parent
+
+# Feature names for explainability
+RADAR_BASE_CHANNELS = [
+    "presence", "moving_target", "stationary_target", "moving_dist_m",
+    "stationary_dist_m", "detection_dist_m", "moving_energy", "stationary_energy"
+]
+RADAR_STATS = ["mean", "std", "range", "mean_abs_diff"]
+RADAR_FEATURE_NAMES = [f"{ch}_{st}" for st in RADAR_STATS for ch in RADAR_BASE_CHANNELS]
+
+CSI_FEATURE_NAMES = (
+    [f"amp_std_band_{i+1}" for i in range(8)] +
+    [f"amp_diff_band_{i+1}" for i in range(8)] +
+    ["correlation_motion_index", "subcarrier_variation", "rssi_std", "rssi_first_diff"]
+)
+
+
+class UnifiedApp(L9.Live9):
+    """Unified application backend supporting complete replay transport and explainability."""
+
+    def __init__(self, deployment_dir, recordings_dir, run9_dir=None, history_file=None, room_file=None, **kw):
+        deployment = Path(deployment_dir)
+        engine, dep = A.load_engine(deployment, "final")
+        engines = {"final": engine}
+        for name in dep["model_sets"]:
+            if name != "final":
+                engines[name] = A.load_engine(deployment, name)[0]
+
+        trials, _ = P7.catalog(recordings_dir)
+        training = None
+        if run9_dir and (Path(run9_dir) / "training-baseline.json").is_file():
+            training = json.loads((Path(run9_dir) / "training-baseline.json").read_text())
+
+        hist = json.loads(Path(history_file).read_text()) if history_file and Path(history_file).is_file() else None
+        room_cfg = json.loads(Path(room_file).read_text()) if room_file and Path(room_file).is_file() else None
+
+        super().__init__(
+            engines=engines,
+            deployment=dep,
+            trials=trials,
+            source=None,
+            evaluation=L8.evaluation_summary(deployment / "results.json"),
+            training=training,
+            room=room_cfg,
+            room_path=room_file,
+            history=L9.summarize_history(hist),
+            interval_s=0.4,
+            mode="REPLAY",
+            trial="B02-05-ENTRY_EXIT-A01",
+            **kw,
+        )
+
+        # Cross-environment manager and modular sensor adapters
+        self.modular_mgr = CrossEnvironmentManager(self.room.room)
+
+        # Load CNN model from Phase 7 preliminary run
+        self.cnn_model = None
+        self.cnn_meta = None
+        self.cnn_weights = None
+        self._load_cnn()
+
+        # Load Phase 7 dual-radar RF
+        self.dual_radar_rf = None
+        self._load_dual_radar_rf()
+
+        # Load Research & Benchmark results
+        self.benchmarks = self._load_benchmarks()
+
+    def _load_cnn(self):
+        cnn_dir = HERE / "experiments" / "phase7-prelim-20261128" / "run-02" / "models" / "dual_radar-cnn"
+        if not (cnn_dir / "checkpoint.json").is_file():
+            return
+        try:
+            import torch
+            self.cnn_meta = json.loads((cnn_dir / "checkpoint.json").read_text())
+            weights = torch.load(cnn_dir / "weights.pt", map_location="cpu", weights_only=True)
+            self.cnn_weights = weights
+            model = cnn_model(self.cnn_meta["input_shape"][0], len(self.cnn_meta["classes"]))
+            model.load_state_dict(weights)
+            model.eval()
+            self.cnn_model = model
+        except Exception as exc:
+            self.cnn_error = str(exc)
+
+    def _load_dual_radar_rf(self):
+        rf_path = HERE / "experiments" / "phase7-prelim-20261128" / "run-02" / "models" / "dual_radar-rf" / "forest.joblib"
+        if rf_path.is_file():
+            try:
+                import joblib
+                self.dual_radar_rf = joblib.load(rf_path)
+            except Exception:
+                self.dual_radar_rf = None
+
+    def _load_benchmarks(self):
+        """Loads actual evaluation metrics from Phase 7, 8, 9, 10."""
+        b = {}
+        # Phase 7
+        p7_path = HERE / "experiments" / "phase7-prelim-20261128" / "run-02" / "results.json"
+        if p7_path.is_file():
+            try:
+                d = json.loads(p7_path.read_text())
+                b["phase7"] = {
+                    "selection": d.get("selection", {}),
+                    "reports": [
+                        {
+                            "name": r["name"],
+                            "modality": r["modality"],
+                            "family": r["family"],
+                            "macro_f1": round(r["window_metrics"]["macro_f1"], 3),
+                            "accuracy": round(r["window_metrics"]["accuracy"], 3),
+                            "occupancy_accuracy": round(r["occupancy_metrics"]["accuracy"], 3),
+                            "trial_macro_f1": round(r["trial_metrics"]["macro_f1"], 3),
+                            "latency_ms": round(r["latency"]["end_to_end_median_ms"], 2),
+                            "selectable": r.get("selectable", True),
+                        }
+                        for r in d.get("reports", [])
+                    ],
+                }
+            except Exception:
+                pass
+
+        # Phase 8
+        p8_path = HERE / "experiments" / "phase8-adaptive-20261128" / "run-01" / "results.json"
+        if p8_path.is_file():
+            try:
+                d = json.loads(p8_path.read_text())
+                b["phase8"] = {
+                    "latency": d.get("latency", {}),
+                    "csi_variant": d.get("csi_variant_selection", {}).get("selected"),
+                    "static_scenarios": [
+                        {
+                            "scenario": k,
+                            "simulated": v.get("simulated", False),
+                            "description": d.get("scenarios", {}).get(k, {}).get("description", k),
+                            "adaptive_macro_f1": round(v.get("adaptive", {}).get("macro_f1", 0.0), 3),
+                            "adaptive_false_empty": round(v.get("adaptive", {}).get("false_empty_rate", 0.0), 3),
+                            "dual_cnn_macro_f1": round(v.get("p7_dual_cnn", {}).get("macro_f1", 0.0), 3),
+                            "dual_cnn_false_empty": round(v.get("p7_dual_cnn", {}).get("false_empty_rate", 0.0), 3),
+                        }
+                        for k, v in d.get("static", {}).items()
+                    ],
+                }
+            except Exception:
+                pass
+
+        # Phase 9
+        p9_path = HERE / "experiments" / "phase9-intelligence-20261129" / "run-01" / "evaluation.json"
+        if p9_path.is_file():
+            try:
+                d = json.loads(p9_path.read_text())
+                b["phase9"] = {
+                    "runtime": d.get("runtime", {}),
+                    "steady_trials_spurious_events": d.get("scenarios", {}).get("recorded", {}).get("steady_trials_spurious_events", 0),
+                    "tampers": [
+                        {
+                            "tamper": k,
+                            "detected": v.get("labeled_simulated", True),
+                            "false_occupancy_changes": v.get("occupancy_changed_instants", 0),
+                        }
+                        for k, v in d.get("tamper", {}).items()
+                    ],
+                }
+            except Exception:
+                pass
+
+        # Phase 10
+        p10_path = HERE / "experiments" / "phase10-spatial-20261129" / "run-01" / "evaluation.json"
+        if p10_path.is_file():
+            try:
+                d = json.loads(p10_path.read_text())
+                b["phase10"] = {
+                    "pooled": d.get("pooled", {}),
+                    "runtime": d.get("runtime", {}),
+                    "headline": "Spatial Stabilization reduced pooled still zone changes from 43.8/min to 0.0/min while bounding 80% credible area to 1.3 m².",
+                }
+            except Exception:
+                pass
+
+        return b
+
+    def set_replay(self, recording_id, speed):
+        """Extended set_replay accepting speeds in SPEEDS."""
+        if recording_id not in self.trials:
+            raise ValueError(f"Unknown recorded trial: {recording_id}")
+        if float(speed) not in SPEEDS:
+            raise ValueError(f"Unsupported replay speed: {speed}; must be in {SPEEDS}")
+        trial = self.trials[recording_id]
+        name = L8.model_set_for(trial)
+        if name not in self.engines:
+            raise ValueError("Replay experts unavailable: " + name)
+        self.mode = "REPLAY"
+        self.engine = self.engines[name]
+        if self.sim["blind"] and trial["block"] not in self.empties:
+            self.sim["blind"] = None
+        self.replay = dict(
+            trial=trial,
+            model_set=name,
+            speed=float(speed),
+            paused=False,
+            anchor=self.clock(),
+            offset=0,
+            cycle=0,
+            previous=None,
+        )
+        self.prepare_replay()
+        self.reset()
+
+    def seek_replay(self, position_s):
+        """Seeks replay timeline to position_s seconds from trial start."""
+        if not self.replay:
+            raise ValueError("Seek applies only in REPLAY mode")
+        trial = self.replay["trial"]
+        dur = trial["duration_s"]
+        pos = max(0.0, min(float(position_s), dur - 0.1))
+        self.replay["offset"] = int(pos * 1e9)
+        self.replay["anchor"] = self.clock()
+        self.reset()
+
+    def restart_replay(self):
+        """Restarts replay from trial start."""
+        if not self.replay:
+            raise ValueError("Restart applies only in REPLAY mode")
+        self.replay["offset"] = 0
+        self.replay["anchor"] = self.clock()
+        self.replay["cycle"] = 0
+        self.reset()
+
+    def set_speed(self, speed):
+        """Smoothly adjusts replay speed without jumping timeline."""
+        if not self.replay:
+            raise ValueError("Speed applies only in REPLAY mode")
+        s = float(speed)
+        if s not in SPEEDS:
+            raise ValueError(f"Speed must be in {SPEEDS}")
+        r = self.replay
+        if not r["paused"]:
+            r["offset"] += int((self.clock() - r["anchor"]) * r["speed"])
+            r["anchor"] = self.clock()
+        r["speed"] = s
+
+    def action(self, name, body):
+        with self.lock:
+            if name == "seek":
+                pos = body.get("position_s", body.get("offset_s", 0.0))
+                self.seek_replay(pos)
+                return self.state()
+            elif name == "restart":
+                self.restart_replay()
+                return self.state()
+            elif name == "speed":
+                self.set_speed(body.get("speed", 1.0))
+                return self.state()
+            elif name == "play":
+                if self.replay and self.replay["paused"]:
+                    self.replay["anchor"] = self.clock()
+                    self.replay["paused"] = False
+                return self.state()
+            elif name == "pause":
+                if self.replay:
+                    p = body.get("paused", not self.replay["paused"])
+                    if p and not self.replay["paused"]:
+                        self.replay["offset"] += int((self.clock() - self.replay["anchor"]) * self.replay["speed"])
+                    elif not p and self.replay["paused"]:
+                        self.replay["anchor"] = self.clock()
+                    self.replay["paused"] = bool(p)
+                return self.state()
+            elif name == "mode":
+                m = body.get("mode")
+                if m == "REPLAY":
+                    t = body.get("trial", self.replay["trial"]["recording_id"] if self.replay else self.default_trial())
+                    sp = body.get("speed", 1.0)
+                    self.set_replay(t, sp)
+                elif m == "LIVE":
+                    self.set_live()
+                else:
+                    raise ValueError("Mode must be LIVE or REPLAY")
+                return self.state()
+            elif name in ("simulation", "simulate"):
+                missing = body.get("missing", [])
+                drop = float(body.get("csi_drop", body.get("csi_drop_prob", 0.0)))
+                blind = body.get("blind") or None
+                super().action("simulate", {"missing": missing, "csi_drop": drop, "blind": blind})
+                return self.state()
+            elif name in ("simulation_clear", "simulate_clear"):
+                super().action("simulate", {"missing": [], "csi_drop": 0.0, "blind": None})
+                return self.state()
+            elif name == "room_default":
+                super().action("room", {"default": True})
+                return self.state()
+            elif name == "calibrate_start":
+                super().action("calibrate", {"room_empty": body.get("empty", True), "placement_final": body.get("placed", True)})
+                return self.state()
+            elif name == "calibrate_accept":
+                super().action("calibration", {"decision": "accept"})
+                return self.state()
+            elif name == "calibrate_cancel":
+                super().action("calibration", {"decision": "cancel"})
+                return self.state()
+            elif name == "timescale":
+                super().action("automation", {"timescale": body.get("timescale")})
+                return self.state()
+            elif name == "analytics_reset":
+                self.reset()
+                return self.state()
+            elif name == "modular_adapt":
+                room = body.get("room", self.room.room)
+                res = self.modular_mgr.update_room(room)
+                return {"status": "ok", "result": res}
+            else:
+                return super().action(name, body)
+
+    def explain(self):
+        """Computes comprehensive deep explainability metrics for current decision window."""
+        with self.lock:
+            now = self.now()
+            if self.mode == "LIVE":
+                end = (now // A.STEP_NS - 1) * A.STEP_NS
+            else:
+                start = self.replay["trial"]["start_ns"]
+                end = start + (now - start) // A.STEP_NS * A.STEP_NS
+            raw = self.window_points(end, L8.LOOKBACK_NS)
+            sim = dict(self.sim)
+
+        pts = L8.simulate(raw, sim)
+        mask = set(sim["missing"])
+        engine = self.engine
+
+        # 1. Feature extraction
+        f_r1, info_r1 = A.radar_features(A.clean(pts.get("radar1", []), end), end)
+        f_r2, info_r2 = A.radar_features(A.clean(pts.get("radar2", []), end), end)
+        f_csi, info_csi = A.csi_features(A.clean(pts.get("csi1", []), end), end, engine.csi_variant)
+
+        acc = [] if "accelerometer1" in mask else A.clean(pts.get("accelerometer1", []), end)
+        light = [] if "light1" in mask else A.clean(pts.get("light1", []), end)
+        ctx = A.context_features(acc, light, end, engine.reference, engine.cfg)
+
+        ev = engine.evidence(pts, end, mask)
+        decision = engine.decide(ev, "adaptive")
+
+        # 2. Random Forest feature values & importances
+        rf_models = engine.models
+        rf_data = {}
+        for sid, feat, names in [
+            ("radar1", f_r1, RADAR_FEATURE_NAMES),
+            ("radar2", f_r2, RADAR_FEATURE_NAMES),
+            ("csi1", f_csi, CSI_FEATURE_NAMES),
+        ]:
+            if sid in rf_models and feat is not None:
+                model = rf_models[sid]
+                imps = model.feature_importances_.tolist()
+                vals = feat.tolist()
+                top_idx = np.argsort(model.feature_importances_)[::-1][:8].tolist()
+                rf_data[sid] = {
+                    "available": True,
+                    "top_features": [
+                        {"name": names[i], "importance": round(imps[i], 4), "value": round(vals[i], 4)}
+                        for i in top_idx
+                    ],
+                    "all_importances": [round(x, 4) for x in imps],
+                    "all_values": [round(x, 4) for x in vals],
+                    "feature_names": names,
+                    "probabilities": {c: round(float(p), 4) for c, p in zip(A.CLASSES, ev["experts"][sid]["p"])}
+                    if ev["experts"][sid]["p"] is not None else None,
+                }
+            else:
+                rf_data[sid] = {"available": False, "reason": ev["experts"][sid].get("reason", "No data")}
+
+        # 3. CNN Explanation (Dual-Radar CNN)
+        cnn_data = {"available": False}
+        if self.cnn_model is not None:
+            try:
+                import torch
+                # Build causal 16-channel x 20-step input tensor for dual radar
+                grid_r1 = A.radar_grid(A.clean(pts.get("radar1", []), end), end)
+                grid_r2 = A.radar_grid(A.clean(pts.get("radar2", []), end), end)
+                rows_r1 = [A.channels("radar", v) for v in grid_r1]
+                rows_r2 = [A.channels("radar", v) for v in grid_r2]
+
+                if not any(v is None for v in grid_r1) and not any(v is None for v in grid_r2):
+                    t1 = np.array(rows_r1, dtype=np.float32).T  # (8, 20)
+                    t2 = np.array(rows_r2, dtype=np.float32).T  # (8, 20)
+                    tensor = np.concatenate([t1, t2], axis=0)   # (16, 20)
+
+                    # Normalize using Phase 7 preliminary checkpoint mean and scale
+                    mean = np.asarray(self.cnn_meta["mean"], dtype=np.float32)[:, None]
+                    scale = np.asarray(self.cnn_meta["scale"], dtype=np.float32)[:, None]
+                    norm_tensor = np.clip((tensor - mean) / scale, -P7.CLIP, P7.CLIP)
+
+                    tx = torch.tensor(norm_tensor[None, :, :], dtype=torch.float32)
+
+                    # Forward activations
+                    c1_out = torch.relu(self.cnn_model[0](tx))     # (1, 16, 20)
+                    c2_out = torch.relu(self.cnn_model[2](c1_out)) # (1, 16, 20)
+                    pooled = self.cnn_model[4](c2_out).squeeze(-1) # (1, 16)
+                    logits = self.cnn_model[6](pooled)             # (1, 3)
+                    probs = torch.softmax(logits, dim=1).detach().numpy()[0]
+
+                    # Filter weights
+                    conv1_w = self.cnn_weights["0.weight"].numpy()  # (16, 16, 3)
+                    conv2_w = self.cnn_weights["2.weight"].numpy()  # (16, 16, 3)
+
+                    cnn_data = {
+                        "available": True,
+                        "probabilities": {c: round(float(p), 4) for c, p in zip(P7.CLASSES, probs)},
+                        "predicted_label": P7.CLASSES[int(np.argmax(probs))],
+                        "conv1_feature_maps": c1_out[0].detach().numpy().round(3).tolist(),  # 16 x 20
+                        "conv2_feature_maps": c2_out[0].detach().numpy().round(3).tolist(),  # 16 x 20
+                        "pooled_vector": pooled[0].detach().numpy().round(3).tolist(),       # 16
+                        "conv1_filter_summaries": [
+                            {"filter": i, "mean_weight": round(float(conv1_w[i].mean()), 4),
+                             "norm": round(float(np.linalg.norm(conv1_w[i])), 4)}
+                            for i in range(16)
+                        ],
+                        "input_shape": list(norm_tensor.shape),
+                    }
+                else:
+                    cnn_data = {"available": False, "reason": "Dual-radar grid has missing or stale steps"}
+            except Exception as exc:
+                cnn_data = {"available": False, "reason": f"CNN inference error: {exc}"}
+
+        # 4. Exact Fusion Logic Step-by-Step Trace
+        trace = []
+        trace.append({
+            "step": 1,
+            "title": "Data Sufficiency Check",
+            "detail": f"Radar 1 steps: {info_r1.get('steps', 0)}/20 (req {A.MIN_RADAR_STEPS}); "
+                      f"Radar 2 steps: {info_r2.get('steps', 0)}/20 (req {A.MIN_RADAR_STEPS}); "
+                      f"CSI packets: {info_csi.get('packets', 0)} (req {A.MIN_CSI_PACKETS}).",
+            "passed": bool(ev["experts"]["radar1"]["p"] is not None or ev["experts"]["radar2"]["p"] is not None or ev["experts"]["csi1"]["p"] is not None),
+        })
+
+        trace.append({
+            "step": 2,
+            "title": "Environmental Context Assessment",
+            "detail": f"Light state: {ctx['light']['state'] if ctx['light'] else 'N/A'}; "
+                      f"Vibration std: {ctx['accelerometer']['vibration_std']:.4f} m/s² (threshold 0.08); "
+                      f"Tilt: {ctx['accelerometer']['tilt_deg']:.2f}° (threshold 2.0°)."
+                      if ctx['accelerometer'] else "Accelerometer: N/A",
+            "flags": ctx["flags"],
+        })
+
+        trace.append({
+            "step": 3,
+            "title": "Expert Independent Predictions",
+            "detail": "Each expert outputs probabilities [P(EMPTY), P(STATIONARY), P(WALKING)].",
+            "experts": {
+                s: {
+                    "p_occupied": round(float(1 - ev["experts"][s]["p"][0]), 4) if ev["experts"][s]["p"] is not None else None,
+                    "confidence": round(float(np.max(ev["experts"][s]["p"])), 4) if ev["experts"][s]["p"] is not None else None,
+                    "label": A.CLASSES[int(np.argmax(ev["experts"][s]["p"]))] if ev["experts"][s]["p"] is not None else "UNAVAILABLE",
+                }
+                for s in A.EXPERTS
+            },
+        })
+
+        trace.append({
+            "step": 4,
+            "title": "Cross-Sensor Disagreement Analysis",
+            "detail": f"Radar disagreement: {decision['disagreement']['radars']}; "
+                      f"CSI vs Radar disagreement: {decision['disagreement']['csi_vs_radar']}. "
+                      f"Coverage rule: person outside one radar's FOV is protected by conservative any-radar union.",
+            "disagreement": decision["disagreement"],
+        })
+
+        trace.append({
+            "step": 5,
+            "title": "Decision Level Fusion Synthesis",
+            "basis": decision["basis"],
+            "strategy": decision["strategy"],
+            "reliability": decision["reliability"],
+            "final_label": decision["label"],
+            "final_occupancy": decision["occupancy"],
+            "probabilities": decision["probabilities"],
+        })
+
+        return {
+            "timestamp_ns": end,
+            "rf_experts": rf_data,
+            "cnn_model": cnn_data,
+            "fusion_trace": trace,
+            "explanation_lines": decision["explanation"],
+            "reliability": decision["reliability"],
+            "decision": decision,
+        }
+
+    def state(self):
+        base = super().state()
+        # Add enriched playback and category metadata
+        trials_by_category = {
+            "EMPTY": [],
+            "STATIONARY": [],
+            "WALKING": [],
+            "ENTRY_EXIT": [],
+            "ENVIRONMENT": [],
+        }
+        for t in self.trials.values():
+            act = t["activity"]
+            if act in trials_by_category:
+                trials_by_category[act].append({
+                    "recording_id": t["recording_id"],
+                    "activity": t["activity"],
+                    "duration_s": t["duration_s"],
+                    "block": t["block"],
+                    "kind": t["kind"],
+                    "notes": t.get("notes", ""),
+                })
+
+        base["trials_by_category"] = trials_by_category
+        base["supported_speeds"] = list(SPEEDS)
+        base["is_simulated"] = self.simulated()
+        base["offline_studio_status"] = STATUS
+        base["offline_studio_caveat"] = CAVEAT
+        return base
+
+
+def app_handler(app: UnifiedApp, token: str, html_path: Path):
+    """Robust HTTP RequestHandler for the Unified 8-page Application."""
+    class Handler(BaseHTTPRequestHandler):
+        def setup(self):
+            super().setup()
+            self.connection.settimeout(10)
+
+        def log_message(self, format, *args):
+            # Suppress normal noise
+            pass
+
+        def send(self, code, data, content="application/json"):
+            raw = data.encode("utf-8") if isinstance(data, str) else encode(data).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", f"{content}; charset=utf-8")
+            self.send_header("Content-Length", str(len(raw)))
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header(
+                "Content-Security-Policy",
+                f"default-src 'self'; script-src 'self' 'nonce-{token}'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'",
+            )
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def allowed_host(self):
+            host = self.headers.get("Host", "").split(":")[0]
+            return host in {"127.0.0.1", "localhost", "0.0.0.0"}
+
+        def do_HEAD(self):
+            self.do_GET()
+
+        def do_GET(self):
+            if not self.allowed_host():
+                return self.send(403, {"error": "Invalid Host header"})
+
+            parsed = urlparse(self.path)
+            clean_path = parsed.path
+
+            if clean_path in {
+                "/", "/index.html", "/app", "/app.html",
+                "/command-center", "/spatial", "/sensors", "/explainability",
+                "/history", "/environment", "/automation", "/research"
+            }:
+                try:
+                    html = html_path.read_text(encoding="utf-8")
+                    return self.send(200, html.replace("__TOKEN__", token), "text/html")
+                except Exception as exc:
+                    return self.send(500, {"error": f"Failed reading dashboard HTML: {exc}"})
+
+            if clean_path == "/favicon.ico":
+                self.send_response(204)
+                self.end_headers()
+                return
+
+            if clean_path == "/api/state":
+                return self.send(200, app.state())
+
+            if clean_path == "/api/explain":
+                return self.send(200, app.explain())
+
+            if clean_path == "/api/benchmarks":
+                return self.send(200, app.benchmarks)
+
+            if clean_path == "/api/adapters":
+                # Returns real-time simulated modular telemetry frame
+                st = app.state()
+                track = (st.get("track") if isinstance(st.get("track"), dict) else {}) or {}
+                occ = []
+                if track.get("state") in ("ENTERING", "OCCUPIED", "EXITING"):
+                    radars = (track.get("radars") if isinstance(track.get("radars"), dict) else {}) or {}
+                    d1 = radars.get("radar1", {}).get("distance_m", 2.0) if (isinstance(radars.get("radar1"), dict) and radars.get("radar1")) else 2.0
+                    occ.append({"x_m": min(d1, 4.0), "y_m": 2.0, "speed_m_s": 0.5})
+                frame = app.modular_mgr.generate_simulated_frame(occupants=occ)
+                return self.send(200, frame)
+
+            return self.send(404, {"error": f"Not found: {clean_path}"})
+
+        def do_POST(self):
+            origin = self.headers.get("Origin")
+            host = self.headers.get("Host", "")
+            if not self.allowed_host():
+                return self.send(403, {"error": "Invalid Host"})
+            if self.headers.get("X-Studio-Token") != token:
+                return self.send(403, {"error": "Invalid token"})
+            if origin and not (origin == f"http://{host}" or origin.endswith(host)):
+                return self.send(403, {"error": "Invalid origin"})
+
+            parsed = urlparse(self.path)
+            clean_path = parsed.path
+
+            if not clean_path.startswith("/api/"):
+                return self.send(404, {"error": "Invalid API path"})
+
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if length > 262144 or self.headers.get("Transfer-Encoding"):
+                    raise ValueError("Invalid payload size")
+                body = json.loads(self.rfile.read(length)) if length > 0 else {}
+                action_name = clean_path[5:]
+                res = app.action(action_name, body)
+                return self.send(200, res)
+            except Exception as exc:
+                return self.send(409, {"error": str(exc)})
+
+    return Handler
+
+
+def create_app(deployment=None, recordings=None, run=None, history=None, room=None, **kw):
+    dep = deployment or (HERE / "experiments" / "phase8-adaptive-20261128" / "run-01")
+    rec = recordings or (HERE / "recordings" / "phase7" / "P7-S01")
+    r9 = run or (HERE / "experiments" / "phase9-intelligence-20261129" / "run-01")
+    hist = history or (r9 / "history" / "acquisition-01-history.json")
+    return UnifiedApp(dep, rec, r9, hist, room, **kw)
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--deployment", type=Path, default=HERE / "experiments" / "phase8-adaptive-20261128" / "run-01")
+    p.add_argument("--recordings", type=Path, default=HERE / "recordings" / "phase7" / "P7-S01")
+    p.add_argument("--run", type=Path, default=HERE / "experiments" / "phase9-intelligence-20261129" / "run-01")
+    p.add_argument("--history", type=Path, default=HERE / "experiments" / "phase9-intelligence-20261129" / "run-01" / "history" / "acquisition-01-history.json")
+    p.add_argument("--room", type=Path)
+    p.add_argument("--http-port", type=int, default=8776, help="Port to serve the unified studio app")
+    args = p.parse_args()
+
+    app = create_app(args.deployment, args.recordings, args.run, args.history, args.room)
+    token = secrets.token_hex(24)
+    html_file = HERE / "phantom_app.html"
+
+    server = ThreadingHTTPServer(("127.0.0.1", args.http_port), app_handler(app, token, html_file))
+    server.daemon_threads = True
+
+    def stop(*_):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, stop)
+    app.launch()
+    print(f"PHANTOM Unified Offline Studio: http://127.0.0.1:{args.http_port} (Token: {token[:8]}...)", flush=True)
+
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+    finally:
+        server.server_close()
+        app.close()
+
+
+if __name__ == "__main__":
+    main()

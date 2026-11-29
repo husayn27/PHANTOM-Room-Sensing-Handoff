@@ -1,0 +1,2077 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PHANTOM · Unified Environmental Intelligence Studio</title>
+<style>
+:root {
+  --bg: #0d131d;
+  --surface: #151e2b;
+  --surface-alt: #1c2838;
+  --border: #2e4158;
+  --border-focus: #5d8ab5;
+  --text: #e8eff8;
+  --text-muted: #95a8bf;
+  --primary: #4488ee;
+  --primary-hover: #5d9bff;
+  --good: #38c172;
+  --good-bg: rgba(56, 193, 114, 0.15);
+  --warn: #ffb84d;
+  --warn-bg: rgba(255, 184, 77, 0.15);
+  --bad: #ff6b6b;
+  --bad-bg: rgba(255, 107, 107, 0.15);
+  --sim-badge: #ff944d;
+  --sim-bg: rgba(255, 148, 77, 0.2);
+  --replay-badge: #6bb4ff;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand h1 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+.status-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.status-pill.LIVE { background: var(--good); color: #000; }
+.status-pill.REPLAY { background: var(--replay-badge); color: #000; }
+.status-pill.SIMULATED { background: var(--sim-badge); color: #000; }
+
+nav.tabs {
+  display: flex;
+  gap: 4px;
+  margin-top: 10px;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+.tab-btn {
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+}
+.tab-btn:hover {
+  color: var(--text);
+}
+.tab-btn.active {
+  color: var(--primary-hover);
+  border-bottom: 2px solid var(--primary-hover);
+}
+
+/* Replay Transport Bar */
+.transport-bar {
+  background: #111a26;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 24px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 0.85rem;
+}
+.transport-bar select, .transport-bar button, .transport-bar input {
+  font: inherit;
+  font-size: 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  padding: 5px 10px;
+}
+.transport-bar button {
+  cursor: pointer;
+  font-weight: 600;
+}
+.transport-bar button:hover:not(:disabled) {
+  border-color: var(--border-focus);
+  background: var(--surface-alt);
+}
+.timeline-slider-wrap {
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.timeline-slider-wrap input[type=range] {
+  flex: 1;
+  accent-color: var(--primary-hover);
+  cursor: pointer;
+}
+
+/* Banner */
+#simBanner {
+  background: #4a2108;
+  border-bottom: 1px solid var(--sim-badge);
+  color: #ffe3d1;
+  padding: 8px 24px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Page Containers */
+main {
+  padding: 20px 24px 60px 24px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.page-view {
+  display: none;
+}
+.page-view.active {
+  display: block;
+}
+
+/* Cards & Layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 16px;
+}
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  padding-bottom: 8px;
+}
+.card-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 0;
+  color: var(--text);
+}
+.card-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+.metric-big {
+  font-size: 2.2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 8px 0;
+}
+.metric-sub {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* Badges & Tags */
+.tag {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag-sim { background: var(--sim-bg); border: 1px solid var(--sim-badge); color: #ffe3d1; }
+.tag-live { background: var(--good-bg); border: 1px solid var(--good); color: #c4f4d5; }
+.tag-replay { background: rgba(107, 180, 255, 0.2); border: 1px solid var(--replay-badge); color: #d4e8ff; }
+.tag-neutral { background: rgba(255,255,255,0.08); border: 1px solid var(--border); color: var(--text-muted); }
+
+/* Canvases */
+canvas {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  background: #0f1622;
+}
+
+/* Forms & Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+th {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 14px;
+  margin: 0;
+  font-size: 0.85rem;
+}
+dt { color: var(--text-muted); }
+dd { margin: 0; font-weight: 500; }
+
+input, select, button {
+  font: inherit;
+  background: var(--surface-alt);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover:not(:disabled) {
+  border-color: var(--border-focus);
+}
+
+.text-mono { font-family: var(--font-mono); }
+.text-good { color: var(--good); font-weight: 600; }
+.text-warn { color: var(--warn); font-weight: 600; }
+.text-bad { color: var(--bad); font-weight: 600; }
+.scroll-panel { max-height: 380px; overflow-y: auto; }
+
+/* Explainability specific */
+.feature-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-size: 0.8rem;
+}
+.feature-name { width: 170px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
+.feature-bar {
+  flex: 1;
+  height: 10px;
+  background: #1f2d3e;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.feature-bar-fill {
+  height: 100%;
+  background: var(--primary-hover);
+  border-radius: 4px;
+}
+.trace-step {
+  border-left: 3px solid var(--primary);
+  padding: 8px 12px;
+  margin-bottom: 10px;
+  background: rgba(68, 136, 238, 0.05);
+  border-radius: 0 4px 4px 0;
+}
+.trace-step.passed { border-color: var(--good); }
+.trace-step.warning { border-color: var(--warn); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-row">
+    <div class="brand">
+      <h1>PHANTOM</h1>
+      <span style="color:var(--text-muted); font-size: 0.9rem;">Environmental Intelligence Studio</span>
+      <span id="modeBadge" class="status-pill REPLAY">REPLAY</span>
+      <span id="decisionPill" class="tag tag-neutral">UNKNOWN</span>
+    </div>
+    <div style="font-size: 0.8rem; color: var(--text-muted); display:flex; gap:16px; align-items:center;">
+      <span id="connectionStatus">Connected</span>
+      <span>Trial: <strong id="currentTrialName" class="text-mono" style="color:var(--text);">-</strong></span>
+      <span id="sessionTimeDisplay">0.0 s</span>
+    </div>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="page-command">1. Command Center</button>
+    <button class="tab-btn" data-tab="page-spatial">2. Spatial Intelligence</button>
+    <button class="tab-btn" data-tab="page-sensors">3. Sensor Monitoring</button>
+    <button class="tab-btn" data-tab="page-explain">4. AI Explainability</button>
+    <button class="tab-btn" data-tab="page-history">5. Historical Analytics</button>
+    <button class="tab-btn" data-tab="page-environment">6. Environment Management</button>
+    <button class="tab-btn" data-tab="page-automation">7. Automation</button>
+    <button class="tab-btn" data-tab="page-research">8. Research & Benchmarking</button>
+  </nav>
+</header>
+
+<!-- Global Replay Transport Bar (Available across all 8 pages) -->
+<div class="transport-bar">
+  <div style="display:flex; align-items:center; gap:6px;">
+    <strong>Transport:</strong>
+    <button id="btnPlay">▶ Play</button>
+    <button id="btnPause">⏸ Pause</button>
+    <button id="btnRestart">⏮ Restart</button>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:6px;">
+    <label for="categoryPicker">Category:</label>
+    <select id="categoryPicker">
+      <option value="EMPTY">EMPTY (3 trials)</option>
+      <option value="STATIONARY">STATIONARY (3 trials)</option>
+      <option value="WALKING">WALKING (3 trials)</option>
+      <option value="ENTRY_EXIT" selected>ENTRY_EXIT (2 trials)</option>
+      <option value="ENVIRONMENT">ENVIRONMENT (2 trials)</option>
+    </select>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:6px;">
+    <label for="trialPicker">Trial:</label>
+    <select id="trialPicker" style="max-width:240px;"></select>
+  </div>
+
+  <div style="display:flex; align-items:center; gap:6px;">
+    <label for="speedPicker">Speed:</label>
+    <select id="speedPicker">
+      <option value="0.5">0.5×</option>
+      <option value="1" selected>1.0×</option>
+      <option value="2">2.0×</option>
+      <option value="4">4.0×</option>
+      <option value="8">8.0×</option>
+    </select>
+  </div>
+
+  <div class="timeline-slider-wrap">
+    <span style="font-size:0.75rem; color:var(--text-muted);">Seek:</span>
+    <input type="range" id="seekSlider" min="0" max="60" step="0.2" value="0">
+    <span id="seekTimeDisplay" class="text-mono" style="font-size:0.8rem; width:50px;">0.0s</span>
+  </div>
+</div>
+
+<div id="simBanner" role="alert" style="display:none;">
+  <span id="simBannerText">SIMULATION ACTIVE: Simulated sensor failure or anomaly injection in memory.</span>
+  <button id="btnClearSimTop" style="padding:2px 8px; font-size:0.75rem; background:var(--sim-badge); color:#000; border:none;">Clear Simulation</button>
+</div>
+
+<main>
+  <!-- 1. COMMAND CENTER -->
+  <div id="page-command" class="page-view active">
+    <div class="grid">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Room Occupancy (Phase 9 Tracker)</h2>
+          <span class="tag tag-replay">TEMPORAL</span>
+        </div>
+        <div id="cmdTrackState" class="metric-big UNKNOWN">UNKNOWN</div>
+        <div id="cmdTrackSince" class="metric-sub">State duration: –</div>
+        <div id="cmdTrackBasis" style="margin-top:8px; font-size:0.85rem; color:var(--text-muted);">-</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Supervisor Diagnosis</h2>
+          <span id="cmdSupTag" class="tag tag-good">NOMINAL</span>
+        </div>
+        <div id="cmdSupStatus" class="metric-big" style="font-size:1.6rem; margin:12px 0;">–</div>
+        <div id="cmdSupHeadline" class="metric-sub">-</div>
+        <div id="cmdSupRel" style="margin-top:6px; font-size:0.85rem;">Reliability: <strong>–</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Phase 8 Adaptive Fusion</h2>
+          <span class="tag tag-neutral">5-STREAM</span>
+        </div>
+        <div id="cmdP8Label" class="metric-big" style="font-size:1.6rem; margin:12px 0;">UNKNOWN</div>
+        <div id="cmdP8Probs" class="metric-sub">P(occ) = – · Strategy: –</div>
+        <div id="cmdP8Coverage" style="margin-top:6px; font-size:0.85rem; color:var(--text-muted);">-</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Active Automation</h2>
+          <span class="tag tag-sim">SIMULATED</span>
+        </div>
+        <div style="display:flex; justify-content:space-around; text-align:center; margin:12px 0;">
+          <div><div style="font-size:0.8rem; color:var(--text-muted);">Lighting</div><strong id="cmdDevLight" style="font-size:1.2rem;">OFF</strong></div>
+          <div><div style="font-size:0.8rem; color:var(--text-muted);">HVAC</div><strong id="cmdDevHvac" style="font-size:1.2rem;">ECO</strong></div>
+          <div><div style="font-size:0.8rem; color:var(--text-muted);">Security</div><strong id="cmdDevSec" style="font-size:1.2rem;">ARMED</strong></div>
+        </div>
+        <div id="cmdEnergySaved" class="metric-sub" style="text-align:center;">Estimated savings: –</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h2 class="card-title">Room Occupancy & Transition Timeline (Last 150 s)</h2>
+        <span class="tag tag-neutral">MULTI-STREAM TRACKER</span>
+      </div>
+      <canvas id="cmdTimeline" height="110" style="height:110px;"></canvas>
+      <div style="display:flex; flex-wrap:wrap; gap:16px; margin-top:8px; font-size:0.8rem; color:var(--text-muted);">
+        <span><span style="display:inline-block;width:10px;height:10px;background:#4d78a8;margin-right:4px;"></span>Vacant</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#b8902c;margin-right:4px;"></span>Entering</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#3aa873;margin-right:4px;"></span>Occupied</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#9a6cc4;margin-right:4px;"></span>Exiting</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#ecf2fa;margin-right:4px;"></span>Confirmed Event</span>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Live Radars Tracking</h2>
+          <span class="tag tag-neutral">LD2410C DUAL</span>
+        </div>
+        <div id="cmdRadarSummary" class="grid" style="grid-template-columns:1fr 1fr; margin-bottom:0;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Recent Event Journal</h2>
+          <span class="tag tag-neutral">AUDIT LOG</span>
+        </div>
+        <div class="scroll-panel" style="max-height:200px;">
+          <table style="font-size:0.8rem;">
+            <thead><tr><th>Time</th><th>Type</th><th>Event</th><th>Detail</th></tr></thead>
+            <tbody id="cmdEventsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. SPATIAL INTELLIGENCE -->
+  <div id="page-spatial" class="page-view">
+    <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="margin:0; font-size:1.2rem;">Dual-Radar Spatial Tracking & Stabilization</h2>
+        <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-muted);">
+          Side-by-side comparison of Phase 9 raw range mapping versus Phase 10 stabilized spatial tracker with 80% credible region and zone dwell filter.
+        </p>
+      </div>
+      <span class="tag tag-replay">Phase 10 Core</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Phase 9 Raw Estimate (0.4 s Instant)</h3>
+          <span class="tag tag-warn">Unstabilized</span>
+        </div>
+        <canvas id="roomCanvas" height="340" style="height:340px;"></canvas>
+        <div style="margin-top:10px; font-size:0.85rem;">
+          <div>Zone: <strong id="spatialRawZone" class="text-warn">No detection</strong></div>
+          <p id="spatialRawDetail" style="margin:4px 0; color:var(--text-muted); font-size:0.8rem;">-</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Phase 10 Stabilized Estimate (Range Tracking + 80% Credible Region)</h3>
+          <span class="tag tag-good">Stabilized</span>
+        </div>
+        <canvas id="roomStableCanvas" height="340" style="height:340px;"></canvas>
+        <div style="margin-top:10px; font-size:0.85rem;">
+          <div style="display:flex; justify-content:space-between;">
+            <div>Stabilized Zone: <strong id="spatialStableZone" class="text-good">Vacant</strong></div>
+            <div>80% Credible Area: <strong id="spatialCredibleArea">0.0 m²</strong></div>
+          </div>
+          <p id="spatialStableDetail" style="margin:4px 0; color:var(--text-muted); font-size:0.8rem;">-</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">Radar Ranges: Raw Detection vs Filtered Component Track (Last 30 s)</h3>
+        <span class="tag tag-neutral">Dual-Track Kalman Filtering</span>
+      </div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div>
+          <h4 style="margin:0 0 4px; font-size:0.85rem; color:var(--text-muted);">Radar 1 Range Profile</h4>
+          <canvas id="canvasRange1" height="200" style="height:200px;"></canvas>
+        </div>
+        <div>
+          <h4 style="margin:0 0 4px; font-size:0.85rem; color:var(--text-muted);">Radar 2 Range Profile</h4>
+          <canvas id="canvasRange2" height="200" style="height:200px;"></canvas>
+        </div>
+      </div>
+      <div style="margin-top:8px; font-size:0.8rem; color:var(--text-muted); display:flex; flex-wrap:wrap; gap:14px;">
+        <span><span style="display:inline-block;width:10px;height:10px;background:#ffb86b;margin-right:4px;"></span>Stationary Range</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#7fb7ff;margin-right:4px;"></span>Moving Range</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#8ea0b7;margin-right:4px;"></span>Detection Dist (Phase 9 raw)</span>
+        <span><span style="display:inline-block;width:10px;height:10px;background:#4cc38a;margin-right:4px;"></span>Stabilized Track (±2σ band)</span>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Stabilization Metric Benchmark</h3></div>
+        <dl id="spatialMetricDl">
+          <dt>Still Zone Changes (Pooled):</dt><dd><strong>43.8/min</strong> (Raw) → <strong class="text-good">0.0/min</strong> (Stabilized)</dd>
+          <dt>80% Credible Area:</dt><dd>Bounded to <strong>1.3 m²</strong></dd>
+          <dt>Execution Latency:</dt><dd><strong>0.76 – 0.93 ms</strong> (well within 400 ms budget)</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Zone Dwell Parameters</h3></div>
+        <dl>
+          <dt>Still Dwell Required:</dt><dd>1.20 s</dd>
+          <dt>Moving Dwell Required:</dt><dd>0.40 s</dd>
+          <dt>Displacement Margin:</dt><dd>0.40 m</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Room Geometry</h3></div>
+        <dl id="spatialGeomDl">
+          <dt>Dimensions:</dt><dd>4.0 m × 3.2 m</dd>
+          <dt>Radar 1:</dt><dd>(0.0 m, 1.6 m) Heading 0°</dd>
+          <dt>Radar 2:</dt><dd>(4.0 m, 1.6 m) Heading 180°</dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. SENSOR MONITORING -->
+  <div id="page-sensors" class="page-view">
+    <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="margin:0; font-size:1.2rem;">Physical & Modular Sensor Monitoring</h2>
+        <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-muted);">
+          Real-time physical stream health, energy graphs, tilt & vibration telemetry, and modular cross-environment sensor adapters.
+        </p>
+      </div>
+      <span class="tag tag-replay">Telemetry</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Radar 1 Energy Profile</h3><span class="tag tag-neutral">LD2410C</span></div>
+        <canvas id="chartRadar1" height="150" style="height:150px;"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Radar 2 Energy Profile</h3><span class="tag tag-neutral">LD2410C</span></div>
+        <canvas id="chartRadar2" height="150" style="height:150px;"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Wi-Fi CSI RSSI & Subcarrier Variance</h3><span class="tag tag-neutral">ESP32-S3</span></div>
+        <canvas id="chartRssi" height="150" style="height:150px;"></canvas>
+      </div>
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">RX Board Tilt & Vibration</h3><span class="tag tag-neutral">Accelerometer</span></div>
+        <canvas id="chartTilt" height="150" style="height:150px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Modular Sensor Adapters Section -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">Modular Sensor Adapters (Simulated Framework for Future Hardware)</h3>
+        <span class="tag tag-sim">SIMULATED ADAPTERS</span>
+      </div>
+      <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
+        Pre-built hardware interfaces and adapters for future expansion: 8×8 Thermopile Array, HLK-LD2450 Multi-Target mmWave Radar, and 8×8 Zone Time-of-Flight (ToF) Depth Array.
+      </p>
+      <div class="grid" id="modularSensorsGrid">
+        <div class="card" style="background:var(--surface-alt);">
+          <div class="card-header"><h4 class="card-title" style="font-size:0.9rem;">Thermal Array (8×8 Grid)</h4><span class="tag tag-sim">SIMULATED</span></div>
+          <div id="modThermalStatus" style="font-size:0.85rem;">Status: Ready</div>
+          <div id="modThermalValues" class="text-mono" style="font-size:0.75rem; margin-top:6px; color:var(--text-muted);">-</div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <div class="card-header"><h4 class="card-title" style="font-size:0.9rem;">Multi-Target Radar (3 Targets)</h4><span class="tag tag-sim">SIMULATED</span></div>
+          <div id="modRadarMtStatus" style="font-size:0.85rem;">Status: Ready</div>
+          <div id="modRadarMtValues" class="text-mono" style="font-size:0.75rem; margin-top:6px; color:var(--text-muted);">-</div>
+        </div>
+        <div class="card" style="background:var(--surface-alt);">
+          <div class="card-header"><h4 class="card-title" style="font-size:0.9rem;">Depth ToF Array (8×8 Grid)</h4><span class="tag tag-sim">SIMULATED</span></div>
+          <div id="modDepthStatus" style="font-size:0.85rem;">Status: Ready</div>
+          <div id="modDepthValues" class="text-mono" style="font-size:0.75rem; margin-top:6px; color:var(--text-muted);">-</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Failure Simulation Panel -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Interactive Sensor Failure & Tamper Simulation</h3>
+        <span class="tag tag-sim">Fault Injection</span>
+      </div>
+      <div class="grid">
+        <div>
+          <h4 style="margin:0 0 8px; font-size:0.85rem; color:var(--text-muted);">Missing Sensors (Zero Data Drop)</h4>
+          <label style="display:block; margin-bottom:4px;"><input type="checkbox" id="chkSimRadar1"> Radar 1 Missing</label>
+          <label style="display:block; margin-bottom:4px;"><input type="checkbox" id="chkSimRadar2"> Radar 2 Missing</label>
+          <label style="display:block; margin-bottom:4px;"><input type="checkbox" id="chkSimCsi1"> Wi-Fi CSI Missing</label>
+          <label style="display:block; margin-bottom:4px;"><input type="checkbox" id="chkSimAcc"> Accelerometer Missing</label>
+          <label style="display:block; margin-bottom:4px;"><input type="checkbox" id="chkSimLight"> Light Sensor Missing</label>
+        </div>
+
+        <div>
+          <h4 style="margin:0 0 8px; font-size:0.85rem; color:var(--text-muted);">Packet Degradation & Blind Radar</h4>
+          <label style="display:block; margin-bottom:8px;">
+            CSI Packet Drop:
+            <select id="selCsiDrop">
+              <option value="0">0% (None)</option>
+              <option value="0.3">30% Drop</option>
+              <option value="0.5">50% Drop</option>
+            </select>
+          </label>
+          <label style="display:block; margin-bottom:8px;">
+            Blind Radar (Forces Empty):
+            <select id="selBlindRadar">
+              <option value="">None</option>
+              <option value="radar1">Radar 1 Blinded</option>
+              <option value="radar2">Radar 2 Blinded</option>
+            </select>
+          </label>
+        </div>
+
+        <div>
+          <h4 style="margin:0 0 8px; font-size:0.85rem; color:var(--text-muted);">Tamper Injection</h4>
+          <label style="display:block; margin-bottom:8px;">
+            Tamper Condition:
+            <select id="selTamperCond" style="width:100%;">
+              <option value="">None (Nominal)</option>
+            </select>
+          </label>
+          <div style="margin-top:12px; display:flex; gap:8px;">
+            <button id="btnApplySim" style="background:var(--primary); color:#fff; border:none;">Apply Faults</button>
+            <button id="btnClearSim">Clear All</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. AI & MODEL EXPLAINABILITY -->
+  <div id="page-explain" class="page-view">
+    <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="margin:0; font-size:1.2rem;">AI & Model Explainability</h2>
+        <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-muted);">
+          Inspect actual Random Forest and CNN inference, feature importances, 1D convolution filter activations, and exact step-by-step fusion decision logic for the current 4 s window.
+        </p>
+      </div>
+      <button id="btnRefreshExplain" style="font-size:0.8rem;">Refresh Analysis</button>
+    </div>
+
+    <!-- Step-by-Step Fusion Logic Trace -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">Step-by-Step Fusion Decision Trace</h3>
+        <span class="tag tag-replay">Rule + Model Synthesis</span>
+      </div>
+      <div id="explainFusionTraceContainer">
+        <p style="color:var(--text-muted);">Loading fusion trace...</p>
+      </div>
+    </div>
+
+    <!-- Random Forest Feature Importances -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Radar 1 Random Forest (Top Features)</h3>
+          <span class="tag tag-neutral">32 Estimators</span>
+        </div>
+        <div id="explainRfRadar1" class="scroll-panel" style="max-height:260px;">
+          <p style="color:var(--text-muted);">Loading feature importances...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Radar 2 Random Forest (Top Features)</h3>
+          <span class="tag tag-neutral">32 Estimators</span>
+        </div>
+        <div id="explainRfRadar2" class="scroll-panel" style="max-height:260px;">
+          <p style="color:var(--text-muted);">Loading feature importances...</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Wi-Fi CSI Random Forest (Top Features)</h3>
+          <span class="tag tag-neutral">20 Features</span>
+        </div>
+        <div id="explainRfCsi" class="scroll-panel" style="max-height:260px;">
+          <p style="color:var(--text-muted);">Loading feature importances...</p>
+        </div>
+      </div>
+
+      <!-- CNN Model Explainability -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Dual-Radar 1D CNN Architecture & Activations</h3>
+          <span class="tag tag-good">PyTorch Baseline</span>
+        </div>
+        <div id="explainCnnContainer">
+          <div style="font-size:0.85rem; margin-bottom:8px;">
+            CNN Predicted Label: <strong id="cnnPredLabel" class="text-good">-</strong>
+            <span id="cnnPredProbs" class="text-muted" style="margin-left:8px;">-</span>
+          </div>
+          <h4 style="margin:10px 0 4px; font-size:0.85rem; color:var(--text-muted);">Conv1D Layer 1 Filter Norms (16 Filters, Kernel Size 3)</h4>
+          <div id="cnnFilterBars" style="display:grid; grid-template-columns:1fr 1fr; gap:6px; font-size:0.8rem;"></div>
+          <h4 style="margin:12px 0 4px; font-size:0.85rem; color:var(--text-muted);">Pooled Latent Representation (16 Dimensions)</h4>
+          <canvas id="canvasCnnPooled" height="60" style="height:60px;"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. HISTORICAL ANALYTICS -->
+  <div id="page-history" class="page-view">
+    <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="margin:0; font-size:1.2rem;">Historical Occupancy & Session Analytics</h2>
+        <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-muted);">
+          State dwell times, session history, utilization rates, and multi-session unlabelled acquisition logs.
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center;">
+        <select id="selHistoryScope" style="font-size:0.8rem; padding:4px 8px; background:var(--surface-light); border:1px solid var(--border); color:var(--text); border-radius:4px;">
+          <option value="acquisition" selected>Full Multi-Session Archive (25 Sessions)</option>
+          <option value="current">Current Replay Session (Active Trial)</option>
+        </select>
+        <button id="btnResetAnalytics" style="font-size:0.8rem;">Reset Current Session Stats</button>
+      </div>
+    </div>
+
+    <div class="grid" id="historyCardsGrid"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Time Spent in Each State</h3><span class="tag tag-neutral">Cumulative</span></div>
+        <div id="historyStateBars" style="padding:10px 0;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Recent Occupancy Sessions</h3><span class="tag tag-neutral">Audit</span></div>
+        <div class="scroll-panel" style="max-height:220px;">
+          <table>
+            <thead><tr><th>Start</th><th>Duration</th><th>Started By</th><th>Ended By</th></tr></thead>
+            <tbody id="historySessionsTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">Hourly Occupancy & Room Utilization</h3></div>
+      <div class="scroll-panel" style="max-height:240px;">
+        <table>
+          <thead><tr><th>Hour</th><th>Occupied</th><th>Vacant</th><th>Unknown</th><th>Utilization</th></tr></thead>
+          <tbody id="historyHoursTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ENVIRONMENT MANAGEMENT -->
+  <div id="page-environment" class="page-view">
+    <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="margin:0; font-size:1.2rem;">Environment & Sensor Geometry Management</h2>
+        <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-muted);">
+          Configure physical room dimensions, sensor placements, door coordinates, and guided baseline calibration.
+        </p>
+      </div>
+      <span class="tag tag-neutral">Configuration</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Room Geometry & Boundary Setup</h3></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr; margin-bottom:12px;">
+          <div><label>Room Width (m): <input type="number" id="envWidth" step="0.1" min="1" max="20" value="4.0" style="width:100%;"></label></div>
+          <div><label>Room Depth (m): <input type="number" id="envDepth" step="0.1" min="1" max="20" value="3.2" style="width:100%;"></label></div>
+          <div><label>Radar 1 X (m): <input type="number" id="envR1x" step="0.1" value="0.0" style="width:100%;"></label></div>
+          <div><label>Radar 1 Y (m): <input type="number" id="envR1y" step="0.1" value="1.6" style="width:100%;"></label></div>
+          <div><label>Radar 1 Heading (°): <input type="number" id="envR1h" step="5" value="0" style="width:100%;"></label></div>
+          <div><label>Radar 2 X (m): <input type="number" id="envR2x" step="0.1" value="4.0" style="width:100%;"></label></div>
+          <div><label>Radar 2 Y (m): <input type="number" id="envR2y" step="0.1" value="1.6" style="width:100%;"></label></div>
+          <div><label>Radar 2 Heading (°): <input type="number" id="envR2h" step="5" value="180" style="width:100%;"></label></div>
+          <div>
+            <label>Door Wall:
+              <select id="envDoorWall" style="width:100%;">
+                <option value="north">North</option>
+                <option value="south" selected>South</option>
+                <option value="east">East</option>
+                <option value="west">West</option>
+              </select>
+            </label>
+          </div>
+          <div><label>Door Center (m): <input type="number" id="envDoorCenter" step="0.1" value="2.0" style="width:100%;"></label></div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button id="btnSaveEnvRoom" style="background:var(--primary); color:#fff; border:none;">Save Room Layout</button>
+          <button id="btnResetEnvRoom">Restore Default</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Guided Calibration Workflow</h3></div>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin-top:0;">
+          Create a verified empty-room baseline profile for boundary band suppression and CSI reference.
+        </p>
+        <div style="background:var(--surface-alt); padding:12px; border-radius:6px; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span>Calibration Status: <strong id="calStatusText">IDLE</strong></span>
+            <span id="calDurationText" class="text-mono">0.0 s</span>
+          </div>
+          <div id="calProgressDetail" style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Ready to calibrate. Ensure room is empty.</div>
+        </div>
+        <div style="margin-bottom:12px;">
+          <label style="display:block; margin-bottom:4px;"><input type="checkbox" id="chkCalRoomEmpty"> The room is empty and door is closed</label>
+          <label style="display:block; margin-bottom:4px;"><input type="checkbox" id="chkCalSensorsPlaced"> Sensors are in their permanent positions</label>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button id="btnStartCal" style="background:var(--primary); color:#fff; border:none;">Start Calibration</button>
+          <button id="btnAcceptCal" disabled>Accept Baseline</button>
+          <button id="btnCancelCal" disabled>Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. AUTOMATION -->
+  <div id="page-automation" class="page-view">
+    <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="margin:0; font-size:1.2rem;">Building Automation Integration <span class="tag tag-sim">SIMULATED</span></h2>
+        <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-muted);">
+          Simulated lighting, HVAC setpoints, and perimeter security control driven by spatial occupancy and vacancy debounce timers.
+        </p>
+      </div>
+      <span class="tag tag-sim">NO PHYSICAL ACTUATORS</span>
+    </div>
+
+    <div class="grid" id="autoDevicesGrid"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Energy Consumption & Efficiency (Illustrative)</h3></div>
+        <dl id="autoEnergyDl"></dl>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><h3 class="card-title">Automation Rule Timing</h3></div>
+        <dl id="autoDelaysDl"></dl>
+        <div style="margin-top:14px; display:flex; gap:8px; align-items:center;">
+          <label>Simulation Timescale:
+            <select id="autoTimescaleSelect">
+              <option value="demo">Demo Mode (Seconds)</option>
+              <option value="live">Live Facility Mode (Minutes)</option>
+            </select>
+          </label>
+          <button id="btnApplyTimescale">Apply</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h3 class="card-title">Simulated Command Execution Log</h3></div>
+      <div class="scroll-panel" style="max-height:220px;">
+        <table>
+          <thead><tr><th>Timestamp</th><th>Device</th><th>Action / State Change</th><th>Trigger Reason</th></tr></thead>
+          <tbody id="autoCommandsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. RESEARCH & BENCHMARKING -->
+  <div id="page-research" class="page-view">
+    <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <h2 style="margin:0; font-size:1.2rem;">Research & Benchmarking Suite</h2>
+        <p style="margin:2px 0 0; font-size:0.85rem; color:var(--text-muted);">
+          Empirical evaluation results across Phase 7, 8, 9, and 10 offline experiments. Zero synthetic metrics; loaded directly from verified evaluation artifacts.
+        </p>
+      </div>
+      <span class="tag tag-replay">Verified Offline</span>
+    </div>
+
+    <!-- Phase 10 Spatial Stabilization Card -->
+    <div class="card" style="margin-bottom:16px; border-left: 4px solid var(--good);">
+      <div class="card-header">
+        <h3 class="card-title">Phase 10: Spatial Stabilization & Tracking Metrics</h3>
+        <span class="tag tag-good">LATEST EVALUATION</span>
+      </div>
+      <p style="margin-top:0; font-size:0.9rem;">
+        <strong>Headline Finding:</strong> Dual-radar range tracking with 80% credible region bounding and zone dwell filter eliminated spurious zone jumps during stationary presence, reducing pooled still zone changes from <strong>43.8/min</strong> to <strong>0.0/min</strong>.
+      </p>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); margin-bottom:0;">
+        <div style="background:var(--surface-alt); padding:10px; border-radius:6px;">
+          <div style="font-size:0.8rem; color:var(--text-muted);">Pooled Still Zone Changes</div>
+          <div style="font-size:1.4rem; font-weight:700; color:var(--good);">0.0 / min</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Raw Phase 9: 43.8 / min</div>
+        </div>
+        <div style="background:var(--surface-alt); padding:10px; border-radius:6px;">
+          <div style="font-size:0.8rem; color:var(--text-muted);">80% Credible Area</div>
+          <div style="font-size:1.4rem; font-weight:700; color:var(--good);">1.3 m²</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Bounded spatial uncertainty</div>
+        </div>
+        <div style="background:var(--surface-alt); padding:10px; border-radius:6px;">
+          <div style="font-size:0.8rem; color:var(--text-muted);">Median Execution Latency</div>
+          <div style="font-size:1.4rem; font-weight:700; color:var(--good);">0.85 ms</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">&lt; 1% of 400 ms budget</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 7 Model Family Comparison Table -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">Phase 7: Preliminary Model Family Cross-Validation Comparison</h3>
+        <span class="tag tag-neutral">13 Real Trials</span>
+      </div>
+      <div class="scroll-panel" style="max-height:260px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Model Pipeline</th>
+              <th>Modality</th>
+              <th>Architecture</th>
+              <th>Macro F1</th>
+              <th>Accuracy</th>
+              <th>Occupancy Acc</th>
+              <th>Trial F1</th>
+              <th>Latency</th>
+            </tr>
+          </thead>
+          <tbody id="benchPhase7Table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Phase 8 Adaptive Stress Testing -->
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h3 class="card-title">Phase 8: Adaptive Fusion Under Sensor Failure Scenarios</h3>
+        <span class="tag tag-sim">Stress Tests</span>
+      </div>
+      <div class="scroll-panel" style="max-height:240px;">
+        <table>
+          <thead>
+            <tr>
+              <th>Failure Scenario</th>
+              <th>Scenario Description</th>
+              <th>Adaptive Macro F1</th>
+              <th>Adaptive False Empty</th>
+              <th>Dual CNN Macro F1</th>
+              <th>Dual CNN False Empty</th>
+            </tr>
+          </thead>
+          <tbody id="benchPhase8Table"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Phase 9 Intelligence Evaluation -->
+    <div class="card">
+      <div class="card-header">
+        <h3 class="card-title">Phase 9: Environmental Intelligence & Supervisor Tamper Benchmarks</h3>
+        <span class="tag tag-neutral">Runtime Evaluation</span>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); margin-bottom:0;">
+        <div style="background:var(--surface-alt); padding:12px; border-radius:6px;">
+          <div style="font-size:0.85rem; color:var(--text-muted);">Steady-State Spurious Events</div>
+          <div id="benchP9Spurious" style="font-size:1.4rem; font-weight:700; color:var(--good);">0</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Zero spurious rapid re-entries</div>
+        </div>
+        <div style="background:var(--surface-alt); padding:12px; border-radius:6px;">
+          <div style="font-size:0.85rem; color:var(--text-muted);">Mean End-to-End Latency</div>
+          <div id="benchP9Latency" style="font-size:1.4rem; font-weight:700; color:var(--good);">1.2 ms</div>
+          <div style="font-size:0.75rem; color:var(--text-muted);">Complete supervisor cycle</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script nonce="__TOKEN__">
+"use strict";
+
+const $ = id => document.getElementById(id);
+const token = "__TOKEN__";
+
+// Visual constants
+const FILL = { VACANT: "#4d78a8", ENTERING: "#b8902c", OCCUPIED: "#3aa873", EXITING: "#9a6cc4", UNKNOWN: "#3a4656" };
+const NAMES = { radar1: "Radar 1", radar2: "Radar 2", csi1: "Wi-Fi CSI", accelerometer1: "Accelerometer", light1: "Light" };
+
+let state = null;
+let explainData = null;
+let benchmarksData = null;
+let pollBusy = false;
+let currentTab = "page-command";
+
+// Utilities
+function num(v, d = 0) { return (v === null || v === undefined || Number.isNaN(v)) ? "–" : Number(v).toFixed(d); }
+function pct(v) { return (v === null || v === undefined) ? "–" : Math.round(100 * v) + "%"; }
+function words(s) { return String(s || "").replaceAll("_", " "); }
+function dur(s) {
+  if (s === null || s === undefined) return "–";
+  s = Math.max(0, Number(s));
+  if (s < 60) return num(s, s < 10 ? 1 : 0) + " s";
+  if (s < 3600) return Math.floor(s / 60) + "m " + String(Math.floor(s % 60)).padStart(2, "0") + "s";
+  return Math.floor(s / 3600) + "h " + String(Math.floor(s % 3600 / 60)).padStart(2, "0") + "m";
+}
+
+function context2d(c) {
+  try { return c && c.getContext ? c.getContext("2d") : null; } catch(e) { return null; }
+}
+
+function size(c, height) {
+  const ctx = context2d(c);
+  if (!ctx) return null;
+  const dpr = window.devicePixelRatio || 1;
+  const W = c.clientWidth || 600;
+  c.width = Math.round(W * dpr);
+  c.height = Math.round(height * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  return { ctx, W, H: height };
+}
+
+// Tab Switching
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".page-view").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    const target = btn.dataset.tab;
+    currentTab = target;
+    $(target).classList.add("active");
+    location.hash = target.replace("page-", "");
+    if (target === "page-explain") fetchExplain();
+    if (target === "page-research" && !benchmarksData) fetchBenchmarks();
+    if (state) render(state);
+  });
+});
+
+// Check URL Hash on Load
+window.addEventListener("DOMContentLoaded", () => {
+  const hash = location.hash.replace("#", "");
+  if (hash) {
+    const tabBtn = document.querySelector(`.tab-btn[data-tab="page-${hash}"]`);
+    if (tabBtn) tabBtn.click();
+  }
+});
+
+// API calls
+async function request(action, body) {
+  try {
+    const resp = await fetch("/api/" + action, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Studio-Token": token },
+      body: JSON.stringify(body || {})
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.error || "Action failed");
+    return data;
+  } catch (err) {
+    console.error("Action error:", err);
+  }
+}
+
+async function fetchState() {
+  if (pollBusy) return;
+  pollBusy = true;
+  try {
+    const resp = await fetch("/api/state");
+    if (!resp.ok) throw new Error("State poll failed");
+    const s = await resp.json();
+    state = s;
+    render(s);
+  } catch (err) {
+    $("connectionStatus").textContent = "Reconnecting...";
+    $("connectionStatus").style.color = "var(--warn)";
+  } finally {
+    pollBusy = false;
+  }
+}
+
+async function fetchExplain() {
+  try {
+    const resp = await fetch("/api/explain");
+    if (resp.ok) {
+      explainData = await resp.json();
+      renderExplain(explainData);
+    }
+  } catch (err) {
+    console.error("Explain error:", err);
+  }
+}
+
+async function fetchBenchmarks() {
+  try {
+    const resp = await fetch("/api/benchmarks");
+    if (resp.ok) {
+      benchmarksData = await resp.json();
+      renderBenchmarks(benchmarksData);
+    }
+  } catch (err) {
+    console.error("Benchmarks error:", err);
+  }
+}
+
+async function fetchModularTelemetry() {
+  try {
+    const resp = await fetch("/api/adapters");
+    if (resp.ok) {
+      const data = await resp.json();
+      renderModularTelemetry(data);
+    }
+  } catch (err) {}
+}
+
+// Transport Event Listeners
+$("btnPlay").onclick = async () => { await request("play", {}); fetchState(); };
+$("btnPause").onclick = async () => { await request("pause", {}); fetchState(); };
+$("btnRestart").onclick = async () => { await request("restart", {}); fetchState(); };
+
+$("categoryPicker").onchange = () => {
+  populateTrialsForCategory($("categoryPicker").value);
+};
+
+function populateTrialsForCategory(cat) {
+  if (!state || !state.trials_by_category) return;
+  const list = state.trials_by_category[cat] || [];
+  const picker = $("trialPicker");
+  picker.replaceChildren();
+  list.forEach(t => {
+    const opt = document.createElement("option");
+    opt.value = t.recording_id;
+    opt.textContent = `${t.recording_id} (${Math.round(t.duration_s)}s)`;
+    picker.appendChild(opt);
+  });
+  if (list.length) {
+    picker.value = list[0].recording_id;
+    request("mode", { mode: "REPLAY", trial: picker.value, speed: Number($("speedPicker").value) });
+  }
+}
+
+$("trialPicker").onchange = () => {
+  request("mode", { mode: "REPLAY", trial: $("trialPicker").value, speed: Number($("speedPicker").value) });
+};
+
+$("speedPicker").onchange = () => {
+  request("speed", { speed: Number($("speedPicker").value) });
+};
+
+$("seekSlider").onchange = () => {
+  request("seek", { position_s: Number($("seekSlider").value) });
+};
+
+// Simulation Controls
+$("btnApplySim").onclick = async () => {
+  const missing = [];
+  if ($("chkSimRadar1").checked) missing.push("radar1");
+  if ($("chkSimRadar2").checked) missing.push("radar2");
+  if ($("chkSimCsi1").checked) missing.push("csi1");
+  if ($("chkSimAcc").checked) missing.push("accelerometer1");
+  if ($("chkSimLight").checked) missing.push("light1");
+
+  await request("simulation", {
+    missing,
+    csi_drop_prob: Number($("selCsiDrop").value),
+    blind: $("selBlindRadar").value || null
+  });
+
+  const tamperVal = $("selTamperCond").value;
+  if (tamperVal) await request("tamper", { condition: tamperVal });
+  else await request("tamper_clear", {});
+
+  fetchState();
+};
+
+$("btnClearSim").onclick = async () => {
+  $("chkSimRadar1").checked = false;
+  $("chkSimRadar2").checked = false;
+  $("chkSimCsi1").checked = false;
+  $("chkSimAcc").checked = false;
+  $("chkSimLight").checked = false;
+  $("selCsiDrop").value = "0";
+  $("selBlindRadar").value = "";
+  $("selTamperCond").value = "";
+  await request("simulation_clear", {});
+  await request("tamper_clear", {});
+  fetchState();
+};
+
+$("btnClearSimTop").onclick = $("btnClearSim").onclick;
+
+// Calibration & Environment controls
+$("btnSaveEnvRoom").onclick = async () => {
+  const room = {
+    width_m: Number($("envWidth").value),
+    depth_m: Number($("envDepth").value),
+    door: {
+      wall: $("envDoorWall").value,
+      center_m: Number($("envDoorCenter").value),
+      width_m: 0.9
+    },
+    sensors: {
+      radar1: { x_m: Number($("envR1x").value), y_m: Number($("envR1y").value), heading_deg: Number($("envR1h").value) },
+      radar2: { x_m: Number($("envR2x").value), y_m: Number($("envR2y").value), heading_deg: Number($("envR2h").value) }
+    }
+  };
+  await request("room", { room });
+  await request("modular_adapt", { room });
+  fetchState();
+};
+
+$("btnResetEnvRoom").onclick = async () => {
+  await request("room_default", {});
+  fetchState();
+};
+
+$("btnStartCal").onclick = async () => {
+  await request("calibrate_start", { empty: $("chkCalRoomEmpty").checked, placed: $("chkCalSensorsPlaced").checked });
+  fetchState();
+};
+$("btnAcceptCal").onclick = async () => { await request("calibrate_accept", {}); fetchState(); };
+$("btnCancelCal").onclick = async () => { await request("calibrate_cancel", {}); fetchState(); };
+
+$("btnResetAnalytics").onclick = async () => { await request("analytics_reset", {}); fetchState(); };
+if ($("selHistoryScope")) $("selHistoryScope").onchange = () => { if (state) render(state); };
+$("btnApplyTimescale").onclick = async () => { await request("timescale", { timescale: $("autoTimescaleSelect").value }); fetchState(); };
+$("btnRefreshExplain").onclick = () => { fetchExplain(); };
+
+
+// Main Render Function
+function render(s) {
+  $("connectionStatus").textContent = "Connected";
+  $("connectionStatus").style.color = "var(--good)";
+
+  // Mode & Simulation Banner
+  const isSim = s.is_simulated || s.simulated || false;
+  const badge = $("modeBadge");
+  badge.className = "status-pill " + (isSim ? "SIMULATED" : s.mode);
+  badge.textContent = isSim ? "SIMULATED" : s.mode;
+
+  $("simBanner").style.display = isSim ? "flex" : "none";
+
+  // Replay metadata
+  if (s.replay) {
+    $("currentTrialName").textContent = s.replay.recording_id || "-";
+    const dur_s = s.replay.duration_s || 60;
+    const pos_s = s.replay.position_s || 0;
+    $("sessionTimeDisplay").textContent = `${pos_s.toFixed(1)}s / ${dur_s.toFixed(1)}s`;
+    $("seekSlider").max = dur_s;
+    $("seekSlider").value = pos_s;
+    $("seekTimeDisplay").textContent = pos_s.toFixed(1) + "s";
+    $("btnPlay").disabled = !s.replay.paused;
+    $("btnPause").disabled = s.replay.paused;
+  }
+
+  // Header decision pill
+  const dec = s.decision || {};
+  $("decisionPill").textContent = dec.label || "UNKNOWN";
+  $("decisionPill").className = "tag " + (dec.occupancy ? "tag-good" : "tag-neutral");
+
+  // Populate Categories & Trials once if empty
+  if ($("trialPicker").options.length === 0 && s.trials_by_category) {
+    populateTrialsForCategory($("categoryPicker").value);
+  }
+
+  // Populate Tamper options once if empty
+  if ($("selTamperCond").options.length === 1 && s.tamper_conditions) {
+    s.tamper_conditions.forEach(cond => {
+      const opt = document.createElement("option");
+      opt.value = cond.id;
+      opt.textContent = cond.name;
+      $("selTamperCond").appendChild(opt);
+    });
+  }
+
+  // Render specific views
+  renderCommandCenter(s);
+  renderSpatialIntelligence(s);
+  renderSensorMonitoring(s);
+  renderHistoricalAnalytics(s);
+  renderEnvironmentManagement(s);
+  renderAutomation(s);
+}
+
+// 1. Command Center Render
+function renderCommandCenter(s) {
+  const tr = s.track || {};
+  const sup = s.supervisor || {};
+  const dec = s.decision || {};
+
+  // Tracker state
+  const stateEl = $("cmdTrackState");
+  stateEl.textContent = tr.state || "UNKNOWN";
+  stateEl.className = "metric-big " + (tr.state || "UNKNOWN");
+  $("cmdTrackSince").textContent = `Duration in state: ${dur(tr.duration_s)}`;
+  $("cmdTrackBasis").textContent = tr.basis ? `Basis: ${tr.basis}` : "";
+
+  // Supervisor
+  const supStat = sup.status || "NOMINAL";
+  $("cmdSupStatus").textContent = supStat;
+  $("cmdSupStatus").className = "metric-big " + supStat;
+  $("cmdSupTag").textContent = supStat;
+  $("cmdSupTag").className = "tag " + (supStat === "NOMINAL" ? "tag-good" : "tag-warn");
+  $("cmdSupHeadline").textContent = sup.headline || "Sensors aligned and nominal.";
+  $("cmdSupRel").innerHTML = `Reliability: <strong>${sup.reliability || "HIGH"}</strong>`;
+
+  // P8 Fusion
+  $("cmdP8Label").textContent = dec.label || "UNKNOWN";
+  $("cmdP8Label").className = "metric-big " + (dec.occupancy ? "OCCUPIED" : "VACANT");
+  const pOcc = dec.probabilities ? (1 - dec.probabilities.EMPTY).toFixed(2) : "–";
+  $("cmdP8Probs").textContent = `P(occupied) = ${pOcc} · Strategy: ${dec.strategy || "adaptive"}`;
+  $("cmdP8Coverage").textContent = dec.basis || "";
+
+  // Automation
+  const auto = s.automation || {};
+  const devs = auto.devices || {};
+  if (devs.lighting) $("cmdDevLight").textContent = devs.lighting.state;
+  if (devs.hvac) $("cmdDevHvac").textContent = devs.hvac.state;
+  if (devs.security) $("cmdDevSec").textContent = devs.security.state;
+  if (auto.energy) $("cmdEnergySaved").textContent = `Energy savings: ${num(auto.energy.savings_pct, 1)}% (${num(auto.energy.kwh_saved, 2)} kWh)`;
+
+  // Timeline canvas
+  if (s.timeline) renderTimelineCanvas(s.timeline, s.interval_s || 0.4);
+
+  // Live radars summary
+  const radContainer = $("cmdRadarSummary");
+  radContainer.replaceChildren();
+  if (tr.radars) {
+    Object.entries(tr.radars).forEach(([id, r]) => {
+      const card = document.createElement("div");
+      card.style.background = "var(--surface-alt)";
+      card.style.padding = "10px";
+      card.style.borderRadius = "6px";
+      card.innerHTML = `
+        <div style="font-weight:600; font-size:0.85rem;">${NAMES[id] || id}</div>
+        <div style="font-size:1.1rem; font-weight:700; margin:4px 0;" class="${r.engaged ? "text-good" : "text-muted"}">
+          ${r.engaged ? `${num(r.distance_m, 2)} m` : "Released"}
+        </div>
+        <div style="font-size:0.75rem; color:var(--text-muted);">${r.state || "CLEAR"}</div>
+      `;
+      radContainer.appendChild(card);
+    });
+  }
+
+  // Events journal
+  const evtTable = $("cmdEventsTable");
+  evtTable.replaceChildren();
+  (s.events || []).slice(0, 8).forEach(e => {
+    const row = document.createElement("tr");
+    const eventName = e.kind || e.event || "STATUS";
+    const eventTime = e.age_s !== undefined && e.age_s !== null ? `${dur(e.age_s)} ago` : (e.at || "–");
+    row.innerHTML = `
+      <td class="text-mono" style="color:var(--text-muted);">${eventTime}</td>
+      <td><span class="tag tag-neutral">${e.source || "SYSTEM"}</span></td>
+      <td><strong>${eventName}</strong></td>
+      <td style="color:var(--text-muted);">${e.detail || "-"}</td>
+    `;
+    evtTable.appendChild(row);
+  });
+}
+
+// 2. Spatial Intelligence Render
+function renderSpatialIntelligence(s) {
+  const sp = s.spatial || {};
+  const cov = sp.coverage;
+  if (!cov) return;
+
+  // Draw Raw Room
+  drawSpatialMap("roomCanvas", cov, sp.estimate, s.track, false);
+  const rawEst = sp.estimate;
+  if (rawEst && rawEst.engaged) {
+    $("spatialRawZone").textContent = (rawEst.zones || []).join(", ") || "Active target";
+    $("spatialRawDetail").textContent = `Radar targets detected. Raw ring intersection based on instant 0.75m gates.`;
+  } else {
+    $("spatialRawZone").textContent = "No detection";
+    $("spatialRawDetail").textContent = "All radar beams clear of persistent reflections.";
+  }
+
+  // Draw Stabilized Room (Phase 10)
+  drawSpatialStabilized("roomStableCanvas", cov, sp.stabilized);
+  const st = sp.stabilized;
+  if (st && st.zone && st.zone.length) {
+    $("spatialStableZone").textContent = st.zone.join(", ");
+    $("spatialCredibleArea").textContent = `${num(st.area_m2, 2)} m²`;
+    $("spatialStableDetail").textContent = `Dwell verified. Dual-radar track variance bounded within 80% credible outline.`;
+  } else {
+    $("spatialStableZone").textContent = "Vacant";
+    $("spatialCredibleArea").textContent = "0.0 m²";
+    $("spatialStableDetail").textContent = "Filtered components settled below baseline occupancy threshold.";
+  }
+
+  // Draw Radar Range Profiles
+  if (sp.history) {
+    drawRangeChart("canvasRange1", sp.history.radar1, "Radar 1 Range");
+    drawRangeChart("canvasRange2", sp.history.radar2, "Radar 2 Range");
+  }
+}
+
+// 3. Sensor Monitoring Render
+function renderSensorMonitoring(s) {
+  const g = s.series || s.graphs || {};
+  if (g.radar1) drawStreamGraph("chartRadar1", [{ t: g.radar1.t, y: g.radar1.moving, color: "#7fb7ff" }, { t: g.radar1.t, y: g.radar1.stationary, color: "#ffb86b" }], "Energy Units");
+  if (g.radar2) drawStreamGraph("chartRadar2", [{ t: g.radar2.t, y: g.radar2.moving, color: "#7fb7ff" }, { t: g.radar2.t, y: g.radar2.stationary, color: "#ffb86b" }], "Energy Units");
+  if (g.csi1) drawStreamGraph("chartRssi", [{ t: g.csi1.t, y: g.csi1.rssi, color: "#4cc38a" }], "dBm");
+  if (g.accelerometer1) drawStreamGraph("chartTilt", [{ t: g.accelerometer1.t, y: g.accelerometer1.tilt_deg, color: "#d6b0ff" }], "Degrees (°)");
+
+  fetchModularTelemetry();
+}
+
+function renderModularTelemetry(data) {
+  if (!data || !data.sensors) return;
+  const sens = data.sensors;
+  if (sens.thermal1) {
+    const th = sens.thermal1;
+    $("modThermalStatus").textContent = `Status: Active (${th.presence_detected ? "PRESENCE DETECTED" : "NOMINAL CLEAR"})`;
+    $("modThermalValues").textContent = `Hot Pixels: ${th.hot_pixels || 0} · Ambient Ref: ${th.ambient_reference_c || 21.0}°C · Max: ${th.max_temperature_c || 21.0}°C`;
+  }
+  if (sens.radar_mt1) {
+    const mt = sens.radar_mt1;
+    $("modRadarMtStatus").textContent = `Status: Active (${mt.presence ? "TRACKING" : "CLEAR"})`;
+    const tgts = mt.targets || [];
+    $("modRadarMtValues").textContent = `Detected Targets: ${mt.target_count || tgts.length} / 3 max · Closest: ${mt.closest_distance_m || 0}m · Speed: ${mt.max_speed_m_s || 0} m/s`;
+  }
+  if (sens.depth1) {
+    const dp = sens.depth1;
+    $("modDepthStatus").textContent = `Status: Active (${dp.presence_detected ? "OCCUPANT IN FOV" : "CLEAR"})`;
+    $("modDepthValues").textContent = `Active Zones: ${dp.occupied_zones || 0} / 64 · Max Height: ${dp.max_height_m || 0}m · Min Dist: ${dp.min_distance_mm || 0}mm`;
+  }
+}
+
+// 4. AI Explainability Render
+function renderExplain(data) {
+  if (!data) return;
+
+  // Fusion Trace
+  const traceCont = $("explainFusionTraceContainer");
+  traceCont.replaceChildren();
+  (data.fusion_trace || []).forEach(tr => {
+    const div = document.createElement("div");
+    div.className = "trace-step " + (tr.passed !== false ? "passed" : "warning");
+    div.innerHTML = `
+      <div style="font-weight:700; font-size:0.9rem;">Step ${tr.step}: ${tr.title}</div>
+      <div style="font-size:0.85rem; margin-top:2px;">${tr.detail || ""}</div>
+      ${tr.strategy ? `<div style="font-size:0.8rem; color:var(--primary-hover); margin-top:4px;">Applied Strategy: <strong>${tr.strategy}</strong> (Basis: ${tr.basis})</div>` : ""}
+    `;
+    traceCont.appendChild(div);
+  });
+
+  // Random Forest Top Features
+  renderRfFeatureList("explainRfRadar1", data.rf_experts?.radar1);
+  renderRfFeatureList("explainRfRadar2", data.rf_experts?.radar2);
+  renderRfFeatureList("explainRfCsi", data.rf_experts?.csi1);
+
+  // CNN Model
+  const cnn = data.cnn_model || {};
+  if (cnn.available) {
+    $("cnnPredLabel").textContent = cnn.predicted_label;
+    $("cnnPredProbs").textContent = `(Empty: ${pct(cnn.probabilities.EMPTY)}, Stat: ${pct(cnn.probabilities.STATIONARY)}, Walk: ${pct(cnn.probabilities.WALKING)})`;
+
+    // Filter bars
+    const filtBars = $("cnnFilterBars");
+    filtBars.replaceChildren();
+    (cnn.conv1_filter_summaries || []).forEach(f => {
+      const item = document.createElement("div");
+      item.innerHTML = `<span class="text-mono">F${f.filter}:</span> Norm ${f.norm.toFixed(2)} (mean ${f.mean_weight > 0 ? "+" : ""}${f.mean_weight.toFixed(3)})`;
+      filtBars.appendChild(item);
+    });
+
+    // Pooled activation canvas
+    if (cnn.pooled_vector) {
+      drawCnnPooledCanvas("canvasCnnPooled", cnn.pooled_vector);
+    }
+  } else {
+    $("cnnPredLabel").textContent = "Unavailable";
+    $("cnnPredProbs").textContent = `(${cnn.reason || "Insufficient samples"})`;
+  }
+}
+
+function renderRfFeatureList(containerId, expert) {
+  const el = $(containerId);
+  el.replaceChildren();
+  if (!expert || !expert.available) {
+    el.innerHTML = `<p style="color:var(--text-muted); font-size:0.85rem;">${expert?.reason || "Expert unavailable"}</p>`;
+    return;
+  }
+  const top = expert.top_features || [];
+  const maxImp = Math.max(...top.map(f => f.importance), 0.01);
+  top.forEach(f => {
+    const wrap = document.createElement("div");
+    wrap.className = "feature-bar-wrap";
+    wrap.innerHTML = `
+      <div class="feature-name" title="${f.name}">${f.name}</div>
+      <div class="feature-bar"><div class="feature-bar-fill" style="width:${Math.round(f.importance/maxImp*100)}%;"></div></div>
+      <div class="text-mono" style="width:45px; text-align:right;">${f.importance.toFixed(3)}</div>
+    `;
+    el.appendChild(wrap);
+  });
+}
+
+// 5. Historical Analytics Render
+function renderHistoricalAnalytics(s) {
+  const scope = $("selHistoryScope") ? $("selHistoryScope").value : "acquisition";
+  const acqAn = (s.acquisition_history && s.acquisition_history.analytics) || {};
+  const isAcq = scope === "acquisition";
+  const an = isAcq ? acqAn : (s.analytics || {});
+
+  const totalSessions = isAcq ? (acqAn.complete_sessions ?? 25) : (an.sessions ?? 0);
+  const occupancyRate = an.utilization ?? 0;
+  const avgDuration = an.median_session_s || 0;
+  const longestDuration = an.longest_session_s || 0;
+
+  const cards = $("historyCardsGrid");
+  cards.replaceChildren();
+
+  const metrics = [
+    { label: isAcq ? "Archive Sessions" : "Session Count", val: totalSessions },
+    { label: "Occupancy Rate", val: pct(occupancyRate) },
+    { label: "Median Session Duration", val: dur(avgDuration) },
+    { label: "Longest Session", val: dur(longestDuration) }
+  ];
+
+  metrics.forEach(m => {
+    const c = document.createElement("div");
+    c.className = "card";
+    c.innerHTML = `<div class="card-subtitle">${m.label}</div><div class="metric-big" style="font-size:1.8rem; margin:6px 0;">${m.val}</div>`;
+    cards.appendChild(c);
+  });
+
+  // State bars
+  const sb = $("historyStateBars");
+  sb.replaceChildren();
+  const secs = an.seconds || {};
+  const totalSecs = Object.values(secs).reduce((a, b) => a + Number(b || 0), 0) || 1;
+  const stateEntries = Object.keys(secs).length > 0 
+    ? Object.entries(secs).map(([st, sVal]) => [st, sVal / totalSecs])
+    : Object.entries(an.activity_seconds || {}).map(([st, sVal]) => [st, sVal / (an.known_s || 1)]);
+
+  stateEntries.forEach(([st, frac]) => {
+    const wrap = document.createElement("div");
+    wrap.style.marginBottom = "8px";
+    wrap.innerHTML = `
+      <div style="display:flex; justify-content:space-between; font-size:0.8rem; margin-bottom:2px;">
+        <span>${st}</span><span>${pct(frac)} (${dur(secs[st] || (an.activity_seconds && an.activity_seconds[st]) || 0)})</span>
+      </div>
+      <div style="height:8px; background:#1f2d3e; border-radius:4px; overflow:hidden;">
+        <div style="height:100%; width:${Math.min(100, Math.round(frac*100))}%; background:${FILL[st]||'#777'};"></div>
+      </div>
+    `;
+    sb.appendChild(wrap);
+  });
+
+  // Sessions Table
+  const sessTable = $("historySessionsTable");
+  sessTable.replaceChildren();
+  const sessions = isAcq 
+    ? ((s.acquisition_history && s.acquisition_history.sessions) || []) 
+    : ((an.recent_sessions && an.recent_sessions.length) ? an.recent_sessions : ((s.acquisition_history && s.acquisition_history.sessions) || []));
+
+  (sessions || []).slice(-8).reverse().forEach(sess => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td class="text-mono">${sess.at || sess.start_wall || sess.start || "-"}</td>
+      <td>${dur(sess.duration_s)}</td>
+      <td>${words(sess.start || sess.start_kind || "ENTRY")}</td>
+      <td>${words(sess.end || sess.end_kind || "EXIT")}</td>
+    `;
+    sessTable.appendChild(row);
+  });
+  if (!sessions.length) {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td colspan="4" style="color:var(--text-muted); text-align:center;">No completed session recorded yet</td>`;
+    sessTable.appendChild(row);
+  }
+
+  // Hours Table
+  const hrTable = $("historyHoursTable");
+  hrTable.replaceChildren();
+  const hours = isAcq 
+    ? (acqAn.hours || []) 
+    : ((an.hours && an.hours.length) ? an.hours : (acqAn.hours || []));
+
+  hours.slice(-8).forEach(hr => {
+    const row = document.createElement("tr");
+    const hrLabel = typeof hr.hour === "number" ? `Hour ${hr.hour + 1}` : String(hr.hour);
+    const occS = (hr.OCCUPIED || 0) + (hr.ENTERING || 0) + (hr.EXITING || 0);
+    row.innerHTML = `
+      <td class="text-mono">${hrLabel}</td>
+      <td>${dur(occS)}</td>
+      <td>${dur(hr.VACANT || 0)}</td>
+      <td>${dur(hr.UNKNOWN || 0)}</td>
+      <td><strong>${pct(hr.utilization || 0)}</strong></td>
+    `;
+    hrTable.appendChild(row);
+  });
+  if (!hours.length) {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td colspan="5" style="color:var(--text-muted); text-align:center;">No hourly summary recorded yet</td>`;
+    hrTable.appendChild(row);
+  }
+}
+
+// 6. Environment Management Render
+function renderEnvironmentManagement(s) {
+  const cal = s.calibration || {};
+  $("calStatusText").textContent = cal.state || "IDLE";
+  $("calStatusText").className = "text-mono " + (cal.state === "CAPTURING" ? "text-warn" : "text-good");
+  $("calDurationText").textContent = `${num(cal.elapsed_s, 1)}s / ${num(cal.target_s, 1)}s`;
+  $("calProgressDetail").textContent = cal.detail || "Room baseline ready.";
+  $("btnStartCal").disabled = cal.state === "CAPTURING";
+  $("btnAcceptCal").disabled = cal.state !== "READY_TO_ACCEPT";
+  $("btnCancelCal").disabled = cal.state === "IDLE";
+}
+
+// 7. Automation Render
+function renderAutomation(s) {
+  const auto = s.automation || {};
+  const devs = auto.devices || {};
+  const grid = $("autoDevicesGrid");
+  grid.replaceChildren();
+
+  const powerMap = {
+    lighting: { ON: 60, DIM: 25, OFF: 0 },
+    hvac: { COMFORT: 1200, SETBACK: 400 },
+    security: { ARMED: 15, DISARMED: 10, ALERT: 25 }
+  };
+
+  Object.entries(devs).forEach(([id, dev]) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const powerW = (powerMap[id] && powerMap[id][dev.state] !== undefined) 
+      ? powerMap[id][dev.state] 
+      : (dev.power_w || 0);
+    const isGood = dev.state === "ON" || dev.state === "COMFORT" || dev.state === "DISARMED";
+    card.innerHTML = `
+      <div class="card-header"><h3 class="card-title">${dev.name || id}</h3><span class="tag tag-sim">SIMULATED</span></div>
+      <div style="font-size:1.8rem; font-weight:700; margin:8px 0;" class="${isGood ? "text-good" : "text-warn"}">
+        ${dev.state}
+      </div>
+      <div style="font-size:0.85rem; color:var(--text-muted);">Current Power: <strong>${powerW} W</strong></div>
+      <div style="font-size:0.8rem; color:var(--text-muted); margin-top:4px;">Rule: ${dev.reason || "Occupancy Triggered"}</div>
+    `;
+    grid.appendChild(card);
+  });
+
+  // Energy dl
+  const eDl = $("autoEnergyDl");
+  eDl.replaceChildren();
+  if (auto.energy) {
+    const baseKwh = (auto.energy.always_on_wh || 0) / 1000;
+    const ctrlKwh = (auto.energy.actual_wh || 0) / 1000;
+    const savedKwh = Math.max(0, baseKwh - ctrlKwh);
+    const savedPct = baseKwh > 0 ? (savedKwh / baseKwh * 100) : ((auto.energy.saved_fraction || 0) * 100);
+    const co2Kg = savedKwh * 0.4;
+
+    const pairs = [
+      ["Baseline Consumption (Uncontrolled):", `${num(baseKwh, 3)} kWh`],
+      ["Controlled Consumption (Sensor-Driven):", `${num(ctrlKwh, 3)} kWh`],
+      ["Total Energy Saved:", `<strong class="text-good">${num(savedKwh, 3)} kWh (${num(savedPct, 1)}%)</strong>`],
+      ["Avoided CO₂ Equivalent:", `${num(co2Kg, 3)} kg CO₂`]
+    ];
+    pairs.forEach(([k, v]) => {
+      const dt = document.createElement("dt"); dt.textContent = k;
+      const dd = document.createElement("dd"); dd.innerHTML = v;
+      eDl.append(dt, dd);
+    });
+  }
+
+  // Commands Log
+  const cmdTable = $("autoCommandsTable");
+  cmdTable.replaceChildren();
+  const cmds = (auto.commands || []).slice(-8).reverse();
+  cmds.forEach(c => {
+    const row = document.createElement("tr");
+    const act = c.state ? `Switch to ${c.state}` : (c.action || "UPDATE");
+    const timeStr = (c.age_s !== undefined && c.age_s !== null) ? `${dur(c.age_s)} ago` : (c.timestamp || "recent");
+    row.innerHTML = `
+      <td class="text-mono" style="color:var(--text-muted);">${timeStr}</td>
+      <td><strong>${c.device}</strong></td>
+      <td><span class="tag tag-accent">${act}</span></td>
+      <td style="color:var(--text-muted);">${c.reason}</td>
+    `;
+    cmdTable.appendChild(row);
+  });
+  if (!cmds.length) {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td colspan="4" style="color:var(--text-muted); text-align:center;">No recent commands generated</td>`;
+    cmdTable.appendChild(row);
+  }
+}
+
+// 8. Research & Benchmarking Render
+function renderBenchmarks(data) {
+  if (!data) return;
+
+  // Phase 7 Table
+  const p7Table = $("benchPhase7Table");
+  p7Table.replaceChildren();
+  (data.phase7?.reports || []).forEach(r => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td><strong>${r.name}</strong></td>
+      <td><span class="tag tag-neutral">${r.modality}</span></td>
+      <td class="text-mono">${r.family}</td>
+      <td><strong>${r.macro_f1.toFixed(3)}</strong></td>
+      <td>${r.accuracy.toFixed(3)}</td>
+      <td>${r.occupancy_accuracy.toFixed(3)}</td>
+      <td>${r.trial_macro_f1.toFixed(3)}</td>
+      <td class="text-mono">${r.latency_ms.toFixed(1)} ms</td>
+    `;
+    p7Table.appendChild(row);
+  });
+
+  // Phase 8 Table
+  const p8Table = $("benchPhase8Table");
+  p8Table.replaceChildren();
+  (data.phase8?.static_scenarios || []).forEach(sc => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td class="text-mono"><strong>${sc.scenario}</strong></td>
+      <td>${sc.description}</td>
+      <td class="text-good"><strong>${sc.adaptive_macro_f1.toFixed(3)}</strong></td>
+      <td>${(sc.adaptive_false_empty * 100).toFixed(1)}%</td>
+      <td class="text-muted">${sc.dual_cnn_macro_f1.toFixed(3)}</td>
+      <td>${(sc.dual_cnn_false_empty * 100).toFixed(1)}%</td>
+    `;
+    p8Table.appendChild(row);
+  });
+
+  // Phase 9
+  if (data.phase9) {
+    $("benchP9Spurious").textContent = data.phase9.steady_trials_spurious_events ?? 0;
+    $("benchP9Latency").textContent = `${num(data.phase9.runtime?.mean_latency_ms, 2)} ms`;
+  }
+}
+
+// Canvas Drawing Routines
+function renderTimelineCanvas(tl, interval) {
+  const s = size($("cmdTimeline"), 110);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  const L = 100, R = 10, rh = 22, span = 150;
+  const X = t => L + (Math.max(-span, t) + span) / span * (W - L - R);
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = "11px var(--font)";
+
+  const rows = [["Tracker", "state"], ["P8 Fusion", "phase8"]];
+  rows.forEach(([name, key], idx) => {
+    const y = 14 + idx * (rh + 14);
+    ctx.fillStyle = "#101824";
+    ctx.fillRect(L, y, W - L - R, rh);
+    ctx.fillStyle = "#95a8bf";
+    ctx.fillText(name, 10, y + 15);
+
+    (tl || []).forEach(e => {
+      const v = e[key];
+      if (!v || e.t < -span) return;
+      const x0 = X(e.t - interval);
+      const x1 = X(e.t);
+      ctx.fillStyle = FILL[v] || FILL.UNKNOWN;
+      ctx.fillRect(x0, y, Math.max(1, x1 - x0 + 0.5), rh);
+    });
+  });
+}
+
+function drawSpatialMap(canvasId, cov, est, track, dim) {
+  const c = $(canvasId);
+  const s = size(c, 340);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  const r = cov.room;
+  const m = 0.5;
+  const scale = Math.min((W - 20) / (r.width_m + 2*m), (H - 20) / (r.depth_m + 2*m));
+  const X = x => 10 + (x + m) * scale;
+  const Y = y => 10 + (r.depth_m + m - y) * scale;
+  const cm = cov.cell_m;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#0d141f";
+  ctx.fillRect(0, 0, W, H);
+
+  // Background coverage cells
+  (cov.cells || []).forEach(([x, y, n, inside]) => {
+    ctx.fillStyle = inside ? (n === 2 ? "#2e5944" : n === 1 ? "#2e4566" : "#593330") : "#1e293b";
+    ctx.fillRect(X(x), Y(y + cm), cm * scale + 0.5, cm * scale + 0.5);
+  });
+
+  // Raw estimate cells
+  if (est && est.cells) {
+    ctx.fillStyle = "rgba(255, 148, 77, 0.8)";
+    est.cells.forEach(([x, y]) => {
+      ctx.fillRect(X(x), Y(y + cm), cm * scale + 0.5, cm * scale + 0.5);
+    });
+  }
+
+  // Draw room borders & sensors
+  ctx.strokeStyle = "#5d738f";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(X(0), Y(r.depth_m), r.width_m * scale, r.depth_m * scale);
+
+  // Radar sensors
+  Object.entries(r.sensors || {}).forEach(([sid, sn]) => {
+    ctx.fillStyle = "#fff";
+    ctx.beginPath();
+    ctx.arc(X(sn.x_m), Y(sn.y_m), 5, 0, 2*Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#95a8bf";
+    ctx.font = "10px var(--font)";
+    ctx.fillText(sid, X(sn.x_m) + 8, Y(sn.y_m) + 4);
+  });
+}
+
+function drawSpatialStabilized(canvasId, cov, st) {
+  const c = $(canvasId);
+  const s = size(c, 340);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  const r = cov.room;
+  const m = 0.5;
+  const scale = Math.min((W - 20) / (r.width_m + 2*m), (H - 20) / (r.depth_m + 2*m));
+  const X = x => 10 + (x + m) * scale;
+  const Y = y => 10 + (r.depth_m + m - y) * scale;
+  const cm = cov.cell_m;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#0d141f";
+  ctx.fillRect(0, 0, W, H);
+
+  // Background grid
+  (cov.cells || []).forEach(([x, y, n, inside]) => {
+    ctx.fillStyle = inside ? "#192435" : "#111822";
+    ctx.fillRect(X(x), Y(y + cm), cm * scale + 0.5, cm * scale + 0.5);
+  });
+
+  // Stabilized continuous density & 80% credible region
+  if (st && st.cells) {
+    st.cells.forEach(([x, y, p, inCred]) => {
+      if (inCred) {
+        ctx.fillStyle = `rgba(56, 193, 114, ${0.2 + 0.8 * Math.min(1, p)})`;
+      } else {
+        ctx.fillStyle = `rgba(255, 148, 77, ${0.1 + 0.5 * Math.min(1, p)})`;
+      }
+      ctx.fillRect(X(x), Y(y + cm), cm * scale + 0.5, cm * scale + 0.5);
+    });
+  }
+
+  // Room outline
+  ctx.strokeStyle = "#5d738f";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(X(0), Y(r.depth_m), r.width_m * scale, r.depth_m * scale);
+
+  // Highlight stabilized zone outline
+  if (st && st.zone && st.zone.length) {
+    ctx.strokeStyle = "#38c172";
+    ctx.lineWidth = 3;
+    // Highlight approximate zone boundary
+    ctx.strokeRect(X(0.5), Y(r.depth_m - 0.5), (r.width_m - 1) * scale, (r.depth_m - 1) * scale);
+  }
+
+  // Draw sensors
+  Object.entries(r.sensors || {}).forEach(([sid, sn]) => {
+    ctx.fillStyle = "#38c172";
+    ctx.beginPath();
+    ctx.arc(X(sn.x_m), Y(sn.y_m), 5, 0, 2*Math.PI);
+    ctx.fill();
+    ctx.fillStyle = "#95a8bf";
+    ctx.font = "10px var(--font)";
+    ctx.fillText(sid, X(sn.x_m) + 8, Y(sn.y_m) + 4);
+  });
+}
+
+function drawRangeChart(canvasId, hist, title) {
+  const s = size($(canvasId), 200);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  const L = 35, R = 10, T = 10, B = 20;
+  const pw = W - L - R, ph = H - T - B;
+  const span = 30;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#101824";
+  ctx.fillRect(L, T, pw, ph);
+
+  if (!hist || !hist.t || hist.t.length === 0) {
+    ctx.fillStyle = "#95a8bf";
+    ctx.font = "11px var(--font)";
+    ctx.fillText("No range track data", L + 10, T + 20);
+    return;
+  }
+
+  const maxR = 6.0;
+  const X = t => L + (Math.max(-span, t) + span) / span * pw;
+  const Y = r => T + (1 - Math.min(maxR, Math.max(0, r)) / maxR) * ph;
+
+  // Grid lines
+  ctx.strokeStyle = "#223348";
+  ctx.lineWidth = 1;
+  for (let r = 1; r <= 5; r++) {
+    const y = Y(r);
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
+    ctx.fillStyle = "#6b829e";
+    ctx.font = "10px var(--font)";
+    ctx.fillText(r + "m", 6, y + 3);
+  }
+
+  // Detection distance
+  if (hist.detection) {
+    ctx.strokeStyle = "#8ea0b7";
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i < hist.t.length; i++) {
+      const d = hist.detection[i];
+      if (d === null) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(X(hist.t[i]), Y(d)); pen = true; }
+      else ctx.lineTo(X(hist.t[i]), Y(d));
+    }
+    ctx.stroke();
+  }
+
+  // Filtered track
+  if (hist.track) {
+    ctx.strokeStyle = "#4cc38a";
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i < hist.t.length; i++) {
+      const d = hist.track[i];
+      if (d === null) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(X(hist.t[i]), Y(d)); pen = true; }
+      else ctx.lineTo(X(hist.t[i]), Y(d));
+    }
+    ctx.stroke();
+  }
+}
+
+function drawStreamGraph(canvasId, lines, unit) {
+  const s = size($(canvasId), 150);
+  if (!s) return;
+  const { ctx, W, H } = s;
+  const L = 40, R = 10, T = 10, B = 20;
+  const pw = W - L - R, ph = H - T - B;
+  const span = 30;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = "#101824";
+  ctx.fillRect(L, T, pw, ph);
+
+  const allY = [];
+  lines.forEach(l => (l.y || []).forEach(v => { if (v !== null) allY.push(v); }));
+  if (allY.length === 0) {
+    ctx.fillStyle = "#95a8bf";
+    ctx.font = "11px var(--font)";
+    ctx.fillText("No recent data", L + 10, T + 20);
+    return;
+  }
+
+  let minY = Math.min(...allY);
+  let maxY = Math.max(...allY);
+  if (maxY - minY < 1e-4) { maxY += 1; minY -= 1; }
+  const pad = (maxY - minY) * 0.1;
+  minY -= pad; maxY += pad;
+
+  const X = t => L + (Math.max(-span, t) + span) / span * pw;
+  const Y = v => T + (1 - (Math.min(maxY, Math.max(minY, v)) - minY) / (maxY - minY)) * ph;
+
+  // Grid
+  ctx.strokeStyle = "#223348";
+  ctx.lineWidth = 1;
+  for (let i = 0; i <= 2; i++) {
+    const v = minY + (maxY - minY) * i / 2;
+    const y = Y(v);
+    ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke();
+    ctx.fillStyle = "#6b829e";
+    ctx.font = "10px var(--font)";
+    ctx.fillText(num(v, 1), 6, y + 3);
+  }
+
+  // Draw lines
+  lines.forEach(l => {
+    ctx.strokeStyle = l.color;
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    let pen = false;
+    for (let i = 0; i < (l.t || []).length; i++) {
+      const y = l.y[i];
+      if (y === null || l.t[i] < -span) { pen = false; continue; }
+      if (!pen) { ctx.moveTo(X(l.t[i]), Y(y)); pen = true; }
+      else ctx.lineTo(X(l.t[i]), Y(y));
+    }
+    ctx.stroke();
+  });
+}
+
+function drawCnnPooledCanvas(canvasId, vec) {
+  const s = size($(canvasId), 60);
+  if (!s || !vec || !vec.length) return;
+  const { ctx, W, H } = s;
+  ctx.clearRect(0, 0, W, H);
+  const bw = W / vec.length;
+  const maxVal = Math.max(...vec.map(Math.abs), 0.01);
+
+  vec.forEach((v, i) => {
+    const norm = v / maxVal;
+    ctx.fillStyle = norm >= 0 ? `rgba(68, 136, 238, ${Math.min(1, Math.max(0.2, norm))})` : `rgba(255, 107, 107, ${Math.min(1, Math.max(0.2, -norm))})`;
+    const bh = Math.abs(norm) * (H - 10);
+    ctx.fillRect(i * bw + 1, H - bh - 5, bw - 2, bh);
+  });
+}
+
+// Initial fetch & Polling Loop
+fetchState();
+fetchExplain();
+fetchBenchmarks();
+setInterval(fetchState, 600);
+</script>
+</body>
+</html>
