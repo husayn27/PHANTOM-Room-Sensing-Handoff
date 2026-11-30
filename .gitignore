@@ -37,3 +37,5 @@ experiments/live-sessions/
 experiments/*/live-sessions/
 # ESP-IDF component manager downloads (pinned by dependencies.lock)
 managed_components/
+# Collection monitor journals: runtime artifact appended while acquisition runs
+experiments/collection-monitor/
