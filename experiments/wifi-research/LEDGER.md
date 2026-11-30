@@ -62,3 +62,18 @@ from commit 8db7731 (cycle-3 checkpoint).
   is an upper bound.
 - Compute: 16.1 ms median per 30 s window (Mac); Pi 5 estimate favorable.
 - Artifacts: phantom_periodic.py (15 tests), experiments/wifi-research/20261130-periodic-01/.
+
+### 2026-11-30 corr-01 — corr-only mechanism study (Phase 8, DONE)
+
+- Config: identical 54 windows/folds as improve-01; mechanism + calibration on
+  training folds; ONE pre-declared held-out pass (corr_only, corr+phase,
+  corr+temporal_cv, corr+fft; conditional architecture rules did not trigger).
+- Result: corr protection is directional, not drift-freedom — B01 drift pushes
+  motion_index down (calmer), away from occupied; corr omits the band variance
+  levels the deployed RF leans on; group is exactly gain-invariant, 6/7
+  permutation-invariant. Calibration: ECE 0.053 vs deployed 0.103.
+- Held-out: corr_plus_fft_rf 0.926 (+0.152 [-0.017, +0.460], FPR 0.056) — best
+  CSI-only to date, still fails adoption rule (CI touches 0, B03 -0.06).
+  corr+phase hurts (-0.040). KEEP_DEPLOYED_RF stands.
+- Blocker: session stability needs a second labeled session (protocol E1).
+- Artifacts: phantom_corr_study.py (8 tests), experiments/wifi-research/20261130-corr-01/.
