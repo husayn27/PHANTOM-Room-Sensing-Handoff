@@ -43,7 +43,9 @@ static void emit_health(void)
     static uint32_t seq;
     const int64_t now_us = esp_timer_get_time();
     char rssi_field[8];
-    if (wifi_link_associated()) {
+    /* AP mode hosts the network: there is no association RSSI to report,
+     * so keep the field NA (schema stable, no fabricated value). */
+    if (wifi_link_associated() && !wifi_link_ap_mode()) {
         snprintf(rssi_field, sizeof(rssi_field), "%d", wifi_link_rssi());
     } else {
         snprintf(rssi_field, sizeof(rssi_field), "NA");

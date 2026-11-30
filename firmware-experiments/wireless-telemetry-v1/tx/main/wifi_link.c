@@ -1,5 +1,7 @@
-/* STA association per docs/PHANTOM_WIRELESS_FIRMWARE.md section 1.1.
+/* Link layer per docs/PHANTOM_WIRELESS_FIRMWARE.md section 1.1, plus Path B
+ * SoftAP hosting per docs/PHANTOM_NETWORK_DECISION.md section 2.
  *
+ * STA mode (NVS ap_mode absent or 0):
  * - Credentials from NVS "phantom" keys ssid/pass; absent -> emit
  *   PHANTOM_LINK_FAULT,nvs_missing and run association-less (deployed
  *   behavior, fail-open).
@@ -9,6 +11,17 @@
  * - WIFI_PS_NONE (also set by app_main wifi_init), WPA2-PSK, PMF off.
  * - Watchdog task retries with backoff 1/2/5/10/30 s (capped) and emits
  *   PHANTOM_LINK_FAULT,<state> records; never reboots, never erases NVS.
+ *
+ * AP mode (NVS ap_mode = 1):
+ * - Node HOSTS the WPA2 SoftAP (NVS ap_ssid/ap_pass) pinned to the sensing
+ *   channel, so the ESP-NOW sensing link keeps its home channel. The AP
+ *   interface MAC stays factory, distinct from the sensing source MAC, so
+ *   the receiver's CSI filter is unaffected (channel-unity + MAC-filter
+ *   invariants from PHANTOM_CSI_INTEGRITY.md both hold).
+ * - Default AP netif: 192.168.4.1/24 with DHCP server; stations are the
+ *   laptop collector and the peer sensing node.
+ * - No watchdog: the AP has nothing to associate to. Stations reconnect
+ *   themselves; node reboot re-hosts the AP from boot.
  */
 #include <stdio.h>
 #include <string.h>
@@ -16,6 +29,7 @@
 #include "nvs.h"
 #include "esp_err.h"
 #include "esp_event.h"
+#include "esp_mac.h"
 #include "esp_log.h"
 #include "esp_netif.h"
 #include "esp_timer.h"
@@ -29,6 +43,8 @@
 #define PHANTOM_NVS_NAMESPACE "phantom"
 #define PHANTOM_CHANNEL       11
 
+static bool read_str(nvs_handle_t nvs, const char *key, char *out, size_t out_size);
+
 /* Watchdog events posted from the Wi-Fi event handler. */
 #define EV_DISCONNECTED 1
 #define EV_GOT_IP       2
@@ -40,6 +56,61 @@ static volatile bool s_associated;
 static volatile int s_rssi;
 static int64_t s_assoc_since_us;
 static int s_last_reason;
+static bool s_ap_configured;
+
+bool wifi_link_ap_mode(void)
+{
+    /* Read before every decision (app_main calls this pre-wifi-start, before
+     * any other state exists). NVS access only; no caching, no side effects. */
+    nvs_handle_t nvs;
+    if (nvs_open(PHANTOM_NVS_NAMESPACE, NVS_READONLY, &nvs) != ESP_OK) {
+        return false;
+    }
+    uint8_t ap_mode = 0;
+    esp_err_t err = nvs_get_u8(nvs, "ap_mode", &ap_mode);
+    nvs_close(nvs);
+    return err == ESP_OK && ap_mode != 0;
+}
+
+esp_err_t wifi_link_ap_configure(void)
+{
+    /* Path B SoftAP: PHANTOM-LOCAL on the sensing channel. Called from
+     * app_main between esp_wifi_set_mode(WIFI_MODE_APSTA) and
+     * esp_wifi_start() so the AP comes up with its config at start. */
+    nvs_handle_t nvs;
+    if (nvs_open(PHANTOM_NVS_NAMESPACE, NVS_READONLY, &nvs) != ESP_OK) {
+        ESP_LOGW(TAG, "ap_mode set but no NVS namespace; AP not configured");
+        return ESP_ERR_NVS_NOT_FOUND;
+    }
+    char ssid[33] = {0};
+    char pass[65] = {0};
+    const bool have_cred = read_str(nvs, "ap_ssid", ssid, sizeof(ssid)) &&
+                           read_str(nvs, "ap_pass", pass, sizeof(pass));
+    nvs_close(nvs);
+    if (!have_cred) {
+        ESP_LOGW(TAG, "ap_mode set but ap_ssid/ap_pass missing; AP not configured");
+        return ESP_ERR_NVS_NOT_FOUND;
+    }
+    wifi_config_t cfg = {0};
+    strncpy((char *)cfg.ap.ssid, ssid, sizeof(cfg.ap.ssid) - 1);
+    cfg.ap.ssid_len = (uint8_t)strnlen(ssid, sizeof(cfg.ap.ssid) - 1);
+    strncpy((char *)cfg.ap.password, pass, sizeof(cfg.ap.password) - 1);
+    cfg.ap.channel = PHANTOM_CHANNEL;   /* channel unity with the ESP-NOW link */
+    cfg.ap.authmode = WIFI_AUTH_WPA2_PSK;
+    cfg.ap.max_connection = 4;
+    cfg.ap.beacon_interval = 100;
+    cfg.ap.pmf_cfg.capable = false;
+    cfg.ap.pmf_cfg.required = false;
+    esp_err_t err = esp_wifi_set_config(WIFI_IF_AP, &cfg);
+    memset(&cfg, 0, sizeof(cfg));       /* do not retain the passphrase */
+    memset(pass, 0, sizeof(pass));
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "esp_wifi_set_config(AP): %s", esp_err_to_name(err));
+        return err;
+    }
+    s_ap_configured = true;
+    return ESP_OK;
+}
 
 bool wifi_link_associated(void)
 {
@@ -91,6 +162,17 @@ static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, voi
         s_associated = false;
         uint8_t ev = EV_DISCONNECTED;
         xQueueSend(s_events, &ev, 0);
+    } else if (base == WIFI_EVENT && id == WIFI_EVENT_AP_STACONNECTED) {
+        const wifi_event_ap_staconnected_t *c = (const wifi_event_ap_staconnected_t *)data;
+        if (c) {
+            ESP_LOGI(TAG, "AP station joined " MACSTR, MAC2STR(c->mac));
+        }
+    } else if (base == WIFI_EVENT && id == WIFI_EVENT_AP_STADISCONNECTED) {
+        ESP_LOGI(TAG, "AP station left");
+    } else if (base == WIFI_EVENT && id == WIFI_EVENT_AP_STOP) {
+        s_associated = false;
+        s_last_reason = -3; /* ap_stop (internal code) */
+        link_fault("ap_stop");
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
         const ip_event_got_ip_t *ip = (const ip_event_got_ip_t *)data;
         ESP_LOGI(TAG, "GOT_IP " IPSTR, IP2STR(&ip->ip_info.ip));
@@ -150,6 +232,34 @@ static bool read_str(nvs_handle_t nvs, const char *key, char *out, size_t out_si
 
 void wifi_link_start(void)
 {
+    if (wifi_link_ap_mode()) {
+        /* Path B: this node hosts PHANTOM-LOCAL. The AP interface was
+         * configured pre-start by wifi_link_ap_configure() (called from
+         * app_main); here we bring up the default AP netif (192.168.4.1/24,
+         * DHCP server). Same missed-event fix as the STA path: the netif is
+         * created after esp_wifi_start(), so AP_START already fired. */
+        if (!s_ap_configured) {
+            link_fault("ap_config");
+            ESP_LOGW(TAG, "ap_mode set but AP not configured; sensing-only");
+            return;
+        }
+        s_netif = esp_netif_create_default_wifi_ap();
+        if (!s_netif) {
+            link_fault("netif_alloc");
+            return;
+        }
+        esp_netif_action_start(s_netif, WIFI_EVENT, WIFI_EVENT_AP_START, NULL);
+        ESP_LOGI(TAG, "AP netif start driven manually (created after wifi start)");
+        ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID,
+                                                   wifi_event_handler, NULL));
+        /* The AP is already up (AP_START fired during esp_wifi_start); the
+         * telemetry gate opens now. Sends to a not-yet-joined collector fail
+         * silently in lwIP, exactly like a brief STA outage. */
+        s_associated = true;
+        s_assoc_since_us = esp_timer_get_time();
+        return;
+    }
+
     nvs_handle_t nvs;
     if (nvs_open(PHANTOM_NVS_NAMESPACE, NVS_READONLY, &nvs) != ESP_OK) {
         link_fault("nvs_missing");

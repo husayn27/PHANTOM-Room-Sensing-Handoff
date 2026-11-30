@@ -62,8 +62,17 @@ static void wifi_init()
     wifi_init_config_t cfg = WIFI_INIT_CONFIG_DEFAULT();
     ESP_ERROR_CHECK(esp_wifi_init(&cfg));
 
-    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
+    /* Path B (docs/PHANTOM_NETWORK_DECISION.md section 2): NVS ap_mode=1
+     * hosts the PHANTOM-LOCAL SoftAP, so the mode becomes APSTA. The AP
+     * config must be stored before esp_wifi_start() or the AP never comes
+     * up. The sensing path (ESP-NOW on the STA interface, custom MAC,
+     * channel 11) is identical in both modes. */
+    const bool ap_mode = wifi_link_ap_mode();
+    ESP_ERROR_CHECK(esp_wifi_set_mode(ap_mode ? WIFI_MODE_APSTA : WIFI_MODE_STA));
     ESP_ERROR_CHECK(esp_wifi_set_storage(WIFI_STORAGE_RAM));
+    if (ap_mode) {
+        wifi_link_ap_configure();
+    }
 
 #if CONFIG_IDF_TARGET_ESP32C5
     ESP_ERROR_CHECK(esp_wifi_start());
