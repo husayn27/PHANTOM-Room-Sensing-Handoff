@@ -328,8 +328,13 @@ def classify_event(x, fs, event, level_scores=None, level_times=None):
     level_shift = float(np.median(dur_med - pre_med))
     shape = dur_med - pre_med - level_shift
     shape_rms = float(np.sqrt((shape ** 2).mean()))
-    pre_var = pre.var(axis=0).mean()
-    var_ratio = float(during.var(axis=0).mean() / max(pre_var, 1e-12))
+    # variance axis on BACKGROUND-SUBTRACTED residuals (slow wander otherwise
+    # dominates raw variance and a mere gain step looks like a variance change)
+    resid_pre = pre - slow_median(pre, fs, window_s=10.0)
+    resid_dur = during - slow_median(during, fs, window_s=10.0)
+    pre_var_sc = resid_pre.var(axis=0)
+    dur_var_sc = resid_dur.var(axis=0)
+    var_ratio = float(dur_var_sc.mean() / max(pre_var_sc.mean(), 1e-12))
 
     abs_shape = np.abs(dur_med - pre_med)
     concentration = float(abs_shape.max() / max(np.median(abs_shape), 1e-9))
@@ -350,7 +355,19 @@ def classify_event(x, fs, event, level_scores=None, level_times=None):
         kind = "variance-change"
     else:
         kind = "level-shift"
-    scope = "subcarrier-specific" if concentration > 3.0 else "common-mode"
+    if kind == "variance-change":
+        # scope from the per-subcarrier variance-ratio pattern (level/shape
+        # concentration is not meaningful for a fluctuation-scale event)
+        ratio_sc = dur_var_sc / np.maximum(pre_var_sc, 1e-30)
+        log_r = np.log(np.maximum(ratio_sc, 1e-30))
+        # log-domain spread: uniform variance changes keep max near the median
+        conc_v = float(np.exp(log_r.max() - np.median(log_r)))
+        # threshold 10 (not 3): per-carrier pre-window variance estimates are
+        # noisy, so even uniform broadband changes spread to ~e^1.5; a true
+        # few-carrier variance change spreads to ~e^7+
+        scope = "subcarrier-specific" if conc_v > 10.0 else "common-mode"
+    else:
+        scope = "subcarrier-specific" if concentration > 3.0 else "common-mode"
 
     out.update(pre_level_db=0.0, post_level_db=post_shift,
                shape_rms_db=shape_rms, variance_ratio=var_ratio,

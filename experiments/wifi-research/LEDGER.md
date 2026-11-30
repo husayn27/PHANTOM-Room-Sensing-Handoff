@@ -236,3 +236,24 @@ from commit 8db7731 (cycle-3 checkpoint).
   that motion information was discarded. Simple auditable transforms already
   bound what invariance is achievable (invariant-01). Phase 7 NOT implemented;
   revisit only with labeled bedroom data (TRIAL_PLAN).
+
+## 20261130-envintel-01 — label-free environmental change intelligence (Phase 10)
+- Question: which environmental changes are detectable from CSI without any
+  labels, at a controlled false-alarm budget, and which are actionable?
+- Design: 7 detectors (motion EWMA, level EWMA, PCA reconstruction k=3, rolling
+  covariance, geodesic SPD, CUSUM level, CUSUM covariance), thresholds
+  calibrated for 1 FA/hr on one 10 min quiet baseline; synthetic injection
+  battery (gain step/drift, multipath, broadband, variance, subcarrier
+  failure); event segmentation + typing by signature only (persistence x
+  change-kind x scope); soak inventory fully self-referenced (quietest 600 s
+  window), NEVER person claims.
+- Headline: typing 6/6 injections correct; CUSUM-covariance fastest (0 s) with
+  0 FA/hr on independent quiet runs; motion/PCA extrapolate 2-6 FA/hr
+  (recommend >=3 calibration captures for a hard budget). Documented blind
+  spots by construction (gain-invariance of corr/PCA channels, level blind to
+  1-of-56 failure, geodesic blind to 0.5 dB common-mode drift). Soak: 9
+  candidates, ALL in the opening ~10 min structured episode; stable thereafter.
+  Actionable types mapped to deployed CSI_SHIFT / hardware-fault /
+  recalibration-trigger semantics.
+- Artifacts: phantom_env_intel.py, test_phantom_env_intel.py (53 tests),
+  experiments/wifi-research/20261130-envintel-01/.
