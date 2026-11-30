@@ -178,7 +178,12 @@ def fuse(evidence, strategy, cfg=FUSION):
         csi_weight = 0.
     if radars:
         occ = {r: 1-p[0] for r, p in radars.items()}
-        o, basis = max(occ.values()), "radar occupancy (any radar), radar+CSI activity"
+        o = max(occ.values())
+        if len(radars) < len(RADARS) and csi is not None and (1 - csi[0]) >= cfg["occupied"]:
+            o = max(o, 1 - csi[0])
+            basis = "single radar with CSI blindspot compensation, radar+CSI activity"
+        else:
+            basis = "radar occupancy (any radar), radar+CSI activity"
         votes = [(occ[r], activity(p)) for r, p in radars.items() if occ[r] >= cfg["occupied"]] or \
                 [(occ[r], activity(p)) for r, p in radars.items()]
     elif csi is not None:

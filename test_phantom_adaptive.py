@@ -132,6 +132,31 @@ class AdaptiveTests(unittest.TestCase):
         self.assertEqual(d["reliability"], "MEDIUM")
         self.assertTrue(any("tilted" in x for x in d["explanation"]))
 
+    def test_missing_sensor_evidence_never_interpreted_as_empty_room(self):
+        """Regression test: missing radar must not cause false vacant when CSI detects occupancy."""
+        eng = A.Engine(dict(radar1=None, radar2=None, csi1=None), REF)
+        full_ctx = dict(light=dict(state="STABLE", level_adc=80.),
+                        accelerometer=dict(disturbed=False, moved=False, tilt_deg=0., vibration_std=0.), flags=[])
+        # Radar 1 is missing, Radar 2 sees empty (person is outside Radar 2 FOV), CSI detects presence
+        d = eng.decide(ev(None, [.93, .07, 0.], [.33, .62, .05], ctx=full_ctx))
+        self.assertEqual(d["occupancy"], "OCCUPIED")
+        self.assertEqual(d["label"], "STATIONARY")
+        self.assertEqual(d["mode"], "DEGRADED")
+        self.assertIn("CSI blindspot compensation", d["basis"])
+
+        # Radar 2 is missing, Radar 1 sees empty, CSI detects walking
+        d2 = eng.decide(ev([.90, .10, 0.], None, [.20, .10, .70], ctx=full_ctx))
+        self.assertEqual(d2["occupancy"], "OCCUPIED")
+        self.assertEqual(d2["label"], "WALKING")
+        self.assertEqual(d2["mode"], "DEGRADED")
+
+        # When all occupancy sensors are missing, MUST escalate to UNKNOWN
+        d_unknown = eng.decide(ev(None, None, None, ctx=full_ctx))
+        self.assertEqual(d_unknown["occupancy"], "UNKNOWN")
+        self.assertEqual(d_unknown["label"], "UNKNOWN")
+        self.assertEqual(d_unknown["mode"], "UNAVAILABLE")
+        self.assertEqual(d_unknown["reliability"], "NONE")
+
     def test_engine_step_masks_sensors_as_simulated(self):
         rng = np.random.default_rng(3)
 

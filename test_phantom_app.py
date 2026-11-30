@@ -315,7 +315,9 @@ def test_live_hardware_mode():
 
         # Explainability runs on the live window
         exp = app.explain()
-        assert exp["decision"]["mode"] in ("FULL", "DUAL_RADAR", "RADAR1_ONLY", "RADAR2_ONLY")
+        assert exp["decision"]["mode"] in ("FULL", "DEGRADED", "CSI_ONLY", "UNAVAILABLE")
+        if exp["decision"]["mode"] == "UNAVAILABLE":
+            assert exp["decision"]["occupancy"] == "UNKNOWN"
         assert len(exp["fusion_trace"]) == 5
 
         # Switch to REPLAY and switch back to LIVE
@@ -330,3 +332,30 @@ def test_live_hardware_mode():
         app.close()
 
 
+
+
+def test_live_session_recording_and_truth_marks(tmp_path):
+    source_dir = PA.HERE / "experiments" / "phase7-recovery-20261128" / "acquisition-03"
+    if not (source_dir / "session.json").is_file():
+        pytest.skip("Physical acquisition directory not found")
+    app = PA.create_app(source=source_dir, mode="LIVE", session_dir=tmp_path)
+    try:
+        app.launch()
+        deadline = time.monotonic() + 30
+        while time.monotonic() < deadline and app.session.records < 3:
+            time.sleep(0.2)
+        st = app.action("truth", {"occupancy": "OCCUPIED"})
+        assert st["live_session"]["truth"]["occupancy"] == "OCCUPIED"
+        with pytest.raises(ValueError):
+            app.action("truth", {"occupancy": "MAYBE"})
+        st = app.action("truth", {"occupancy": None})
+        assert st["live_session"]["truth"] is None
+        assert st["live_session"]["error"] is None
+    finally:
+        app.close()
+    lines = [json.loads(x) for x in next(tmp_path.glob("session-*.jsonl")).read_text().splitlines()]
+    kinds = [x["kind"] for x in lines]
+    assert kinds[0] == "header" and kinds.count("truth") == 2 and kinds.count("decision") >= 3
+    d = next(x for x in lines if x["kind"] == "decision")
+    assert {"phase8", "experts", "tracker", "spatial", "health", "links"} <= set(d)
+    assert set(d["health"]) == {"radar1", "radar2", "csi1", "accelerometer1", "light1"}

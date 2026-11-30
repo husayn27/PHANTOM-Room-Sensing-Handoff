@@ -36,12 +36,14 @@ import phantom_five_prelim as P7
 import phantom_history as H
 import phantom_live8 as L8
 import phantom_live9 as L9
+from phantom_live_session import LiveSession
 from phantom_modular_adapters import CrossEnvironmentManager
 from phantom_recording import encode, sha
 import phantom_spatial as S
 import phantom_spatial10 as SP
 import phantom_supervisor as V
 import phantom_temporal as T
+import phantom_wifi as W
 from phantom_train import cnn_model
 
 STATUS = "EXPLORATORY_OFFLINE_STUDIO"
@@ -162,7 +164,15 @@ class UnifiedApp(L9.Live9):
     """Unified application backend supporting complete replay transport and explainability."""
 
     def __init__(self, deployment_dir, recordings_dir, run9_dir=None, history_file=None, room_file=None,
-                 source=None, mode=None, baseline=None, **kw):
+                 source=None, mode=None, baseline=None, session_dir=None, environment=None, **kw):
+        self.environment = dict(environment or {"id": "original-room", "name": "Original room"})
+        self.inference_mode = "wifi" if self.environment["id"] == "bedroom" else "combined"
+        self.comparison = None
+        self.wifi_diagnostics = dict(available=False, reason="Waiting for CSI")
+        self.wifi_transitions = W.Transitions()
+        self.wifi_reference = None
+        self.wifi_calibration = None
+        self._comparison_end = None
         deployment = Path(deployment_dir)
         engine, dep = A.load_engine(deployment, "final")
         engines = {"final": engine}
@@ -176,6 +186,8 @@ class UnifiedApp(L9.Live9):
             training = json.loads((Path(run9_dir) / "training-baseline.json").read_text())
 
         hist = json.loads(Path(history_file).read_text()) if history_file and Path(history_file).is_file() else None
+        if self.environment["id"] != "original-room":
+            hist = None
         room_cfg = json.loads(Path(room_file).read_text()) if room_file and Path(room_file).is_file() else None
 
         source_path = Path(source).resolve() if source else None
@@ -236,6 +248,69 @@ class UnifiedApp(L9.Live9):
         self.sim_live = None
         self.sim_live_feed = None
 
+        # Continuous record of every LIVE hardware decision, with optional operator-marked ground truth.
+        self.session = None
+        self._logged_end = None
+        if session_dir and source_path and initial_mode == "LIVE":
+            import hashlib
+            self.session = LiveSession(session_dir, dict(
+                source=str(source_path), calibration=self.store.active_id,
+                environment=self.environment, ground_truth="UNLABELED until operator marks",
+                deployment=str(deployment), model_sets=sorted(engines), cnn_baseline=str(baseline_path),
+                code_sha256={f: hashlib.sha256((HERE / f).read_bytes()).hexdigest()
+                             for f in ("phantom_adaptive.py", "phantom_temporal.py", "phantom_spatial10.py")}))
+
+    def reset(self):
+        super().reset()
+        self._comparison_end = None
+        self.comparison = None
+        self.wifi_transitions = W.Transitions()
+
+    def _log_live(self):
+        with self.lock:
+            if self.session is None or self.mode != "LIVE" or self.sim_live or self.result is None:
+                return
+            d = self.result["adaptive"]
+            end = d["window_end_ns"]
+            if end == self._logged_end:
+                return
+            self._logged_end = end
+            p9 = self.p9 or {}
+            track = p9.get("track") or {}
+            est, est10 = p9.get("estimate"), p9.get("estimate10")
+            health = self.live_health(self.clock())
+            links = {b: dict(state=v["state"], fault=v["fault"]) for b, v in self.links.items()}
+            base = self.result.get("baseline")
+            simulated = bool(self.simulated())
+        probs = d.get("probabilities") or {}
+        experts = {}
+        for sid, e in (d.get("experts") or {}).items():
+            if e:
+                info = e.get("info") or {}
+                experts[sid] = dict(label=e.get("label"), p_occupied=e.get("p_occupied"), confidence=e.get("confidence"),
+                                    reason=e.get("reason"),
+                                    info={k: info.get(k) for k in ("detection_m", "presence", "moving", "stationary",
+                                                                   "moving_energy", "stationary_energy", "motion",
+                                                                   "packets", "rssi") if k in info})
+        rec = dict(
+            t_ns=end, utc=time.strftime("%H:%M:%S"), simulated=simulated,
+            phase8=dict(occupancy=d.get("occupancy"), label=d.get("label"), confidence=d.get("confidence"),
+                        p_occupied=None if "EMPTY" not in probs else round(1 - probs["EMPTY"], 4),
+                        probabilities=probs, mode=d.get("mode"), reliability=d.get("reliability"),
+                        missing=d.get("missing"), basis=d.get("basis"), disagreement=d.get("disagreement"),
+                        flags=(d.get("context") or {}).get("flags"), compute_ms=d.get("compute_ms")),
+            experts=experts,
+            tracker=dict(state=track.get("state"), activity=track.get("activity"), since_s=track.get("since_s"),
+                         reliability=track.get("reliability"), events=[e.get("kind") for e in track.get("events") or []],
+                         radars=track.get("radars")),
+            spatial=dict(raw=None if not est else {k: v for k, v in est.items() if k != "cells"},
+                         stabilized=None if not est10 else {k: v for k, v in est10.items() if k != "cells"}),
+            cnn=None if not base else dict(occupancy=base.get("occupancy"), label=base.get("label"),
+                                           confidence=base.get("confidence")),
+            health=health, links=links, environment=self.environment,
+            comparison=copy.deepcopy(self.comparison))
+        self.session.log(rec, simulated)
+
     def start_sim_live(self, recording_id, speed=1.0, drop_windows=None):
         """Switches the studio to SIMULATED_LIVE: the recorded trial streams through the same
         accept -> buffer -> LIVE decide pipeline that physical hardware uses."""
@@ -278,9 +353,12 @@ class UnifiedApp(L9.Live9):
             feed.join(3)
             self.sim_live_feed = None
         super().close()
+        if getattr(self, "session", None):
+            self.session.close()
 
     def decide_once(self):
         super().decide_once()
+        self._compare_modalities()
         if self.baseline and self.result is not None and self.last_end is not None:
             try:
                 raw = self.window_points(self.last_end, L8.LOOKBACK_NS)
@@ -296,6 +374,44 @@ class UnifiedApp(L9.Live9):
                 with self.lock:
                     self.result["baseline"] = dict(label="UNKNOWN", occupancy="UNKNOWN", confidence=None,
                                                    reason=f"Baseline model error: {exc}")
+        if self.session is not None:
+            try:
+                self._log_live()
+                self.session.error = None
+            except Exception as exc:
+                self.session.error = f"{type(exc).__name__}: {exc}"
+
+    def _compare_modalities(self):
+        with self.lock:
+            if self.result is None or self.last_end == self._comparison_end:
+                return
+            end, generation, engine = self.last_end, self.generation, self.engine
+            raw = self.window_points(end, 30_000_000_000)
+            pts = L8.simulate(raw, dict(self.sim))
+            mask = set(self.sim["missing"])
+            combined = copy.deepcopy(self.result["adaptive"])
+        wifi = W.wifi_only([] if "csi1" in mask else pts.get("csi1", []), end,
+                           engine.models["csi1"], engine.csi_variant)
+        radar = W.radar_only(pts, end, engine, mask)
+        probs = combined.get("probabilities")
+        fusion = W.prediction(None if not probs else [probs[c] for c in A.CLASSES],
+                              combined["basis"], combined.get("compute_ms", 0.))
+        # Preserve the original combined engine's decisions and benchmark semantics.
+        fusion.update(label=combined["label"], occupancy=combined["occupancy"],
+                      validation=A.STATUS, sensors=combined.get("available", []))
+        diag = W.diagnostics([] if "csi1" in mask else pts.get("csi1", []), end, self.wifi_reference)
+        with self.lock:
+            if generation != self.generation:
+                return
+            if self._comparison_end is not None and end <= self._comparison_end:
+                self.wifi_transitions = W.Transitions()
+            wifi["transitions"] = self.wifi_transitions.update(wifi, end)
+            paths = dict(wifi=wifi, radar=radar, combined=fusion)
+            known = {d["occupancy"] for d in paths.values() if d["occupancy"] != "UNKNOWN"}
+            self.comparison = dict(t_ns=end, predictions=paths, disagreement=len(known)>1,
+                                   confidence_basis="Uncalibrated model probabilities, not measured accuracy")
+            self.wifi_diagnostics = diag
+            self._comparison_end = end
 
     def _load_cnn(self):
         cnn_dir = HERE / "experiments" / "phase7-prelim-20261128" / "run-02" / "models" / "dual_radar-cnn"
@@ -471,6 +587,19 @@ class UnifiedApp(L9.Live9):
 
     def action(self, name, body):
         with self.lock:
+            if name in ("mode", "simulation", "sim_live_start") and self.session and self.session.truth:
+                self.session.mark(None, "Ground truth cleared on source or simulation change", self.clock())
+            if name == "inference_mode":
+                choice = body.get("mode")
+                if choice not in W.MODES:
+                    raise ValueError("Inference mode must be wifi, radar or combined")
+                self.inference_mode = choice
+                return self.state()
+            if name == "truth":
+                if self.session is None:
+                    raise ValueError("Ground-truth marking needs LIVE hardware mode")
+                self.session.mark(body.get("occupancy"), body.get("note", ""), self.clock())
+                return self.state()
             if name == "seek":
                 pos = body.get("position_s", body.get("offset_s", 0.0))
                 self.seek_replay(pos)
@@ -787,6 +916,12 @@ class UnifiedApp(L9.Live9):
         base["failure_experiments"] = {k: v for k, v in self.failure_experiments.items()}
         base["failure_experiment_types"] = dict(B.FAILURE_TYPES)
         base["uncertainty_report"] = self.uncertainty_report
+        base["live_session"] = self.session.summary(self.clock()) if self.session else None
+        base["environment"] = self.environment if self.mode == "LIVE" and not self.sim_live else dict(id="original-room", name="Original-room replay")
+        base["inference_mode"] = self.inference_mode
+        base["comparison"] = self.comparison
+        base["selected_decision"] = ((self.comparison or {}).get("predictions") or {}).get(self.inference_mode)
+        base["wifi"] = self.wifi_diagnostics
         return base
 
 
@@ -832,7 +967,7 @@ def app_handler(app: UnifiedApp, token: str, html_path: Path):
             if clean_path in {
                 "/", "/index.html", "/app", "/app.html",
                 "/command-center", "/spatial", "/sensors", "/explainability",
-                "/history", "/environment", "/automation", "/research"
+                "/history", "/environment", "/automation", "/research", "/wifi"
             }:
                 try:
                     html = html_path.read_text(encoding="utf-8")
@@ -847,6 +982,8 @@ def app_handler(app: UnifiedApp, token: str, html_path: Path):
 
             if clean_path == "/api/state":
                 return self.send(200, app.state())
+            if clean_path == "/wifi.js":
+                return self.send(200, html_path.with_name("phantom_wifi_ui.js").read_text(), "application/javascript")
 
             if clean_path == "/api/explain":
                 return self.send(200, app.explain())
@@ -917,7 +1054,11 @@ def main():
     p.add_argument("--run", type=Path, default=HERE / "experiments" / "phase9-intelligence-20261129" / "run-01")
     p.add_argument("--history", type=Path, default=HERE / "experiments" / "phase9-intelligence-20261129" / "run-01" / "history" / "acquisition-01-history.json")
     p.add_argument("--room", type=Path)
+    p.add_argument("--environment-profile", type=Path, help="Separate environment metadata; does not modify model calibration")
+    p.add_argument("--data", type=Path, help="Environment-specific calibration and event storage")
     p.add_argument("--http-port", type=int, default=8776, help="Port to serve the unified studio app")
+    p.add_argument("--sessions", type=Path, default=HERE / "experiments" / "live-sessions",
+                   help="Folder for continuous LIVE decision recordings")
     args = p.parse_args()
 
     # If --source not specified, check if active hardware acquisition exists
@@ -937,6 +1078,9 @@ def main():
         source=source_dir,
         mode=mode,
         baseline=args.baseline,
+        session_dir=args.sessions,
+        environment=json.loads(args.environment_profile.read_text()) if args.environment_profile else None,
+        data=args.data,
     )
     token = secrets.token_hex(24)
     html_file = HERE / "phantom_app.html"

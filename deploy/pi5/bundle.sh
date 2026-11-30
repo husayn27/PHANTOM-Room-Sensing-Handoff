@@ -9,9 +9,9 @@ root=$(cd "$(dirname "$0")/../.." && pwd)
 cd "$root"
 mkdir -p dist
 out="dist/phantom-pi5-$(date -u +%Y%m%dT%H%M%SZ).tar.gz"
-set -- phantom_*.py csi_*.py phantom_*.html generate_evaluation_figures.py \
+set -- phantom_*.py csi_*.py phantom_*.html phantom_wifi_ui.js generate_evaluation_figures.py \
   test_phantom_adaptive.py test_phantom_live8.py test_phantom_live9.py test_phantom_spatial10.py test_phantom_pair.py test_phantom_peripherals.py \
-  test_phantom_phase6.py test_phantom_pi.py test_phantom_app.py test_phantom_uncertainty.py \
+  test_phantom_phase6.py test_phantom_pi.py test_phantom_app.py test_phantom_uncertainty.py test_phantom_wifi.py test_phantom_live_session.py \
   deploy/pi5 experiments/phase8-adaptive-20261128/run-01 \
   experiments/phase9-intelligence-20261129/run-01 docs
 [ -f PHASE8_RESULTS.md ] && set -- "$@" PHASE8_RESULTS.md

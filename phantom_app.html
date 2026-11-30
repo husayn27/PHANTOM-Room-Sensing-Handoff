@@ -447,6 +447,7 @@ header::after {
     <button class="tab-btn" data-tab="page-environment">6. Environment Management</button>
     <button class="tab-btn" data-tab="page-automation">7. Automation</button>
     <button class="tab-btn" data-tab="page-research">8. Research & Benchmarking</button>
+    <button class="tab-btn" data-tab="page-wifi">9. Wi-Fi Intelligence</button>
   </nav>
 </header>
 
@@ -495,12 +496,46 @@ header::after {
   </div>
 </div>
 
+<div id="truthBar" class="transport-bar" style="display:none; background:#0f1d16;">
+  <strong title="Mark what is really happening; predictions are scored from 5 s after each mark">Actual occupancy:</strong>
+  <button id="btnTruthOcc" title="Keyboard: O">Occupied (O)</button>
+  <button id="btnTruthVac" title="Keyboard: V">Vacant (V)</button>
+  <button id="btnTruthClear" title="Keyboard: C">Stop marking (C)</button>
+  <span id="truthStatus" class="text-mono">Not marking</span>
+  <span id="truthScore" class="text-mono" style="color:var(--text-muted);"></span>
+  <span id="sessionInfo" class="text-mono" style="margin-left:auto; color:var(--text-muted); font-size:0.75rem;"></span>
+  <div id="truthMistakes" class="text-mono" style="flex-basis:100%; font-size:0.75rem; color:var(--warn);"></div>
+</div>
+
 <div id="simBanner" role="alert" style="display:none;">
   <span id="simBannerText">SIMULATION ACTIVE: Simulated sensor failure or anomaly injection in memory.</span>
   <button id="btnClearSimTop" style="padding:2px 8px; font-size:0.75rem; background:var(--sim-badge); color:#000; border:none;">Clear Simulation</button>
 </div>
 
 <main>
+  <section class="card" style="margin-bottom:16px;" aria-label="Simultaneous inference comparison">
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+      <strong>Live sensing comparison</strong>
+      <label for="inferenceMode">Inspect:</label>
+      <select id="inferenceMode"><option value="wifi">Wi-Fi Only</option><option value="radar">Radar Only</option><option value="combined" selected>Combined Sensor Fusion</option></select>
+      <span id="wifiEnvironment" class="tag tag-neutral"></span>
+      <span id="wifiDisagreement" role="status"></span>
+    </div>
+    <div id="modalityComparison" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px;"></div>
+    <div class="text-muted" style="font-size:.78rem;margin-top:8px;">All three paths run simultaneously. Confidence is an uncalibrated model score. Tracking, spatial estimates and simulated automation continue to use the original combined engine.</div>
+  </section>
+  <div id="page-wifi" class="page-view">
+    <div class="card"><h2>Wi-Fi Intelligence</h2><p id="wifiStatus" role="status">Waiting for CSI</p><p class="text-muted">CSI-only inference uses the existing frozen Random Forest. Bedroom accuracy is unmeasured until labeled trials are available. Spectral peaks are signal diagnostics, not breathing measurements.</p><div id="wifiMetrics"></div><p id="wifiTransitions"></p></div>
+    <div class="grid">
+      <div class="card"><h3>Raw amplitude · time × 56 subcarriers</h3><canvas id="wifiHeatmap" width="900" height="260" style="width:100%;"></canvas></div>
+      <div class="card"><h3>Filtered signal shape · dB, common gain removed</h3><canvas id="wifiFilteredHeatmap" width="900" height="260" style="width:100%;"></canvas></div>
+      <div class="card"><h3>Raw amplitude and filtered change · independently scaled</h3><canvas id="wifiSignals" width="900" height="260" style="width:100%;"></canvas></div>
+      <div class="card"><h3>Time-frequency power · principal component</h3><canvas id="wifiSpectrogram" width="900" height="260" style="width:100%;"></canvas><p id="wifiFrequencyAxis" class="text-muted"></p></div>
+      <div class="card"><h3>Subcarrier variance</h3><canvas id="wifiVariance" width="900" height="260" style="width:100%;"></canvas></div>
+      <div class="card"><h3>Subcarrier correlation · −1 to +1</h3><canvas id="wifiCorrelation" width="560" height="400" style="width:100%;"></canvas></div>
+    </div>
+    <div class="card"><h3>Validation and model status</h3><p id="wifiModelStatus"></p><p>Raw signed complex I/Q remains in the collector's serial stream and CSI packet records. The live classifier uses amplitude features. Phase, neural networks, counting and localization require separate evaluation.</p></div>
+  </div>
   <!-- 1. COMMAND CENTER -->
   <div id="page-command" class="page-view active">
     <div class="grid">
@@ -1519,7 +1554,50 @@ $("btnRefreshExplain").onclick = () => { fetchExplain(); };
 
 
 // Main Render Function
+function pctText(v) { return v === null || v === undefined ? "n/a" : (v * 100).toFixed(1) + "%"; }
+
+function renderTruth(ls, decision) {
+  const bar = $("truthBar");
+  if (!ls) { bar.style.display = "none"; return; }
+  bar.style.display = "flex";
+  const t = ls.truth;
+  const pred = decision ? decision.occupancy : "–";
+  if (!t) {
+    $("truthStatus").textContent = "Not marking (predictions recorded, not scored)";
+    $("truthStatus").style.color = "var(--text-muted)";
+  } else {
+    const settling = t.settling_s > 0 ? ` · settling ${t.settling_s.toFixed(1)} s` : "";
+    const match = t.settling_s > 0 ? "" : (pred === t.occupancy ? " · ✓ matches" : ` · ✗ predicted ${pred}`);
+    $("truthStatus").textContent = `Marked ${t.occupancy} at ${t.utc}${settling}${match}`;
+    $("truthStatus").style.color = t.settling_s > 0 ? "var(--text-muted)" : (pred === t.occupancy ? "var(--good)" : "var(--bad, #ff6b6b)");
+  }
+  const names = { phase8: "Fusion", tracker: "Tracker", cnn: "CNN" };
+  $("truthScore").textContent = Object.entries(ls.scores).filter(([, c]) => c.n > 0).map(([k, c]) =>
+    `${names[k]} ${pctText(c.accuracy)} (n=${c.n}, false-vac ${pctText(c.false_vacant_rate)}, false-occ ${pctText(c.false_occupied_rate)}${c.unknown ? ", unknown " + c.unknown : ""})`
+  ).join(" | ");
+  $("sessionInfo").textContent = `● REC ${ls.records} decisions · ${ls.path.split("/").pop()}${ls.error ? " · ERROR " + ls.error : ""}`;
+  $("truthMistakes").textContent = ls.mistakes.length ? "Recent fusion mistakes: " + ls.mistakes.slice(0, 3).map(m =>
+    `${m.utc} truth ${m.truth} → ${m.predicted}/${m.label} p(occ)=${m.p_occupied ?? "–"} ${m.mode}`).join(" · ") : "";
+}
+
+async function markTruth(occupancy) {
+  const res = await request("truth", { occupancy });
+  if (res) render(res);
+}
+$("btnTruthOcc").onclick = () => markTruth("OCCUPIED");
+$("btnTruthVac").onclick = () => markTruth("VACANT");
+$("btnTruthClear").onclick = () => markTruth(null);
+document.addEventListener("keydown", (e) => {
+  if (e.metaKey || e.ctrlKey || e.altKey || ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (k === "o") markTruth("OCCUPIED");
+  else if (k === "v") markTruth("VACANT");
+  else if (k === "c") markTruth(null);
+});
+
 function render(s) {
+  if (window.renderWifi) window.renderWifi(s);
+  renderTruth(s.input_source === "LIVE_HARDWARE" && !s.is_simulated ? s.live_session : null, s.decision);
   $("connectionStatus").textContent = "Connected";
   $("connectionStatus").style.color = "var(--good)";
 
@@ -1625,7 +1703,7 @@ function render(s) {
 
   // Populate Categories & Trials once if empty
   if ($("trialPicker").options.length === 0 && s.trials_by_category) {
-    populateTrialsForCategory($("categoryPicker").value);
+    populateTrialsForCategory($("categoryPicker").value, false);
   }
 
   // Populate Tamper options once if empty
@@ -1666,7 +1744,7 @@ function render(s) {
 function renderCommandCenter(s) {
   const tr = s.track || {};
   const sup = s.supervisor || {};
-  const dec = s.decision || {};
+  const dec = s.selected_decision || s.decision || {};
 
   // Tracker state
   const stateEl = $("cmdTrackState");
@@ -1688,7 +1766,7 @@ function renderCommandCenter(s) {
   $("cmdP8Label").textContent = dec.label || "UNKNOWN";
   $("cmdP8Label").className = "metric-big " + (dec.occupancy ? "OCCUPIED" : "VACANT");
   const pOcc = dec.probabilities ? (1 - dec.probabilities.EMPTY).toFixed(2) : "–";
-  $("cmdP8Probs").textContent = `P(occupied) = ${pOcc} · Strategy: ${dec.strategy || "adaptive"}`;
+  $("cmdP8Probs").textContent = `P(occupied) = ${pOcc} · Mode: ${s.inference_mode || "combined"}`;
   $("cmdP8Coverage").textContent = dec.basis || "";
 
   // Automation
@@ -2881,5 +2959,6 @@ fetchBenchmarks();
 setInterval(fetchState, 600);
 
 </script>
+<script nonce="__TOKEN__" src="/wifi.js"></script>
 </body>
 </html>
