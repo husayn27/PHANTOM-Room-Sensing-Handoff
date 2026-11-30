@@ -8,6 +8,10 @@
     await request('inference_mode', {mode:event.target.value});
     await fetchState();
   };
+  el('wifiEmptyReference').onclick = async () => {
+    await request('wifi_empty_reference', {confirmed_empty:true});
+    await fetchState();
+  };
   function matrix(id, data, fixed, transpose=false) {
     const c=el(id), ctx=c.getContext('2d');
     if (!ctx) return;
@@ -60,6 +64,22 @@
     const transitions=comp?.predictions?.wifi?.transitions;
     el('wifiTransitions').textContent=`Wi-Fi transition state: ${transitions?.state || 'UNKNOWN'} · ${(transitions?.events || []).map(e=>e.kind).join(', ') || 'No inferred transitions'} · estimated, not doorway ground truth`;
     el('wifiModelStatus').textContent=w.neural_status || 'No CSI neural model deployed';
+    const cal=s.wifi_calibration || {};
+    el('wifiCalibrationStatus').textContent=`${cal.state || 'NOT_STARTED'} · ${fmt(cal.remaining_s,1)} s remaining · ${cal.reason || cal.instruction || ''}`;
+    el('wifiEmptyReference').disabled=s.input_source!=='LIVE_HARDWARE' || s.is_simulated || ['COUNTDOWN','RECORDING'].includes(cal.state);
+    const research=s.wifi_research;
+    el('wifiResearchStatus').textContent=research ? research.caveat : 'Research comparison not loaded';
+    const tableHost=el('wifiResearchTable');tableHost.replaceChildren();
+    if(research){
+      const table=document.createElement('table'),header=document.createElement('tr');
+      ['Model','Accuracy','Macro F1','Precision','Recall','Inference ms','Model bytes','Windows'].forEach(text=>{const th=document.createElement('th');th.textContent=text;header.appendChild(th);});
+      table.appendChild(header);
+      Object.entries(research.models || {}).forEach(([name,m])=>{
+        const row=document.createElement('tr');
+        [name,percent(m.accuracy),fmt(m.macro_f1,3),fmt(m.precision,3),fmt(m.recall,3),fmt(m.inference_median_ms,3),m.parameter_or_serialized_bytes,m.n].forEach(text=>{const td=document.createElement('td');td.textContent=String(text);row.appendChild(td);});
+        table.appendChild(row);
+      });tableHost.appendChild(table);
+    }
     if(currentTab!=='page-wifi')return;
     matrix('wifiHeatmap',w.raw_amplitude,null,true);
     matrix('wifiFilteredHeatmap',w.filtered_shape_db,[-6,6],true);

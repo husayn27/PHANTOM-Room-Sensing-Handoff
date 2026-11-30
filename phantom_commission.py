@@ -75,7 +75,10 @@ class Commission:
     def __init__(self, root, serial_port, serial_factory=None, clock=time.monotonic_ns,
                  expected_mac=EXPECTED_MAC, sensor_id="radar1", csi_enabled=False,
                  cohort="tx-radar-passive-v1", clock_domain=None, peripherals_enabled=False,
-                 auto_reconnect=False):
+                 auto_reconnect=False, host_baud=115200):
+        if host_baud not in (115200, 460800, 921600, 1000000, 2000000):
+            raise ValueError("Unsupported explicit host baud")
+        self.host_baud = host_baud
         identifier(sensor_id)
         identifier(cohort)
         BridgeDecoder(expected_mac)
@@ -111,7 +114,7 @@ class Commission:
         validate_metadata(self.metadata)
         write_new(self.root/"session.json", dict(
             schema=SCHEMA, metadata=self.metadata, clock_domain=clock_domain or secrets.token_hex(16),
-            hardware=dict(bridge_mac=expected_mac, serial_port=serial_port, host_baud=115200,
+            hardware=dict(bridge_mac=expected_mac, serial_port=serial_port, host_baud=host_baud,
                           radar_model="HLK-LD2410C", pcb_revision="V1.1",
                           radar_uart_baud=256000, rx_gpio=16,
                           radar_firmware_version=None, physical_sync_verified=False,
@@ -184,7 +187,7 @@ class Commission:
         port = None
         try:
             factory = self.serial_factory or serial.Serial
-            port = factory(port=None, baudrate=115200, timeout=.1, exclusive=True,
+            port = factory(port=None, baudrate=self.host_baud, timeout=.1, exclusive=True,
                            rtscts=False, dsrdtr=False, xonxoff=False)
             port.dtr = False
             port.rts = False

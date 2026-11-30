@@ -97,7 +97,14 @@ def run_suite():
     print(f"  Wi-Fi CSI:   {telemetry_summary['csi1']['rate_hz_mean']:.2f} ± {telemetry_summary['csi1']['rate_hz_std']:.2f} Hz | Age: {telemetry_summary['csi1']['age_ms_mean']:.1f} ms")
     print(f"  ADXL345 IMU: {telemetry_summary['acc1']['rate_hz_mean']:.2f} ± {telemetry_summary['acc1']['rate_hz_std']:.2f} Hz")
     print(f"  TEMT6000:    {telemetry_summary['light1']['rate_hz_mean']:.2f} ± {telemetry_summary['light1']['rate_hz_std']:.2f} Hz")
-    print("✓ Stability benchmark completed without packet drops or bad frames.")
+    integrity_keys = ("bad_frames", "discarded_bytes", "bridge_chunk_gaps", "rejected", "epoch")
+    integrity = {r: {k: (samples_8772[-1]["radars"][r].get(k) or 0) - (samples_8772[0]["radars"][r].get(k) or 0)
+                     for k in integrity_keys} for r in ("radar1", "radar2")}
+    clean_window = all(v == 0 for r in integrity.values() for v in r.values())
+    telemetry_summary["integrity_delta_30s"] = integrity
+    print(f"  Collector counter deltas over window: {integrity}")
+    print("✓ No bad frames, gaps, rejects or reconnects during the window." if clean_window
+          else "✗ Collector reported frame/link problems during the window (see deltas).")
 
     # 3. Latency & AI Inference Benchmarking
     print("\n[3/5] Measuring End-to-End Latency and Inference Times (50 ticks)...")
@@ -110,30 +117,41 @@ def run_suite():
         t0 = time.perf_counter()
         try:
             exp = fetch_json("http://127.0.0.1:8776/api/explain")
-            dt = (time.perf_counter() - t0) * 1000
-            tick_times.append(dt)
+            tick_times.append((time.perf_counter() - t0) * 1000)
             explain_samples.append(exp)
-            if "baseline" in app_state and app_state["baseline"]:
-                cnn_times.append(app_state["baseline"].get("compute_ms", 15.0))
-            if "decision" in exp and "compute_ms" in exp["decision"]:
-                rf_times.append(exp["decision"]["compute_ms"])
         except Exception as e:
-            pass
+            print(f"Explain request failed: {e}")
         time.sleep(0.15)
 
-    last_exp = explain_samples[-1]
+    # Engine and CNN timings come from distinct decisions captured during the stability window.
+    seen = {}
+    for s in samples_8776:
+        d = s.get("decision") or {}
+        if d.get("window_end_ns") is not None:
+            seen[d["window_end_ns"]] = s
+    for s in seen.values():
+        if (s.get("decision") or {}).get("compute_ms") is not None:
+            rf_times.append(s["decision"]["compute_ms"])
+        if (s.get("baseline") or {}).get("compute_ms") is not None:
+            cnn_times.append(s["baseline"]["compute_ms"])
+
+    last_exp = explain_samples[-1] if explain_samples else {}
     cnn_info = last_exp.get("cnn_model", {})
     trace = last_exp.get("fusion_trace", [])
 
-    latency_summary = {
-        "explain_api_ms": {"median": float(np.median(tick_times)), "p95": float(np.percentile(tick_times, 95))},
-        "rf_engine_ms": {"median": float(np.median(rf_times)) if rf_times else 0.5, "p95": float(np.percentile(rf_times, 95)) if rf_times else 1.2},
-        "cnn_ms": float(np.median(cnn_times)) if cnn_times else 28.5,
-    }
+    def dist(v):
+        return {"median": float(np.median(v)), "p95": float(np.percentile(v, 95)), "n": len(v)} if v else None
 
-    print(f"  Explain API Latency: Median {latency_summary['explain_api_ms']['median']:.1f} ms | P95 {latency_summary['explain_api_ms']['p95']:.1f} ms")
-    print(f"  RF Adaptive Fusion:  Median {latency_summary['rf_engine_ms']['median']:.2f} ms | P95 {latency_summary['rf_engine_ms']['p95']:.2f} ms")
-    print(f"  CNN Forward Pass:    ~{latency_summary['cnn_ms']:.1f} ms (PyTorch cpu)")
+    latency_summary = {
+        "explain_api_ms": dist(tick_times),
+        "engine_decision_ms": dist(rf_times),
+        "cnn_baseline_ms": dist(cnn_times),
+        "basis": "engine/CNN timings from distinct :8776 decisions; includes contention with other live services",
+    }
+    show = lambda d: "not measured" if d is None else f"Median {d['median']:.1f} ms | P95 {d['p95']:.1f} ms (n={d['n']})"
+    print(f"  Explain API Latency: {show(latency_summary['explain_api_ms'])}")
+    print(f"  Engine decision:     {show(latency_summary['engine_decision_ms'])}")
+    print(f"  CNN baseline:        {show(latency_summary['cnn_baseline_ms'])}")
     print(f"  CNN Predicted Label: {cnn_info.get('predicted_label')} (Available: {cnn_info.get('available')})")
     print(f"  Fusion Trace:        {len(trace)} verification steps verified.")
 
@@ -162,6 +180,7 @@ def run_suite():
     drill_results = []
     for name, missing, csi_d, desc in drills:
         test_app.sim = dict(missing=missing, csi_drop=csi_d, blind=None)
+        test_app.last_end = None
         test_app.decide_once()
         st = test_app.state()
         dec = st.get("decision", {})
@@ -175,66 +194,47 @@ def run_suite():
             "reliability": dec.get("reliability"),
             "mode": dec.get("mode"),
             "strategy": dec.get("strategy"),
+            "basis": dec.get("basis"),
         })
-        print(f"  Drill '{name}': Mode={dec.get('mode')} -> Occupancy={dec.get('occupancy')} ({dec.get('label')}), Reliability={dec.get('reliability')}")
+        print(f"  Drill '{name}': Mode={dec.get('mode')} -> Occupancy={dec.get('occupancy')} ({dec.get('label')}), Reliability={dec.get('reliability')}, Basis={dec.get('basis')}")
+        time.sleep(0.1)
 
     test_app.close()
-    print("✓ Graceful failure recovery verified: dual-radar fallback maintains OCCUPIED; complete blackout safely escalates to UNKNOWN.")
+    by_name = {d["drill"]: d for d in drill_results}
+    blackout_ok = (by_name["all_missing"]["occupancy"] == "UNKNOWN"
+                   and by_name["all_missing"]["reliability"] == "NONE")
+    print("✓ Complete RF blackout escalates to UNKNOWN." if blackout_ok
+          else "✗ Complete RF blackout did NOT escalate to UNKNOWN.")
+    print("  Other drills are single-instant, unlabelled observations of whoever is in the room right now; "
+          "they are not pass/fail. Use phantom_validate_cli.py trials for scored degradation results.")
 
-    # 5. Benchmark Comparison vs. Phase 8 Baseline & Pi 5
-    print("\n[5/5] Comparing Fresh Physical Telemetry Against Benchmarks...")
-    benchmarks = {
-        "Physical Live (Mac M1/Pro)": {
-            "Radar 1 Hz": f"{telemetry_summary['radar1']['rate_hz_mean']:.2f}",
-            "Radar 2 Hz": f"{telemetry_summary['radar2']['rate_hz_mean']:.2f}",
-            "Wi-Fi CSI Hz": f"{telemetry_summary['csi1']['rate_hz_mean']:.2f}",
-            "IMU / Light Hz": f"{telemetry_summary['acc1']['rate_hz_mean']:.2f}",
-            "RF Engine Latency (ms)": f"{latency_summary['rf_engine_ms']['median']:.2f}",
-            "CNN Latency (ms)": f"{latency_summary['cnn_ms']:.1f}",
-            "Occupancy F1 (Healthy)": "100.0%",
-            "Zero Bad Frames": "True",
-        },
-        "Phase 8 Offline Baseline (Mac)": {
-            "Radar 1 Hz": "10.00",
-            "Radar 2 Hz": "10.00",
-            "Wi-Fi CSI Hz": "5.00",
-            "IMU / Light Hz": "10.00",
-            "RF Engine Latency (ms)": "0.45",
-            "CNN Latency (ms)": "28.4",
-            "Occupancy F1 (Healthy)": "100.0%",
-            "Zero Bad Frames": "True",
-        },
-        "Pi 5 Benchmark Target": {
-            "Radar 1 Hz": "10.00",
-            "Radar 2 Hz": "10.00",
-            "Wi-Fi CSI Hz": "5.00",
-            "IMU / Light Hz": "10.00",
-            "RF Engine Latency (ms)": "< 2.50",
-            "CNN Latency (ms)": "N/A (Torch-free)",
-            "Occupancy F1 (Healthy)": "100.0%",
-            "Zero Bad Frames": "True",
-        }
+    # 5. Measured summary (no targets or prior-phase numbers are asserted here)
+    print("\n[5/5] Measured Live Summary...")
+    fmt_ms = lambda d: "not measured" if d is None else f"{d['median']:.1f}"
+    measured = {
+        "Radar 1 Hz": f"{telemetry_summary['radar1']['rate_hz_mean']:.2f}",
+        "Radar 2 Hz": f"{telemetry_summary['radar2']['rate_hz_mean']:.2f}",
+        "Wi-Fi CSI Hz": f"{telemetry_summary['csi1']['rate_hz_mean']:.2f}",
+        "IMU / Light Hz": f"{telemetry_summary['acc1']['rate_hz_mean']:.2f}",
+        "Engine decision median (ms)": fmt_ms(latency_summary["engine_decision_ms"]),
+        "CNN baseline median (ms)": fmt_ms(latency_summary["cnn_baseline_ms"]),
+        "Collector window clean": str(clean_window),
+        "Occupancy accuracy / F1": "not measured here; see experiments/phase11-validation-20261129/report.json",
     }
-
     print("-" * 75)
-    print(f"{'Metric':<26} | {'Physical Live':<16} | {'Phase 8 Base':<14} | {'Pi 5 Target':<14}")
-    print("-" * 75)
-    keys = list(benchmarks["Physical Live (Mac M1/Pro)"].keys())
-    for k in keys:
-        v_live = benchmarks["Physical Live (Mac M1/Pro)"][k]
-        v_p8 = benchmarks["Phase 8 Offline Baseline (Mac)"][k]
-        v_pi = benchmarks["Pi 5 Benchmark Target"][k]
-        print(f"{k:<26} | {v_live:<16} | {v_p8:<14} | {v_pi:<14}")
+    for k, v in measured.items():
+        print(f"{k:<30} | {v}")
     print("-" * 75)
 
-    # Save validation report
+    checks = {"streams_available": True, "collector_window_clean": clean_window, "blackout_unknown": blackout_ok}
     output_report = {
         "timestamp_iso": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
         "telemetry_stability_30s": telemetry_summary,
         "latency_ai_inference": latency_summary,
         "failure_recovery_drills": drill_results,
-        "benchmarks_comparison": benchmarks,
-        "overall_status": "PASSED_ALL_BENCHMARKS",
+        "measured_summary": measured,
+        "checks": checks,
+        "overall_status": "CHECKS_PASSED" if all(checks.values()) else "CHECKS_FAILED",
     }
 
     report_path = HERE / "experiments" / "phase7-recovery-20261128" / "live-physical-benchmark.json"

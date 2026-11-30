@@ -236,6 +236,15 @@ class UnifiedApp(L9.Live9):
 
         # Load Research & Benchmark results
         self.benchmarks = self._load_benchmarks()
+        reports = sorted((HERE/"experiments"/"wifi-research").glob("*/results.json"))
+        self.wifi_research = json.loads(reports[-1].read_text()) if reports else None
+        self.wifi_research_dir = reports[-1].parent if reports else None
+        if self.data:
+            references = sorted((self.data/"wifi-calibration").glob("empty-*.json"))
+            if references:
+                ref = json.loads(references[-1].read_text())
+                if ref.get("environment") == self.environment["id"]:
+                    self.wifi_reference = ref
 
         # Repeatable sensor-failure experiment results (computed on demand, cached, deterministic)
         self.failure_experiments = {}
@@ -257,8 +266,9 @@ class UnifiedApp(L9.Live9):
                 source=str(source_path), calibration=self.store.active_id,
                 environment=self.environment, ground_truth="UNLABELED until operator marks",
                 deployment=str(deployment), model_sets=sorted(engines), cnn_baseline=str(baseline_path),
+                deployment_sha256=sha(deployment/"deployment.json"),
                 code_sha256={f: hashlib.sha256((HERE / f).read_bytes()).hexdigest()
-                             for f in ("phantom_adaptive.py", "phantom_temporal.py", "phantom_spatial10.py")}))
+                             for f in ("phantom_adaptive.py", "phantom_temporal.py", "phantom_spatial10.py", "phantom_wifi.py")}))
 
     def reset(self):
         super().reset()
@@ -308,7 +318,10 @@ class UnifiedApp(L9.Live9):
             cnn=None if not base else dict(occupancy=base.get("occupancy"), label=base.get("label"),
                                            confidence=base.get("confidence")),
             health=health, links=links, environment=self.environment,
-            comparison=copy.deepcopy(self.comparison))
+            comparison=copy.deepcopy(self.comparison),
+            wifi_reference=None if not self.wifi_reference else dict(kind=self.wifi_reference["kind"],
+                                                                      start_ns=self.wifi_reference["start_ns"],
+                                                                      stop_ns=self.wifi_reference["stop_ns"]))
         self.session.log(rec, simulated)
 
     def start_sim_live(self, recording_id, speed=1.0, drop_windows=None):
@@ -359,7 +372,8 @@ class UnifiedApp(L9.Live9):
     def decide_once(self):
         super().decide_once()
         self._compare_modalities()
-        if self.baseline and self.result is not None and self.last_end is not None:
+        if (self.baseline and self.result is not None and self.last_end is not None
+                and self.result.get("baseline") is None):
             try:
                 raw = self.window_points(self.last_end, L8.LOOKBACK_NS)
                 pts = L8.simulate(raw, dict(self.sim))
@@ -411,6 +425,16 @@ class UnifiedApp(L9.Live9):
             self.comparison = dict(t_ns=end, predictions=paths, disagreement=len(known)>1,
                                    confidence_basis="Uncalibrated model probabilities, not measured accuracy")
             self.wifi_diagnostics = diag
+            if self.wifi_calibration and self.mode == "LIVE" and not self.simulated() and not self.sim_live:
+                previous = self.wifi_calibration.state
+                self.wifi_calibration.update(raw.get("csi1", []), end)
+                if previous != "COMPLETE" and self.wifi_calibration.state == "COMPLETE":
+                    from phantom_recording import write_new
+                    ref = dict(self.wifi_calibration.reference, environment=self.environment["id"])
+                    folder = self.data/"wifi-calibration"
+                    folder.mkdir(parents=True, exist_ok=True)
+                    write_new(folder/f"empty-{end}.json", ref)
+                    self.wifi_reference = ref
             self._comparison_end = end
 
     def _load_cnn(self):
@@ -587,6 +611,14 @@ class UnifiedApp(L9.Live9):
 
     def action(self, name, body):
         with self.lock:
+            if name == "wifi_empty_reference":
+                if (self.mode != "LIVE" or self.sim_live or self.simulated() or not self.data
+                        or body.get("confirmed_empty") is not True):
+                    raise ValueError("Requires live hardware, environment storage and operator empty-room confirmation")
+                if self.wifi_calibration and self.wifi_calibration.state not in ("COMPLETE", "FAILED"):
+                    raise ValueError("An empty reference is already in progress")
+                self.wifi_calibration = W.EmptyReference(self.clock())
+                return self.state()
             if name in ("mode", "simulation", "sim_live_start") and self.session and self.session.truth:
                 self.session.mark(None, "Ground truth cleared on source or simulation change", self.clock())
             if name == "inference_mode":
@@ -922,6 +954,8 @@ class UnifiedApp(L9.Live9):
         base["comparison"] = self.comparison
         base["selected_decision"] = ((self.comparison or {}).get("predictions") or {}).get(self.inference_mode)
         base["wifi"] = self.wifi_diagnostics
+        base["wifi_calibration"] = self.wifi_calibration.summary(self.clock()) if self.wifi_calibration else dict(state="NOT_STARTED")
+        base["wifi_research"] = self.wifi_research
         return base
 
 
@@ -984,6 +1018,15 @@ def app_handler(app: UnifiedApp, token: str, html_path: Path):
                 return self.send(200, app.state())
             if clean_path == "/wifi.js":
                 return self.send(200, html_path.with_name("phantom_wifi_ui.js").read_text(), "application/javascript")
+            if clean_path in ("/wifi-model-comparison.png", "/wifi-confusion-matrices.png") and app.wifi_research_dir:
+                name = "model-comparison.png" if clean_path == "/wifi-model-comparison.png" else "confusion-matrices.png"
+                raw = (app.wifi_research_dir/name).read_bytes()
+                self.send_response(200)
+                self.send_header("Content-Type", "image/png")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                if self.command != "HEAD": self.wfile.write(raw)
+                return
 
             if clean_path == "/api/explain":
                 return self.send(200, app.explain())

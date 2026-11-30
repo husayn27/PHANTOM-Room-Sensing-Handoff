@@ -1,0 +1,867 @@
+{
+  "schema": "phantom-wifi-research-v1",
+  "status": "EXPLORATORY_WITHIN_SESSION",
+  "caveat": "One original-room visit/person/placement. Whole-trial block holdouts; not independent cross-room or cross-person validation. Architecture settings fixed before run. No deployment change.",
+  "cross_room": {
+    "status": "NOT_MEASURED",
+    "reason": "Bedroom recordings are unlabeled"
+  },
+  "classes": [
+    "EMPTY",
+    "STATIONARY",
+    "WALKING"
+  ],
+  "epochs": 60,
+  "seed": 1729,
+  "torch_version": "2.10.0",
+  "python": "3.14.2",
+  "splits": [
+    {
+      "held": 1,
+      "train_trials": [
+        "B02-01-EMPTY-A01",
+        "B02-02-STATIONARY-A01",
+        "B02-03-WALKING-A01",
+        "B03-01-EMPTY-A01",
+        "B03-02-STATIONARY-A02",
+        "B03-03-WALKING-A01"
+      ],
+      "test_trials": [
+        "B01-01-EMPTY-A01",
+        "B01-02-STATIONARY-A01",
+        "B01-03-WALKING-A01"
+      ]
+    },
+    {
+      "held": 2,
+      "train_trials": [
+        "B01-01-EMPTY-A01",
+        "B01-02-STATIONARY-A01",
+        "B01-03-WALKING-A01",
+        "B03-01-EMPTY-A01",
+        "B03-02-STATIONARY-A02",
+        "B03-03-WALKING-A01"
+      ],
+      "test_trials": [
+        "B02-01-EMPTY-A01",
+        "B02-02-STATIONARY-A01",
+        "B02-03-WALKING-A01"
+      ]
+    },
+    {
+      "held": 3,
+      "train_trials": [
+        "B01-01-EMPTY-A01",
+        "B01-02-STATIONARY-A01",
+        "B01-03-WALKING-A01",
+        "B02-01-EMPTY-A01",
+        "B02-02-STATIONARY-A01",
+        "B02-03-WALKING-A01"
+      ],
+      "test_trials": [
+        "B03-01-EMPTY-A01",
+        "B03-02-STATIONARY-A02",
+        "B03-03-WALKING-A01"
+      ]
+    }
+  ],
+  "normalization": "Training-fold means/std only; per-packet amplitude gain normalization; time interpolation within gap-bounded 4 s windows",
+  "evaluation_hop_s": 4,
+  "training_hop_s": 1,
+  "common_valid_windows": true,
+  "excluded_trials": [
+    {
+      "recording_id": "B03-02-STATIONARY-A01",
+      "session_id": "P7-S01",
+      "room": "ROOM01",
+      "activity": "STATIONARY",
+      "block": 3,
+      "source": "/Users/shivam/esp/phantom-hardware/recordings/phase7/P7-S01/B03-02-STATIONARY-A01",
+      "reason": "Failed acquisition quality: radar2: Invalid signed CSI bytes; radar2: invalid literal for int() with base 10: b'1617748424PHANTOM_UART_V1'"
+    }
+  ],
+  "provenance": [
+    {
+      "trial": "B01-01-EMPTY-A01",
+      "manifest_sha256": "b82376dfb7be25f7a15ca89ba442163e9ec8b10be38923730531225d7f578881"
+    },
+    {
+      "trial": "B01-02-STATIONARY-A01",
+      "manifest_sha256": "fd33f5ca8ce558aa2719de4e9eb1d187638552308b4d04cfe0729c084f266450"
+    },
+    {
+      "trial": "B01-03-WALKING-A01",
+      "manifest_sha256": "5336c7095ad96a86799e84281c69a23ae1fe141da5767d2db010c46085b4a862"
+    },
+    {
+      "trial": "B02-01-EMPTY-A01",
+      "manifest_sha256": "36c840969b5a529478313b2e699aac141176f09c0de4f7baa8e15738b94f464e"
+    },
+    {
+      "trial": "B02-02-STATIONARY-A01",
+      "manifest_sha256": "c6c0ee623ac2fa00dfdcbf87b75ca77952b52b4af83bce0d23110357efb89cfd"
+    },
+    {
+      "trial": "B02-03-WALKING-A01",
+      "manifest_sha256": "3e8913a95b3843ca7799a6817cd47aa4abf2d65eb7de3a9b0f2a774ab78dab66"
+    },
+    {
+      "trial": "B02-05-ENTRY_EXIT-A01",
+      "manifest_sha256": "68b28e374065a5ed255505e0578a337e92c7b60156526e36f442b6f1f4376f03"
+    },
+    {
+      "trial": "B02-06-ENVIRONMENT-A01",
+      "manifest_sha256": "605177144d53a63a50f6b04e91f5f34bced6413e69d62caa5caa9cc0cff35ea5"
+    },
+    {
+      "trial": "B03-01-EMPTY-A01",
+      "manifest_sha256": "ac6b6a2a477fb938777636eb3fa26ff1a680f8e4b67709e135148f6a4c348263"
+    },
+    {
+      "trial": "B03-02-STATIONARY-A02",
+      "manifest_sha256": "a018dc30cecfe541558db018e2262da88da742d0b5c5a0132e2d5f852d50ff4c"
+    },
+    {
+      "trial": "B03-03-WALKING-A01",
+      "manifest_sha256": "ff40f041ce603868f3cbb4e7324af5675c571af3bafe8b67f622c768174c9909"
+    },
+    {
+      "trial": "B03-05-ENTRY_EXIT-A01",
+      "manifest_sha256": "484a619f460ceb3a9613e657cf32225cb9c3774ed4d72db002c300ad0f4c3218"
+    },
+    {
+      "trial": "B03-06-ENVIRONMENT-A01",
+      "manifest_sha256": "e0546339919acad84f1c0cc6bde54fb78fe0003eb7855f28cf3870bd9d5df694"
+    }
+  ],
+  "code_sha256": "68035fefcabac415f153e6e2582852b4b007d3db1e24b23ff532abb43c105a5e",
+  "models": {
+    "statistical_logistic": {
+      "accuracy": 0.7222222222222222,
+      "macro_f1": 0.7138238717186085,
+      "precision": 0.7105263157894736,
+      "recall": 0.7222222222222222,
+      "occupancy_accuracy": 0.7592592592592593,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          7,
+          9,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.631578947368421,
+          "recall": 0.6666666666666666,
+          "f1": 0.6486486486486487,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6,
+          "recall": 0.5,
+          "f1": 0.5454545454545454,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "inference_median_ms": 0.11420808732509613,
+      "inference_p95_ms": 0.23000395158305748,
+      "parameter_or_serialized_bytes": 2095,
+      "latency_scope": "Model inference on precomputed input; excludes common feature extraction",
+      "memory_scope": "Neural parameter bytes or serialized sklearn estimator bytes; not process RSS"
+    },
+    "existing_csi_rf": {
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "precision": 0.7722222222222221,
+      "recall": 0.7777777777777777,
+      "occupancy_accuracy": 0.8148148148148148,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "inference_median_ms": 8.797438000328839,
+      "inference_p95_ms": 9.186466864775866,
+      "parameter_or_serialized_bytes": 263679,
+      "latency_scope": "Model inference on precomputed input; excludes common feature extraction",
+      "memory_scope": "Neural parameter bytes or serialized sklearn estimator bytes; not process RSS"
+    },
+    "cnn1d": {
+      "accuracy": 0.5740740740740741,
+      "macro_f1": 0.5514245014245015,
+      "precision": 0.6410934744268078,
+      "recall": 0.5740740740740741,
+      "occupancy_accuracy": 0.7222222222222222,
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          6
+        ],
+        [
+          6,
+          5,
+          7
+        ],
+        [
+          3,
+          1,
+          14
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.8333333333333334,
+          "recall": 0.2777777777777778,
+          "f1": 0.4166666666666667,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.5185185185185185,
+          "recall": 0.7777777777777778,
+          "f1": 0.6222222222222222,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "inference_median_ms": 0.05268747918307781,
+      "inference_p95_ms": 0.09781019762158384,
+      "parameter_or_serialized_bytes": 14156,
+      "latency_scope": "Model inference on precomputed input; excludes common feature extraction",
+      "memory_scope": "Neural parameter bytes or serialized sklearn estimator bytes; not process RSS"
+    },
+    "cnn2d": {
+      "accuracy": 0.7592592592592593,
+      "macro_f1": 0.7622479622479622,
+      "precision": 0.7660818713450293,
+      "recall": 0.7592592592592592,
+      "occupancy_accuracy": 0.6666666666666666,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          6,
+          12,
+          0
+        ],
+        [
+          0,
+          1,
+          17
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.631578947368421,
+          "recall": 0.6666666666666666,
+          "f1": 0.6486486486486487,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "inference_median_ms": 0.11506257578730583,
+      "inference_p95_ms": 0.16261069104075426,
+      "parameter_or_serialized_bytes": 2764,
+      "latency_scope": "Model inference on precomputed input; excludes common feature extraction",
+      "memory_scope": "Neural parameter bytes or serialized sklearn estimator bytes; not process RSS"
+    },
+    "tcn": {
+      "accuracy": 0.5925925925925926,
+      "macro_f1": 0.5770542635658915,
+      "precision": 0.6541991341991342,
+      "recall": 0.5925925925925926,
+      "occupancy_accuracy": 0.7037037037037037,
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          6
+        ],
+        [
+          7,
+          6,
+          5
+        ],
+        [
+          3,
+          1,
+          14
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.5454545454545454,
+          "recall": 0.6666666666666666,
+          "f1": 0.6,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.8571428571428571,
+          "recall": 0.3333333333333333,
+          "f1": 0.48,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.56,
+          "recall": 0.7777777777777778,
+          "f1": 0.6511627906976745,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "inference_median_ms": 0.10766636114567518,
+      "inference_p95_ms": 0.13311462244018912,
+      "parameter_or_serialized_bytes": 17292,
+      "latency_scope": "Model inference on precomputed input; excludes common feature extraction",
+      "memory_scope": "Neural parameter bytes or serialized sklearn estimator bytes; not process RSS"
+    },
+    "gru": {
+      "accuracy": 0.5740740740740741,
+      "macro_f1": 0.503859649122807,
+      "precision": 0.7104166666666667,
+      "recall": 0.5740740740740741,
+      "occupancy_accuracy": 0.7777777777777778,
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          6
+        ],
+        [
+          7,
+          2,
+          9
+        ],
+        [
+          1,
+          0,
+          17
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.6,
+          "recall": 0.6666666666666666,
+          "f1": 0.631578947368421,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.2,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.53125,
+          "recall": 0.9444444444444444,
+          "f1": 0.68,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "inference_median_ms": 0.18412445206195116,
+      "inference_p95_ms": 0.22721476852893824,
+      "parameter_or_serialized_bytes": 14412,
+      "latency_scope": "Model inference on precomputed input; excludes common feature extraction",
+      "memory_scope": "Neural parameter bytes or serialized sklearn estimator bytes; not process RSS"
+    }
+  },
+  "fusion": {
+    "wifi": {
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "precision": 0.7722222222222221,
+      "recall": 0.7777777777777777,
+      "occupancy_accuracy": 0.8148148148148148,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 0.7962962962962963,
+      "uncertainty_aware_occupancy_accuracy": 0.9767441860465116
+    },
+    "radar": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "occupancy_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 1.0,
+      "uncertainty_aware_occupancy_accuracy": 1.0
+    },
+    "combined_legacy": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "occupancy_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 1.0,
+      "uncertainty_aware_occupancy_accuracy": 1.0
+    },
+    "confidence_weighted": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "occupancy_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 1.0,
+      "uncertainty_aware_occupancy_accuracy": 1.0
+    },
+    "learned_late": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "occupancy_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 1.0,
+      "uncertainty_aware_occupancy_accuracy": 1.0
+    }
+  },
+  "sensor_failures": {
+    "radar1": {
+      "accuracy": 0.8703703703703703,
+      "macro_f1": 0.8678206136900078,
+      "precision": 0.887402452619844,
+      "recall": 0.8703703703703703,
+      "occupancy_accuracy": 0.8703703703703703,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1": 0.7741935483870968,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.7391304347826086,
+          "recall": 0.9444444444444444,
+          "f1": 0.8292682926829268,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 0.9074074074074074,
+      "uncertainty_aware_occupancy_accuracy": 0.9591836734693877
+    },
+    "radar2": {
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8857142857142857,
+      "precision": 0.9166666666666666,
+      "recall": 0.8888888888888888,
+      "occupancy_accuracy": 0.8888888888888888,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 0.9074074074074074,
+      "uncertainty_aware_occupancy_accuracy": 0.9795918367346939
+    },
+    "csi1": {
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "occupancy_accuracy": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 1.0,
+      "uncertainty_aware_occupancy_accuracy": 1.0
+    },
+    "both_radars": {
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "precision": 0.7722222222222221,
+      "recall": 0.7777777777777777,
+      "occupancy_accuracy": 0.8148148148148148,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "n": 54,
+      "uncertainty_aware_coverage": 0.7962962962962963,
+      "uncertainty_aware_occupancy_accuracy": 0.9767441860465116
+    }
+  }
+}

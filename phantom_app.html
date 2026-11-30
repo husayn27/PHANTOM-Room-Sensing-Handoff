@@ -525,6 +525,7 @@ header::after {
     <div class="text-muted" style="font-size:.78rem;margin-top:8px;">All three paths run simultaneously. Confidence is an uncalibrated model score. Tracking, spatial estimates and simulated automation continue to use the original combined engine.</div>
   </section>
   <div id="page-wifi" class="page-view">
+    <div class="card"><h3>CSI model comparison · original-room trials</h3><p id="wifiResearchStatus"></p><div id="wifiResearchTable"></div><p><a href="/wifi-model-comparison.png" target="_blank" rel="noopener">Model comparison plot</a> · <a href="/wifi-confusion-matrices.png" target="_blank" rel="noopener">Confusion matrices</a></p></div>
     <div class="card"><h2>Wi-Fi Intelligence</h2><p id="wifiStatus" role="status">Waiting for CSI</p><p class="text-muted">CSI-only inference uses the existing frozen Random Forest. Bedroom accuracy is unmeasured until labeled trials are available. Spectral peaks are signal diagnostics, not breathing measurements.</p><div id="wifiMetrics"></div><p id="wifiTransitions"></p></div>
     <div class="grid">
       <div class="card"><h3>Raw amplitude · time × 56 subcarriers</h3><canvas id="wifiHeatmap" width="900" height="260" style="width:100%;"></canvas></div>
@@ -534,7 +535,7 @@ header::after {
       <div class="card"><h3>Subcarrier variance</h3><canvas id="wifiVariance" width="900" height="260" style="width:100%;"></canvas></div>
       <div class="card"><h3>Subcarrier correlation · −1 to +1</h3><canvas id="wifiCorrelation" width="560" height="400" style="width:100%;"></canvas></div>
     </div>
-    <div class="card"><h3>Validation and model status</h3><p id="wifiModelStatus"></p><p>Raw signed complex I/Q remains in the collector's serial stream and CSI packet records. The live classifier uses amplitude features. Phase, neural networks, counting and localization require separate evaluation.</p></div>
+    <div class="card"><h3>Validation and model status</h3><p id="wifiModelStatus"></p><p>Raw signed complex I/Q remains in the collector's serial stream and CSI packet records. The live classifier uses amplitude features. Phase, neural networks, counting and localization require separate evaluation.</p><h3>Optional empty-room reference</h3><p>When available: press below, leave during the 15-second countdown, and stay out during the 10-second recording. This adds a channel-change reference and leaves the trained model unchanged.</p><button id="wifiEmptyReference">I can leave the room empty — start countdown</button><p id="wifiCalibrationStatus" role="status">Not started</p></div>
   </div>
   <!-- 1. COMMAND CENTER -->
   <div id="page-command" class="page-view active">

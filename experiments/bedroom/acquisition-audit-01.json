@@ -1,0 +1,1452 @@
+{
+  "schema": "phantom-acquisition-audit-v1",
+  "source": "/Users/shivam/esp/phantom-hardware/recordings/bedroom/acquisition-20261130T013252Z-02",
+  "unlabeled": true,
+  "elapsed_s": 30.00625445903279,
+  "serial_bytes_s": {
+    "radar1": 789.8353335754501,
+    "radar2": 5500.453254681894
+  },
+  "line_sizes": {
+    "PHANTOM_UART_V1": {
+      "n": 600,
+      "mean": 79.0,
+      "p95": 79.0
+    },
+    "PHANTOM_AUX_V1": {
+      "n": 298,
+      "mean": 48.17785234899329,
+      "p95": 49.0
+    },
+    "CSI_DATA": {
+      "n": 147,
+      "mean": 863.8843537414966,
+      "p95": 1006.7
+    }
+  },
+  "samples": [
+    {
+      "elapsed_s": 0.0011996671091765165,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000372889414338,
+          "frames": 5239,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.000073980139138,
+          "frames": 5240,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.574264377718634,
+          "frames": 2546
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.947344880922744,
+          "frames": 5206
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.947344880922744,
+          "frames": 5206
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 5.0,
+          "rss_bytes": 25542656
+        },
+        "26333": {
+          "cpu_pct": 45.7,
+          "rss_bytes": 153878528
+        }
+      }
+    },
+    {
+      "elapsed_s": 1.0259502499829978,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.988454162372312,
+          "frames": 5249,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.959230078686524,
+          "frames": 5250,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.739489132620708,
+          "frames": 2551
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.92892602818034,
+          "frames": 5216
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.92892602818034,
+          "frames": 5216
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.1,
+          "rss_bytes": 25608192
+        },
+        "26333": {
+          "cpu_pct": 28.5,
+          "rss_bytes": 154075136
+        }
+      }
+    },
+    {
+      "elapsed_s": 2.042716500116512,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.00007058008999,
+          "frames": 5259,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.959825654943048,
+          "frames": 5260,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.772235878946928,
+          "frames": 2556
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.955560527394088,
+          "frames": 5226
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.955560527394088,
+          "frames": 5226
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.3,
+          "rss_bytes": 25640960
+        },
+        "26333": {
+          "cpu_pct": 43.6,
+          "rss_bytes": 153632768
+        }
+      }
+    },
+    {
+      "elapsed_s": 3.06088733416982,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000083502738082,
+          "frames": 5270,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.955907267733572,
+          "frames": 5270,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.9677142677261,
+          "frames": 2561
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.912870336602024,
+          "frames": 5236
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.912870336602024,
+          "frames": 5236
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.1,
+          "rss_bytes": 25657344
+        },
+        "26333": {
+          "cpu_pct": 33.7,
+          "rss_bytes": 153944064
+        }
+      }
+    },
+    {
+      "elapsed_s": 4.074578917119652,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999573742660104,
+          "frames": 5280,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.957494453586683,
+          "frames": 5280,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.975005606038426,
+          "frames": 2566
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.924916153943743,
+          "frames": 5246
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.924916153943743,
+          "frames": 5246
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.0,
+          "rss_bytes": 25673728
+        },
+        "26333": {
+          "cpu_pct": 45.6,
+          "rss_bytes": 154451968
+        }
+      }
+    },
+    {
+      "elapsed_s": 5.096590084023774,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000113776804707,
+          "frames": 5290,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.002135829548763,
+          "frames": 5291,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.952116642980762,
+          "frames": 2571
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.914439078566184,
+          "frames": 5256
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.914439078566184,
+          "frames": 5256
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.3,
+          "rss_bytes": 25690112
+        },
+        "26333": {
+          "cpu_pct": 35.8,
+          "rss_bytes": 154828800
+        }
+      }
+    },
+    {
+      "elapsed_s": 6.115526125067845,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000458863911787,
+          "frames": 5300,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.040311594923217,
+          "frames": 5301,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.98383575935383,
+          "frames": 2576
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.93811916229316,
+          "frames": 5266
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.93811916229316,
+          "frames": 5266
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.0,
+          "rss_bytes": 25690112
+        },
+        "26333": {
+          "cpu_pct": 44.1,
+          "rss_bytes": 155140096
+        }
+      }
+    },
+    {
+      "elapsed_s": 7.133983417181298,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999778915092044,
+          "frames": 5310,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.04382318266372,
+          "frames": 5311,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.975077023090449,
+          "frames": 2581
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.947922625057823,
+          "frames": 5277
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.947922625057823,
+          "frames": 5277
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.9,
+          "rss_bytes": 25706496
+        },
+        "26333": {
+          "cpu_pct": 51.0,
+          "rss_bytes": 155418624
+        }
+      }
+    },
+    {
+      "elapsed_s": 8.156195749994367,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999843794276796,
+          "frames": 5320,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.046514764670155,
+          "frames": 5321,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.9869103131356765,
+          "frames": 2586
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.974899640931604,
+          "frames": 5287
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.974899640931604,
+          "frames": 5287
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.5,
+          "rss_bytes": 25706496
+        },
+        "26333": {
+          "cpu_pct": 36.9,
+          "rss_bytes": 155320320
+        }
+      }
+    },
+    {
+      "elapsed_s": 9.175583500182256,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000137926392139,
+          "frames": 5331,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.056687907828197,
+          "frames": 5331,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.968988851141828,
+          "frames": 2591
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.96449994377175,
+          "frames": 5297
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.96449994377175,
+          "frames": 5297
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.7,
+          "rss_bytes": 25706496
+        },
+        "26333": {
+          "cpu_pct": 44.3,
+          "rss_bytes": 155566080
+        }
+      }
+    },
+    {
+      "elapsed_s": 10.19168237503618,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999790651321554,
+          "frames": 5341,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.064159098463012,
+          "frames": 5341,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.971994979320903,
+          "frames": 2596
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.959229234591248,
+          "frames": 5307
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.959229234591248,
+          "frames": 5307
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.9,
+          "rss_bytes": 25706496
+        },
+        "26333": {
+          "cpu_pct": 41.9,
+          "rss_bytes": 156008448
+        }
+      }
+    },
+    {
+      "elapsed_s": 11.209002959076315,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000529279032556,
+          "frames": 5351,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.079026856249554,
+          "frames": 5351,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.976050080215337,
+          "frames": 2601
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.9641241526868,
+          "frames": 5317
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.9641241526868,
+          "frames": 5317
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.7,
+          "rss_bytes": 25706496
+        },
+        "26333": {
+          "cpu_pct": 43.5,
+          "rss_bytes": 156418048
+        }
+      }
+    },
+    {
+      "elapsed_s": 12.225721959024668,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.00073296188264,
+          "frames": 5361,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.999802172663642,
+          "frames": 5361,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.971936346282545,
+          "frames": 2606
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.959214055070184,
+          "frames": 5327
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.959214055070184,
+          "frames": 5327
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.8,
+          "rss_bytes": 25706496
+        },
+        "26333": {
+          "cpu_pct": 51.9,
+          "rss_bytes": 156942336
+        }
+      }
+    },
+    {
+      "elapsed_s": 13.246149459155276,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.995248517915106,
+          "frames": 5371,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.000264069473085,
+          "frames": 5371,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.998596704374957,
+          "frames": 2612
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.93344950985411,
+          "frames": 5337
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.93344950985411,
+          "frames": 5337
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.6,
+          "rss_bytes": 25706496
+        },
+        "26333": {
+          "cpu_pct": 44.7,
+          "rss_bytes": 156090368
+        }
+      }
+    },
+    {
+      "elapsed_s": 14.272911292035133,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.994037655035783,
+          "frames": 5382,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.99926689541484,
+          "frames": 5381,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.977226466992784,
+          "frames": 2617
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.938123534757617,
+          "frames": 5347
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.938123534757617,
+          "frames": 5347
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.2,
+          "rss_bytes": 25690112
+        },
+        "26333": {
+          "cpu_pct": 51.3,
+          "rss_bytes": 156352512
+        }
+      }
+    },
+    {
+      "elapsed_s": 15.292262750212103,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999859271368237,
+          "frames": 5392,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.098799232161502,
+          "frames": 5393,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.9614721880058195,
+          "frames": 2622
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.952725821826657,
+          "frames": 5358
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.952725821826657,
+          "frames": 5358
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.1,
+          "rss_bytes": 25706496
+        },
+        "26333": {
+          "cpu_pct": 45.9,
+          "rss_bytes": 156106752
+        }
+      }
+    },
+    {
+      "elapsed_s": 16.318746000062674,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.997087328204708,
+          "frames": 5402,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.100280496806668,
+          "frames": 5403,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.960182821657879,
+          "frames": 2627
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.938604104794846,
+          "frames": 5368
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.938604104794846,
+          "frames": 5368
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.2,
+          "rss_bytes": 25722880
+        },
+        "26333": {
+          "cpu_pct": 52.7,
+          "rss_bytes": 155516928
+        }
+      }
+    },
+    {
+      "elapsed_s": 17.345217375084758,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000743081743556,
+          "frames": 5412,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.143230960101059,
+          "frames": 5413,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.988689229095004,
+          "frames": 2632
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.939339686556286,
+          "frames": 5378
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.939339686556286,
+          "frames": 5378
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.3,
+          "rss_bytes": 25673728
+        },
+        "26333": {
+          "cpu_pct": 38.7,
+          "rss_bytes": 152666112
+        }
+      }
+    },
+    {
+      "elapsed_s": 18.3664144591894,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.99289314820383,
+          "frames": 5423,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.150459149784357,
+          "frames": 5423,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.974730269953756,
+          "frames": 2637
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.967529303084628,
+          "frames": 5388
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.967529303084628,
+          "frames": 5388
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.5,
+          "rss_bytes": 25673728
+        },
+        "26333": {
+          "cpu_pct": 47.7,
+          "rss_bytes": 153124864
+        }
+      }
+    },
+    {
+      "elapsed_s": 19.38762929220684,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999907229432074,
+          "frames": 5433,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.132121834836282,
+          "frames": 5433,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.975528777000305,
+          "frames": 2642
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.979566751537083,
+          "frames": 5399
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.979566751537083,
+          "frames": 5399
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.1,
+          "rss_bytes": 25313280
+        },
+        "26333": {
+          "cpu_pct": 36.3,
+          "rss_bytes": 153567232
+        }
+      }
+    },
+    {
+      "elapsed_s": 20.414954542182386,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000711615942244,
+          "frames": 5443,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.997708943381673,
+          "frames": 5444,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.979306356520524,
+          "frames": 2647
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.952892939436822,
+          "frames": 5409
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.952892939436822,
+          "frames": 5409
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.8,
+          "rss_bytes": 25313280
+        },
+        "26333": {
+          "cpu_pct": 47.3,
+          "rss_bytes": 153534464
+        }
+      }
+    },
+    {
+      "elapsed_s": 21.43313662498258,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000219733399598,
+          "frames": 5453,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.997246676655072,
+          "frames": 5454,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.969560577998608,
+          "frames": 2652
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.969285360173501,
+          "frames": 5419
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.969285360173501,
+          "frames": 5419
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.9,
+          "rss_bytes": 25329664
+        },
+        "26333": {
+          "cpu_pct": 36.2,
+          "rss_bytes": 154157056
+        }
+      }
+    },
+    {
+      "elapsed_s": 22.452155709033832,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999804085470979,
+          "frames": 5463,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.000286912313264,
+          "frames": 5464,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.9484350296797,
+          "frames": 2657
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.93898721061511,
+          "frames": 5429
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.93898721061511,
+          "frames": 5429
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.9,
+          "rss_bytes": 25378816
+        },
+        "26333": {
+          "cpu_pct": 45.8,
+          "rss_bytes": 154222592
+        }
+      }
+    },
+    {
+      "elapsed_s": 23.478658959036693,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000420936085321,
+          "frames": 5474,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.000159696427806,
+          "frames": 5474,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.972722411199258,
+          "frames": 2662
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.919158770995029,
+          "frames": 5439
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.919158770995029,
+          "frames": 5439
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.0,
+          "rss_bytes": 25378816
+        },
+        "26333": {
+          "cpu_pct": 37.0,
+          "rss_bytes": 154861568
+        }
+      }
+    },
+    {
+      "elapsed_s": 24.492782999994233,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.00043853963902,
+          "frames": 5484,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.000007464588906,
+          "frames": 5484,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.9659429875894565,
+          "frames": 2667
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.917267347957026,
+          "frames": 5449
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.917267347957026,
+          "frames": 5449
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.5,
+          "rss_bytes": 25395200
+        },
+        "26333": {
+          "cpu_pct": 45.1,
+          "rss_bytes": 155435008
+        }
+      }
+    },
+    {
+      "elapsed_s": 25.515409084036946,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999507250811984,
+          "frames": 5494,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.00248794591686,
+          "frames": 5494,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.987355922990681,
+          "frames": 2672
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.950704539329251,
+          "frames": 5459
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.950704539329251,
+          "frames": 5459
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.9,
+          "rss_bytes": 25395200
+        },
+        "26333": {
+          "cpu_pct": 49.8,
+          "rss_bytes": 156123136
+        }
+      }
+    },
+    {
+      "elapsed_s": 26.542638292070478,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000498835086484,
+          "frames": 5504,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.924340825662117,
+          "frames": 5505,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.775743995912535,
+          "frames": 2677
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.92393640161996,
+          "frames": 5470
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.92393640161996,
+          "frames": 5470
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.5,
+          "rss_bytes": 25395200
+        },
+        "26333": {
+          "cpu_pct": 36.1,
+          "rss_bytes": 155254784
+        }
+      }
+    },
+    {
+      "elapsed_s": 27.558890625135973,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 10.000389386590173,
+          "frames": 5514,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.890437501813444,
+          "frames": 5515,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.7484290054895455,
+          "frames": 2682
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.922459940498992,
+          "frames": 5480
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.922459940498992,
+          "frames": 5480
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.2,
+          "rss_bytes": 25444352
+        },
+        "26333": {
+          "cpu_pct": 43.3,
+          "rss_bytes": 155369472
+        }
+      }
+    },
+    {
+      "elapsed_s": 28.575381792150438,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999854932716726,
+          "frames": 5525,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 9.922832344232965,
+          "frames": 5525,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.78147299756457,
+          "frames": 2687
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.959021674489579,
+          "frames": 5490
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.959021674489579,
+          "frames": 5490
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 4.1,
+          "rss_bytes": 25444352
+        },
+        "26333": {
+          "cpu_pct": 37.2,
+          "rss_bytes": 155795456
+        }
+      }
+    },
+    {
+      "elapsed_s": 29.596555000171065,
+      "streams": {
+        "radar1": {
+          "status": "AVAILABLE",
+          "hz": 9.999904847844178,
+          "frames": 5535,
+          "epoch": 1
+        },
+        "radar2": {
+          "status": "AVAILABLE",
+          "hz": 10.05449364629902,
+          "frames": 5536,
+          "epoch": 1
+        },
+        "csi1": {
+          "status": "AVAILABLE",
+          "hz": 4.557884000595866,
+          "frames": 2691
+        },
+        "accelerometer1": {
+          "status": "AVAILABLE",
+          "hz": 9.94305857308303,
+          "frames": 5500
+        },
+        "light1": {
+          "status": "AVAILABLE",
+          "hz": 9.94305857308303,
+          "frames": 5500
+        }
+      },
+      "processes": {
+        "25826": {
+          "cpu_pct": 3.8,
+          "rss_bytes": 25444352
+        },
+        "26333": {
+          "cpu_pct": 45.7,
+          "rss_bytes": 155828224
+        }
+      }
+    }
+  ],
+  "higher_rate_projections": [
+    {
+      "rate_hz": 5,
+      "required_bytes_s": 5591.200292197416,
+      "projection_only": true,
+      "baud": [
+        {
+          "baud": 115200,
+          "utilization": 0.48534724758658127,
+          "under_80pct": true
+        },
+        {
+          "baud": 460800,
+          "utilization": 0.12133681189664532,
+          "under_80pct": true
+        },
+        {
+          "baud": 921600,
+          "utilization": 0.06066840594832266,
+          "under_80pct": true
+        },
+        {
+          "baud": 1000000,
+          "utilization": 0.055912002921974166,
+          "under_80pct": true
+        },
+        {
+          "baud": 2000000,
+          "utilization": 0.027956001460987083,
+          "under_80pct": true
+        }
+      ]
+    },
+    {
+      "rate_hz": 20,
+      "required_bytes_s": 18549.465598319868,
+      "projection_only": true,
+      "baud": [
+        {
+          "baud": 115200,
+          "utilization": 1.6101966665208218,
+          "under_80pct": false
+        },
+        {
+          "baud": 460800,
+          "utilization": 0.40254916663020546,
+          "under_80pct": true
+        },
+        {
+          "baud": 921600,
+          "utilization": 0.20127458331510273,
+          "under_80pct": true
+        },
+        {
+          "baud": 1000000,
+          "utilization": 0.18549465598319867,
+          "under_80pct": true
+        },
+        {
+          "baud": 2000000,
+          "utilization": 0.09274732799159933,
+          "under_80pct": true
+        }
+      ]
+    },
+    {
+      "rate_hz": 50,
+      "required_bytes_s": 44465.996210564765,
+      "projection_only": true,
+      "baud": [
+        {
+          "baud": 115200,
+          "utilization": 3.8598955043893026,
+          "under_80pct": false
+        },
+        {
+          "baud": 460800,
+          "utilization": 0.9649738760973257,
+          "under_80pct": false
+        },
+        {
+          "baud": 921600,
+          "utilization": 0.48248693804866283,
+          "under_80pct": true
+        },
+        {
+          "baud": 1000000,
+          "utilization": 0.4446599621056476,
+          "under_80pct": true
+        },
+        {
+          "baud": 2000000,
+          "utilization": 0.2223299810528238,
+          "under_80pct": true
+        }
+      ]
+    },
+    {
+      "rate_hz": 100,
+      "required_bytes_s": 87660.2138976396,
+      "projection_only": true,
+      "baud": [
+        {
+          "baud": 115200,
+          "utilization": 7.609393567503437,
+          "under_80pct": false
+        },
+        {
+          "baud": 460800,
+          "utilization": 1.9023483918758592,
+          "under_80pct": false
+        },
+        {
+          "baud": 921600,
+          "utilization": 0.9511741959379296,
+          "under_80pct": false
+        },
+        {
+          "baud": 1000000,
+          "utilization": 0.8766021389763959,
+          "under_80pct": false
+        },
+        {
+          "baud": 2000000,
+          "utilization": 0.43830106948819797,
+          "under_80pct": true
+        }
+      ]
+    },
+    {
+      "rate_hz": 200,
+      "required_bytes_s": 174048.64927178924,
+      "projection_only": true,
+      "baud": [
+        {
+          "baud": 115200,
+          "utilization": 15.108389693731706,
+          "under_80pct": false
+        },
+        {
+          "baud": 460800,
+          "utilization": 3.7770974234329264,
+          "under_80pct": false
+        },
+        {
+          "baud": 921600,
+          "utilization": 1.8885487117164632,
+          "under_80pct": false
+        },
+        {
+          "baud": 1000000,
+          "utilization": 1.7404864927178925,
+          "under_80pct": false
+        },
+        {
+          "baud": 2000000,
+          "utilization": 0.8702432463589462,
+          "under_80pct": false
+        }
+      ]
+    }
+  ],
+  "projection_basis": "8N1: baud/10 bytes per second; existing text CSI plus 10 Hz radar and auxiliary output. No physical higher-rate test implied."
+}

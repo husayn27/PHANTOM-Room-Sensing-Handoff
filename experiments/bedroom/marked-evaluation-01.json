@@ -1,0 +1,10 @@
+{
+  "status": "NOT_MEASURED",
+  "groups": [],
+  "files": [
+    "experiments/bedroom/live-sessions/session-20261129-203628.jsonl",
+    "experiments/bedroom/live-sessions/session-20261129-203759.jsonl"
+  ],
+  "excluded_unmarked_or_simulated": 1577,
+  "caveat": "Ground truth is operator marking; occupancy only. Non-overlapping windows still share visits and manual segments. Cross-room differences require matched model versions, both occupancy classes and independent visits. Empty reference does not alter frozen-model probabilities."
+}

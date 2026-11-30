@@ -31,3 +31,8 @@ build/
 !experiments/phase9-intelligence-20261129/**/*.log
 # And phase 10
 !experiments/phase10-spatial-20261129/**/*.log
+# Continuous LIVE decision journals: large and appended while Studio runs
+experiments/live-sessions/
+experiments/*/live-sessions/
+# ESP-IDF component manager downloads (pinned by dependencies.lock)
+managed_components/

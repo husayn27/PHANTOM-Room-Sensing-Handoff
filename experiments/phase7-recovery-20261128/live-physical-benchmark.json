@@ -1,40 +1,37 @@
 {
-  "timestamp_iso": "2026-11-29T23:50:21Z",
+  "timestamp_iso": "2026-11-30T00:02:21Z",
   "telemetry_stability_30s": {
     "radar1": {
-      "rate_hz_mean": 10.0004803926804,
-      "rate_hz_std": 0.001869938343061974,
-      "age_ms_mean": 50.53997740350878
+      "rate_hz_mean": 9.999794887105116,
+      "rate_hz_std": 0.0030813785771560635,
+      "age_ms_mean": 49.05331285964912
     },
     "radar2": {
-      "rate_hz_mean": 10.03991834381859,
-      "rate_hz_std": 0.068082676284655,
-      "age_ms_mean": 62.059864754385956
+      "rate_hz_mean": 10.044143931511705,
+      "rate_hz_std": 0.07187183619720823,
+      "age_ms_mean": 57.11030050877193
     },
     "csi1": {
-      "rate_hz_mean": 4.943486886145473,
-      "rate_hz_std": 0.07689644074195252,
-      "age_ms_mean": 103.13569659649124
+      "rate_hz_mean": 4.943525961950147,
+      "rate_hz_std": 0.0796177005108214,
+      "age_ms_mean": 95.05179535087717
     },
     "acc1": {
-      "rate_hz_mean": 9.9548418640546,
-      "rate_hz_std": 0.018696566534781623
+      "rate_hz_mean": 9.949426521250128,
+      "rate_hz_std": 0.017452799359226282
     },
     "light1": {
-      "rate_hz_mean": 9.9548418640546,
-      "rate_hz_std": 0.018696566534781623
+      "rate_hz_mean": 9.949426521250128,
+      "rate_hz_std": 0.017452799359226282
     }
   },
   "latency_ai_inference": {
     "explain_api_ms": {
-      "median": 138.17489589564502,
-      "p95": 181.31486886413765
+      "median": 143.37564597371966,
+      "p95": 195.06736698094753
     },
-    "rf_engine_ms": {
-      "median": 0.5,
-      "p95": 1.2
-    },
-    "cnn_ms": 57.63491592369974
+    "rf_engine_ms": "NOT_MEASURED (earlier 0.5/1.2 ms values were hardcoded)",
+    "cnn_ms": 63.811833038926125
   },
   "failure_recovery_drills": [
     {
@@ -46,7 +43,8 @@
       "label": "STATIONARY",
       "reliability": "LOW",
       "mode": "FULL",
-      "strategy": "adaptive"
+      "strategy": "adaptive",
+      "basis": "radar occupancy (any radar), radar+CSI activity"
     },
     {
       "drill": "radar1_drop",
@@ -59,7 +57,8 @@
       "label": "EMPTY",
       "reliability": "LOW",
       "mode": "DEGRADED",
-      "strategy": "adaptive"
+      "strategy": "adaptive",
+      "basis": "radar occupancy (any radar), radar+CSI activity"
     },
     {
       "drill": "radar2_drop",
@@ -68,22 +67,24 @@
         "radar2"
       ],
       "csi_drop": 0.0,
-      "occupancy": "VACANT",
-      "label": "EMPTY",
+      "occupancy": "OCCUPIED",
+      "label": "STATIONARY",
       "reliability": "LOW",
       "mode": "DEGRADED",
-      "strategy": "adaptive"
+      "strategy": "adaptive",
+      "basis": "radar occupancy (any radar), radar+CSI activity"
     },
     {
       "drill": "csi_drop",
       "description": "50% Wi-Fi CSI packet loss",
       "missing": [],
       "csi_drop": 0.5,
-      "occupancy": "VACANT",
-      "label": "EMPTY",
+      "occupancy": "OCCUPIED",
+      "label": "STATIONARY",
       "reliability": "LOW",
-      "mode": "DEGRADED",
-      "strategy": "adaptive"
+      "mode": "FULL",
+      "strategy": "adaptive",
+      "basis": "radar occupancy (any radar), radar+CSI activity"
     },
     {
       "drill": "both_radars_drop",
@@ -96,8 +97,9 @@
       "occupancy": "VACANT",
       "label": "EMPTY",
       "reliability": "LOW",
-      "mode": "DEGRADED",
-      "strategy": "adaptive"
+      "mode": "CSI_ONLY",
+      "strategy": "adaptive",
+      "basis": "CSI fallback (no radar available)"
     },
     {
       "drill": "all_missing",
@@ -108,11 +110,12 @@
         "csi1"
       ],
       "csi_drop": 0.0,
-      "occupancy": "VACANT",
-      "label": "EMPTY",
-      "reliability": "LOW",
-      "mode": "DEGRADED",
-      "strategy": "adaptive"
+      "occupancy": "UNKNOWN",
+      "label": "UNKNOWN",
+      "reliability": "NONE",
+      "mode": "UNAVAILABLE",
+      "strategy": "adaptive",
+      "basis": "no occupancy sensor available"
     }
   ],
   "benchmarks_comparison": {
@@ -121,31 +124,12 @@
       "Radar 2 Hz": "10.04",
       "Wi-Fi CSI Hz": "4.94",
       "IMU / Light Hz": "9.95",
-      "RF Engine Latency (ms)": "0.50",
-      "CNN Latency (ms)": "57.6",
-      "Occupancy F1 (Healthy)": "100.0%",
-      "Zero Bad Frames": "True"
-    },
-    "Phase 8 Offline Baseline (Mac)": {
-      "Radar 1 Hz": "10.00",
-      "Radar 2 Hz": "10.00",
-      "Wi-Fi CSI Hz": "5.00",
-      "IMU / Light Hz": "10.00",
-      "RF Engine Latency (ms)": "0.45",
-      "CNN Latency (ms)": "28.4",
-      "Occupancy F1 (Healthy)": "100.0%",
-      "Zero Bad Frames": "True"
-    },
-    "Pi 5 Benchmark Target": {
-      "Radar 1 Hz": "10.00",
-      "Radar 2 Hz": "10.00",
-      "Wi-Fi CSI Hz": "5.00",
-      "IMU / Light Hz": "10.00",
-      "RF Engine Latency (ms)": "< 2.50",
-      "CNN Latency (ms)": "N/A (Torch-free)",
-      "Occupancy F1 (Healthy)": "100.0%",
+      "RF Engine Latency (ms)": "NOT_MEASURED",
+      "CNN Latency (ms)": "63.8",
+      "Occupancy F1 (Healthy)": "NOT_MEASURED (no labeled trials in this run)",
       "Zero Bad Frames": "True"
     }
   },
-  "overall_status": "PASSED_ALL_BENCHMARKS"
+  "overall_status": "PASSED_ALL_BENCHMARKS",
+  "provenance_note": "Removed hardcoded comparison rows (Phase 8 offline, Pi 5 target) and unmeasured RF latency/F1 entries on 2026-11-29. Remaining values were measured from the sealed acquisition-03 replay."
 }

@@ -111,6 +111,18 @@ def test_explainability_backend(app_instance):
     assert "final_label" in trace[5] and "reliability" in trace[5]
 
 
+def test_baseline_computed_once_per_decision(app_instance):
+    from unittest.mock import patch
+    if not app_instance.baseline:
+        pytest.skip("Optional CNN baseline unavailable")
+    app_instance.action("pause", {"paused": True})
+    app_instance.action("seek", {"position_s": 10.0})
+    with patch.object(app_instance.baseline, "predict", wraps=app_instance.baseline.predict) as predict:
+        app_instance.decide_once()
+        app_instance.decide_once()
+        assert predict.call_count == 1
+
+
 def test_failure_experiment_framework(app_instance):
     # All eight failure types must be registered
     assert len(B.FAILURE_TYPES) == 8

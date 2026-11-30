@@ -83,6 +83,42 @@ class Transitions:
                     basis="Two-second stable occupancy transitions, not measured entry/exit crossings")
 
 
+class EmptyReference:
+    """Operator-initiated lightweight CSI reference; never retrains the classifier."""
+    def __init__(self, now_ns):
+        self.start_ns = now_ns+15_000_000_000
+        self.stop_ns = self.start_ns+10_000_000_000
+        self.state, self.reason, self.reference = "COUNTDOWN", None, None
+
+    def update(self, points, now_ns):
+        if self.state in ("COMPLETE", "FAILED"):
+            return
+        self.state = "COUNTDOWN" if now_ns < self.start_ns else "RECORDING"
+        if now_ns < self.stop_ns:
+            return
+        pts = [p for p in points if self.start_ns <= p['host_ns'] <= self.stop_ns and p['values'] is not None]
+        gaps = [b['host_ns']-a['host_ns'] for a,b in zip(pts,pts[1:])]
+        if (len(pts)<35 or pts[-1]['host_ns']-pts[0]['host_ns']<8_500_000_000 or
+                max(gaps, default=0)>1_000_000_000 or len({p.get('epoch') for p in pts})!=1):
+            self.state, self.reason = "FAILED", "Incomplete or interrupted CSI reference; previous reference preserved"
+            return
+        a=np.array([p['values']['spectrum'] for p in pts])
+        db=20*np.log10(np.maximum(a,1.))
+        shape=db-np.median(db,axis=1,keepdims=True)
+        center=np.median(shape,axis=0)
+        noise=np.sqrt(np.mean((shape-center)**2,axis=1))
+        self.reference=dict(kind="OPERATOR_CONFIRMED_EMPTY",shape_db=center.tolist(),
+                            change_threshold_db=float(max(1.,np.quantile(noise,.99)*1.5)),
+                            start_ns=self.start_ns,stop_ns=self.stop_ns,packets=len(pts),
+                            affects="Channel-change diagnostic only; frozen CSI model unchanged")
+        self.state="COMPLETE"
+
+    def summary(self, now_ns):
+        return dict(state=self.state,reason=self.reason,
+                    remaining_s=max(0.,(self.stop_ns-now_ns)/1e9),
+                    instruction="Leave the room during the 15-second countdown; stay out for 10-second recording")
+
+
 def diagnostics(points, end_ns, reference=None):
     """Amplitude processing on contiguous packets; raw complex values stay in journals.
 
@@ -105,7 +141,7 @@ def diagnostics(points, end_ns, reference=None):
     db = 20*np.log10(np.maximum(a, 1.))
     shape = db-np.median(db, axis=1, keepdims=True)
     dt = np.diff(times)
-    hz = float(1/np.median(dt)) if len(dt) else None
+    hz = float(1/np.median(dt)) if len(dt) and np.median(dt)>0 else None
     gaps = sum(max(0, b.get("sequence", 0)-x.get("sequence", 0)-1) for x, b in zip(pts, pts[1:]))
     filtered = np.array([np.median(shape[max(0,i-2):i+1], axis=0) for i in range(len(shape))])
     std = shape.std(axis=0)
@@ -135,7 +171,7 @@ def diagnostics(points, end_ns, reference=None):
     if reference and len(reference.get("shape_db", [])) == a.shape[1]:
         change = float(np.sqrt(np.mean((np.median(shape[-min(20,len(shape)):], axis=0)-reference["shape_db"])**2)))
     out = dict(available=True, packet_count=len(pts), rate_hz=hz,
-               observed_hz=None if len(times)<2 else float((len(times)-1)/(times[-1]-times[0])),
+               observed_hz=None if len(times)<2 or times[-1]<=times[0] else float((len(times)-1)/(times[-1]-times[0])),
                timestamp_interval_ms=None if not len(dt) else dict(median=float(np.median(dt)*1000), p95=float(np.quantile(dt,.95)*1000), std=float(dt.std()*1000)),
                sequence_gaps=int(gaps), sequence_gap_fraction=gaps/max(1,gaps+len(pts)),
                loss_basis="Observed transmitter counter gaps; not independently measured over-air loss",
