@@ -46,3 +46,19 @@ from commit 8db7731 (cycle-3 checkpoint).
 - Artifact: docs/PHANTOM_PUBLIC_CSI_DATASETS.md.
 - Limitation: registration-gated datasets were assessed from papers/metadata
   only, not inspected.
+
+### 2026-11-30 periodic-01 — candidate periodic-motion pipeline (Phase 4, DONE)
+
+- Config: quality-gated 0.1-0.6 Hz candidate-component detector on amplitude +
+  sanitized phase; synthetic validation (56 carriers, correlated noise, known
+  frequencies/SNRs, motion bursts) + unlabeled soak characterization.
+- Result: synthetic detection 1.000/0.641/0.016 @ +6/-3/-9 dB in-band SNR;
+  RMSE 0.000 Hz when detected; 0/120 false alarms on noise/motion controls;
+  15 s/30 s/60 s windows: 0.21/0.46/0.88 @ -3 dB. Soak: 0/121 candidates (slow
+  drift, not periodic; injection sanity check confirms pipeline sensitivity).
+- Verdict: pipeline ready for E7 paced-breathing validation; soak provides no
+  evidence of periodic content (reported as absence, not as empty room).
+- Caveat: synthetic correlated-Gaussian noise is not RF noise — operating curve
+  is an upper bound.
+- Compute: 16.1 ms median per 30 s window (Mac); Pi 5 estimate favorable.
+- Artifacts: phantom_periodic.py (15 tests), experiments/wifi-research/20261130-periodic-01/.
