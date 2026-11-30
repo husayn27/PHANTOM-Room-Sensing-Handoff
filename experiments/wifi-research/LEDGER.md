@@ -227,3 +227,12 @@ from commit 8db7731 (cycle-3 checkpoint).
   (F1 0.886, B01 EMPTY recall 1.000) but still fails CI.
 - Artifacts: phantom_stationary.py, test_phantom_stationary.py,
   experiments/wifi-research/20261130-stationary-01/.
+
+## 20261130-phase7-decision — self-supervised representation learning: REJECTED
+- Decision input: invariant-01 Section 6. With 437 overlapping bedroom windows
+  (~50 effective independent samples), a learned encoder's capacity dwarfs the
+  data; domain-adversarial/contrastive/masked-reconstruction training would fit
+  room idiosyncrasies, and on unlabeled target data there is no way to detect
+  that motion information was discarded. Simple auditable transforms already
+  bound what invariance is achievable (invariant-01). Phase 7 NOT implemented;
+  revisit only with labeled bedroom data (TRIAL_PLAN).
