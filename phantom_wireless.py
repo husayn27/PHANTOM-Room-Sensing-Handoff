@@ -195,6 +195,54 @@ def decode(key: bytes, datagram: bytes) -> dict:
     }
 
 
+# --- clock offset estimation --------------------------------------------------
+
+class ClockOffset:
+    """EWMA estimator mapping a node's free-running µs clock to host ns.
+
+    Tracks the offset (host_ns - device_us*1000) with an exponential moving
+    average, plus an EWMA of the instantaneous drift (offset change per host
+    second, in ns/s). Round-trip time is a placeholder until sync beacons
+    exist (docs/PHANTOM_CSI_INTEGRITY.md section 5); it is always None here.
+    """
+
+    def __init__(self, alpha: float = 0.1):
+        if not 0 < alpha <= 1:
+            raise ValueError("alpha must be in (0, 1]")
+        self.alpha = alpha
+        self.offset_ns = None
+        self.drift_ns_per_s = 0.0
+        self.samples = 0
+        self.last_rtt_ns = None
+        self._last_host_ns = None
+        self._last_offset_ns = None
+
+    def update(self, host_ns: int, device_us: int):
+        offset = host_ns - device_us * 1000
+        if self.offset_ns is None:
+            self.offset_ns = float(offset)
+        else:
+            a = self.alpha
+            self.offset_ns = a * offset + (1 - a) * self.offset_ns
+            if self._last_host_ns is not None and host_ns > self._last_host_ns:
+                dt_s = (host_ns - self._last_host_ns) / 1e9
+                inst = (offset - self._last_offset_ns) / dt_s
+                self.drift_ns_per_s = a * inst + (1 - a) * self.drift_ns_per_s
+        self._last_host_ns = host_ns
+        self._last_offset_ns = offset
+        self.samples += 1
+
+    def estimate_host_ns(self, device_us: int):
+        """Best current host-ns estimate for a device timestamp."""
+        if self.offset_ns is None:
+            return None
+        return device_us * 1000 + self.offset_ns
+
+    def state(self) -> dict:
+        return dict(offset_ns=self.offset_ns, drift_ns_per_s=self.drift_ns_per_s,
+                    samples=self.samples, last_rtt_ns=self.last_rtt_ns)
+
+
 # --- sender ------------------------------------------------------------------
 
 def sender(key: bytes, addr, node_mac):
@@ -246,6 +294,7 @@ class Receiver:
         self.stats = defaultdict(lambda: {
             "received": 0, "bad_tag": 0, "bad_format": 0, "duplicates": 0,
             "sequence_gaps": 0, "last_device_us": None, "last_seen": None,
+            "last_bytes": None,
         })
 
     def start(self):
@@ -320,6 +369,7 @@ class Receiver:
             st["received"] += 1
             st["last_device_us"] = rec["device_us"]
             st["last_seen"] = host_ns
+            st["last_bytes"] = len(dg)
         self.callback(host_ns, node, seq, rec["device_us"], rec["lines"])
 
     def stats_snapshot(self) -> dict:

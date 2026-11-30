@@ -9,37 +9,71 @@ import signal
 from phantom_commission import Commission, inspect_run
 from phantom_recording import write_new, sha
 from phantom_studio import handler
+from phantom_wireless import WirelessError, key_from_env
+from phantom_wireless_commission import WirelessCommission
 
 TX_MAC = "30:76:f5:94:40:f8"
 RX_MAC = "e0:8c:fe:e6:79:d0"
 
 
+def parse_source(source):
+    """Parse 'serial:<port>' or 'udp:<bind_ip>:<port>' into an endpoint dict."""
+    parts = source.split(":")
+    if parts[0] == "serial" and len(parts) == 2 and parts[1]:
+        return dict(transport="serial", port=parts[1])
+    if parts[0] == "udp" and len(parts) == 3 and parts[1] and parts[2].isdigit():
+        return dict(transport="udp", bind=parts[1], port=int(parts[2]))
+    raise ValueError(f"Invalid source {source!r}; expected serial:<port> or udp:<bind_ip>:<port>")
+
+
+def resolve_endpoint(source, port):
+    """Backward-compatible source selection: --tx-source/--rx-source win over ports."""
+    if source is not None:
+        return parse_source(source)
+    if port is None:
+        raise ValueError("A serial port or an explicit source is required")
+    return dict(transport="serial", port=port)
+
+
 class Pair:
-    def __init__(self, root, tx_port, rx_port, factory=None, peripherals_wired=False, rx_baud=115200,
-                 rx_cohort=None, tx_cohort=None):
-        if str(Path(tx_port).resolve()) == str(Path(rx_port).resolve()):
+    def __init__(self, root, tx_port=None, rx_port=None, factory=None, peripherals_wired=False, rx_baud=115200,
+                 rx_cohort=None, tx_cohort=None, tx_source=None, rx_source=None):
+        tx = resolve_endpoint(tx_source, tx_port)
+        rx = resolve_endpoint(rx_source, rx_port)
+        identity = lambda e: (e["transport"], str(Path(e["port"]).resolve()) if e["transport"] == "serial"
+                              else (e["bind"], e["port"]))
+        if identity(tx) == identity(rx):
             raise ValueError("Independent serial ports required")
+        # Fail closed before any output exists: UDP sources need the pre-shared key.
+        key = key_from_env() if "udp" in (tx["transport"], rx["transport"]) else None
         self.root = Path(root)
         self.root.mkdir(parents=True, exist_ok=False)
         self.closed = False
         self.peripherals_wired = peripherals_wired
         domain = secrets.token_hex(16)
         self.streams = {}
+
+        def build(sensor_root, endpoint, **kwargs):
+            if endpoint["transport"] == "udp":
+                return WirelessCommission(sensor_root, endpoint["bind"], endpoint["port"],
+                                          key=key, **kwargs)
+            return Commission(sensor_root, endpoint["port"], factory, **kwargs)
+
         try:
-            self.streams["radar1"] = Commission(self.root/"radar1", tx_port, factory,
-                                               expected_mac=TX_MAC, clock_domain=domain,
-                                               auto_reconnect=True,
-                                               **(dict(cohort=tx_cohort) if tx_cohort else {}))
-            self.streams["radar2"] = Commission(self.root/"radar2", rx_port, factory,
-                                               expected_mac=RX_MAC, sensor_id="radar2",
-                                               csi_enabled=True,
-                                               cohort=rx_cohort or (f"rx-csi-rate-study-{rx_baud}" if rx_baud != 115200 else
-                                                       "rx-fixed-scale-aux-v1" if peripherals_wired else "rx-fixed-scale-radar-v1"),
-                                               clock_domain=domain, peripherals_enabled=peripherals_wired,
-                                               auto_reconnect=True, host_baud=rx_baud)
+            self.streams["radar1"] = build(self.root/"radar1", tx,
+                                           expected_mac=TX_MAC, clock_domain=domain,
+                                           auto_reconnect=True,
+                                           **(dict(cohort=tx_cohort) if tx_cohort else {}))
+            self.streams["radar2"] = build(self.root/"radar2", rx,
+                                           expected_mac=RX_MAC, sensor_id="radar2",
+                                           csi_enabled=True,
+                                           cohort=rx_cohort or (f"rx-csi-rate-study-{rx_baud}" if rx_baud != 115200 else
+                                                   "rx-fixed-scale-aux-v1" if peripherals_wired else "rx-fixed-scale-radar-v1"),
+                                           clock_domain=domain, peripherals_enabled=peripherals_wired,
+                                           auto_reconnect=True, host_baud=rx_baud)
             write_new(self.root/"session.json", dict(
                 schema="phantom-radar-pair-v1", mode="LIVE", clock_domain=domain,
-                boards=[dict(sensor=s, mac=c.expected_mac, port=c.serial_port)
+                boards=[dict(sensor=s, mac=c.expected_mac, port=c.serial_port, transport=c.transport)
                         for s, c in self.streams.items()],
                 unavailable=[] if peripherals_wired else ["accelerometer1", "light1"],
                 peripherals_wiring_operator_confirmed=peripherals_wired,
@@ -108,8 +142,10 @@ def main():
     sub = p.add_subparsers(dest="command", required=True)
     serve = sub.add_parser("serve")
     serve.add_argument("root", type=Path)
-    serve.add_argument("--tx-port", required=True)
-    serve.add_argument("--rx-port", required=True)
+    serve.add_argument("--tx-port")
+    serve.add_argument("--rx-port")
+    serve.add_argument("--tx-source", help="serial:<port> or udp:<bind_ip>:<port>; overrides --tx-port")
+    serve.add_argument("--rx-source", help="serial:<port> or udp:<bind_ip>:<port>; overrides --rx-port")
     serve.add_argument("--http-port", type=int, default=8772)
     serve.add_argument("--rx-baud", type=int, default=115200, help="Explicit receiver console baud for separate acquisition studies")
     serve.add_argument("--rx-cohort", help="Explicit receiver firmware cohort label (e.g. compact CSI encoding)")
@@ -125,8 +161,12 @@ def main():
         return
     if not args.allow_hardware_open:
         p.error("--allow-hardware-open is required")
-    app = Pair(args.root, args.tx_port, args.rx_port, peripherals_wired=args.peripherals_wired, rx_baud=args.rx_baud,
-               rx_cohort=args.rx_cohort, tx_cohort=args.tx_cohort)
+    try:
+        app = Pair(args.root, args.tx_port, args.rx_port, peripherals_wired=args.peripherals_wired, rx_baud=args.rx_baud,
+                   rx_cohort=args.rx_cohort, tx_cohort=args.tx_cohort,
+                   tx_source=args.tx_source, rx_source=args.rx_source)
+    except (ValueError, WirelessError) as exc:
+        p.error(str(exc))
     server = None
     def stop(*_):
         raise KeyboardInterrupt

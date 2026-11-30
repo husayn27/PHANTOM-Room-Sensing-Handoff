@@ -75,10 +75,11 @@ class Commission:
     def __init__(self, root, serial_port, serial_factory=None, clock=time.monotonic_ns,
                  expected_mac=EXPECTED_MAC, sensor_id="radar1", csi_enabled=False,
                  cohort="tx-radar-passive-v1", clock_domain=None, peripherals_enabled=False,
-                 auto_reconnect=False, host_baud=115200):
+                 auto_reconnect=False, host_baud=115200, transport="serial"):
         if host_baud not in (115200, 460800, 921600, 1000000, 2000000):
             raise ValueError("Unsupported explicit host baud")
         self.host_baud = host_baud
+        self.transport = transport
         identifier(sensor_id)
         identifier(cohort)
         BridgeDecoder(expected_mac)
@@ -115,6 +116,7 @@ class Commission:
         write_new(self.root/"session.json", dict(
             schema=SCHEMA, metadata=self.metadata, clock_domain=clock_domain or secrets.token_hex(16),
             hardware=dict(bridge_mac=expected_mac, serial_port=serial_port, host_baud=host_baud,
+                          transport=transport,
                           radar_model="HLK-LD2410C", pcb_revision="V1.1",
                           radar_uart_baud=256000, rx_gpio=16,
                           radar_firmware_version=None, physical_sync_verified=False,
@@ -171,6 +173,50 @@ class Commission:
         self.decoder = BridgeDecoder(self.expected_mac)
         self.event("segment", dict(epoch=self.epoch, host_ns=self.clock(), reason=reason))
 
+    def route_line(self, line, now):
+        """Route one received line record (without trailing newline) to the
+        peripherals, CSI, and radar decoders, journaling the resulting events.
+        Shared verbatim by the serial and UDP transports; ``now`` is the host
+        receipt timestamp in this commission's clock domain."""
+        try:
+            with self.lock:
+                auxiliary = self.peripherals.feed(bytes(line)+b"\n", now, self.epoch)
+                if auxiliary is not None:
+                    self.event("peripheral_packet", auxiliary)
+                elif self.peripherals.enabled and line.startswith(b"PHANTOM_AUX_FAULT,"):
+                    self.event("peripheral_fault", dict(
+                        epoch=self.epoch, host_ns=now, reason=self.peripherals.fault))
+            if line.startswith(b"PHANTOM_CSI_DROP,"):
+                raise OSError("CSI firmware output queue overflow; explicit new segment required")
+            if self.csi_parser and line.startswith((b"CSI_DATA,", b"type,", b"CSI_B64,", b"type_b64,")):
+                for raw_line, point in self.csi_parser.feed(bytes(line)+b"\n"):
+                    with self.lock:
+                        if self.csi_last is not None:
+                            self.csi_gaps += max(0, point["sequence"]-self.csi_last["sequence"]-1)
+                        packet = dict(point, sensor="csi1", host_ns=now,
+                                      epoch=self.epoch, identity=self.expected_mac,
+                                      raw_hex=raw_line.hex())
+                        self.event("csi_packet", packet)
+                        self.csi_frames += 1
+                        self.csi_last = packet
+                        self.csi_recent.append(now)
+            reports = self.decoder.feed(bytes(line)+b"\n")
+            with self.lock:
+                for report in reports:
+                    packet = dict(report, sensor=self.sensor_id, host_ns=now,
+                                  epoch=self.epoch, host_frame_sequence=self.frames,
+                                  radar_device_us=None,
+                                  timing="Host receipt and bridge chunk receipt, not radar measurement time")
+                    self.event("packet", packet)
+                    self.frames += 1
+                    self.last = packet
+                    self.recent.append(now)
+                    self.last_error = None
+        except (ValueError, UnicodeError) as exc:
+            with self.lock:
+                self.rejected += 1
+                self.event("reject", dict(epoch=self.epoch, host_ns=now, reason=str(exc)))
+
     def run_reader(self):
         delay = .5
         while not self.done.is_set():
@@ -214,44 +260,7 @@ class Commission:
                         raise OSError("Serial stream exceeds bounded line buffer")
                     while b"\n" in pending:
                         line, _, pending = pending.partition(b"\n")
-                        try:
-                            with self.lock:
-                                auxiliary = self.peripherals.feed(bytes(line)+b"\n", now, self.epoch)
-                                if auxiliary is not None:
-                                    self.event("peripheral_packet", auxiliary)
-                                elif self.peripherals.enabled and line.startswith(b"PHANTOM_AUX_FAULT,"):
-                                    self.event("peripheral_fault", dict(
-                                        epoch=self.epoch, host_ns=now, reason=self.peripherals.fault))
-                            if line.startswith(b"PHANTOM_CSI_DROP,"):
-                                raise OSError("CSI firmware output queue overflow; explicit new segment required")
-                            if self.csi_parser and line.startswith((b"CSI_DATA,", b"type,", b"CSI_B64,", b"type_b64,")):
-                                for raw_line, point in self.csi_parser.feed(bytes(line)+b"\n"):
-                                    with self.lock:
-                                        if self.csi_last is not None:
-                                            self.csi_gaps += max(0, point["sequence"]-self.csi_last["sequence"]-1)
-                                        packet = dict(point, sensor="csi1", host_ns=now,
-                                                      epoch=self.epoch, identity=self.expected_mac,
-                                                      raw_hex=raw_line.hex())
-                                        self.event("csi_packet", packet)
-                                        self.csi_frames += 1
-                                        self.csi_last = packet
-                                        self.csi_recent.append(now)
-                            reports = self.decoder.feed(bytes(line)+b"\n")
-                            with self.lock:
-                                for report in reports:
-                                    packet = dict(report, sensor=self.sensor_id, host_ns=now,
-                                                  epoch=self.epoch, host_frame_sequence=self.frames,
-                                                  radar_device_us=None,
-                                                  timing="Host receipt and bridge chunk receipt, not radar measurement time")
-                                    self.event("packet", packet)
-                                    self.frames += 1
-                                    self.last = packet
-                                    self.recent.append(now)
-                                    self.last_error = None
-                        except (ValueError, UnicodeError) as exc:
-                            with self.lock:
-                                self.rejected += 1
-                                self.event("reject", dict(epoch=self.epoch, host_ns=now, reason=str(exc)))
+                        self.route_line(line, now)
                 if now-last_received > 2_000_000_000:
                     raise OSError("Serial silent over 2 s; reopen in new segment")
                 self.update_status()
@@ -286,6 +295,7 @@ class Commission:
                         if len(csi_recent) > 1 and csi_recent[-1] > csi_recent[0] else None)
             return dict(schema=SCHEMA, mode="LIVE", root=str(self.root.resolve()),
                         sensor=self.sensor_id, bridge_mac=self.expected_mac, serial_port=self.serial_port,
+                        transport=self.transport,
                         prediction="UNKNOWN", confidence=None, status=status, age_s=age,
                         report_hz=rate, frames=self.frames, rejected=self.rejected, epoch=self.epoch,
                         values=self.last["values"] if status == "AVAILABLE" else None,
