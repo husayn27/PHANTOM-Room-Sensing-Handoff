@@ -193,6 +193,86 @@ Commits: 7762289 routing, 052b0c3 workspace/annotation/docs, ddfce34 monitor, 60
   clearly labeled Pi estimates, no physical Pi validation claimed).
 - Screenshots: `docs/screenshots/cycle2_{command_center,wifi_workspace,wifi_signal_quality}.png`.
 
+## Cycle 3 (2026-11-30, seventeen phases, same branch) — COMPLETE
+
+Directive: extract substantially more Wi-Fi intelligence; Wi-Fi is the primary research
+contribution. Autonomous overnight work under explicit prohibitions (no assuming the room is
+empty, no auto-labeling, no empty-room calibration, no health/sleep inference, no audio, no
+physical interventions, no data deletion, no firmware changes). Live acquisitions stayed
+UNLABELED; all analysis used the permitted soak (`acquisition-20261130T032309Z-sustained-20hz`)
+and the legacy 5 Hz labeled session. The adoption rule (>= +0.05 macro F1, CI excluding 0,
+positive all folds) held everywhere; **deployed models, fusion, tracker and firmware are
+unchanged**. Running ledger: `experiments/wifi-research/LEDGER.md`.
+
+Commits: 8db7731 monitor budget + detached relaunch, 39ac831 spatial, db1d9f2 datasets,
+031255c periodic + protocol, 8c236be corr-01, 41ddc8c temporal-01, f8e0d6d sigproc-01,
+12a14a5/ca6276e workspace panels, d6338f0 novelty, ea428a3 Pi 5 bench, f154490 fusion quality,
+9c7b07a stationary + invariant, e0e24c2 Phase 7 decision, cb89455 envintel-01.
+
+- Representation screen (sigproc-01, `phantom_csi_reps.py`, 34 tests): 18 representations
+  scored on stability/retention/environmental inflation. Gain normalization is mandatory;
+  pca_residual is the best stability/retention trade (d' 10.8, inflation 1.4x); phase reps
+  retain motion best (d' 11.3-11.5) but inflate 13-40x across environments (secondary only);
+  CUSUM is not a motion detector; ICA/BOCPD excluded with reasons.
+- Periodic-motion pipeline (periodic-01, `phantom_periodic.py`, 15 tests): autocorrelation-
+  corroborated spectral candidate detector with quality/motion/agreement gates. Synthetic
+  detection 1.000 @ +6 dB, 0/120 false alarms; **0/121 candidates on the real 30.6 min soak**
+  (data property, injection-verified). Breathing validation (E7) blocked on participation.
+- Correlation mechanism (corr-01, `phantom_corr_study.py`, 8 tests): the corr-only win is
+  directional protection — B01 drift moves motion_index DOWN, away from occupied; exactly
+  gain-invariant, 6/7 permutation-invariant. Calibration: corr-only ECE 0.053 vs deployed
+  0.103 (feeds fusionq-01).
+- Temporal reasoning (temporal-01, `phantom_temporal_study.py`, 15 tests): 13.6 s exits are
+  causal-window + posterior-decay dominated (tracker dwell 0 s); a faster path inherits the
+  B01 drift (0.31-0.35 empty occupied fraction), so fast/slow coexistence is answered NO;
+  KEEP_DEPLOYED_TRACKER.
+- Stationary presence (stationary-01, `phantom_stationary.py`, 15 tests): five pre-declared
+  candidates (subtle-channel RFs, Bayesian filter, 2-state HMM, adaptive threshold) on the
+  identical 54 held-out windows scored once — ALL fail the adoption rule vs deployed;
+  Bayes/HMM significantly worse. B01 error windows sit 3.4-4.3 robust-z BELOW training empty,
+  corroborating corr-01's directional-protection mechanism from a second angle.
+- Environment-invariant representations (invariant-01, `phantom_invariant.py`, 15 tests):
+  ratio == deployed gain normalization exactly; rank_source is the strongest source-only
+  shift reducer (3.41->1.19) but saturates motion (rejected); temporal_diff is the best
+  source-only motion-preserving reducer (3.41->1.51, sign-inverted index); coral_source
+  EXPLODES the shift (honest negative); per-room variants are recalibration, not invariance;
+  the phase-group shift is irreducible without labels (physical multipath difference).
+- Self-supervised learning (Phase 7): REJECTED with justification (invariant-01 S6) — ~50
+  effective independent samples, no label-free way to verify motion retention. Revisit with
+  labeled bedroom data.
+- Environmental intelligence (envintel-01, `phantom_env_intel.py`, 53 tests): 7 label-free
+  change detectors calibrated to a 1 FA/hr budget; synthetic typing 6/6; CUSUM-covariance
+  fastest at 0 FA/hr; documented blind spots by construction; soak inventory = 9 candidates,
+  all in the opening 10 min structured episode; actionable types mapped to deployed
+  CSI_SHIFT / hardware-fault / recalibration semantics. Mechanism-agnostic; never person
+  claims.
+- Workspace (Phase 13, commit 12a14a5): live sanitized-phase heatmap (server-side decode from
+  journal payloads, wrapped ±π, 1 s coherence indicator; 599/599 packets on real data,
+  coherence 0.998-0.999 live) and a live candidate periodic-component panel (correctly NO
+  CANDIDATE on real data) — both EXPERIMENTAL-labeled, decision path untouched.
+- Fusion quality (fusionq-01, `phantom_fusionq.py`, 10 tests): isotonic calibrator on
+  training-fold out-of-fold predictions (ECE 0.103 -> 0.016, in-sample sanity only), served
+  advisory-only in `/api/state` (`p_occupied_calibrated`, `fusion_quality` block with
+  trailing 30-min disagreement stats); decisions bit-identical with/without the artifact.
+- Pi 5 readiness (pi5bench-01, `phantom_pi5_bench.py`, 5 tests): worst representation 3.3 ms,
+  diagnostics refresh 123 ms, full decision tick 36 ms Mac-measured -> ESTIMATE 180-290 ms on
+  Pi 5; the 0.4 s decision-hop budget holds. `docs/PHANTOM_PI5_COMPATIBILITY.md` section 6.
+- Literature/novelty (Phase 16, `docs/PHANTOM_RESEARCH_COMPARISON.md`): 13-capability
+  comparison vs WiSee/CARM/PhaseBeat/Widar/SpotFi/ESP32 ecosystem (48 references, one flagged
+  unverified). Defensible contributions: 20 Hz complex-CSI ESP32 transport engineering with a
+  measured reliability envelope; live cross-modal disagreement monitoring; open evidence-
+  linked Studio; honest pre-registered methodology including rejected variants; a quantified
+  cross-environment failure instance. Top gap: disagreement-as-sensor-health.
+- Feasibility/protocol docs: `docs/PHANTOM_WIFI_SPATIAL.md` (link-crossing PLAUSIBLE = H5;
+  coordinates/multi-person NOT FEASIBLE on one link; 3-RX upgrade ~$30-45),
+  `docs/PHANTOM_PUBLIC_CSI_DATASETS.md` (no public dataset matches ESP32 1x1/56 HT-LTF/20 Hz
+  I/Q; pretrain->adapt weak-negative), `docs/PHANTOM_WIFI_VALIDATION_PROTOCOL.md` (E1-E8,
+  ~2 h, A/B session split; E4 uses measured link-crossing).
+- Full suite at closeout: 581 passed, 8 subtests (270 s).
+- Labeled cross-room accuracy remains NOT_MEASURED; breathing remains unvalidated; the next
+  gate is unchanged: run `docs/PHANTOM_WIFI_VALIDATION_PROTOCOL.md` / TRIAL_PLAN with a
+  participant.
+
 ## Honest assessment (running)
 
 - Deployed RF fusion remains the only validated capability (macro F1 0.773, wide CI); cycle 2
@@ -209,3 +289,9 @@ Commits: 7762289 routing, 052b0c3 workspace/annotation/docs, ddfce34 monitor, 60
   available in practice (I/Q preserved, coherence 0.999) for future breathing work (H4).
 - Next data gates: labeled bedroom trials (TRIAL_PLAN.md, ~2.5 h, one participant) unlock H1/H2
   and cross-room accuracy; labeled fast-motion and breathing protocols unlock H3/H4.
+- Cycle 3 narrowed the search space honestly: every model-side candidate (5 stationary, 9
+  improve-01, 4 fusion, invariance transforms) failed the pre-registered rule, so the deployed
+  stack stands not for lack of alternatives tried but because alternatives were tried and
+  measured. The extractable-without-labels Wi-Fi intelligence is now in the workspace (phase
+  stability, periodic candidates, environmental change types, calibrated confidence,
+  disagreement health) — all advisory, none deployed.
