@@ -1,0 +1,130 @@
+{
+ "format_audit": {
+  "format": "CSI_B64 compact base64 rows (type_b64 header), 115200 baud console",
+  "subcarriers_logged": 56,
+  "carriers": [
+   -28,
+   -27,
+   -26,
+   "...",
+   26,
+   27,
+   28
+  ],
+  "payload_bytes": 256,
+  "iq_carriers": 64,
+  "iq_available": true,
+  "iq_note": "I/Q IS available: the CSI_B64 compact format base64-encodes the same 256 signed bytes as the legacy text format, so per-carrier phase can be reconstructed from raw_hex (or serial.bin). Phase sanitization is therefore possible at 20 Hz.",
+  "rssi": {
+   "min": -60.0,
+   "mean": -59.99986342902407,
+   "max": -59.0
+  },
+  "gaps": {
+   "duration_s": 1834.634466,
+   "packets": 36611,
+   "mean_rate_hz": 19.954928722024782,
+   "dt_median_ms": 49.999999999954525,
+   "dt_p99_ms": 52.68790999998941,
+   "dt_max_ms": 101.85700000010911,
+   "lost_packets": 83,
+   "loss_fraction": 0.002261950182591159,
+   "jitter_ms": 2.4632121656519574
+  }
+ },
+ "decimation": {
+  "method": "every k-th packet by TX sequence counter, k=round(steps/span_s/target); mirrors phantom_adaptive.at_training_rate (radio-clock derived, loss-unbiased)",
+  "target_hz": 5.0,
+  "kept": 9147,
+  "total": 36611,
+  "effective_ratio": 4.002514485623702
+ },
+ "most_variable_subcarrier": {
+  "index": 15,
+  "carrier": -13,
+  "residual_std": 2.4140290320500726
+ },
+ "doppler_bands": {
+  "labels": [
+   "0.05-0.5 Hz",
+   "0.5-2.0 Hz",
+   "2.0-6.0 Hz",
+   "6.0-10.0 Hz"
+  ],
+  "mean_energy": [
+   0.08451083787807694,
+   0.5980523683740612,
+   1.1854747427592247,
+   0.8574961867912217
+  ],
+  "fraction_above_2p5_hz_real": 0.74956717757228,
+  "fraction_above_2p5_hz_white_noise_expectation": 0.775,
+  "fraction_above_2p5_hz_shuffled_surrogate_mean": 0.823778881786964,
+  "fraction_above_2p5_hz_shuffled_surrogate_p95": 0.8259207978154528,
+  "excess_over_surrogate": -0.07421170421468404
+ },
+ "transients": {
+  "n_transients": 7,
+  "rise_time_to_peak_20hz_s": {
+   "median": 0.65
+  },
+  "rise_time_to_peak_5hz_s": {
+   "median": 0.4
+  },
+  "timing_quantum_20hz_s": 0.05,
+  "timing_quantum_5hz_s": 0.2,
+  "note": "rise time = transient-onset-threshold crossing to peak; 5 Hz values are quantized to 0.2 s and alias short rises"
+ },
+ "feature_deltas": {
+  "consecutive_frame_correlation": {
+   "20hz": 0.9985425271535602,
+   "5hz": 0.9979319010979836
+  },
+  "motion_metric_1_minus_corr": {
+   "20hz": 0.0014574728464398223,
+   "5hz": 0.002068098902016424
+  },
+  "note": "correlation is computed on consecutive packets, so 20 Hz compares 50 ms apart and 5 Hz 200 ms apart; the metric is rate-dependent by construction",
+  "fine_variance_mean": {
+   "0.5s": 3.2266359929952464,
+   "1.0s": 3.4749877811153094,
+   "4.0s": 3.683269393078808
+  },
+  "fine_variance_mean_5hz": {
+   "0.5s": 2.1505975375668553,
+   "1.0s": 3.591162891366623,
+   "4.0s": 4.279956480802346
+  },
+  "fine_variance_cv_over_windows_20hz": {
+   "0.5s": 0.4242690473751031,
+   "1.0s": 0.3279872229638914,
+   "4.0s": 0.2484905888756849
+  }
+ },
+ "native_20hz_summary": {
+  "motion_intensity": {
+   "mean": 0.07211602612596069,
+   "p95": 0.09964788627606871,
+   "max": 0.22972678718915043
+  },
+  "environmental_change_db": {
+   "level_abs_max": 0.2247402917228971,
+   "level_drift_end": -0.1928562443704589,
+   "shape_rms_max": 0.17774777656719107
+  },
+  "pca_explained_first4": [
+   0.9705253675902216,
+   0.008183710049186547,
+   0.0017957176575411975,
+   0.0010122626339797993
+  ],
+  "sanitized_phase_available": true,
+  "sanitized_phase_window_dispersion_mean": 0.9990728850062851,
+  "label": "UNLABELED signal-level results; no occupancy/activity claims"
+ },
+ "conclusion": {
+  "energy_above_2p5_hz": "see doppler_bands: real fraction vs white-noise and shuffled-surrogate baselines",
+  "iq_verdict": "I/Q IS available: the CSI_B64 compact format base64-encodes the same 256 signed bytes as the legacy text format, so per-carrier phase can be reconstructed from raw_hex (or serial.bin). Phase sanitization is therefore possible at 20 Hz.",
+  "unlabeled": "all results are signal-level; no occupancy/activity accuracy claims"
+ }
+}
