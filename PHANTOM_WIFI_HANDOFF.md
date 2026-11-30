@@ -303,17 +303,37 @@ telemetry over Wi-Fi, while preserving the dedicated CSI sensing link. Governing
   0.226%, 0 CRC failures, coherence 0.9982). Physical A/B run pending firmware deployment.
 - Phase 6 distributed design (DONE, 98e9951): broadcast property (1 TX = N-1 links free),
   TDMA for multi-TX, quality-gated per-link fusion, per-room calibration, Pi 5 budget.
-- Phase 7 Studio nodes UI (IN PROGRESS, worker): read-only nodes/links card, room_layout.json
-  config surfaced when present.
-- Firmware `wireless-telemetry-v1` (IN PROGRESS, worker; tx/rx trees forked from deployed
-  sources; association + UDP telemetry queued from writer tasks, never the CSI callback;
-  sync beacons + health records). Bench checklist + my diff review gate any flash.
-- Simulated-node E2E validation (IN PROGRESS, worker): real 36k-packet soak replayed through
-  UDP into WirelessCommission must reproduce the serial journal exactly.
+- Phase 7 Studio nodes UI (DONE, 06ee459): read-only "Sensor nodes · EXPERIMENTAL" card on the
+  command center (per-node transport/status/rates/gap%/health/latency, CSI links sub-table,
+  room_layout.json surfaced when present); 7 tests; live on 8777 after restart (serial
+  transport, wireless fields null until firmware).
+- Firmware `wireless-telemetry-v1` (DONE, 2c039a7; review PASSED): tx/rx trees forked from
+  deployed. Reviewed line-by-line against the six invariants: CSI callback byte-identical
+  (both trees), TX pacing loop byte-identical, MAC filter first, all telemetry queued from
+  writer tasks below CSI priority (never the callback), channel forced to 11 with STA scan
+  restricted to 11 (channel unity; AP must be on ch 11 or association refuses, sensing never
+  moves), WIFI_PS_NONE, fail-open association-less without NVS creds (deployed behavior),
+  watchdog backoff 1/2/5/10/30 s never reboots/erases. Wire format matches phantom_wireless
+  exactly (24-byte little-endian header, newline-joined payload, HMAC-SHA256 truncated to 12).
+  Known asymmetry: firmware PSK loader does not strip ':'/spaces like key_from_env; provision
+  plain hex in NVS (fails closed as bad tags otherwise). Independent rebuild from clean dirs
+  succeeded (tx 823328 B, rx 847472 B; +120 B vs worker's metadata difference, both fit).
+- Simulated-node E2E validation (DONE, 630454a + verdict 57e39a4): the real 30.6-min soak
+  serial.bin (radar2) replayed over PHW1 UDP into WirelessCommission reproduces the serial
+  journal EXACTLY: 36,611 CSI + 18,348 radar + 18,347 aux records, 0 mismatches, receiver 0
+  gaps/dups/bad tags, 18,310 datagrams at ~1k/s loopback. Wireless data plane is lossless and
+  semantics-preserving vs serial.
+- Network compatibility (DONE, a825706): measured facts (laptop 5 GHz ch 132, DHCP /26,
+  crowded 2.4 GHz), channel-unity decision tree, client-isolation flagged for the empirical
+  test at deployment, NVS-static-IP v1 + mDNS upgrade path, Pi 5 hostapd fallback.
 - Toolchain ready (636f344): IDF 5.4.2 env rebuilt, cmake/ninja installed, both deployed
-  projects rebuild cleanly.
-- NOT DONE: physical wireless A/B, firmware flash, deployment notice to the user with the
-  physical steps (channel decision, one-time USB NVS provisioning, node placement).
+  projects rebuild cleanly; wireless-telemetry-v1 rebuild verified independently (see above).
+- Regression: full suite 630 passed + 8 subtests (2026-11-30, includes wireless/replay/nodes).
+- Recovery checkpoints re-verified MATCH (bedroom-wireless-transition-20261130).
+- NOT DONE: physical wireless A/B (phantom_ab_validation thresholds ready), firmware flash,
+  deployment notice to the user with the physical steps (channel decision, one-time USB NVS
+  provisioning incl. collector_ip/port alignment + plain-hex PSK, node placement, empirical
+  client-isolation test, verify-wireless-before-USB-disconnect order).
 
 ## Honest assessment (running)
 
