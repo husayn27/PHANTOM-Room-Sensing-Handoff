@@ -188,6 +188,8 @@ class UnifiedApp(L9.Live9):
         self.decision_history = deque(maxlen=720)
         self.disagreement_events = deque(maxlen=50)
         self._disagreement_state = None
+        # Per-tick CSI signal-quality timeline (native 20 Hz stream health).
+        self.signal_history = deque(maxlen=720)
         deployment = Path(deployment_dir)
         engine, dep = A.load_engine(deployment, "final")
         engines = {"final": engine}
@@ -306,6 +308,7 @@ class UnifiedApp(L9.Live9):
         self.decision_history.clear()
         self.disagreement_events.clear()
         self._disagreement_state = None
+        self.signal_history.clear()
 
     def _log_live(self):
         with self.lock:
@@ -518,6 +521,12 @@ class UnifiedApp(L9.Live9):
                                    active_mode=self.inference_mode,
                                    confidence_basis="Uncalibrated model probabilities, not measured accuracy")
             self.wifi_diagnostics = diag
+            if diag.get("available"):
+                self.signal_history.append(dict(
+                    t=end, motion_index=diag.get("motion_index"), rate_hz=diag.get("rate_hz"),
+                    observed_hz=diag.get("observed_hz"),
+                    gap_fraction=diag.get("sequence_gap_fraction"),
+                    change_db=diag.get("environmental_change_db")))
             if self.wifi_calibration and self.mode == "LIVE" and not self.simulated() and not self.sim_live:
                 previous = self.wifi_calibration.state
                 self.wifi_calibration.update(raw30.get("csi1", []), end)
@@ -734,7 +743,8 @@ class UnifiedApp(L9.Live9):
             if name == "truth":
                 if self.session is None:
                     raise ValueError("Ground-truth marking needs LIVE hardware mode")
-                self.session.mark(body.get("occupancy"), body.get("note", ""), self.clock())
+                self.session.mark(body.get("occupancy"), body.get("note", ""), self.clock(),
+                                  activity=body.get("activity"))
                 return self.state()
             if name == "seek":
                 pos = body.get("position_s", body.get("offset_s", 0.0))
@@ -1073,6 +1083,7 @@ class UnifiedApp(L9.Live9):
         base["decision_history"] = history[-240:]
         base["decision_history_span_s"] = (history[-1]["t"]-history[0]["t"])/1e9 if len(history) > 1 else 0
         base["disagreement_events"] = list(self.disagreement_events)[:20]
+        base["signal_history"] = list(self.signal_history)[-240:]
         base["wifi"] = self.wifi_diagnostics
         base["wifi_calibration"] = self.wifi_calibration.summary(self.clock()) if self.wifi_calibration else dict(state="NOT_STARTED")
         base["wifi_research"] = self.wifi_research

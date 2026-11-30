@@ -48,7 +48,10 @@ def test_replay_transport_actions(app_instance):
         st = app_instance.action("speed", {"speed": sp})
         assert app_instance.replay["speed"] == sp
 
-    # Test seek
+    # Test seek. Return to 1x speed first: at 8x the position advances 8x wall
+    # clock, so the per-tick decision cost alone can exceed the 1 s tolerance
+    # without the seek being inaccurate.
+    st = app_instance.action("speed", {"speed": 1.0})
     st = app_instance.action("seek", {"position_s": 12.0})
     app_instance.decide_once()
     assert abs(app_instance.state()["replay"]["position_s"] - 12.0) < 1.0

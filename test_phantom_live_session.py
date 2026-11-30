@@ -41,7 +41,39 @@ class LiveSessionTests(unittest.TestCase):
             s = LiveSession(d, {})
             with self.assertRaises(ValueError):
                 s.mark("MAYBE", "", 0)
+            with self.assertRaises(ValueError):
+                s.mark(None, "", 0, activity="SITTING")
             s.close()
+
+    def test_activity_marks_derive_occupancy_and_score_labels(self):
+        with tempfile.TemporaryDirectory() as d:
+            s = LiveSession(d, dict(source="test"))
+            s.mark(None, "", 1_000, activity="WALKING")
+            self.assertEqual(s.truth["occupancy"], "OCCUPIED")
+            self.assertEqual(s.truth["activity"], "WALKING")
+            comparison = dict(predictions=dict(
+                wifi=dict(occupancy="OCCUPIED", label="WALKING"),
+                radar=dict(occupancy="OCCUPIED", label="STATIONARY"),
+                combined=dict(occupancy="OCCUPIED", label="WALKING")))
+            r = rec(1_000 + SETTLE_NS, "OCCUPIED")
+            r["comparison"] = comparison
+            s.log(r, False)
+            sm = s.summary(1_000 + 2 * SETTLE_NS)
+            self.assertEqual(sm["scores"]["wifi"]["tp"], 1)
+            act = sm["activity_scores"]
+            self.assertEqual(act["wifi"]["correct"], 1)
+            self.assertEqual(act["wifi"]["accuracy"], 1.0)
+            self.assertEqual(act["radar"]["correct"], 0)  # said STATIONARY, truth WALKING
+            self.assertEqual(act["radar"]["accuracy"], 0.0)
+            self.assertEqual(act["tracker"]["n"], 0)  # tracker has no activity label, not scored
+            s.mark(None, "", 2_000, activity="EMPTY")
+            self.assertEqual(s.truth["occupancy"], "VACANT")
+            s.close()
+            lines = [json.loads(x) for x in open(s.path)]
+            truth_recs = [x for x in lines if x["kind"] == "truth"]
+            self.assertEqual(truth_recs[0]["activity"], "WALKING")
+            self.assertEqual(truth_recs[1]["activity"], "EMPTY")
+            self.assertEqual(truth_recs[1]["occupancy"], "VACANT")
 
 
 if __name__ == "__main__":

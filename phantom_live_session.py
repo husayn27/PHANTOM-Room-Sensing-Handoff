@@ -14,6 +14,8 @@ import time
 SETTLE_NS = 5_000_000_000
 SOURCES = ("phase8", "tracker", "cnn", "wifi", "radar", "combined")
 TRUTHS = ("OCCUPIED", "VACANT")
+ACTIVITIES = ("EMPTY", "STATIONARY", "WALKING")
+ACTIVITY_OCCUPANCY = {"EMPTY": "VACANT", "STATIONARY": "OCCUPIED", "WALKING": "OCCUPIED"}
 
 
 def _json(o):
@@ -37,29 +39,36 @@ class LiveSession:
         self.marks = 0
         self.error = None
         self.tally = {s: dict(n=0, unknown=0, tp=0, fp=0, tn=0, fn=0) for s in SOURCES}
+        self.activity_tally = {s: dict(n=0, correct=0, unknown=0) for s in SOURCES}
         self.mistakes = deque(maxlen=12)
         self._write(dict(kind="header", utc=self.started_utc, settle_s=SETTLE_NS/1e9, **header))
 
     def _write(self, rec):
         self.file.write(json.dumps(rec, default=_json, separators=(",", ":"))+"\n")
 
-    def mark(self, occupancy, note, now_ns):
+    def mark(self, occupancy, note, now_ns, activity=None):
         if occupancy not in TRUTHS+(None,):
             raise ValueError("Actual occupancy must be OCCUPIED, VACANT or null (stop marking)")
+        if activity is not None:
+            if activity not in ACTIVITIES:
+                raise ValueError("Actual activity must be EMPTY, STATIONARY or WALKING")
+            occupancy = ACTIVITY_OCCUPANCY[activity]
         if not isinstance(note, str) or len(note) > 500:
             raise ValueError("Note must be text up to 500 characters")
         with self.lock:
-            self.truth = None if occupancy is None else dict(occupancy=occupancy, since_ns=now_ns, note=note,
+            self.truth = None if occupancy is None else dict(occupancy=occupancy, activity=activity,
+                                                             since_ns=now_ns, note=note,
                                                              utc=time.strftime("%H:%M:%S"))
             self.marks += 1
             self._write(dict(kind="truth", t_ns=now_ns, utc=time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-                             occupancy=occupancy, note=note))
+                             occupancy=occupancy, activity=activity, note=note))
 
     def log(self, rec, simulated):
         with self.lock:
             truth = self.truth
             scored = (truth is not None and not simulated and rec["t_ns"]-truth["since_ns"] >= SETTLE_NS)
-            rec.update(kind="decision", truth=truth and truth["occupancy"], scored=scored)
+            rec.update(kind="decision", truth=truth and truth["occupancy"],
+                       truth_activity=truth and truth.get("activity"), scored=scored)
             if scored:
                 preds = dict(phase8=rec["phase8"]["occupancy"],
                              tracker=tracker_occupancy(rec["tracker"]["state"]),
@@ -75,6 +84,18 @@ class LiveSession:
                         c["tp" if pred == "OCCUPIED" else "fn"] += 1
                     else:
                         c["fp" if pred == "OCCUPIED" else "tn"] += 1
+                if truth.get("activity"):
+                    labels = dict(phase8=rec["phase8"].get("label"),
+                                  cnn=(rec.get("cnn") or {}).get("label"))
+                    for source in ("wifi", "radar", "combined"):
+                        labels[source] = (((rec.get("comparison") or {}).get("predictions") or {}).get(source) or {}).get("label")
+                    for src, pred in labels.items():
+                        a = self.activity_tally[src]
+                        a["n"] += 1
+                        if pred in ACTIVITIES:
+                            a["correct"] += int(pred == truth["activity"])
+                        else:
+                            a["unknown"] += 1
                 if preds["phase8"] != truth["occupancy"]:
                     p = rec["phase8"]
                     self.mistakes.appendleft(dict(utc=rec["utc"], truth=truth["occupancy"], predicted=p["occupancy"],
@@ -94,8 +115,13 @@ class LiveSession:
                 scores[src] = dict(c, accuracy=None if not decided else (c["tp"]+c["tn"])/decided,
                                    false_vacant_rate=None if not c["tp"]+c["fn"] else c["fn"]/(c["tp"]+c["fn"]),
                                    false_occupied_rate=None if not c["fp"]+c["tn"] else c["fp"]/(c["fp"]+c["tn"]))
+            activity_scores = {}
+            for src, a in self.activity_tally.items():
+                decided = a["correct"]+(a["n"]-a["correct"]-a["unknown"])
+                activity_scores[src] = dict(a, accuracy=None if not decided else a["correct"]/decided)
             return dict(path=str(self.path), started_utc=self.started_utc, records=self.records, marks=self.marks,
-                        truth=truth, scores=scores, mistakes=list(self.mistakes), error=self.error,
+                        truth=truth, scores=scores, activity_scores=activity_scores,
+                        mistakes=list(self.mistakes), error=self.error,
                         settle_s=SETTLE_NS/1e9,
                         basis="Scored only while you mark the actual state, from 5 s after each mark; "
                               "decisions overlap (4 s windows every 0.4 s), so counts overstate independent evidence.")

@@ -123,6 +123,49 @@
         hctx.fillRect(x,2,2,6);
       });
     }
+    // P(occupied) timeline per pipeline.
+    const pc=el('modalityProbability'),pctx=pc?.getContext('2d');
+    if(pctx){
+      pctx.fillStyle='#0d131d';pctx.fillRect(0,0,pc.width,pc.height);
+      const series=[['wifi','#6bb4ff'],['radar','#4dd099'],['combined','#e0a13e']];
+      pctx.strokeStyle='#3a4556';pctx.beginPath();
+      pctx.moveTo(40,pc.height/2);pctx.lineTo(pc.width-6,pc.height/2);pctx.stroke();
+      series.forEach(([key,color])=>{
+        const pts=hist.map(r=>r[key]?.p_occupied).filter(v=>v!==null&&v!==undefined);
+        if(pts.length<2)return;
+        pctx.strokeStyle=color;pctx.beginPath();
+        let started=false;
+        hist.forEach((row,i)=>{
+          const v=row[key]?.p_occupied;if(v===null||v===undefined)return;
+          const x=40+i*(pc.width-48)/Math.max(1,hist.length-1),y=pc.height-8-v*(pc.height-18);
+          if(started)pctx.lineTo(x,y);else{pctx.moveTo(x,y);started=true;}
+        });pctx.stroke();
+      });
+      pctx.font='10px sans-serif';
+      series.forEach(([key,color],i)=>{pctx.fillStyle=color;pctx.fillText(key,6,12+i*12);});
+    }
+    // CSI signal quality: motion intensity (left axis) + measured acquisition rate.
+    const sig=s.signal_history || [];
+    const qc=el('wifiSignalQuality'),qctx=qc?.getContext('2d');
+    if(qctx){
+      qctx.fillStyle='#0d131d';qctx.fillRect(0,0,qc.width,qc.height);
+      const motion=sig.map(r=>r.motion_index).filter(v=>v!==null&&v!==undefined);
+      const mMax=Math.max(0.05,...motion);
+      const draw=(get,color,scale)=>{
+        qctx.strokeStyle=color;qctx.beginPath();let started=false;
+        sig.forEach((row,i)=>{
+          const v=get(row);if(v===null||v===undefined)return;
+          const x=8+i*(qc.width-16)/Math.max(1,sig.length-1),y=qc.height-8-v*scale*(qc.height-18);
+          if(started)qctx.lineTo(x,y);else{qctx.moveTo(x,y);started=true;}
+        });qctx.stroke();
+      };
+      if(sig.length>1){
+        draw(r=>r.motion_index,'#6bb4ff',1/mMax);
+        draw(r=>r.observed_hz,'#4dd099',1/25);
+      }
+      qctx.font='10px sans-serif';qctx.fillStyle='#6bb4ff';qctx.fillText(`motion index (peak ${mMax.toFixed(3)})`,8,12);
+      qctx.fillStyle='#4dd099';qctx.fillText('acquisition Hz (25 full scale)',8,24);
+    }
     const events=s.disagreement_events || [];
     el('disagreementEvents').textContent=events.length
       ? events.map(e=>`${new Date(e.t_ns/1e6).toLocaleTimeString()} · ${e.kind} · ${e.detail}${e.active_mode?` · active: ${e.active_mode}`:''}`).join('  |  ')

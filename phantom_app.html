@@ -500,6 +500,10 @@ header::after {
   <strong title="Mark what is really happening; predictions are scored from 5 s after each mark">Actual occupancy:</strong>
   <button id="btnTruthOcc" title="Keyboard: O">Occupied (O)</button>
   <button id="btnTruthVac" title="Keyboard: V">Vacant (V)</button>
+  <strong title="Mark the actual activity; occupancy is derived (Empty=Vacant, others=Occupied)">Actual activity:</strong>
+  <button id="btnTruthEmpty" title="Keyboard: E">Empty (E)</button>
+  <button id="btnTruthStill" title="Keyboard: S">Still (S)</button>
+  <button id="btnTruthWalk" title="Keyboard: W">Walking (W)</button>
   <button id="btnTruthClear" title="Keyboard: C">Stop marking (C)</button>
   <span id="truthStatus" class="text-mono">Not marking</span>
   <span id="truthScore" class="text-mono" style="color:var(--text-muted);"></span>
@@ -526,6 +530,8 @@ header::after {
     <div style="margin-top:12px;">
       <div class="text-muted" style="font-size:.75rem;margin-bottom:4px;">Decision history per pipeline (occupancy over time; marks = cross-modal disagreement)</div>
       <canvas id="modalityHistory" width="900" height="96" style="width:100%;border:1px solid var(--border);border-radius:6px;"></canvas>
+      <div class="text-muted" style="font-size:.75rem;margin:6px 0 4px;">P(occupied) per pipeline over time</div>
+      <canvas id="modalityProbability" width="900" height="90" style="width:100%;border:1px solid var(--border);border-radius:6px;"></canvas>
       <div id="disagreementEvents" class="text-muted" style="font-size:.75rem;margin-top:6px;">No cross-modal disagreement events recorded.</div>
     </div>
     <div class="text-muted" style="font-size:.78rem;margin-top:8px;">All three pipelines run simultaneously on identical inputs. The selected mode is the ACTIVE decision engine: its predictions drive tracking, automation, supervisor and history. The other two are comparison models. Confidence is an uncalibrated model score.</div>
@@ -537,6 +543,7 @@ header::after {
     <div class="card"><h3>CSI model comparison · original-room trials</h3><p id="wifiResearchStatus"></p><div id="wifiResearchTable"></div><p><a href="/wifi-model-comparison.png" target="_blank" rel="noopener">Model comparison plot</a> · <a href="/wifi-confusion-matrices.png" target="_blank" rel="noopener">Confusion matrices</a></p></div>
     <div class="card"><h3>Generalization · external cohort and cross-room</h3><p id="wifiCrossroomStatus" role="status"></p><div id="wifiCrossroomBody"></div></div>
     <div class="card"><h2>Wi-Fi Intelligence</h2><p id="wifiStatus" role="status">Waiting for CSI</p><p class="text-muted">CSI-only inference uses the existing frozen Random Forest. Bedroom accuracy is unmeasured until labeled trials are available. Spectral peaks are signal diagnostics, not breathing measurements.</p><div id="wifiMetrics"></div><p id="wifiTransitions"></p></div>
+    <div class="card"><h3>CSI signal quality · native 20 Hz stream</h3><div class="text-muted" style="font-size:.75rem;margin-bottom:4px;">Motion intensity and measured acquisition rate over time (hardware stream, before any model decimation)</div><canvas id="wifiSignalQuality" width="900" height="110" style="width:100%;"></canvas></div>
     <div class="grid">
       <div class="card"><h3>Raw amplitude · time × 56 subcarriers</h3><canvas id="wifiHeatmap" width="900" height="260" style="width:100%;"></canvas></div>
       <div class="card"><h3>Filtered signal shape · dB, common gain removed</h3><canvas id="wifiFilteredHeatmap" width="900" height="260" style="width:100%;"></canvas></div>
@@ -1579,30 +1586,40 @@ function renderTruth(ls, decision) {
   } else {
     const settling = t.settling_s > 0 ? ` · settling ${t.settling_s.toFixed(1)} s` : "";
     const match = t.settling_s > 0 ? "" : (pred === t.occupancy ? " · ✓ matches" : ` · ✗ predicted ${pred}`);
-    $("truthStatus").textContent = `Marked ${t.occupancy} at ${t.utc}${settling}${match}`;
+    $("truthStatus").textContent = `Marked ${t.occupancy}${t.activity ? "/" + t.activity : ""} at ${t.utc}${settling}${match}`;
     $("truthStatus").style.color = t.settling_s > 0 ? "var(--text-muted)" : (pred === t.occupancy ? "var(--good)" : "var(--bad, #ff6b6b)");
   }
-  const names = { phase8: "Fusion", tracker: "Tracker", cnn: "CNN" };
-  $("truthScore").textContent = Object.entries(ls.scores).filter(([, c]) => c.n > 0).map(([k, c]) =>
-    `${names[k]} ${pctText(c.accuracy)} (n=${c.n}, false-vac ${pctText(c.false_vacant_rate)}, false-occ ${pctText(c.false_occupied_rate)}${c.unknown ? ", unknown " + c.unknown : ""})`
+  const names = { phase8: "Fusion", tracker: "Tracker", cnn: "CNN", wifi: "Wi-Fi", radar: "Radar", combined: "Combined" };
+  const occ = Object.entries(ls.scores).filter(([, c]) => c.n > 0).map(([k, c]) =>
+    `${names[k] || k} ${pctText(c.accuracy)} (n=${c.n}, false-vac ${pctText(c.false_vacant_rate)}, false-occ ${pctText(c.false_occupied_rate)}${c.unknown ? ", unknown " + c.unknown : ""})`
   ).join(" | ");
+  const act = ls.activity_scores ? Object.entries(ls.activity_scores).filter(([, a]) => a.n > 0 && a.accuracy !== null).map(([k, a]) =>
+    `${names[k] || k} ${pctText(a.accuracy)}`
+  ).join(" | ") : "";
+  $("truthScore").textContent = occ + (act ? ` · activity: ${act}` : "");
   $("sessionInfo").textContent = `● REC ${ls.records} decisions · ${ls.path.split("/").pop()}${ls.error ? " · ERROR " + ls.error : ""}`;
   $("truthMistakes").textContent = ls.mistakes.length ? "Recent fusion mistakes: " + ls.mistakes.slice(0, 3).map(m =>
     `${m.utc} truth ${m.truth} → ${m.predicted}/${m.label} p(occ)=${m.p_occupied ?? "–"} ${m.mode}`).join(" · ") : "";
 }
 
-async function markTruth(occupancy) {
-  const res = await request("truth", { occupancy });
+async function markTruth(occupancy, activity) {
+  const res = await request("truth", activity ? { activity } : { occupancy });
   if (res) render(res);
 }
 $("btnTruthOcc").onclick = () => markTruth("OCCUPIED");
 $("btnTruthVac").onclick = () => markTruth("VACANT");
+$("btnTruthEmpty").onclick = () => markTruth(null, "EMPTY");
+$("btnTruthStill").onclick = () => markTruth(null, "STATIONARY");
+$("btnTruthWalk").onclick = () => markTruth(null, "WALKING");
 $("btnTruthClear").onclick = () => markTruth(null);
 document.addEventListener("keydown", (e) => {
   if (e.metaKey || e.ctrlKey || e.altKey || ["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
   const k = e.key.toLowerCase();
   if (k === "o") markTruth("OCCUPIED");
   else if (k === "v") markTruth("VACANT");
+  else if (k === "e") markTruth(null, "EMPTY");
+  else if (k === "s") markTruth(null, "STATIONARY");
+  else if (k === "w") markTruth(null, "WALKING");
   else if (k === "c") markTruth(null);
 });
 
