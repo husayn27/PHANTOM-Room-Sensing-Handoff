@@ -641,6 +641,36 @@ header::after {
         </div>
       </div>
     </div>
+
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header">
+        <h2 class="card-title">Sensor nodes</h2>
+        <span class="tag tag-sim">EXPERIMENTAL</span>
+      </div>
+      <p class="text-muted" style="font-size:0.78rem; margin:0 0 8px;">
+        Distributed node transport and health tailed read-only from the acquisition journals.
+        Display only; never used by any decision path. Serial-only recordings show "—" for
+        wireless fields. Latency is an offset-inclusive approximation (host and node clocks
+        are not synchronized). Room labels come from the optional room_layout.json config.
+      </p>
+      <div style="overflow-x:auto;">
+        <table style="font-size:0.78rem;">
+          <thead><tr>
+            <th>Node</th><th>Room</th><th>MAC</th><th>Transport</th><th>Status</th>
+            <th>Radar Hz</th><th>CSI Hz</th><th>Aux Hz</th><th>CSI gap %</th>
+            <th>RSSI</th><th>Heap free</th><th>Drops (tel/CSI)</th><th>Latency ms</th>
+          </tr></thead>
+          <tbody id="nodesTable"></tbody>
+        </table>
+      </div>
+      <h4 style="margin:12px 0 4px; font-size:0.85rem; color:var(--text-muted);">CSI links</h4>
+      <div style="overflow-x:auto;">
+        <table style="font-size:0.78rem;">
+          <thead><tr><th>Link</th><th>Source</th><th>Hz</th><th>Motion index</th><th>Phase coherence</th></tr></thead>
+          <tbody id="linksTable"></tbody>
+        </table>
+      </div>
+    </div>
   </div>
 
   <!-- 2. SPATIAL INTELLIGENCE -->
@@ -1764,6 +1794,7 @@ function render(s) {
 
   // Render specific views
   renderCommandCenter(s);
+  renderNodes(s);
   renderSpatialIntelligence(s);
   renderSensorMonitoring(s);
   renderHistoricalAnalytics(s);
@@ -1846,6 +1877,69 @@ function renderCommandCenter(s) {
       <td style="color:var(--text-muted);">${e.detail || "-"}</td>
     `;
     evtTable.appendChild(row);
+  });
+}
+
+// Sensor nodes · EXPERIMENTAL (Phase 7 distributed nodes; display-only, no decision use)
+function renderNodes(s) {
+  const DASH = "—";
+  const dashNum = (v, d) => (v === null || v === undefined || Number.isNaN(v)) ? DASH : Number(v).toFixed(d === undefined ? 1 : d);
+  const statusTag = st => {
+    if (!st) return "tag-neutral";
+    if (st === "AVAILABLE") return "tag-good";
+    if (st === "STALE") return "tag-warn";
+    return "tag-sim";
+  };
+  const nt = $("nodesTable");
+  nt.replaceChildren();
+  const nodes = s.nodes || [];
+  if (!nodes.length) {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td colspan="13" style="color:var(--text-muted);">${DASH} (no live acquisition journals)</td>`;
+    nt.appendChild(row);
+  }
+  nodes.forEach(n => {
+    const rates = n.rates_hz || {};
+    const h = n.health || {};
+    const drops = (n.health && (h.telemetry_drops !== null || h.csi_drops !== null))
+      ? `${h.telemetry_drops === null ? DASH : h.telemetry_drops} / ${h.csi_drops === null ? DASH : h.csi_drops}`
+      : DASH;
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td><strong>${n.id || DASH}</strong></td>
+      <td>${n.room || DASH}</td>
+      <td class="text-mono" style="font-size:0.72rem;">${n.mac || DASH}</td>
+      <td><span class="tag tag-neutral">${n.transport || DASH}</span></td>
+      <td><span class="tag ${statusTag(n.status)}">${n.status || DASH}</span></td>
+      <td class="text-mono">${dashNum(rates.radar)}</td>
+      <td class="text-mono">${dashNum(rates.csi)}</td>
+      <td class="text-mono">${dashNum(rates.peripheral)}</td>
+      <td class="text-mono">${n.csi_gap_fraction_10m === null || n.csi_gap_fraction_10m === undefined ? DASH : (n.csi_gap_fraction_10m * 100).toFixed(1)}</td>
+      <td class="text-mono">${n.health && h.rssi !== null && h.rssi !== undefined ? h.rssi + " dBm" : DASH}</td>
+      <td class="text-mono">${n.health && h.heap_free !== null && h.heap_free !== undefined ? h.heap_free : DASH}</td>
+      <td class="text-mono">${drops}</td>
+      <td class="text-mono" title="${n.latency_basis || ""}">${dashNum(n.latency_ms_estimate, 2)}</td>
+    `;
+    nt.appendChild(row);
+  });
+  const lt = $("linksTable");
+  lt.replaceChildren();
+  const links = s.links || [];
+  if (!links.length) {
+    const row = document.createElement("tr");
+    row.innerHTML = `<td colspan="5" style="color:var(--text-muted);">${DASH}</td>`;
+    lt.appendChild(row);
+  }
+  links.forEach(l => {
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td><strong>${l.id || DASH}</strong></td>
+      <td>${l.source || DASH}</td>
+      <td class="text-mono">${dashNum(l.rate_hz)}</td>
+      <td class="text-mono">${dashNum(l.motion_index, 3)}</td>
+      <td class="text-mono">${dashNum(l.phase_coherence, 3)}</td>
+    `;
+    lt.appendChild(row);
   });
 }
 

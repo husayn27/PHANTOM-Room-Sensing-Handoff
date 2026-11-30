@@ -20,6 +20,7 @@ import os
 from pathlib import Path
 import secrets
 import signal
+import statistics
 import sys
 import threading
 import time
@@ -163,6 +164,204 @@ class SimulatedLiveFeed(threading.Thread):
             self.stats["error"] = f"{type(exc).__name__}: {exc}"
 
 
+NODE_STREAMS = ("radar1", "radar2")
+NODE_RATE_WINDOW_NS = 60_000_000_000
+NODE_CSI_GAP_WINDOW_NS = 600_000_000_000
+NODE_TAIL_BACKFILL_BYTES = 8_000_000
+
+
+class NodesTracker:
+    """Display-scoped incremental tail of the per-stream acquisition journals
+    (radar1/radar2) for the distributed sensor-node status card.
+
+    ADVISORY / EXPERIMENTAL: everything produced here is read-only display
+    state; nothing is consumed by any decision, prediction, or routing path.
+    Serial-only recordings simply have no wireless events and every wireless
+    field stays None.
+    """
+
+    def __init__(self, source):
+        self.source = Path(source)
+        self.lock = threading.Lock()
+        self.streams = {}
+        try:
+            session = json.loads((self.source/"session.json").read_text())
+        except Exception:
+            session = {}
+        boards = {b.get("sensor"): b for b in session.get("boards", []) if isinstance(b, dict)}
+        for sid in NODE_STREAMS:
+            sdir = self.source/sid
+            journal = sdir/"events.jsonl"
+            if not journal.is_file():
+                continue
+            board = boards.get(sid, {})
+            mac, transport = board.get("mac"), board.get("transport")
+            child_session = sdir/"session.json"
+            if child_session.is_file():
+                try:
+                    hw = json.loads(child_session.read_text()).get("hardware", {})
+                    mac = mac or hw.get("bridge_mac")
+                    transport = transport or hw.get("transport")
+                except Exception:
+                    pass
+            self.streams[sid] = dict(
+                id=sid, mac=mac, transport=transport or "serial",
+                journal=journal, offset=None, partial=b"",
+                radar=deque(), csi=deque(), aux=deque(), receipts=deque(),
+                health=None, health_ns=None, node_health=None, last_ns=None)
+
+    def poll(self):
+        with self.lock:
+            return self._poll()
+
+    def _poll(self):
+        for s in self.streams.values():
+            try:
+                size = s["journal"].stat().st_size
+            except OSError:
+                continue
+            if s["offset"] is None:
+                s["offset"] = max(0, size-NODE_TAIL_BACKFILL_BYTES)
+            if size < s["offset"]:  # journal rotated; restart from the backfill window
+                s["offset"], s["partial"] = max(0, size-NODE_TAIL_BACKFILL_BYTES), b""
+            try:
+                with s["journal"].open("rb") as f:
+                    f.seek(s["offset"])
+                    data = s["partial"]+f.read()
+            except OSError:
+                continue
+            lines = data.split(b"\n")
+            s["partial"] = lines.pop() if data and not data.endswith(b"\n") else b""
+            s["offset"] = size-len(s["partial"])
+            for raw in lines:
+                if not raw.strip():
+                    continue
+                try:
+                    entry = json.loads(raw)
+                except ValueError:
+                    continue
+                self._handle(s, entry)
+        now = max((s["last_ns"] or 0) for s in self.streams.values()) or None
+        if now is not None:
+            for s in self.streams.values():
+                self._prune(s, now)
+        return now
+
+    def _handle(self, s, entry):
+        kind, p = entry.get("kind"), entry.get("payload") or {}
+        host_ns = p.get("host_ns")
+        if isinstance(host_ns, (int, float)):
+            s["last_ns"] = max(s["last_ns"] or 0, int(host_ns))
+        if kind == "packet":
+            s["radar"].append(host_ns)
+        elif kind == "csi_packet":
+            s["csi"].append((host_ns, p.get("sequence")))
+        elif kind == "peripheral_packet":
+            s["aux"].append(host_ns)
+        elif kind == "wireless_receipt":
+            s["receipts"].append((host_ns, p.get("payload_seq"), p.get("device_us"), p.get("bytes")))
+        elif kind == "node_health":
+            s["node_health"] = p
+        elif kind == "health" and "status" in p:
+            s["health"], s["health_ns"] = p.get("status"), host_ns
+
+    @staticmethod
+    def _prune(s, now):
+        def drop_old(dq, window, key=lambda x: x):
+            while dq and (key(dq[0]) or 0) < now-window:
+                dq.popleft()
+        drop_old(s["radar"], NODE_RATE_WINDOW_NS)
+        drop_old(s["aux"], NODE_RATE_WINDOW_NS)
+        drop_old(s["receipts"], NODE_RATE_WINDOW_NS*2, key=lambda x: x[0])
+        drop_old(s["csi"], NODE_CSI_GAP_WINDOW_NS, key=lambda x: x[0])
+
+    @staticmethod
+    def _rate(times, now):
+        count = sum(1 for t in times if t is not None and now-NODE_RATE_WINDOW_NS <= t <= now)
+        return count/60. if count else None
+
+    @staticmethod
+    def _gaps(seqs):
+        ordered = sorted(q for q in seqs if isinstance(q, int))
+        gaps = sum(max(0, b-a-1) for a, b in zip(ordered, ordered[1:]))
+        span = ordered[-1]-ordered[0] if len(ordered) > 1 else 0
+        return gaps, span
+
+    def snapshot(self, now, room_layout=None, wifi_diag=None):
+        with self.lock:
+            return self._snapshot(now, room_layout=room_layout, wifi_diag=wifi_diag)
+
+    def _snapshot(self, now, room_layout=None, wifi_diag=None):
+        nodes = []
+        layout_nodes = (room_layout or {}).get("nodes", {}) if isinstance(room_layout, dict) else {}
+        layout_by_mac = {str(k).lower(): v for k, v in layout_nodes.items() if isinstance(v, dict)}
+        for sid in NODE_STREAMS:
+            s = self.streams.get(sid)
+            if s is None:
+                continue
+            recent_receipts = [r for r in s["receipts"]
+                               if r[0] is not None and now-NODE_RATE_WINDOW_NS <= r[0] <= now]
+            if s["health"] is not None:
+                status = s["health"]
+                status_age_s = (now-s["health_ns"])/1e9 if s["health_ns"] is not None else None
+            elif s["last_ns"] is not None:
+                age = (now-s["last_ns"])/1e9
+                status = "AVAILABLE" if age <= 1 else "STALE" if age <= 5 else "DISCONNECTED"
+                status_age_s = age
+            else:
+                status, status_age_s = None, None
+            csi_times = [t for t, _ in s["csi"]]
+            gaps, span = self._gaps([q for _, q in s["csi"]])
+            gap_fraction = gaps/span if span > 0 else None
+            health = None
+            if s["node_health"]:
+                h = s["node_health"]
+                health = dict(rssi=h.get("rssi"), heap_free=h.get("heap_free"),
+                              telemetry_drops=h.get("telemetry_drops"),
+                              csi_drops=h.get("csi_drops"),
+                              association_uptime_s=h.get("association_uptime_s"))
+            wireless = latency_ms = None
+            if recent_receipts:
+                seq_gaps, _ = self._gaps([r[1] for r in recent_receipts])
+                sizes = [r[3] for r in recent_receipts if isinstance(r[3], (int, float))]
+                wireless = dict(
+                    datagram_rate_hz=round(len(recent_receipts)/60., 3),
+                    avg_bytes=round(sum(sizes)/len(sizes), 1) if sizes else None,
+                    sequence_gaps=seq_gaps)
+                offsets = [r[0]-r[2]*1000 for r in recent_receipts
+                           if isinstance(r[0], (int, float)) and isinstance(r[2], (int, float))]
+                if offsets:
+                    latency_ms = round(float(statistics.median(offsets))/1e6, 2)
+            layout = layout_by_mac.get(str(s["mac"]).lower()) if s["mac"] else None
+            nodes.append(dict(
+                id=sid, mac=s["mac"], transport=s["transport"],
+                room=None if layout is None else layout.get("room_label"),
+                status=status, status_age_s=None if status_age_s is None else round(status_age_s, 2),
+                rates_hz=dict(radar=self._rate(s["radar"], now),
+                              csi=self._rate(csi_times, now),
+                              peripheral=self._rate(s["aux"], now)),
+                csi_gap_fraction_10m=gap_fraction,
+                health=health,
+                wireless=wireless,
+                latency_ms_estimate=latency_ms,
+                latency_basis=("Median(host receipt ns - node device us) over trailing 60 s; "
+                               "includes the unsynchronized host<->node clock offset, so it is an "
+                               "approximation of one-way latency, not a measurement")
+                if latency_ms is not None else None))
+        links = []
+        radar2 = self.streams.get("radar2")
+        if radar2 is not None and radar2["csi"]:
+            csi_rate = self._rate([t for t, _ in radar2["csi"]], now)
+            diag = wifi_diag if isinstance(wifi_diag, dict) and wifi_diag.get("available") else {}
+            phase = diag.get("phase") or {}
+            links.append(dict(
+                id="csi1", source="dedicated ESP-NOW link",
+                rate_hz=csi_rate,
+                motion_index=diag.get("motion_index"),
+                phase_coherence=phase.get("coherence_1s") if phase.get("available") else None))
+        return nodes, links
+
+
 class UnifiedApp(L9.Live9):
     """Unified application backend supporting complete replay transport and explainability."""
 
@@ -302,6 +501,11 @@ class UnifiedApp(L9.Live9):
         # through the LIVE intake path. None when the studio is in REPLAY or hardware LIVE.
         self.sim_live = None
         self.sim_live_feed = None
+
+        # ADVISORY / EXPERIMENTAL (Phase 7 distributed nodes): display-scoped tail of the
+        # acquisition journals for the sensor-node status card. Never read by any decision
+        # path; None when the studio runs without a live acquisition source.
+        self._nodes_tracker = NodesTracker(self.source) if self.source else None
 
         # Continuous record of every LIVE hardware decision, with optional operator-marked ground truth.
         self.session = None
@@ -1115,6 +1319,29 @@ class UnifiedApp(L9.Live9):
             rolling_disagreement=FQ.rolling_disagreement_stats(history),
         )
         base["signal_history"] = list(self.signal_history)[-240:]
+        # ADVISORY / EXPERIMENTAL (Phase 7 distributed nodes): per-node transport, health,
+        # and link status tailed read-only from the acquisition journals. Display only;
+        # all wireless fields are None for serial-only recordings. Room layout is an
+        # optional operator config in the Studio data dir, surfaced verbatim when present.
+        room_layout = None
+        layout_path = self.data/"room_layout.json" if self.data else None
+        if layout_path is not None and layout_path.is_file():
+            try:
+                room_layout = json.loads(layout_path.read_text())
+                base["room_layout"] = room_layout
+            except Exception:
+                room_layout = None
+        nodes, links = None, None
+        if self._nodes_tracker is not None:
+            try:
+                now_ns = self._nodes_tracker.poll()
+                if now_ns is not None:
+                    nodes, links = self._nodes_tracker.snapshot(
+                        now_ns, room_layout=room_layout, wifi_diag=self.wifi_diagnostics)
+            except Exception:
+                nodes, links = None, None
+        base["nodes"] = nodes
+        base["links"] = links
         base["wifi"] = self.wifi_diagnostics
         base["wifi_calibration"] = self.wifi_calibration.summary(self.clock()) if self.wifi_calibration else dict(state="NOT_STARTED")
         base["wifi_research"] = self.wifi_research
