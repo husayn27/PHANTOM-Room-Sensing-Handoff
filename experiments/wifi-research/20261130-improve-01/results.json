@@ -1,0 +1,1788 @@
+{
+  "schema": "phantom-wifi-improve-v1",
+  "status": "EXPLORATORY_WITHIN_SESSION",
+  "caveat": "Same within-session limits as run-03/ablation-01: one visit, one room, one participant, 54 test windows from 9 trials. The labeled data is the legacy 5 Hz Phase 7 session; native 20 Hz labeled data does not exist. Report only: no deployed model is replaced.",
+  "seed": 1729,
+  "bootstrap_reps": 5000,
+  "python": "3.14.2",
+  "code_sha256": "4c76e00811218538a4e61d19f8bd6d20b2f78a81736a59133506ffe736d1b1e4",
+  "adoption_rule": {
+    "baseline": "baseline_deployed_rf",
+    "min_macro_f1_gain": 0.05,
+    "ci_must_exclude_zero": true,
+    "gain_positive_in_every_fold": true,
+    "basis": "run-03 promotion rule minus the external Nov-18 check (no new external claim here)"
+  },
+  "diagnosis_empty": {
+    "n_empty_windows": 18,
+    "n_false_occupied": 6,
+    "false_occupied_rate": 0.3333333333333333,
+    "errors": [
+      {
+        "block": 1,
+        "trial": "B01-01-EMPTY-A01",
+        "end_ns": 1115254528749625,
+        "label": 0,
+        "p_empty": 0.3738333333333334,
+        "pred": 1,
+        "motion": 0.0036960020879939215
+      },
+      {
+        "block": 1,
+        "trial": "B01-01-EMPTY-A01",
+        "end_ns": 1115258528749625,
+        "label": 0,
+        "p_empty": 0.413,
+        "pred": 1,
+        "motion": 0.004346564800057795
+      },
+      {
+        "block": 1,
+        "trial": "B01-01-EMPTY-A01",
+        "end_ns": 1115262528749625,
+        "label": 0,
+        "p_empty": 0.3558333333333333,
+        "pred": 1,
+        "motion": 0.0035261766376517567
+      },
+      {
+        "block": 1,
+        "trial": "B01-01-EMPTY-A01",
+        "end_ns": 1115266528749625,
+        "label": 0,
+        "p_empty": 0.3984166666666667,
+        "pred": 1,
+        "motion": 0.003293385713734387
+      },
+      {
+        "block": 1,
+        "trial": "B01-01-EMPTY-A01",
+        "end_ns": 1115270528749625,
+        "label": 0,
+        "p_empty": 0.3863333333333333,
+        "pred": 1,
+        "motion": 0.003910627780993159
+      },
+      {
+        "block": 1,
+        "trial": "B01-01-EMPTY-A01",
+        "end_ns": 1115274528749625,
+        "label": 0,
+        "p_empty": 0.2858333333333334,
+        "pred": 1,
+        "motion": 0.003081686299080788
+      }
+    ],
+    "by_trial": {
+      "B01-01-EMPTY-A01": {
+        "block": 1,
+        "windows": 6,
+        "false_occupied": 6,
+        "called_stationary": 6,
+        "called_walking": 0,
+        "mean_p_empty": 0.36887500000000006,
+        "min_p_empty": 0.2858333333333334
+      },
+      "B02-01-EMPTY-A01": {
+        "block": 2,
+        "windows": 6,
+        "false_occupied": 0,
+        "called_stationary": 0,
+        "called_walking": 0,
+        "mean_p_empty": 0.9072162698412699,
+        "min_p_empty": 0.8275
+      },
+      "B03-01-EMPTY-A01": {
+        "block": 3,
+        "windows": 6,
+        "false_occupied": 0,
+        "called_stationary": 0,
+        "called_walking": 0,
+        "mean_p_empty": 0.7818293650793652,
+        "min_p_empty": 0.5618333333333334
+      }
+    },
+    "predicted_class_of_errors": {
+      "stationary": 6,
+      "walking": 0
+    },
+    "p_empty_of_errors": {
+      "median": 0.38008333333333333,
+      "share_within_0p1_of_threshold": 0.16666666666666666,
+      "min": 0.2858333333333334,
+      "max": 0.413
+    },
+    "top_shifted_features_of_errors": [
+      {
+        "feature": "norm_std_band5",
+        "median_z": -5.972709774096876
+      },
+      {
+        "feature": "norm_std_band6",
+        "median_z": -5.32548135368466
+      },
+      {
+        "feature": "motion_index",
+        "median_z": -4.6928793960150985
+      },
+      {
+        "feature": "norm_std_band7",
+        "median_z": -3.88587943825609
+      },
+      {
+        "feature": "norm_absdiff_band7",
+        "median_z": -3.5692882425657833
+      },
+      {
+        "feature": "norm_std_band1",
+        "median_z": -3.4770117216003484
+      }
+    ],
+    "top_shifted_features_of_correct_empty": [
+      {
+        "feature": "norm_absdiff_band6",
+        "median_z": 1.4255938331385494
+      },
+      {
+        "feature": "norm_std_band0",
+        "median_z": 1.2929455883300651
+      },
+      {
+        "feature": "norm_std_band7",
+        "median_z": 1.2831847864620196
+      },
+      {
+        "feature": "norm_std_band5",
+        "median_z": 1.1789940542677408
+      },
+      {
+        "feature": "norm_std_band6",
+        "median_z": 1.140696161559529
+      },
+      {
+        "feature": "norm_absdiff_band5",
+        "median_z": 1.0820153484989135
+      }
+    ],
+    "shift_z_errors": {
+      "norm_std_band0": -3.0143927025958233,
+      "norm_std_band1": -3.4770117216003484,
+      "norm_std_band2": -2.7361991378438963,
+      "norm_std_band3": -0.6386155789736337,
+      "norm_std_band4": -1.0218077525888645,
+      "norm_std_band5": -5.972709774096876,
+      "norm_std_band6": -5.32548135368466,
+      "norm_std_band7": -3.88587943825609,
+      "norm_absdiff_band0": -3.0424299460259574,
+      "norm_absdiff_band1": -2.124329646575763,
+      "norm_absdiff_band2": -2.2272423493625926,
+      "norm_absdiff_band3": -0.6100569141966247,
+      "norm_absdiff_band4": -0.25940122827341483,
+      "norm_absdiff_band5": -2.9387660060774863,
+      "norm_absdiff_band6": -2.964493301654785,
+      "norm_absdiff_band7": -3.5692882425657833,
+      "motion_index": -4.6928793960150985,
+      "amplitude_temporal_cv_mean": -1.9478639701502205,
+      "rssi_std": 1.949691906889467,
+      "rssi_absdiff_mean": 1.5823751397143568
+    },
+    "shift_z_correct_empty": {
+      "norm_std_band0": 1.2929455883300651,
+      "norm_std_band1": 0.606675714578791,
+      "norm_std_band2": 0.7537208278005456,
+      "norm_std_band3": 0.00560071751475516,
+      "norm_std_band4": 0.5607803856443506,
+      "norm_std_band5": 1.1789940542677408,
+      "norm_std_band6": 1.140696161559529,
+      "norm_std_band7": 1.2831847864620196,
+      "norm_absdiff_band0": 1.0241076910462412,
+      "norm_absdiff_band1": 0.6554637392706228,
+      "norm_absdiff_band2": 0.2449823118887851,
+      "norm_absdiff_band3": 0.23329838891065338,
+      "norm_absdiff_band4": 0.14504025209688118,
+      "norm_absdiff_band5": 1.0820153484989135,
+      "norm_absdiff_band6": 1.4255938331385494,
+      "norm_absdiff_band7": 1.0063862058791861,
+      "motion_index": 1.071389787582866,
+      "amplitude_temporal_cv_mean": 1.0287345252566338,
+      "rssi_std": 0.0,
+      "rssi_absdiff_mean": 0.0
+    },
+    "permutation_importance_train": {
+      "norm_std_band0": 0.0,
+      "norm_std_band1": 0.0,
+      "norm_std_band2": 0.0,
+      "norm_std_band3": 0.0045289855072463735,
+      "norm_std_band4": 0.0,
+      "norm_std_band5": 0.0,
+      "norm_std_band6": 0.0,
+      "norm_std_band7": 0.0,
+      "norm_absdiff_band0": 0.0,
+      "norm_absdiff_band1": 0.0,
+      "norm_absdiff_band2": 0.0,
+      "norm_absdiff_band3": 0.0009057971014492794,
+      "norm_absdiff_band4": 0.0018115942028985588,
+      "norm_absdiff_band5": 0.0,
+      "norm_absdiff_band6": 0.0,
+      "norm_absdiff_band7": 0.0,
+      "motion_index": 0.03170289855072463,
+      "amplitude_temporal_cv_mean": 0.0006038647342995196,
+      "rssi_std": 0.0,
+      "rssi_absdiff_mean": 0.0
+    },
+    "permutation_importance_scope": "Occupied-vote accuracy drop on the training folds (in-sample; the deployed expert was trained on these windows), averaged over folds, 8 permutations/feature",
+    "motion_index": {
+      "errors": {
+        "B01": null
+      },
+      "note": "per-error motion index is in errors[].motion"
+    },
+    "train_empty_motion_p95": {
+      "B01": 0.014190505984220197,
+      "B02": 0.014190505984220197,
+      "B03": 0.0129059846977633
+    },
+    "interpretation": [
+      "6/6 false-occupied errors are called STATIONARY and 0/6 WALKING, so the failure is primarily EMPTY-vs-STATIONARY confusion, not motion leakage from the WALKING class.",
+      "Only 17% of error windows have P(EMPTY) within 0.1 of the 0.5 threshold (median 0.38): these are confident misclassifications of a whole block, not borderline votes, so threshold retuning alone cannot fix the errors without sacrificing occupied recall.",
+      "Error windows sit far from the training EMPTY distribution (top |median z|: norm_std_band5 -6.0, norm_std_band6 -5.3, motion_index -4.7), i.e. within-room block-to-block EMPTY drift, not a normalization bug: the deployed features are already gain-normalized, and the shift is in the correlation/variance structure.",
+      "The occupied vote is driven by motion_index (drop 0.032), norm_std_band3 (drop 0.005), norm_absdiff_band4 (drop 0.002)."
+    ]
+  },
+  "diagnosis_exit": {
+    "trials": {
+      "B02-05-ENTRY_EXIT-A01": {
+        "block": 2,
+        "window_latency_s": {
+          "2s": 14.399999999999999,
+          "4s": 12.799999999999997,
+          "8s": 16.799999999999997
+        },
+        "smoothing_latency_s": {
+          "halflife_0s": 12.799999999999997,
+          "halflife_0.8s": 14.0,
+          "halflife_1.6s": 15.200000000000003,
+          "halflife_3.2s": 16.799999999999997
+        },
+        "threshold_latency_s": {
+          "0.30": 15.200000000000003,
+          "0.35": 14.799999999999997,
+          "0.40": 14.799999999999997,
+          "0.45": 12.799999999999997,
+          "0.50": 12.799999999999997,
+          "0.55": 12.799999999999997,
+          "0.60": 12.799999999999997,
+          "0.65": 12.799999999999997,
+          "0.70": 12.799999999999997
+        },
+        "decay": {
+          "p_occ_at_cue": 0.35272619047619047,
+          "p_occ_4s_after": 0.9816666666666667,
+          "p_occ_8s_after": 0.9983333333333333,
+          "p_occ_min": 0.03500000000000003,
+          "first_instantaneous_below_0p5_s": 0.0,
+          "sustained_vacant_latency_s": 12.799999999999997
+        }
+      },
+      "B03-05-ENTRY_EXIT-A01": {
+        "block": 3,
+        "window_latency_s": {
+          "2s": 14.0,
+          "4s": null,
+          "8s": null
+        },
+        "smoothing_latency_s": {
+          "halflife_0s": null,
+          "halflife_0.8s": null,
+          "halflife_1.6s": null,
+          "halflife_3.2s": null
+        },
+        "threshold_latency_s": {
+          "0.30": null,
+          "0.35": null,
+          "0.40": null,
+          "0.45": null,
+          "0.50": null,
+          "0.55": null,
+          "0.60": 17.6,
+          "0.65": 17.6,
+          "0.70": 16.4
+        },
+        "decay": {
+          "p_occ_at_cue": 0.7925833333333333,
+          "p_occ_4s_after": 0.9816666666666667,
+          "p_occ_8s_after": 0.7720833333333333,
+          "p_occ_min": 0.3408333333333333,
+          "first_instantaneous_below_0p5_s": 16.799999999999997,
+          "sustained_vacant_latency_s": null
+        }
+      }
+    },
+    "attribution": {
+      "window_length": "Comparing 2/4/8 s retrained models at threshold 0.5 with no smoothing isolates the causal window: every post-exit window still contains up to (window length) of pre-exit person data, so P(occupied) cannot fall until the person has mostly left the window.",
+      "smoothing": "The deployed decision path applies no temporal smoothing (ablation-01 transitions are independent per window); the smoothing sweep shows smoothing would add lag, so it contributes 0 s to the baseline lag.",
+      "threshold": "The 0.5 occupied threshold on a slowly decaying posterior: exit is declared only when P(occupied) < 0.5 sustained for 2 s; a higher vacant threshold would detect exits sooner at the cost of false VACANT on occupied windows (see threshold_tuned variant)."
+    },
+    "basis": "Deployed holdout csi1 expert, 0.4 s decision hop. Exit cue at 30 s (planned, not measured). Sustained VACANT = all decisions in the next 2 s vacant (ablation-01 definition). Retrained window models use the identical feature definition at 2/4/8 s, trained on the same training-fold windows (window-length-sufficient subsets)."
+  },
+  "variant_meta": [
+    {
+      "held": 1,
+      "bg_reference_windows": 17,
+      "classweight": {
+        "chosen_empty_weight": 4.0,
+        "inner_macro_f1": 0.9038778380550533,
+        "grid": [
+          1.0,
+          2.0,
+          4.0
+        ]
+      },
+      "threshold": {
+        "chosen_tau": 0.7,
+        "inner_macro_f1": 0.9636607812932022,
+        "grid": [
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7
+        ],
+        "scope": "threshold/hysteresis tune on inner leave-one-block-out retrained RFs (training folds only); the tuned rule is then applied to the deployed holdout expert's probabilities"
+      },
+      "hysteresis": {
+        "chosen_enter_exit": [
+          0.5,
+          0.7
+        ],
+        "inner_macro_f1": 0.9191338047864477,
+        "grid": [
+          [
+            0.3,
+            0.5
+          ],
+          [
+            0.3,
+            0.6
+          ],
+          [
+            0.3,
+            0.7
+          ],
+          [
+            0.4,
+            0.5
+          ],
+          [
+            0.4,
+            0.6
+          ],
+          [
+            0.4,
+            0.7
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.6
+          ],
+          [
+            0.5,
+            0.7
+          ]
+        ]
+      },
+      "group_importance_train": {
+        "amp": 0.0,
+        "norm": 0.0,
+        "var": 0.0,
+        "corr": 0.0,
+        "fft": 0.0,
+        "pca": 0.0,
+        "bg": 0.0,
+        "phase": 0.0
+      },
+      "dropped_group": "amp",
+      "cnn1d": {
+        "parameters": 3539,
+        "serialized_bytes": 16853
+      }
+    },
+    {
+      "held": 2,
+      "bg_reference_windows": 17,
+      "classweight": {
+        "chosen_empty_weight": 4.0,
+        "inner_macro_f1": 0.6521520187209336,
+        "grid": [
+          1.0,
+          2.0,
+          4.0
+        ]
+      },
+      "threshold": {
+        "chosen_tau": 0.3,
+        "inner_macro_f1": 0.713950356547444,
+        "grid": [
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7
+        ],
+        "scope": "threshold/hysteresis tune on inner leave-one-block-out retrained RFs (training folds only); the tuned rule is then applied to the deployed holdout expert's probabilities"
+      },
+      "hysteresis": {
+        "chosen_enter_exit": [
+          0.3,
+          0.5
+        ],
+        "inner_macro_f1": 0.676771964763789,
+        "grid": [
+          [
+            0.3,
+            0.5
+          ],
+          [
+            0.3,
+            0.6
+          ],
+          [
+            0.3,
+            0.7
+          ],
+          [
+            0.4,
+            0.5
+          ],
+          [
+            0.4,
+            0.6
+          ],
+          [
+            0.4,
+            0.7
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.6
+          ],
+          [
+            0.5,
+            0.7
+          ]
+        ]
+      },
+      "group_importance_train": {
+        "amp": 0.0,
+        "norm": 0.0,
+        "var": 0.0,
+        "corr": 0.0,
+        "fft": 0.0,
+        "pca": 0.0,
+        "bg": 0.0,
+        "phase": 0.0
+      },
+      "dropped_group": "amp",
+      "cnn1d": {
+        "parameters": 3539,
+        "serialized_bytes": 16853
+      }
+    },
+    {
+      "held": 3,
+      "bg_reference_windows": 17,
+      "classweight": {
+        "chosen_empty_weight": 1.0,
+        "inner_macro_f1": 0.4260143773821585,
+        "grid": [
+          1.0,
+          2.0,
+          4.0
+        ]
+      },
+      "threshold": {
+        "chosen_tau": 0.3,
+        "inner_macro_f1": 0.6111848248071158,
+        "grid": [
+          0.3,
+          0.35,
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7
+        ],
+        "scope": "threshold/hysteresis tune on inner leave-one-block-out retrained RFs (training folds only); the tuned rule is then applied to the deployed holdout expert's probabilities"
+      },
+      "hysteresis": {
+        "chosen_enter_exit": [
+          0.3,
+          0.7
+        ],
+        "inner_macro_f1": 0.6702508960573477,
+        "grid": [
+          [
+            0.3,
+            0.5
+          ],
+          [
+            0.3,
+            0.6
+          ],
+          [
+            0.3,
+            0.7
+          ],
+          [
+            0.4,
+            0.5
+          ],
+          [
+            0.4,
+            0.6
+          ],
+          [
+            0.4,
+            0.7
+          ],
+          [
+            0.5,
+            0.5
+          ],
+          [
+            0.5,
+            0.6
+          ],
+          [
+            0.5,
+            0.7
+          ]
+        ]
+      },
+      "group_importance_train": {
+        "amp": 0.0,
+        "norm": 0.0,
+        "var": 0.0,
+        "corr": 0.0,
+        "fft": 0.0,
+        "pca": 0.0,
+        "bg": 0.0,
+        "phase": 0.0
+      },
+      "dropped_group": "amp",
+      "cnn1d": {
+        "parameters": 3539,
+        "serialized_bytes": 16853
+      }
+    }
+  ],
+  "main": {
+    "baseline_deployed_rf": {
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.6666666666666666,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.48936170212765956,
+        0.9232456140350876
+      ]
+    },
+    "classweight_rf": {
+      "n": 54,
+      "accuracy": 0.7962962962962963,
+      "macro_f1": 0.7948717948717948,
+      "confusion_matrix": [
+        [
+          11,
+          7,
+          0
+        ],
+        [
+          4,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.7333333333333333,
+          "recall": 0.6111111111111112,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.7777777777777778,
+          "f1": 0.717948717948718,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7962962962962963,
+      "occupancy_fpr": 0.3888888888888889,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.7777777777777778,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5294117647058824,
+        0.9628482972136223
+      ]
+    },
+    "fft_only_rf": {
+      "n": 54,
+      "accuracy": 0.8333333333333334,
+      "macro_f1": 0.8332046332046333,
+      "confusion_matrix": [
+        [
+          13,
+          5,
+          0
+        ],
+        [
+          4,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.7647058823529411,
+          "recall": 0.7222222222222222,
+          "f1": 0.7428571428571429,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.7368421052631579,
+          "recall": 0.7777777777777778,
+          "f1": 0.7567567567567568,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8333333333333334,
+      "occupancy_fpr": 0.2777777777777778,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.7777777777777778,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.722007722007722,
+        0.9440559440559441
+      ]
+    },
+    "cnn1d": {
+      "n": 54,
+      "accuracy": 0.5740740740740741,
+      "macro_f1": 0.5514245014245015,
+      "confusion_matrix": [
+        [
+          12,
+          0,
+          6
+        ],
+        [
+          6,
+          5,
+          7
+        ],
+        [
+          3,
+          1,
+          14
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.8333333333333334,
+          "recall": 0.2777777777777778,
+          "f1": 0.4166666666666667,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.5185185185185185,
+          "recall": 0.7777777777777778,
+          "f1": 0.6222222222222222,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7222222222222222,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.25,
+      "stationary_recall": 0.2777777777777778,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.24007187780772687,
+        0.8395989974937343
+      ]
+    },
+    "hgb_main": {
+      "n": 54,
+      "accuracy": 0.6111111111111112,
+      "macro_f1": 0.5691960252935863,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          11,
+          3,
+          4
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.5217391304347826,
+          "recall": 0.6666666666666666,
+          "f1": 0.5853658536585366,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.3333333333333333,
+          "recall": 0.16666666666666666,
+          "f1": 0.2222222222222222,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "f1": 0.9,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.6851851851851852,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.3055555555555556,
+      "stationary_recall": 0.16666666666666666,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.3512820512820513,
+        0.7463101399271612
+      ]
+    },
+    "bg_sameblock_rf": {
+      "n": 54,
+      "accuracy": 0.7037037037037037,
+      "macro_f1": 0.6929824561403509,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          8,
+          8,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.6,
+          "recall": 0.6666666666666666,
+          "f1": 0.631578947368421,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.5714285714285714,
+          "recall": 0.4444444444444444,
+          "f1": 0.5,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7407407407407407,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.2222222222222222,
+      "stationary_recall": 0.4444444444444444,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.4370015948963317,
+        0.9249999999999999
+      ]
+    },
+    "hysteresis_tuned": {
+      "n": 54,
+      "accuracy": 0.8148148148148148,
+      "macro_f1": 0.8142414860681114,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          14,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.7,
+          "recall": 0.7777777777777778,
+          "f1": 0.7368421052631579,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.7777777777777778,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5546666666666704,
+        1.0
+      ]
+    },
+    "drop_least_rf": {
+      "n": 54,
+      "accuracy": 0.7407407407407407,
+      "macro_f1": 0.7313725490196079,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          10,
+          4
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.625,
+          "recall": 0.5555555555555556,
+          "f1": 0.5882352941176471,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "f1": 0.9,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.5555555555555556,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.4666666666666666,
+        0.90558615263572
+      ]
+    },
+    "threshold_tuned": {
+      "n": 54,
+      "accuracy": 0.7962962962962963,
+      "macro_f1": 0.7961389961389962,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          5,
+          13,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.7058823529411765,
+          "recall": 0.6666666666666666,
+          "f1": 0.6857142857142857,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6842105263157895,
+          "recall": 0.7222222222222222,
+          "f1": 0.7027027027027027,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7962962962962963,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1388888888888889,
+      "stationary_recall": 0.7222222222222222,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5291764705882364,
+        0.9814671814671815
+      ]
+    },
+    "corr_only_rf": {
+      "n": 54,
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8856481481481482,
+      "confusion_matrix": [
+        [
+          17,
+          1,
+          0
+        ],
+        [
+          1,
+          13,
+          4
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.9444444444444444,
+          "recall": 0.9444444444444444,
+          "f1": 0.9444444444444444,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1": 0.8125,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "f1": 0.9,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.9629629629629629,
+      "occupancy_fpr": 0.05555555555555555,
+      "occupancy_fnr": 0.027777777777777776,
+      "stationary_recall": 0.7222222222222222,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.7338095238095238,
+        0.9814671814671815
+      ]
+    }
+  },
+  "paired_vs_baseline": {
+    "classweight_rf": {
+      "macro_f1_gain": 0.02156598131830334,
+      "gain_ci95": [
+        -0.03856323856323873,
+        0.08349007314524559
+      ],
+      "prob_gain_positive": 0.6724,
+      "fold_gain": {
+        "B01": 0.10317460317460309,
+        "B02": 0.0,
+        "B03": -0.05516705516705511
+      }
+    },
+    "fft_only_rf": {
+      "macro_f1_gain": 0.059898819651141855,
+      "gain_ci95": [
+        -0.07238151943108662,
+        0.2595627103636257
+      ],
+      "prob_gain_positive": 0.8034,
+      "fold_gain": {
+        "B01": 0.3698412698412699,
+        "B02": 0.0,
+        "B03": -0.11188811188811187
+      }
+    },
+    "cnn1d": {
+      "macro_f1_gain": -0.22188131212898998,
+      "gain_ci95": [
+        -0.421678222541304,
+        -0.05865114124937698
+      ],
+      "prob_gain_positive": 0.0,
+      "fold_gain": {
+        "B01": -0.2418546365914787,
+        "B02": -0.26666666666666683,
+        "B03": -0.24961149961149953
+      }
+    },
+    "hgb_main": {
+      "macro_f1_gain": -0.20410978825990522,
+      "gain_ci95": [
+        -0.388856697657057,
+        0.0
+      ],
+      "prob_gain_positive": 0.0,
+      "fold_gain": {
+        "B01": -0.14468864468864467,
+        "B02": 0.0,
+        "B03": -0.41072261072261074
+      }
+    },
+    "bg_sameblock_rf": {
+      "macro_f1_gain": -0.08032335741314056,
+      "gain_ci95": [
+        -0.2984126984126985,
+        0.05354645354645349
+      ],
+      "prob_gain_positive": 0.1566,
+      "fold_gain": {
+        "B01": -0.16666666666666669,
+        "B02": -0.0722222222222223,
+        "B03": 0.05594405594405594
+      }
+    },
+    "hysteresis_tuned": {
+      "macro_f1_gain": 0.040935672514619936,
+      "gain_ci95": [
+        -0.06313686313686317,
+        0.11111111111111105
+      ],
+      "prob_gain_positive": 0.854,
+      "fold_gain": {
+        "B01": 0.10317460317460309,
+        "B02": -0.0722222222222223,
+        "B03": 0.05594405594405594
+      }
+    },
+    "drop_least_rf": {
+      "macro_f1_gain": -0.041933264533883574,
+      "gain_ci95": [
+        -0.1246031746031746,
+        0.0
+      ],
+      "prob_gain_positive": 0.0,
+      "fold_gain": {
+        "B01": -0.1071428571428572,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "threshold_tuned": {
+      "macro_f1_gain": 0.022833182585504708,
+      "gain_ci95": [
+        -0.06313686313686317,
+        0.11111111111111105
+      ],
+      "prob_gain_positive": 0.6974,
+      "fold_gain": {
+        "B01": 0.10317460317460309,
+        "B02": -0.0722222222222223,
+        "B03": 0.0
+      }
+    },
+    "corr_only_rf": {
+      "macro_f1_gain": 0.1123423345946567,
+      "gain_ci95": [
+        -0.10206641496964064,
+        0.39160839160839156
+      ],
+      "prob_gain_positive": 0.8252,
+      "fold_gain": {
+        "B01": 0.2976190476190476,
+        "B02": 0.1777777777777777,
+        "B03": -0.05516705516705511
+      }
+    }
+  },
+  "window_subset": {
+    "n_windows": 54,
+    "note": "Eval ends where 2 s, 4 s and 8 s causal windows all meet the scaled minimum packet count (16 for 8 s); in this session that is all 54 canonical windows, so the earliest 8 s windows contain ~6 s of data. window_4s_rf is the deployed expert re-scored on the subset, identical to the paired baseline by construction.",
+    "results": {
+      "window_2s_rf": {
+        "n": 54,
+        "accuracy": 0.7407407407407407,
+        "macro_f1": 0.7323421676362853,
+        "confusion_matrix": [
+          [
+            12,
+            6,
+            0
+          ],
+          [
+            5,
+            10,
+            3
+          ],
+          [
+            0,
+            0,
+            18
+          ]
+        ],
+        "per_class": {
+          "EMPTY": {
+            "precision": 0.7058823529411765,
+            "recall": 0.6666666666666666,
+            "f1": 0.6857142857142857,
+            "n": 18
+          },
+          "STATIONARY": {
+            "precision": 0.625,
+            "recall": 0.5555555555555556,
+            "f1": 0.5882352941176471,
+            "n": 18
+          },
+          "WALKING": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.9230769230769231,
+            "n": 18
+          }
+        },
+        "occupancy_accuracy": 0.7962962962962963,
+        "occupancy_fpr": 0.3333333333333333,
+        "occupancy_fnr": 0.1388888888888889,
+        "stationary_recall": 0.5555555555555556,
+        "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+        "macro_f1_ci95": [
+          0.46060606060606063,
+          0.9249999999999999
+        ]
+      },
+      "window_4s_rf": {
+        "n": 54,
+        "accuracy": 0.7777777777777778,
+        "macro_f1": 0.7733058135534915,
+        "confusion_matrix": [
+          [
+            12,
+            6,
+            0
+          ],
+          [
+            4,
+            12,
+            2
+          ],
+          [
+            0,
+            0,
+            18
+          ]
+        ],
+        "per_class": {
+          "EMPTY": {
+            "precision": 0.75,
+            "recall": 0.6666666666666666,
+            "f1": 0.7058823529411765,
+            "n": 18
+          },
+          "STATIONARY": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "n": 18
+          },
+          "WALKING": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526315,
+            "n": 18
+          }
+        },
+        "occupancy_accuracy": 0.8148148148148148,
+        "occupancy_fpr": 0.3333333333333333,
+        "occupancy_fnr": 0.1111111111111111,
+        "stationary_recall": 0.6666666666666666,
+        "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+        "macro_f1_ci95": [
+          0.48936170212765956,
+          0.9232456140350876
+        ]
+      },
+      "window_8s_rf": {
+        "n": 54,
+        "accuracy": 0.8703703703703703,
+        "macro_f1": 0.8605658709106985,
+        "confusion_matrix": [
+          [
+            18,
+            0,
+            0
+          ],
+          [
+            4,
+            11,
+            3
+          ],
+          [
+            0,
+            0,
+            18
+          ]
+        ],
+        "per_class": {
+          "EMPTY": {
+            "precision": 0.8181818181818182,
+            "recall": 1.0,
+            "f1": 0.9,
+            "n": 18
+          },
+          "STATIONARY": {
+            "precision": 1.0,
+            "recall": 0.6111111111111112,
+            "f1": 0.7586206896551724,
+            "n": 18
+          },
+          "WALKING": {
+            "precision": 0.8571428571428571,
+            "recall": 1.0,
+            "f1": 0.9230769230769231,
+            "n": 18
+          }
+        },
+        "occupancy_accuracy": 0.9259259259259259,
+        "occupancy_fpr": 0.0,
+        "occupancy_fnr": 0.1111111111111111,
+        "stationary_recall": 0.6111111111111112,
+        "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+        "macro_f1_ci95": [
+          0.75,
+          1.0
+        ]
+      },
+      "baseline_deployed_rf": {
+        "n": 54,
+        "accuracy": 0.7777777777777778,
+        "macro_f1": 0.7733058135534915,
+        "confusion_matrix": [
+          [
+            12,
+            6,
+            0
+          ],
+          [
+            4,
+            12,
+            2
+          ],
+          [
+            0,
+            0,
+            18
+          ]
+        ],
+        "per_class": {
+          "EMPTY": {
+            "precision": 0.75,
+            "recall": 0.6666666666666666,
+            "f1": 0.7058823529411765,
+            "n": 18
+          },
+          "STATIONARY": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666,
+            "f1": 0.6666666666666666,
+            "n": 18
+          },
+          "WALKING": {
+            "precision": 0.9,
+            "recall": 1.0,
+            "f1": 0.9473684210526315,
+            "n": 18
+          }
+        },
+        "occupancy_accuracy": 0.8148148148148148,
+        "occupancy_fpr": 0.3333333333333333,
+        "occupancy_fnr": 0.1111111111111111,
+        "stationary_recall": 0.6666666666666666,
+        "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+        "macro_f1_ci95": [
+          0.48936170212765956,
+          0.9232456140350876
+        ]
+      }
+    },
+    "paired_vs_baseline": {
+      "window_2s_rf": {
+        "macro_f1_gain": -0.04096364591720614,
+        "gain_ci95": [
+          -0.21164021164021163,
+          0.09531209531209528
+        ],
+        "fold_gain": {
+          "B01": -0.1344322344322344,
+          "B02": 0.12183372183372176,
+          "B03": -0.05834165834165839
+        }
+      },
+      "window_4s_rf": {
+        "macro_f1_gain": 0.0,
+        "gain_ci95": [
+          0.0,
+          0.0
+        ],
+        "fold_gain": {
+          "B01": 0.0,
+          "B02": 0.0,
+          "B03": 0.0
+        }
+      },
+      "window_8s_rf": {
+        "macro_f1_gain": 0.08726005735720699,
+        "gain_ci95": [
+          -0.07251275040748728,
+          0.3698412698412699
+        ],
+        "fold_gain": {
+          "B01": 0.3698412698412699,
+          "B02": -0.0722222222222223,
+          "B03": 0.05594405594405594
+        }
+      }
+    }
+  },
+  "latency_ms": {
+    "baseline_deployed_rf": {
+      "median": 8.964354055933654,
+      "p95": 9.961276676040143
+    },
+    "bg_sameblock_rf": {
+      "median": 9.323333390057087,
+      "p95": 12.03033069614321
+    },
+    "classweight_rf": {
+      "median": 8.896937943063676,
+      "p95": 9.887693868950008
+    },
+    "threshold_tuned": {
+      "median": 8.966854424215853,
+      "p95": 11.137544317170978
+    },
+    "hysteresis_tuned": {
+      "median": 9.221646003425121,
+      "p95": 14.488208014518019
+    },
+    "corr_only_rf": {
+      "median": 9.15202044416219,
+      "p95": 12.790639104787255
+    },
+    "fft_only_rf": {
+      "median": 9.010625071823597,
+      "p95": 9.962724917568266
+    },
+    "drop_least_rf": {
+      "median": 8.900750428438187,
+      "p95": 9.484687319491059
+    },
+    "hgb_main": {
+      "median": 5.334958550520241,
+      "p95": 10.860797809436916
+    },
+    "cnn1d": {
+      "median": 0.08743756916373968,
+      "p95": 0.32331654801964704
+    }
+  },
+  "model_size_bytes": {
+    "baseline_deployed_rf": 46805,
+    "bg_sameblock_rf": 37802,
+    "classweight_rf": 44117,
+    "threshold_tuned": 46805,
+    "hysteresis_tuned": 46805,
+    "corr_only_rf": 59658,
+    "fft_only_rf": 81145,
+    "drop_least_rf": 37364,
+    "hgb_main": 109344,
+    "cnn1d": 16853
+  },
+  "transitions": {
+    "per_trial": {
+      "B02-05-ENTRY_EXIT-A01": {
+        "block": 2,
+        "cues": [
+          {
+            "cue_s": 10.0,
+            "target": "OCCUPIED",
+            "latency_s": {
+              "baseline_deployed_rf": 0.0,
+              "bg_sameblock_rf": 0.0,
+              "classweight_rf": 0.0,
+              "threshold_tuned": 0.0,
+              "hysteresis_tuned": 0.0,
+              "corr_only_rf": 0.0,
+              "fft_only_rf": 0.40000000000000036,
+              "drop_least_rf": 0.40000000000000036,
+              "hgb_main": 0.8000000000000007,
+              "window_2s_rf": 0.0,
+              "window_8s_rf": 0.0
+            }
+          },
+          {
+            "cue_s": 20.0,
+            "target": "STATIONARY",
+            "latency_s": {
+              "baseline_deployed_rf": 0.0,
+              "bg_sameblock_rf": 0.0,
+              "classweight_rf": 2.0,
+              "threshold_tuned": 11.600000000000001,
+              "hysteresis_tuned": 0.0,
+              "corr_only_rf": 0.0,
+              "fft_only_rf": 1.6000000000000014,
+              "drop_least_rf": 0.0,
+              "hgb_main": 0.8000000000000007,
+              "window_2s_rf": 0.0,
+              "window_8s_rf": 0.0
+            }
+          },
+          {
+            "cue_s": 30.0,
+            "target": "VACANT",
+            "latency_s": {
+              "baseline_deployed_rf": 12.799999999999997,
+              "bg_sameblock_rf": 12.799999999999997,
+              "classweight_rf": 12.799999999999997,
+              "threshold_tuned": 12.799999999999997,
+              "hysteresis_tuned": 12.799999999999997,
+              "corr_only_rf": 12.799999999999997,
+              "fft_only_rf": 12.0,
+              "drop_least_rf": 12.399999999999999,
+              "hgb_main": 10.799999999999997,
+              "window_2s_rf": 14.399999999999999,
+              "window_8s_rf": 16.799999999999997
+            }
+          }
+        ]
+      },
+      "B03-05-ENTRY_EXIT-A01": {
+        "block": 3,
+        "cues": [
+          {
+            "cue_s": 10.0,
+            "target": "OCCUPIED",
+            "latency_s": {
+              "baseline_deployed_rf": 2.0,
+              "bg_sameblock_rf": 2.0,
+              "classweight_rf": 2.0,
+              "threshold_tuned": 2.0,
+              "hysteresis_tuned": 2.0,
+              "corr_only_rf": 2.0,
+              "fft_only_rf": 2.4000000000000004,
+              "drop_least_rf": 2.8000000000000007,
+              "hgb_main": 4.0,
+              "window_2s_rf": 2.0,
+              "window_8s_rf": 2.0
+            }
+          },
+          {
+            "cue_s": 20.0,
+            "target": "STATIONARY",
+            "latency_s": {
+              "baseline_deployed_rf": 4.399999999999999,
+              "bg_sameblock_rf": 4.399999999999999,
+              "classweight_rf": 4.399999999999999,
+              "threshold_tuned": 4.399999999999999,
+              "hysteresis_tuned": 4.399999999999999,
+              "corr_only_rf": 4.0,
+              "fft_only_rf": 5.600000000000001,
+              "drop_least_rf": 4.399999999999999,
+              "hgb_main": 6.399999999999999,
+              "window_2s_rf": 4.399999999999999,
+              "window_8s_rf": 7.199999999999999
+            }
+          },
+          {
+            "cue_s": 30.0,
+            "target": "VACANT",
+            "latency_s": {
+              "baseline_deployed_rf": null,
+              "bg_sameblock_rf": null,
+              "classweight_rf": null,
+              "threshold_tuned": 16.4,
+              "hysteresis_tuned": null,
+              "corr_only_rf": 17.6,
+              "fft_only_rf": 14.799999999999997,
+              "drop_least_rf": 12.0,
+              "hgb_main": 10.0,
+              "window_2s_rf": 14.0,
+              "window_8s_rf": null
+            }
+          }
+        ]
+      }
+    },
+    "median_over_trials": {
+      "cue10s_OCCUPIED": {
+        "baseline_deployed_rf": 1.0,
+        "bg_sameblock_rf": 1.0,
+        "classweight_rf": 1.0,
+        "threshold_tuned": 1.0,
+        "hysteresis_tuned": 1.0,
+        "corr_only_rf": 1.0,
+        "fft_only_rf": 1.4000000000000004,
+        "drop_least_rf": 1.6000000000000005,
+        "hgb_main": 2.4000000000000004,
+        "window_2s_rf": 1.0,
+        "window_8s_rf": 1.0
+      },
+      "cue20s_STATIONARY": {
+        "baseline_deployed_rf": 2.1999999999999993,
+        "bg_sameblock_rf": 2.1999999999999993,
+        "classweight_rf": 3.1999999999999993,
+        "threshold_tuned": 8.0,
+        "hysteresis_tuned": 2.1999999999999993,
+        "corr_only_rf": 2.0,
+        "fft_only_rf": 3.6000000000000014,
+        "drop_least_rf": 2.1999999999999993,
+        "hgb_main": 3.5999999999999996,
+        "window_2s_rf": 2.1999999999999993,
+        "window_8s_rf": 3.5999999999999996
+      },
+      "cue30s_VACANT": {
+        "baseline_deployed_rf": null,
+        "bg_sameblock_rf": null,
+        "classweight_rf": null,
+        "threshold_tuned": 14.599999999999998,
+        "hysteresis_tuned": null,
+        "corr_only_rf": 15.2,
+        "fft_only_rf": 13.399999999999999,
+        "drop_least_rf": 12.2,
+        "hgb_main": 10.399999999999999,
+        "window_2s_rf": 14.2,
+        "window_8s_rf": null
+      }
+    },
+    "basis": "Planned cue times (enter 10 s, stand still 20 s, exit 30 s), not measured crossings; causal 4 s windows at 0.4 s hop; the matching state must persist for all decisions in the next 2 s."
+  },
+  "adoption": {
+    "classweight_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "fft_only_rf": {
+      "checks": {
+        "gain_ge_0_05": true,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "cnn1d": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "hgb_main": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "bg_sameblock_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "hysteresis_tuned": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "drop_least_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "threshold_tuned": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "corr_only_rf": {
+      "checks": {
+        "gain_ge_0_05": true,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "window_2s_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "window_4s_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "window_8s_rf": {
+      "checks": {
+        "gain_ge_0_05": true,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    }
+  },
+  "verdict": "KEEP_DEPLOYED_RF",
+  "runtime_s": 97.27077913284302
+}
