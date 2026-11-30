@@ -72,9 +72,18 @@ static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, voi
 {
     (void)arg;
     if (base == WIFI_EVENT && id == WIFI_EVENT_STA_CONNECTED) {
-        /* Pin the radio to the sensing channel so association cannot move
-         * the ESP-NOW link; both sides stay on channel 11. */
-        esp_wifi_set_channel(PHANTOM_CHANNEL, WIFI_SECOND_CHAN_NONE);
+        /* Channel unity: sta.channel=11 is only a scan HINT (scan starts at 11
+         * but continues), so the AP we landed on may use another channel.
+         * NEVER re-channel a live link (that desyncs the STA from its AP and
+         * kills the ESP-NOW sensing link, whose peer is pinned to channel
+         * PHANTOM_CHANNEL). If the AP is not on the sensing channel, leave it
+         * and let the watchdog retry; the strongest AP on ch 11 wins. */
+        const wifi_event_sta_connected_t *c = (const wifi_event_sta_connected_t *)data;
+        if (c && c->channel != PHANTOM_CHANNEL) {
+            s_last_reason = -2; /* wrong_channel (internal code) */
+            esp_wifi_disconnect();
+            return;
+        }
         esp_wifi_set_ps(WIFI_PS_NONE);
     } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
         const wifi_event_sta_disconnected_t *d = (const wifi_event_sta_disconnected_t *)data;
@@ -165,6 +174,13 @@ void wifi_link_start(void)
         link_fault("netif_alloc");
         return;
     }
+    /* This netif is created after esp_wifi_start(), so it missed the
+     * WIFI_EVENT_STA_START event that normally triggers its lwIP bring-up.
+     * The STA rxcb registers on CONNECT, and delivering a frame to a netif
+     * whose lwIP input was never initialized crashes the CPU (observed on
+     * bench: InstrFetchProhibited in esp_netif_receive). Drive the start
+     * action manually, exactly as the default handler does on STA_START. */
+    esp_netif_action_start(s_netif, WIFI_EVENT, WIFI_EVENT_STA_START, NULL);
     if (have_static) {
         esp_netif_ip_info_t info = {0};
         if (esp_netif_str_to_ip4(ip_s, &info.ip) == ESP_OK &&
