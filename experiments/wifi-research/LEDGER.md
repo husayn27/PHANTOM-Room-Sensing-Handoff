@@ -145,3 +145,21 @@ from commit 8db7731 (cycle-3 checkpoint).
   algorithm, SOTA accuracy, validated breathing, cross-room, localization,
   multi-person. Top gap: disagreement-as-sensor-health.
 - Artifacts: docs/PHANTOM_RESEARCH_COMPARISON.md.
+
+## 20261130-pi5bench-01 — cycle-3 Pi 5 readiness benchmarks (Phase 15)
+- Question: do the cycle-3 Wi-Fi additions (csi representations, live phase
+  decode, periodic analysis) still fit the Pi 5 real-time budgets, quantified
+  with MAC-MEASURED timings on a real 30 s soak window?
+- Design: phantom_pi5_bench.py (stdlib+numpy+scipy, deterministic, median of 9)
+  on the last contiguous 30 s (599 csi_packet events) of the sustained-20 Hz
+  soak; per-representation series cost, diagnostics total/per-component,
+  analyze_window standalone; Pi 5 figures ESTIMATE at the doc's 5-8x convention.
+- Headline: worst rep cusum 3.26 ms/4 s window (Pi 5 EST 16-26 ms) — verifies
+  sigproc-01's >15x-margin claim; diagnostics total 123 ms incl. 84 ms phase
+  decode (599 pkts) + 9 ms periodic; full live tick with additions ~36 ms
+  MAC-MEASURED -> EST 180-290 ms on Pi 5, 0.4 s hop budget holds (ESTIMATE,
+  ~1.4-2.2x margin); diagnostics refresh (EST 615-985 ms) must stay off the
+  per-hop path.
+- Artifacts: phantom_pi5_bench.py, test_phantom_pi5_bench.py (5 tests),
+  experiments/wifi-research/20261130-pi5bench-01/,
+  docs/PHANTOM_PI5_COMPATIBILITY.md section 6.

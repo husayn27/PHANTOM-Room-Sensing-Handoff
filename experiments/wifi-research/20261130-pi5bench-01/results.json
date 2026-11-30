@@ -1,0 +1,63 @@
+{
+  "bench": "20261130-pi5bench-01",
+  "label": "MAC-MEASURED (Apple Silicon, Python 3.14.2); Pi 5 figures are ESTIMATE",
+  "window": {
+    "source": "recordings/bedroom/acquisition-20261130T032309Z-sustained-20hz/radar2/events.jsonl",
+    "packets": 599,
+    "duration_s": 30.0,
+    "reps_window_s": 4.0,
+    "reps_hop_s": 2.0,
+    "reps_windows_per_call": 13
+  },
+  "repetitions": 9,
+  "statistic": "median",
+  "representations_ms": {
+    "adaptive_background": 36.929,
+    "amp_gain_normalized": 1.602,
+    "autocorr_lag": 0.553,
+    "common_mode_removed": 1.969,
+    "complex_iq": 2.93,
+    "cusum": 42.371,
+    "fine_variance": 0.419,
+    "lowpass_smooth": 3.833,
+    "median_residual": 19.265,
+    "pca_residual": 10.358,
+    "phase_diff_adjacent": 5.044,
+    "phase_diff_reference": 4.644,
+    "raw_amplitude": 1.686,
+    "sanitized_phase": 4.342,
+    "spectral_entropy": 0.95,
+    "stft_band_ratio": 2.153,
+    "subcarrier_correlation": 0.458,
+    "wavelet_haar_motion": 3.394
+  },
+  "representations_ms_per_4s_window": {
+    "adaptive_background": 2.8407,
+    "amp_gain_normalized": 0.1233,
+    "autocorr_lag": 0.0425,
+    "common_mode_removed": 0.1515,
+    "complex_iq": 0.2254,
+    "cusum": 3.2593,
+    "fine_variance": 0.0322,
+    "lowpass_smooth": 0.2948,
+    "median_residual": 1.4819,
+    "pca_residual": 0.7968,
+    "phase_diff_adjacent": 0.388,
+    "phase_diff_reference": 0.3572,
+    "raw_amplitude": 0.1297,
+    "sanitized_phase": 0.334,
+    "spectral_entropy": 0.0731,
+    "stft_band_ratio": 0.1656,
+    "subcarrier_correlation": 0.0352,
+    "wavelet_haar_motion": 0.261
+  },
+  "live_diagnostics": {
+    "total_ms": 123.139,
+    "internal_compute_ms": 109.987,
+    "phase_decode_ms": 84.302,
+    "phase_packets": 599,
+    "periodic_ms": 8.848,
+    "periodic_status": "unreliable",
+    "periodic_elapsed_ms_reported": 7.85
+  }
+}

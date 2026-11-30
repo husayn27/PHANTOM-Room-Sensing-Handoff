@@ -118,7 +118,41 @@ Storage and memory are non-issues on any Pi 5 SKU (4/8 GB).
   skl2onnx/hummingbird but there is no reason to: 56 KB joblib RFs at 9 ms/window need no
   accelerator. ESTIMATE throughout; no ONNX export has been attempted.
 
-## 6. Known gaps and honest limits
+## 6. Cycle-3 additions (MAC-MEASURED 2026-11-30, bench 20261130-pi5bench-01)
+
+Benchmark: `phantom_pi5_bench.py` (median of 9, deterministic) on a real 30 s,
+20 Hz window (599 csi_packet events, no gaps) from the sustained-20 Hz soak.
+Full data: `experiments/wifi-research/20261130-pi5bench-01/results.json` +
+`REPORT.md`. All numbers in this section are MAC-MEASURED; Pi 5 figures are
+ESTIMATE at the 5–8x slowdown convention used throughout this document.
+
+**Representation cost (phantom_csi_reps.py).** Per 4 s window on the real
+window: worst case cusum 3.26 ms, adaptive_background 2.84 ms, pca_residual
+0.80 ms, all others < 1.5 ms. Pi 5 ESTIMATE worst case 16–26 ms per window.
+This verifies the sigproc-01 claim (section 4 of
+`experiments/wifi-research/20261130-sigproc-01/REPORT.md`) that every
+representation fits the 0.4 s decision-hop budget with >15x margin at Pi 5
+estimates; the real-soak numbers match sigproc-01's synthetic-window
+measurements within ~2x.
+
+**Live diagnostics path (phantom_wifi.diagnostics incl. cycle-3 phase decode +
+periodic analysis).** MAC-MEASURED medians: total 123.1 ms (internal
+compute_ms 110.0), phase decode (599x iq_from_line + sanitize_phase_iq) 84.3 ms,
+embedded analyze_window 8.8 ms. Prior measurement (20261130-phase13-01): total
+~331 ms, periodic ~32 ms — same order, same conclusion. Pi 5 ESTIMATE for a
+full diagnostics refresh: 615–985 ms — exceeds one 0.4 s hop, but this is an
+on-demand workspace panel refresh, asynchronous to the decision path.
+
+**phantom_periodic.analyze_window standalone (20 Hz, 30 s).** 8.8 ms
+MAC-MEASURED (Phase 4 reference ~16 ms; same order). Pi 5 ESTIMATE 44–71 ms.
+
+**Full live tick with cycle-3 additions.** Deployed decision 23.2 ms (section 3)
++ worst-rep window 3.3 ms + periodic 8.8 ms + phase decode amortized per hop
+(~1.1 ms) ≈ 36 ms MAC-MEASURED → ESTIMATE 180–290 ms on Pi 5. **The 0.4 s
+decision-hop budget still holds (ESTIMATE), ~1.4–2.2x worst-case margin**,
+provided the diagnostics panel refresh stays off the per-hop critical path.
+
+## 7. Known gaps and honest limits
 
 - No Pi hardware has run any part of this stack. The only arm64 execution is Phase 9's
   Debian arm64 container on the M1 Mac.
