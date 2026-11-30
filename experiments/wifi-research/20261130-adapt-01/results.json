@@ -1,0 +1,401 @@
+{
+  "schema": "phantom-wifi-adapt-v1",
+  "status": "UNSUPERVISED_WEAK_LABEL_ONLY",
+  "caveat": "Bedroom data is unlabeled; labeled cross-room accuracy is NOT MEASURED. Per-room normalization is evaluated only as distribution shift / threshold transfer, never as accuracy.",
+  "seed": 1729,
+  "python": "3.14.2",
+  "headline": {
+    "labeled_crossroom_accuracy": "NOT_MEASURED",
+    "reason": "Bedroom recordings have no activity labels; measuring accuracy requires TRIAL_PLAN.md (20261130-crossroom-01). All numbers here are unsupervised or radar weak-label.",
+    "normalization_effect": "collapses the room-relative part of the shift (bg group median |shift| 1.34 -> 0.56 std) but cannot touch the fold-independent groups (var 14.61, phase 13.29, corr 1.44 std, unchanged), which stay room-absolute."
+  },
+  "data": {
+    "recordings": "recordings/phase7/P7-S01",
+    "bedroom": "recordings/bedroom/acquisition-20261130T023015Z-baseline",
+    "ref_empty_windows": 69,
+    "bedroom_windows": 437
+  },
+  "shift_by_group": {
+    "before": [
+      {
+        "group": "amp",
+        "n_features": 6,
+        "median_abs_standardized_shift": 6.100607371518267,
+        "max_abs_standardized_shift": 10.859423305353214,
+        "median_ks": 0.6323417238749047,
+        "fold_dependent": false
+      },
+      {
+        "group": "norm",
+        "n_features": 8,
+        "median_abs_standardized_shift": 0.8656436293275209,
+        "max_abs_standardized_shift": 3.6158392752016315,
+        "median_ks": 0.5579710144927537,
+        "fold_dependent": false
+      },
+      {
+        "group": "var",
+        "n_features": 11,
+        "median_abs_standardized_shift": 14.612082823088052,
+        "max_abs_standardized_shift": 28.315163555516737,
+        "median_ks": 0.816933638443936,
+        "fold_dependent": false
+      },
+      {
+        "group": "corr",
+        "n_features": 7,
+        "median_abs_standardized_shift": 1.4395629742261868,
+        "max_abs_standardized_shift": 28.07289584171777,
+        "median_ks": 0.5347063310450039,
+        "fold_dependent": false
+      },
+      {
+        "group": "fft",
+        "n_features": 8,
+        "median_abs_standardized_shift": 2.40528998373341,
+        "max_abs_standardized_shift": 4.571355491086929,
+        "median_ks": 0.5183066361556065,
+        "fold_dependent": false
+      },
+      {
+        "group": "pca",
+        "n_features": 7,
+        "median_abs_standardized_shift": 3.29853257591555,
+        "max_abs_standardized_shift": 9.130896717367778,
+        "median_ks": 0.6628527841342486,
+        "fold_dependent": true
+      },
+      {
+        "group": "bg",
+        "n_features": 12,
+        "median_abs_standardized_shift": 1.3368126976734755,
+        "max_abs_standardized_shift": 10.814416948608459,
+        "median_ks": 0.6666666666666666,
+        "fold_dependent": true
+      },
+      {
+        "group": "phase",
+        "n_features": 11,
+        "median_abs_standardized_shift": 13.294417335865287,
+        "max_abs_standardized_shift": 21.704068294975233,
+        "median_ks": 0.7139588100686499,
+        "fold_dependent": false
+      }
+    ],
+    "after": [
+      {
+        "group": "amp",
+        "n_features": 6,
+        "median_abs_standardized_shift": 6.100607371518267,
+        "max_abs_standardized_shift": 10.859423305353214,
+        "median_ks": 0.6323417238749047,
+        "fold_dependent": false
+      },
+      {
+        "group": "norm",
+        "n_features": 8,
+        "median_abs_standardized_shift": 0.8656436293275209,
+        "max_abs_standardized_shift": 3.6158392752016315,
+        "median_ks": 0.5579710144927537,
+        "fold_dependent": false
+      },
+      {
+        "group": "var",
+        "n_features": 11,
+        "median_abs_standardized_shift": 14.612082823088052,
+        "max_abs_standardized_shift": 28.315163555516737,
+        "median_ks": 0.816933638443936,
+        "fold_dependent": false
+      },
+      {
+        "group": "corr",
+        "n_features": 7,
+        "median_abs_standardized_shift": 1.4395629742261868,
+        "max_abs_standardized_shift": 28.07289584171777,
+        "median_ks": 0.5347063310450039,
+        "fold_dependent": false
+      },
+      {
+        "group": "fft",
+        "n_features": 8,
+        "median_abs_standardized_shift": 2.40528998373341,
+        "max_abs_standardized_shift": 4.571355491086929,
+        "median_ks": 0.5183066361556065,
+        "fold_dependent": false
+      },
+      {
+        "group": "pca",
+        "n_features": 7,
+        "median_abs_standardized_shift": 3.4154140447373313,
+        "max_abs_standardized_shift": 8.38284562206063,
+        "median_ks": 0.7086193745232647,
+        "fold_dependent": true
+      },
+      {
+        "group": "bg",
+        "n_features": 12,
+        "median_abs_standardized_shift": 0.5585376672614782,
+        "max_abs_standardized_shift": 2.8521552795479828,
+        "median_ks": 0.6003051106025934,
+        "fold_dependent": true
+      },
+      {
+        "group": "phase",
+        "n_features": 11,
+        "median_abs_standardized_shift": 13.294417335865287,
+        "max_abs_standardized_shift": 21.704068294975233,
+        "median_ks": 0.7139588100686499,
+        "fold_dependent": false
+      }
+    ]
+  },
+  "shift_summary": {
+    "before": {
+      "median_abs_standardized_shift": 3.413300097939378,
+      "p90_abs_standardized_shift": 16.993431393581186,
+      "max_abs_standardized_shift": 28.315163555516737,
+      "median_ks": 0.6666666666666666,
+      "max_ks": 0.919908466819222
+    },
+    "after": {
+      "median_abs_standardized_shift": 2.852854759667018,
+      "p90_abs_standardized_shift": 16.993431393581186,
+      "max_abs_standardized_shift": 28.315163555516737,
+      "median_ks": 0.6216628527841342,
+      "max_ks": 0.9176201372997712
+    }
+  },
+  "shift_interpretation": "The only groups that move are the fold-dependent ones: bg (background reference) collapses to ~room-relative, and pca changes because the basis itself is refit (its after-shift is in different coordinates and is not directly comparable). amp, norm, var, corr, fft and phase are fold-independent window statistics and are numerically identical before/after; their large shifts are room-absolute and no amount of reference normalization removes them. What per-room calibration removes is therefore exactly the reference/basis component; what it cannot remove is the room's absolute variability and phase scale.",
+  "shift_top_after": [
+    {
+      "feature": "var:sd_band_5",
+      "ks": 0.816933638443936,
+      "standardized_mean_shift": 28.315163555516737,
+      "ref_median": 0.023162340302069186,
+      "new_median": 0.05116514551583818,
+      "ref_std": 0.0023195363506894225
+    },
+    {
+      "feature": "corr:motion_index",
+      "ks": 0.7574370709382151,
+      "standardized_mean_shift": 28.07289584171777,
+      "ref_median": 0.010038379541112863,
+      "new_median": 0.0303080108038285,
+      "ref_std": 0.0038679485382918616
+    },
+    {
+      "feature": "var:sd_band_4",
+      "ks": 0.8306636155606407,
+      "standardized_mean_shift": 25.271496007011702,
+      "ref_median": 0.022680610489616677,
+      "new_median": 0.043869506629237984,
+      "ref_std": 0.0022768219492747864
+    },
+    {
+      "feature": "phase:circular_std_band_4",
+      "ks": 0.5697940503432495,
+      "standardized_mean_shift": 21.704068294975233,
+      "ref_median": 0.03520090670932171,
+      "new_median": 0.05824501984883186,
+      "ref_std": 0.004405715189030354
+    },
+    {
+      "feature": "phase:circular_std_median",
+      "ks": 0.7780320366132724,
+      "standardized_mean_shift": 21.293119525909727,
+      "ref_median": 0.02669443419054954,
+      "new_median": 0.05485301632944499,
+      "ref_std": 0.004101329577900881
+    },
+    {
+      "feature": "phase:circular_std_band_5",
+      "ks": 0.7139588100686499,
+      "standardized_mean_shift": 18.496615014628123,
+      "ref_median": 0.03390113091559883,
+      "new_median": 0.07057125261365944,
+      "ref_std": 0.006224493140245004
+    },
+    {
+      "feature": "phase:circular_std_band_2",
+      "ks": 0.8421052631578947,
+      "standardized_mean_shift": 18.388055945382376,
+      "ref_median": 0.020915089607900207,
+      "new_median": 0.0428664657966772,
+      "ref_std": 0.0026122684106883714
+    },
+    {
+      "feature": "var:sd_mean",
+      "ks": 0.8581235697940504,
+      "standardized_mean_shift": 16.83847311004772,
+      "ref_median": 0.028382695954637122,
+      "new_median": 0.05870824864264335,
+      "ref_std": 0.0044562932880262895
+    },
+    {
+      "feature": "var:sd_band_3",
+      "ks": 0.6681922196796338,
+      "standardized_mean_shift": 16.748131580592194,
+      "ref_median": 0.025641733587728206,
+      "new_median": 0.049060874584057716,
+      "ref_std": 0.0034657542499544787
+    },
+    {
+      "feature": "var:sd_band_7",
+      "ks": 0.851258581235698,
+      "standardized_mean_shift": 16.32410789675314,
+      "ref_median": 0.028068907094587998,
+      "new_median": 0.07275012262802893,
+      "ref_std": 0.0054814938799172645
+    },
+    {
+      "feature": "phase:circular_std_band_7",
+      "ks": 0.7528604118993135,
+      "standardized_mean_shift": 14.938532735435508,
+      "ref_median": 0.023418835613527558,
+      "new_median": 0.0731566881314657,
+      "ref_std": 0.005886083924147318
+    },
+    {
+      "feature": "var:sd_band_6",
+      "ks": 0.8352402745995423,
+      "standardized_mean_shift": 14.612082823088052,
+      "ref_median": 0.02673700881223078,
+      "new_median": 0.06044708502495772,
+      "ref_std": 0.00499363752294476
+    },
+    {
+      "feature": "var:sd_band_2",
+      "ks": 0.7162471395881007,
+      "standardized_mean_shift": 13.67367659128094,
+      "ref_median": 0.026112620053508902,
+      "new_median": 0.05661052903262514,
+      "ref_std": 0.0051208448408081855
+    },
+    {
+      "feature": "phase:circular_std_band_3",
+      "ks": 0.5804729214340199,
+      "standardized_mean_shift": 13.294417335865287,
+      "ref_median": 0.025212490967589898,
+      "new_median": 0.047916081804640014,
+      "ref_std": 0.004173323256778087
+    },
+    {
+      "feature": "var:sd_band_8",
+      "ks": 0.8260869565217391,
+      "standardized_mean_shift": 12.16835235757098,
+      "ref_median": 0.03430536952769049,
+      "new_median": 0.07926141315491368,
+      "ref_std": 0.00800985925036397
+    }
+  ],
+  "consistency": {
+    "motion_index": {
+      "threshold": 0.013353146510835523,
+      "fraction_above_original_p95": 0.8009153318077803,
+      "median": 0.0303080108038285
+    },
+    "bg_change_original_reference": {
+      "threshold_db": 0.07694095955161415,
+      "fraction_above_original_block_p95": 1.0,
+      "median_db": 3.285818192221421
+    },
+    "bg_change_bedroom_reference": {
+      "threshold_db": 0.07694095955161415,
+      "fraction_above_original_block_p95": 1.0,
+      "median_db": 2.2973047388165413,
+      "note": "Re-referencing makes most windows sit near zero change, but the spread of bedroom-window deviations around their own reference is far wider than the original room's within-block empty spread, so an original-room dB threshold still flags nearly everything: the threshold's dB scale is room-absolute even when the reference is room-relative."
+    },
+    "outside_band": {
+      "n_features": 70,
+      "median_fraction_before": 0.6990846681922197,
+      "median_fraction_after": 0.6533180778032037
+    },
+    "own_thresholds": {
+      "intro": "Fit p95 thresholds on the bedroom baseline itself (first temporal half), then flag fractions in-sample (first half) and held-out (second half). In-sample is optimistic by construction (~5%); the held-out gap is the measured cost of within-session drift for a per-room threshold.",
+      "split_half": {
+        "motion_index": {
+          "threshold": 0.5514625037340934,
+          "q": 0.95,
+          "n_first": 218,
+          "n_second": 219,
+          "in_sample_flag_fraction": 0.05045871559633028,
+          "held_out_flag_fraction": 0.0,
+          "optimism_gap": -0.05045871559633028
+        },
+        "bg_change_bedroom_reference_db": {
+          "threshold": 3.476620037991787,
+          "q": 0.95,
+          "n_first": 218,
+          "n_second": 219,
+          "in_sample_flag_fraction": 0.05045871559633028,
+          "held_out_flag_fraction": 0.2922374429223744,
+          "optimism_gap": 0.24177872732604413
+        }
+      },
+      "note": "Per-room thresholds are the deployed answer: they convert an untransferable absolute level into a room-relative tail statistic. Their honesty requires the empty capture to actually be empty (operator-confirmed) and periodic re-checks, because the held-out gap shows the tail fraction drifts within a single session."
+    }
+  },
+  "radar": {
+    "caveat": "Radar moving energy is a weak label (motion, not stationary presence), not ground truth. Spearman is rank-based, so any monotone per-room renormalization of the motion index leaves it unchanged; the 'after' condition therefore reports the room-relative background change (the quantity per-room calibration actually modifies) alongside the fold-independent motion index.",
+    "correlation": {
+      "radar1:motion_index (fold-independent)": {
+        "spearman": 0.43572625378857677,
+        "windows": 437
+      },
+      "radar1:bg_change_bedroom_reference_db (after)": {
+        "spearman": -0.14068846965780077,
+        "windows": 437
+      },
+      "radar2:motion_index (fold-independent)": {
+        "spearman": 0.6543723160958043,
+        "windows": 437
+      },
+      "radar2:bg_change_bedroom_reference_db (after)": {
+        "spearman": -0.3001495288930765,
+        "windows": 437
+      }
+    },
+    "note": "The motion-index correlations reproduce crossroom-01 exactly (fold-independent). Observed after-condition result: the self-referenced background change does NOT correlate with radar moving energy (near zero / negative Spearman for both radars), while the raw motion index does. Interpretation: re-referencing to the bedroom's own median window makes the dB change a stable-empty-room diagnostic, not a motion proxy \u2014 the motion-correlated variance lives in fold-independent statistics (motion index, var group). So per-room calibration keeps the motion signal only where it always lived; operators should not read the room-relative change channel as an activity indicator."
+  },
+  "protocol": [
+    "### What transfers across rooms",
+    "",
+    "- Feature definitions and windowing: the 70 windowed features (amp/norm/var/corr/fft/pca/bg/phase), the 4 s window, 1 s hop, and the minimum-packets rule transfer unchanged; they are definitions, not fitted quantities.",
+    "- The model family and training procedure (RF / fold-wise evaluation) transfer as code.",
+    "- The radar weak-label cross-check transfers (it is a different sensor).",
+    "",
+    "### What does NOT transfer",
+    "",
+    "- Absolute p95 thresholds: 80-100% of bedroom windows flag under original-room EMPTY thresholds (crossroom-01 section 3; reproduced here).",
+    "- Amplitude/RSSI levels and variability scales: the var and phase groups keep double-digit standardized shifts after every normalization available offline (section 2); they are room-absolute.",
+    "- The PCA basis and the EMPTY background reference: refit per room, they become room-relative (bg group shift collapses, section 2), which is exactly why they must be refit and not carried over.",
+    "",
+    "### Minimal per-room recalibration sequence (maps to existing live hooks only)",
+    "",
+    "1. Create/select the per-environment profile (environments/<id>/profile.json; phantom_app.py `--environment-profile`). Non-original rooms start with history cleared and the original model preserved (phantom_app.py lines 206-207; bedroom profile.json: calibration_status ORIGINAL_MODEL_UNCALIBRATED_IN_NEW_ROOM).",
+    "2. Operator-confirmed empty-room capture via the existing EmptyReference hook (phantom_wifi.py EmptyReference; Studio button \"I can leave the room empty \u2014 start countdown\"): 15 s countdown to leave, then a 10 s recording (~25 s total; this analysis shows 10 s is a floor, not an optimum \u2014 the split-half check in section 3 shows within-session drift, so 2-3 repeats spaced over the first hour are the honest minimum). The reference is stored per environment (<data-dir>/wifi-calibration/empty-*.json tagged with the environment id, phantom_app.py line 535) and is OPERATOR_CONFIRMED_EMPTY by construction; it never retrains the classifier.",
+    "3. Set per-room thresholds from the room's own empty capture (section 3: per-room p95 is the deployed answer; budget the measured in-sample optimism from the split-half gap when choosing the quantile).",
+    "4. CSI expert retraining triggers (phantom_adaptive.py): if labeled windows in the new room become available and the CSI expert's data-sufficiency gate passes, retrain the csi1 expert for that environment rather than shipping original-room weights; keep the deployed radar fusion untouched meanwhile.",
+    "5. Re-verify: empty-room consistency check (flag fraction near the threshold's tail) plus the radar weak-label correlation (section 4) before trusting the room.",
+    "",
+    "### What evidence would upgrade cross-room accuracy from NOT_MEASURED",
+    "",
+    "- The labeled bedroom trial plan in experiments/wifi-research/20261130-crossroom-01/TRIAL_PLAN.md (empty/seated/standing/walking/lying + entry/exit, participant timestamped log, radar cross-check, ~2.5 h). Only labeled trials can turn every number in this report into an accuracy statement.",
+    "",
+    "### Explicit limits",
+    "",
+    "- Per-room normalization re-centers references and thresholds; it CANNOT fix a room where the RF's decision boundary itself is wrong (e.g. a geometry in which an occupied window looks like the original room's empty windows). Detecting that failure requires labels, not distribution statistics.",
+    "- A low flag fraction after per-room calibration does NOT prove the room is read correctly: the calibration assumes the capture was empty, so a contaminated capture would simply redefine 'empty' wrongly."
+  ],
+  "assumptions": [
+    "Bedroom baseline room state is operator-reported empty/sealed; not independently verified; unlabeled.",
+    "Radar moving energy is a weak label (motion, not stationary presence), not ground truth.",
+    "Per-room FoldTransform refit only changes the pca (basis) and bg (reference) groups; the other six groups are fold-independent window statistics and are numerically identical before/after.",
+    "After-condition pca features live in a bedroom-fit basis, so their 'shift vs original-room EMPTY' is reported for completeness but is not directly comparable to the before condition (different coordinates).",
+    "Windows overlap (1 s hop); fractions and correlations are of overlapping windows.",
+    "Split-half thresholds use a temporal split; within-session drift makes held-out fractions worse than a shuffled split would, which is the honest direction for a deployed system.",
+    "Same recordings and windowing as crossroom-01; the live acquisition (live20) was not read.",
+    "No deployment change; this analysis is read-only."
+  ],
+  "runtime_s": 8.379141807556152
+}
