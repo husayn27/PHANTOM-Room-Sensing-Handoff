@@ -1,0 +1,2123 @@
+{
+ "status": "EXPERIMENTAL",
+ "ethics": "No inference of respiratory rate of a real person, sleep stage, medical condition, or health status is made or permitted from unattended recordings. Unlabeled-data findings are CANDIDATE periodic components only, never breathing measurements. Breathing-specific physical experiments wait for explicit user participation with an independent reference.",
+ "synthetic": {
+  "snr_high": {
+   "snr_db": 6.0,
+   "n": 64,
+   "detection_rate": 1.0,
+   "freq_rmse_hz": 0.0
+  },
+  "snr_medium": {
+   "snr_db": -3.0,
+   "n": 64,
+   "detection_rate": 0.640625,
+   "freq_rmse_hz": 0.0
+  },
+  "snr_low": {
+   "snr_db": -9.0,
+   "n": 64,
+   "detection_rate": 0.015625,
+   "freq_rmse_hz": 0.0
+  },
+  "controls": {
+   "n": 60,
+   "pure_noise_false_rate": 0.0,
+   "motion_only_false_rate": 0.0
+  },
+  "window_length_detection": {
+   "15s": 0.20833333333333334,
+   "30s": 0.4583333333333333,
+   "60s": 0.875
+  },
+  "channel_sensitivity": {
+   "amplitude": 0.75,
+   "phase": 0.6666666666666666
+  },
+  "caveat": "Synthetic noise is a correlated-Gaussian model, NOT RF noise; these curves are an upper bound on hardware performance."
+ },
+ "compute": {
+  "machine": "arm64",
+  "window_s": 30.0,
+  "ms_per_window_median": 13.176353531889617,
+  "ms_per_window_p95": 15.749089384917168,
+  "window_memory_mb": 0.5376,
+  "note": "Estimates on this Mac only. A 30 s window every 15 s needs <0.1% of one core here; a Pi 5 (roughly 3-6x slower per core for NumPy SVD/FFT of this size) remains comfortably real-time at 20 Hz by this estimate, but Pi 5 timing is an ESTIMATE, not measured."
+ },
+ "soak": {
+  "n_windows": 121,
+  "n_candidates": 0,
+  "n_quality_rejected": 0,
+  "rejection_reasons": {
+   "no spectral peak clearing prominence floor in 0.1-0.6 Hz": 121
+  },
+  "periods_s": {
+   "mean": null,
+   "min": null,
+   "max": null
+  },
+  "mean_confidence": null,
+  "channels": [],
+  "elapsed_s": 1.2716572498902678,
+  "caveat": "UNLABELED soak, room state unknown, no reference sensor. All detections are CANDIDATE periodic components only; no breathing/occupancy/health inference is made or permitted.",
+  "windows": [
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.04526876514564195,
+     "gap_frac": 0.004963507368311637,
+     "dt_max_s": 0.10001399999999805,
+     "n_samples": 600
+    },
+    "elapsed_ms": 51.35745904408395,
+    "t_start_s": 0.0,
+    "t_end_s": 30.149648
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.10284252536089807,
+     "gap_frac": 0.0049663456400641515,
+     "dt_max_s": 0.10001399999999805,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.53375012613833,
+    "t_start_s": 14.999791,
+    "t_end_s": 45.149525
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.06063710399592553,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.057938000000000045,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.988999899476767,
+    "t_start_s": 30.199676,
+    "t_end_s": 60.149422
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.0012587302526454011,
+     "gap_frac": 0.0016543585624261281,
+     "dt_max_s": 0.10000200000000348,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.605959057807922,
+    "t_start_s": 45.199567,
+    "t_end_s": 75.24928
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.03658895187696563,
+     "gap_frac": 0.0016549898015729703,
+     "dt_max_s": 0.10000200000000348,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.8090001586824656,
+    "t_start_s": 60.19943,
+    "t_end_s": 90.249162
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.4176319414385773,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05485199999999679,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.95570807531476,
+    "t_start_s": 75.299288,
+    "t_end_s": 105.249005
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.21199045954121917,
+     "gap_frac": 6.176285178161045e-05,
+     "dt_max_s": 0.09999700000000189,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.09949985705316,
+    "t_start_s": 90.299151,
+    "t_end_s": 120.301004
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.225968161414721,
+     "gap_frac": 0.0016554549246444727,
+     "dt_max_s": 0.10004599999999186,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.62000004760921,
+    "t_start_s": 105.299022,
+    "t_end_s": 135.348768
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.14329429147129188,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10004599999999186,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.295708870515227,
+    "t_start_s": 120.348892,
+    "t_end_s": 150.348622
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.30935674149365244,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05504400000000942,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.456040941178799,
+    "t_start_s": 135.398761,
+    "t_end_s": 165.348515
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.008875833640890455,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.053951999999981126,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.886790903285146,
+    "t_start_s": 150.398635,
+    "t_end_s": 180.348388
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.062174411181980124,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05399900000000457,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.592833997681737,
+    "t_start_s": 165.398524,
+    "t_end_s": 195.34824
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.19824043932876173,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05399900000000457,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.968416040763259,
+    "t_start_s": 180.398404,
+    "t_end_s": 210.348118
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.069881641914632,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10003100000000131,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.51291711255908,
+    "t_start_s": 195.398245,
+    "t_end_s": 225.39799
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.02769741488710781,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10003100000000131,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.386374985799193,
+    "t_start_s": 210.398143,
+    "t_end_s": 240.397868
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.09568545140627986,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05341299999997773,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.826833054423332,
+    "t_start_s": 225.447981,
+    "t_end_s": 255.397767
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.20666486484116467,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10000900000000001,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.431624853983521,
+    "t_start_s": 240.447874,
+    "t_end_s": 270.447626
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.08712494333330613,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10000900000000001,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.108333986252546,
+    "t_start_s": 255.447733,
+    "t_end_s": 285.44749
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.19305171223812317,
+     "gap_frac": 5.0097490114309196e-05,
+     "dt_max_s": 0.10047199999996792,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.5288331136107445,
+    "t_start_s": 270.497604,
+    "t_end_s": 300.499107
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.1590890045733505,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10047199999996792,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.139915997162461,
+    "t_start_s": 285.497479,
+    "t_end_s": 315.497256
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.006940940740656201,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.052379000000030373,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.3080421425402164,
+    "t_start_s": 300.547368,
+    "t_end_s": 330.497102
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.06856928478247697,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10000800000000254,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.420958951115608,
+    "t_start_s": 315.547223,
+    "t_end_s": 345.546978
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.06586138121838234,
+     "gap_frac": 0.0016560861624035361,
+     "dt_max_s": 0.10000800000000254,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.408375084400177,
+    "t_start_s": 330.547102,
+    "t_end_s": 360.596867
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.04803962421262706,
+     "gap_frac": 0.0016560529393835344,
+     "dt_max_s": 0.09997999999995955,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.498916937038302,
+    "t_start_s": 345.596969,
+    "t_end_s": 375.646733
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.028099609807370904,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09997999999995955,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.181208115071058,
+    "t_start_s": 360.646863,
+    "t_end_s": 390.646602
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.01571632507234681,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.052155000000027485,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.4469170067459345,
+    "t_start_s": 375.69673,
+    "t_end_s": 405.646457
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.3074042067851777,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09999300000004041,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.879416992887855,
+    "t_start_s": 390.696602,
+    "t_end_s": 420.69638
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.3591415162600956,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09999300000004041,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.719542227685452,
+    "t_start_s": 405.696518,
+    "t_end_s": 435.696252
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.12141474378287385,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05257199999999784,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.543165961280465,
+    "t_start_s": 420.746341,
+    "t_end_s": 450.696102
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.03062341025077417,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05257199999999784,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.979708982631564,
+    "t_start_s": 435.746214,
+    "t_end_s": 465.695988
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.14039292970084566,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05216799999999466,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.231917025521398,
+    "t_start_s": 450.74607,
+    "t_end_s": 480.695862
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.18447939404694527,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09870100000000548,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.76637494750321,
+    "t_start_s": 465.745968,
+    "t_end_s": 495.745726
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.0066680015955944685,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09870100000000548,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.40412506274879,
+    "t_start_s": 480.745831,
+    "t_end_s": 510.745575
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.021433323923522717,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05512000000004491,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.076624944806099,
+    "t_start_s": 495.795756,
+    "t_end_s": 525.745459
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.04924829559504919,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10001699999997982,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.822208106517792,
+    "t_start_s": 510.795645,
+    "t_end_s": 540.795375
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.018552417749797732,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10001699999997982,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.969624992460012,
+    "t_start_s": 525.795514,
+    "t_end_s": 555.795256
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.22868195245816098,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05450899999993908,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.783874964341521,
+    "t_start_s": 540.845314,
+    "t_end_s": 570.795128
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.3257552450368714,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09998900000005051,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.106125053018332,
+    "t_start_s": 555.845196,
+    "t_end_s": 585.844968
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.17608519030467862,
+     "gap_frac": 0.0016560529393835344,
+     "dt_max_s": 0.09998900000005051,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.91275005415082,
+    "t_start_s": 570.845063,
+    "t_end_s": 600.894827
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.0662906911106808,
+     "gap_frac": 2.366661067121356e-06,
+     "dt_max_s": 0.09998799999993935,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.940457927063107,
+    "t_start_s": 585.894952,
+    "t_end_s": 615.895023
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.005119875094845716,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05418499999996129,
+     "n_samples": 600
+    },
+    "elapsed_ms": 15.65612480044365,
+    "t_start_s": 600.94483,
+    "t_end_s": 630.894563
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.07649160851046916,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05418499999996129,
+     "n_samples": 600
+    },
+    "elapsed_ms": 27.230416890233755,
+    "t_start_s": 615.944705,
+    "t_end_s": 645.894449
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.16155745964957857,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.1000290000000632,
+     "n_samples": 600
+    },
+    "elapsed_ms": 22.88370789028704,
+    "t_start_s": 630.944558,
+    "t_end_s": 660.944333
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.31055027902077664,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.1000290000000632,
+     "n_samples": 600
+    },
+    "elapsed_ms": 13.412916800007224,
+    "t_start_s": 645.944449,
+    "t_end_s": 675.944197
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.3302493881596238,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05330700000001798,
+     "n_samples": 600
+    },
+    "elapsed_ms": 19.35424981638789,
+    "t_start_s": 660.994336,
+    "t_end_s": 690.94405
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.27696667491544197,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10114099999998416,
+     "n_samples": 600
+    },
+    "elapsed_ms": 11.98033313266933,
+    "t_start_s": 675.996026,
+    "t_end_s": 705.993953
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.3892602977653831,
+     "gap_frac": 0.001655355255452129,
+     "dt_max_s": 0.10114099999998416,
+     "n_samples": 600
+    },
+    "elapsed_ms": 16.661791130900383,
+    "t_start_s": 690.994061,
+    "t_end_s": 721.043804
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.36922061858690375,
+     "gap_frac": 0.0016566841763898665,
+     "dt_max_s": 0.1000379999999268,
+     "n_samples": 600
+    },
+    "elapsed_ms": 13.753333128988743,
+    "t_start_s": 706.043921,
+    "t_end_s": 736.093704
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.06966312958152932,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.1000379999999268,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.25704201310873,
+    "t_start_s": 721.093831,
+    "t_end_s": 751.09357
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.07932822096830713,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09998299999995197,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.143833070993423,
+    "t_start_s": 736.143676,
+    "t_end_s": 766.143412
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.014409794445498402,
+     "gap_frac": 3.713195450105733e-05,
+     "dt_max_s": 0.09998299999995197,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.4871249962598085,
+    "t_start_s": 751.143568,
+    "t_end_s": 781.144682
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.08662084649868805,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05314299999997729,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.637624861672521,
+    "t_start_s": 766.193465,
+    "t_end_s": 796.143187
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.13604885055536645,
+     "gap_frac": 0.0016552888093125384,
+     "dt_max_s": 0.09998899999993682,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.632667198777199,
+    "t_start_s": 781.193314,
+    "t_end_s": 811.243055
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.10192358296599167,
+     "gap_frac": 0.0016580795395627623,
+     "dt_max_s": 0.09998899999993682,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.253500098362565,
+    "t_start_s": 796.19321,
+    "t_end_s": 826.243035
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.10667946788506895,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09998299999995197,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.062041830271482,
+    "t_start_s": 811.294531,
+    "t_end_s": 841.292793
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.27623754320054134,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09998299999995197,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.591082947328687,
+    "t_start_s": 826.293155,
+    "t_end_s": 856.292686
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.12991049123878728,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05368799999996554,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.903791032731533,
+    "t_start_s": 841.342794,
+    "t_end_s": 871.292536
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.25494799230983295,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.052381999999965956,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.002915954217315,
+    "t_start_s": 856.342649,
+    "t_end_s": 886.292433
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.07820336356325788,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05338900000003832,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.353541906923056,
+    "t_start_s": 871.342546,
+    "t_end_s": 901.292287
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.2874891434909793,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05338900000003832,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.358916103839874,
+    "t_start_s": 886.342414,
+    "t_end_s": 916.292178
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.24307140917580042,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05275700000004235,
+     "n_samples": 600
+    },
+    "elapsed_ms": 14.150375034660101,
+    "t_start_s": 901.342303,
+    "t_end_s": 931.292065
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.13594663904697188,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05275700000004235,
+     "n_samples": 600
+    },
+    "elapsed_ms": 22.658958099782467,
+    "t_start_s": 916.342142,
+    "t_end_s": 946.291903
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.11233889175216868,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05372899999997571,
+     "n_samples": 600
+    },
+    "elapsed_ms": 19.809124991297722,
+    "t_start_s": 931.342042,
+    "t_end_s": 961.293157
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.06789135250453027,
+     "gap_frac": 0.004954266371357874,
+     "dt_max_s": 0.09998100000007071,
+     "n_samples": 600
+    },
+    "elapsed_ms": 17.4515419639647,
+    "t_start_s": 946.342284,
+    "t_end_s": 976.491652
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.07346641354889735,
+     "gap_frac": 0.006614918147219817,
+     "dt_max_s": 0.10001799999997729,
+     "n_samples": 600
+    },
+    "elapsed_ms": 24.809374939650297,
+    "t_start_s": 961.341766,
+    "t_end_s": 991.541535
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.14356859219470713,
+     "gap_frac": 5.486365648244007e-05,
+     "dt_max_s": 0.10001799999997729,
+     "n_samples": 600
+    },
+    "elapsed_ms": 17.189957899972796,
+    "t_start_s": 976.541653,
+    "t_end_s": 1006.543299
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.01931132116486411,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10002299999996467,
+     "n_samples": 600
+    },
+    "elapsed_ms": 12.654833029955626,
+    "t_start_s": 991.591538,
+    "t_end_s": 1021.591298
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.008473822951673303,
+     "gap_frac": 0.00331467638076155,
+     "dt_max_s": 0.10002299999996467,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.18249985948205,
+    "t_start_s": 1006.591393,
+    "t_end_s": 1036.691164
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.2943748592104911,
+     "gap_frac": 0.0033134180957690162,
+     "dt_max_s": 0.10000500000001011,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.810999941080809,
+    "t_start_s": 1021.641286,
+    "t_end_s": 1051.741019
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.2385440129741059,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10000399999989895,
+     "n_samples": 600
+    },
+    "elapsed_ms": 11.26824994571507,
+    "t_start_s": 1036.741164,
+    "t_end_s": 1066.74091
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.059811926357562245,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.054118000000016764,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.71708307042718,
+    "t_start_s": 1051.791067,
+    "t_end_s": 1081.740787
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.24566692114264843,
+     "gap_frac": 0.0033130207419544977,
+     "dt_max_s": 0.10185700000010911,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.447958854958415,
+    "t_start_s": 1066.79095,
+    "t_end_s": 1096.890671
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.3481884764195348,
+     "gap_frac": 0.0033322589255102564,
+     "dt_max_s": 0.10185700000010911,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.169166838750243,
+    "t_start_s": 1081.790847,
+    "t_end_s": 1111.891149
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.14094730199950561,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05414399999995112,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.24845808185637,
+    "t_start_s": 1096.940658,
+    "t_end_s": 1126.890391
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.027528452332929804,
+     "gap_frac": 6.43291948185798e-05,
+     "dt_max_s": 0.10002499999995962,
+     "n_samples": 600
+    },
+    "elapsed_ms": 11.19591691531241,
+    "t_start_s": 1111.940595,
+    "t_end_s": 1141.942525
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.19473988043171905,
+     "gap_frac": 0.001655654262966877,
+     "dt_max_s": 0.10002699999995457,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.686416920274496,
+    "t_start_s": 1126.940409,
+    "t_end_s": 1156.990161
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.014419720003437246,
+     "gap_frac": 0.004966015609300656,
+     "dt_max_s": 0.10037899999997535,
+     "n_samples": 600
+    },
+    "elapsed_ms": 11.838083853945136,
+    "t_start_s": 1141.990278,
+    "t_end_s": 1172.140002
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.38740421311326834,
+     "gap_frac": 0.008319701861241091,
+     "dt_max_s": 0.10037899999997535,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.551707819104195,
+    "t_start_s": 1157.040147,
+    "t_end_s": 1187.291832
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.33366793354609564,
+     "gap_frac": 0.006613339242437233,
+     "dt_max_s": 0.1001219999998284,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.980208007618785,
+    "t_start_s": 1172.190034,
+    "t_end_s": 1202.389755
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.054968009140460794,
+     "gap_frac": 0.0016563187234781562,
+     "dt_max_s": 0.1001219999998284,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.327084127813578,
+    "t_start_s": 1187.339881,
+    "t_end_s": 1217.389653
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.19412589067944075,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10002099999996972,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.721000118181109,
+    "t_start_s": 1202.43975,
+    "t_end_s": 1232.439498
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.22501856397483694,
+     "gap_frac": 0.0033140803514223327,
+     "dt_max_s": 0.10002299999996467,
+     "n_samples": 600
+    },
+    "elapsed_ms": 12.362292036414146,
+    "t_start_s": 1217.43964,
+    "t_end_s": 1247.539393
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.019968623262853865,
+     "gap_frac": 0.00331331875734886,
+     "dt_max_s": 0.10002299999996467,
+     "n_samples": 600
+    },
+    "elapsed_ms": 17.157375114038587,
+    "t_start_s": 1232.489523,
+    "t_end_s": 1262.589253
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.18955390466693178,
+     "gap_frac": 0.0016558203781814607,
+     "dt_max_s": 0.10002099999996972,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.987666944041848,
+    "t_start_s": 1247.589388,
+    "t_end_s": 1277.639145
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.07888906830551026,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09995699999990393,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.262417046353221,
+    "t_start_s": 1262.639259,
+    "t_end_s": 1292.639009
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.09480492772393281,
+     "gap_frac": 0.0016541260004345748,
+     "dt_max_s": 0.10003600000004553,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.31287500821054,
+    "t_start_s": 1277.689166,
+    "t_end_s": 1307.738872
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.00705852486734358,
+     "gap_frac": 0.004965520562736803,
+     "dt_max_s": 0.1011430000000928,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.953291991725564,
+    "t_start_s": 1292.689027,
+    "t_end_s": 1322.838736
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.013987785100371502,
+     "gap_frac": 0.0016540263309726688,
+     "dt_max_s": 0.1011430000000928,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.284875027835369,
+    "t_start_s": 1307.788925,
+    "t_end_s": 1337.838628
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.0499976566037014,
+     "gap_frac": 0.0016556210399218951,
+     "dt_max_s": 0.09999599999991915,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.397708112373948,
+    "t_start_s": 1322.888742,
+    "t_end_s": 1352.938493
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.02785466044697471,
+     "gap_frac": 0.0016938593057855833,
+     "dt_max_s": 0.09999599999991915,
+     "n_samples": 600
+    },
+    "elapsed_ms": 28.309541987255216,
+    "t_start_s": 1337.888621,
+    "t_end_s": 1367.939523
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.024442156147520766,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05485300000009374,
+     "n_samples": 600
+    },
+    "elapsed_ms": 12.012666091322899,
+    "t_start_s": 1352.988503,
+    "t_end_s": 1382.938249
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.044129295266030266,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10003299999993942,
+     "n_samples": 600
+    },
+    "elapsed_ms": 30.108582926914096,
+    "t_start_s": 1367.98837,
+    "t_end_s": 1397.988129
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.06301396306607028,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10003299999993942,
+     "n_samples": 600
+    },
+    "elapsed_ms": 22.51024986617267,
+    "t_start_s": 1382.988255,
+    "t_end_s": 1412.988012
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.17169395545642357,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09997100000009596,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.78004203736782,
+    "t_start_s": 1398.038527,
+    "t_end_s": 1428.037892
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.3553623680421126,
+     "gap_frac": 0.0017159172337339879,
+     "dt_max_s": 0.09998399999994945,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.369916912168264,
+    "t_start_s": 1413.038016,
+    "t_end_s": 1443.089582
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.2512352347169949,
+     "gap_frac": 0.0033144114789264156,
+     "dt_max_s": 0.10002299999996467,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.25762515887618,
+    "t_start_s": 1428.087883,
+    "t_end_s": 1458.187646
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.09015373365873774,
+     "gap_frac": 0.004967203719035029,
+     "dt_max_s": 0.10002299999996467,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.193250047042966,
+    "t_start_s": 1443.137766,
+    "t_end_s": 1473.287526
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.23518794655708022,
+     "gap_frac": 0.0016556874860172988,
+     "dt_max_s": 0.09999700000003031,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.175874827429652,
+    "t_start_s": 1458.237635,
+    "t_end_s": 1488.287388
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.02856699375023272,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10008900000002541,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.878333097323775,
+    "t_start_s": 1473.337485,
+    "t_end_s": 1503.337248
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.2861817194651162,
+     "gap_frac": 0.0016552555862432428,
+     "dt_max_s": 0.10008900000002541,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.302625035867095,
+    "t_start_s": 1488.33738,
+    "t_end_s": 1518.38712
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.2877982396501504,
+     "gap_frac": 0.0033139147875876906,
+     "dt_max_s": 0.10002499999995962,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.117582881823182,
+    "t_start_s": 1503.387257,
+    "t_end_s": 1533.487005
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.1911174562151963,
+     "gap_frac": 0.0016559200472850977,
+     "dt_max_s": 0.10002499999995962,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.297250140458345,
+    "t_start_s": 1518.437121,
+    "t_end_s": 1548.486881
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.09921341880400186,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.053736999999955515,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.977457949891686,
+    "t_start_s": 1533.537014,
+    "t_end_s": 1563.486751
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.16894066103844615,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.053736999999955515,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.854417130351067,
+    "t_start_s": 1548.536855,
+    "t_end_s": 1578.486633
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.22618534772788373,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10000900000000001,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.227625025436282,
+    "t_start_s": 1563.536731,
+    "t_end_s": 1593.536664
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.02805355189559171,
+     "gap_frac": 0.0016555878168671434,
+     "dt_max_s": 0.10000900000000001,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.702083956450224,
+    "t_start_s": 1578.536624,
+    "t_end_s": 1608.586374
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.02515897461936486,
+     "gap_frac": 0.0033148419443393973,
+     "dt_max_s": 0.10000200000013137,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.304458810016513,
+    "t_start_s": 1593.586484,
+    "t_end_s": 1623.68626
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.261534589175317,
+     "gap_frac": 0.00331470949348156,
+     "dt_max_s": 0.10001299999998992,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.210999891161919,
+    "t_start_s": 1608.636356,
+    "t_end_s": 1638.736128
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.07091667031362502,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10001299999998992,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.564999956637621,
+    "t_start_s": 1623.736261,
+    "t_end_s": 1653.735982
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.29775635436822795,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.053071999999929176,
+     "n_samples": 600
+    },
+    "elapsed_ms": 10.082124965265393,
+    "t_start_s": 1638.786182,
+    "t_end_s": 1668.73588
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.0695987150359852,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.053071999999929176,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.534249918535352,
+    "t_start_s": 1653.78604,
+    "t_end_s": 1683.735911
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.0484328878794,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.05403599999999642,
+     "n_samples": 600
+    },
+    "elapsed_ms": 9.109749924391508,
+    "t_start_s": 1668.785931,
+    "t_end_s": 1698.735613
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.35020433209523194,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09999900000002526,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.818917114287615,
+    "t_start_s": 1683.78578,
+    "t_end_s": 1713.785543
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.03378582701537341,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.09999900000002526,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.468666881322861,
+    "t_start_s": 1698.785662,
+    "t_end_s": 1728.785419
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.02223372252401413,
+     "gap_frac": 0.001655056247758191,
+     "dt_max_s": 0.10000100000002021,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.215999998152256,
+    "t_start_s": 1713.835498,
+    "t_end_s": 1743.885232
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.005002106454004945,
+     "gap_frac": 0.0016555213707585281,
+     "dt_max_s": 0.10000100000002021,
+     "n_samples": 600
+    },
+    "elapsed_ms": 8.718707831576467,
+    "t_start_s": 1728.835368,
+    "t_end_s": 1758.885116
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.019294533684565445,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.0999739999999747,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.844917010515928,
+    "t_start_s": 1743.935243,
+    "t_end_s": 1773.93499
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": 0.11247626001926106,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.0999739999999747,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.17649981379509,
+    "t_start_s": 1758.935114,
+    "t_end_s": 1788.934844
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.044202526385862806,
+     "gap_frac": 0.0,
+     "dt_max_s": 0.10002800000006573,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.442415924742818,
+    "t_start_s": 1773.984999,
+    "t_end_s": 1803.984749
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.003500807852582458,
+     "gap_frac": 0.0016557539321037096,
+     "dt_max_s": 0.10002800000006573,
+     "n_samples": 600
+    },
+    "elapsed_ms": 6.752749904990196,
+    "t_start_s": 1788.984858,
+    "t_end_s": 1819.034613
+   },
+   {
+    "status": "unreliable",
+    "reasons": [
+     "no spectral peak clearing prominence floor in 0.1-0.6 Hz"
+    ],
+    "quality": {
+     "passed": true,
+     "reasons": [],
+     "snr_db": -0.1926334923608611,
+     "gap_frac": 0.0016551226939210961,
+     "dt_max_s": 0.09999599999991915,
+     "n_samples": 600
+    },
+    "elapsed_ms": 7.512333104386926,
+    "t_start_s": 1804.034733,
+    "t_end_s": 1834.084469
+   }
+  ]
+ }
+}
