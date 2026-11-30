@@ -77,3 +77,19 @@ from commit 8db7731 (cycle-3 checkpoint).
   corr+phase hurts (-0.040). KEEP_DEPLOYED_RF stands.
 - Blocker: session stability needs a second labeled session (protocol E1).
 - Artifacts: phantom_corr_study.py (8 tests), experiments/wifi-research/20261130-corr-01/.
+
+### 2026-11-30 temporal-01 — entry/exit temporal reasoning (Phase 9, DONE)
+
+- Config: end-to-end latency decomposition + four candidate families
+  (dual-timescale, SPR, 3-state HMM, CUSUM fast path), single pre-declared
+  held-out pass, tuning on training folds (n=1 transition sequence per fold).
+- Result: 4 s causal window + slow posterior decay dominate (13.6 s exits;
+  tracker dwell 0.0 s; inference/cadence/acquisition negligible). Coexistence:
+  fast CSI paths inherit B01 drift (EMPTY occupied fraction 0.31-0.35 vs 0.005
+  deployed) and add false transitions; the stable CUSUM path detects 0/2
+  exits. Fast and stable coexist in no family.
+- Verdict: KEEP_DEPLOYED_TRACKER. Blocker: n=2 planned-cue trials; E4 in the
+  validation protocol updated with the measured-crossing design (>= 5 trials,
+  >= 2 sessions, native 20 Hz, drifted-empty condition scored).
+- Artifacts: phantom_temporal_study.py (15 tests),
+  experiments/wifi-research/20261130-temporal-01/.

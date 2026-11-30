@@ -1,0 +1,1056 @@
+{
+  "schema": "phantom-temporal-study-v1",
+  "status": "EXPLORATORY_WITHIN_SESSION",
+  "caveat": "One visit, one room, one participant, legacy 5 Hz session. ENTRY/EXIT cues are PLANNED TIMES, not measured crossings. CSI transition evidence is n=2 ENTRY_EXIT trials (B02-05, B03-05); the radar-side transition evidence (ablation-01) is the same n=2 trials. Deployed-tracker replay results are not independent: its state machine and timeouts were designed on these same event trials (see phantom_temporal.py docstring). Tuning used training-fold replays only; the held-out folds were scored exactly once.",
+  "python": "3.14.2",
+  "runtime_s": 44.66402196884155,
+  "constants": {
+    "hop_s": 0.4,
+    "hold_s": 2.0,
+    "window_s": 4.0,
+    "short_window_s": 2.0,
+    "cues_s": {
+      "entry": 10.0,
+      "exit": 30.0
+    },
+    "tracker_cfg": {
+      "motion_on": 15.0,
+      "hold_energy": 90.0,
+      "clear_energy": 30.0,
+      "window_s": 1.0,
+      "span_s": 2.0,
+      "fresh_s": 0.6,
+      "min_samples": 4,
+      "confirm_entry_s": 2.0,
+      "abort_entry_s": 4.0,
+      "recover_s": 4.0,
+      "release_s": 1.0,
+      "vacate_s": 1.0,
+      "exit_lookback_s": 8.0,
+      "partial_exit_max_s": 8.0,
+      "exit_max_s": 15.0,
+      "csi_confirm": 4,
+      "csi_vacate": 6,
+      "boundary_rule": false,
+      "boundary_still_s": 1.0,
+      "settle_s": 2.0,
+      "settle_max_s": 10.0
+    }
+  },
+  "n": {
+    "entry_exit_trials": 2,
+    "static_trials": 9,
+    "per_block_statics": {
+      "B01": 3,
+      "B02": 3,
+      "B03": 3
+    }
+  },
+  "short_window_training_windows": {
+    "1": 138,
+    "2": 138,
+    "3": 138
+  },
+  "candidates": {
+    "dual_timescale": [
+      {
+        "candidate": 0,
+        "config": {
+          "enter_hi": 0.5,
+          "exit_lo": 0.5,
+          "hops": 2,
+          "long_exit": 0.9
+        }
+      },
+      {
+        "candidate": 1,
+        "config": {
+          "enter_hi": 0.6,
+          "exit_lo": 0.4,
+          "hops": 2,
+          "long_exit": 0.9
+        }
+      },
+      {
+        "candidate": 2,
+        "config": {
+          "enter_hi": 0.5,
+          "exit_lo": 0.5,
+          "hops": 3,
+          "long_exit": 0.8
+        }
+      },
+      {
+        "candidate": 3,
+        "config": {
+          "enter_hi": 0.7,
+          "exit_lo": 0.3,
+          "hops": 1,
+          "long_exit": 0.9
+        }
+      }
+    ],
+    "spr": [
+      {
+        "candidate": 0,
+        "config": {
+          "up": 2.0,
+          "down": 2.0
+        }
+      },
+      {
+        "candidate": 1,
+        "config": {
+          "up": 3.0,
+          "down": 3.0
+        }
+      },
+      {
+        "candidate": 2,
+        "config": {
+          "up": 4.0,
+          "down": 2.0
+        }
+      },
+      {
+        "candidate": 3,
+        "config": {
+          "up": 2.0,
+          "down": 4.0
+        }
+      }
+    ],
+    "hmm": [
+      {
+        "candidate": 0,
+        "config": {
+          "stay": 0.9
+        }
+      },
+      {
+        "candidate": 1,
+        "config": {
+          "stay": 0.95
+        }
+      },
+      {
+        "candidate": 2,
+        "config": {
+          "stay": 0.98
+        }
+      }
+    ],
+    "cusum": [
+      {
+        "candidate": 0,
+        "config": {
+          "k_quantile": 0.5,
+          "h": 0.1
+        }
+      },
+      {
+        "candidate": 1,
+        "config": {
+          "k_quantile": 0.75,
+          "h": 0.1
+        }
+      },
+      {
+        "candidate": 2,
+        "config": {
+          "k_quantile": 0.9,
+          "h": 0.1
+        }
+      }
+    ]
+  },
+  "tuning": {
+    "dual_timescale": [
+      {
+        "candidate": 0,
+        "config": {
+          "enter_hi": 0.5,
+          "exit_lo": 0.5,
+          "hops": 2,
+          "long_exit": 0.9
+        },
+        "false_entries": 4,
+        "mean_penalty_s": 49.333333333333336,
+        "empty_occupied_fraction": 0.34848484848484845
+      },
+      {
+        "candidate": 1,
+        "config": {
+          "enter_hi": 0.6,
+          "exit_lo": 0.4,
+          "hops": 2,
+          "long_exit": 0.9
+        },
+        "false_entries": 4,
+        "mean_penalty_s": 32.633333333333326,
+        "empty_occupied_fraction": 0.34848484848484845
+      },
+      {
+        "candidate": 2,
+        "config": {
+          "enter_hi": 0.5,
+          "exit_lo": 0.5,
+          "hops": 3,
+          "long_exit": 0.8
+        },
+        "false_entries": 4,
+        "mean_penalty_s": 28.76666666666667,
+        "empty_occupied_fraction": 0.3434343434343434
+      },
+      {
+        "candidate": 3,
+        "config": {
+          "enter_hi": 0.7,
+          "exit_lo": 0.3,
+          "hops": 1,
+          "long_exit": 0.9
+        },
+        "false_entries": 0,
+        "mean_penalty_s": 32.766666666666666,
+        "empty_occupied_fraction": 0.3333333333333333
+      }
+    ],
+    "spr": [
+      {
+        "candidate": 0,
+        "config": {
+          "up": 2.0,
+          "down": 2.0
+        },
+        "false_entries": 2,
+        "mean_penalty_s": 26.099999999999998,
+        "empty_occupied_fraction": 0.30808080808080807
+      },
+      {
+        "candidate": 1,
+        "config": {
+          "up": 3.0,
+          "down": 3.0
+        },
+        "false_entries": 2,
+        "mean_penalty_s": 26.5,
+        "empty_occupied_fraction": 0.30303030303030304
+      },
+      {
+        "candidate": 2,
+        "config": {
+          "up": 4.0,
+          "down": 2.0
+        },
+        "false_entries": 2,
+        "mean_penalty_s": 26.5,
+        "empty_occupied_fraction": 0.29292929292929293
+      },
+      {
+        "candidate": 3,
+        "config": {
+          "up": 2.0,
+          "down": 4.0
+        },
+        "false_entries": 2,
+        "mean_penalty_s": 26.5,
+        "empty_occupied_fraction": 0.30808080808080807
+      }
+    ],
+    "hmm": [
+      {
+        "candidate": 0,
+        "config": {
+          "stay": 0.9
+        },
+        "false_entries": 4,
+        "mean_penalty_s": 36.733333333333334,
+        "empty_occupied_fraction": 0.34848484848484845
+      },
+      {
+        "candidate": 1,
+        "config": {
+          "stay": 0.95
+        },
+        "false_entries": 4,
+        "mean_penalty_s": 36.733333333333334,
+        "empty_occupied_fraction": 0.34848484848484845
+      },
+      {
+        "candidate": 2,
+        "config": {
+          "stay": 0.98
+        },
+        "false_entries": 4,
+        "mean_penalty_s": 35.733333333333334,
+        "empty_occupied_fraction": 0.34848484848484845
+      }
+    ],
+    "cusum": [
+      {
+        "candidate": 0,
+        "config": {
+          "k_quantile": 0.5,
+          "h": 0.1
+        },
+        "false_entries": 2,
+        "mean_penalty_s": 31.8,
+        "empty_occupied_fraction": 0.24242424242424243
+      },
+      {
+        "candidate": 1,
+        "config": {
+          "k_quantile": 0.75,
+          "h": 0.1
+        },
+        "false_entries": 0,
+        "mean_penalty_s": 32.4,
+        "empty_occupied_fraction": 0.0
+      },
+      {
+        "candidate": 2,
+        "config": {
+          "k_quantile": 0.9,
+          "h": 0.1
+        },
+        "false_entries": 0,
+        "mean_penalty_s": 32.53333333333334,
+        "empty_occupied_fraction": 0.0
+      }
+    ]
+  },
+  "chosen": {
+    "dual_timescale": 3,
+    "spr": 0,
+    "hmm": 2,
+    "cusum": 1
+  },
+  "held_out": {
+    "phase8_sustained": {
+      "per_trial": {
+        "B02-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 0.0,
+          "exit_latency_s": 13.600000000000001
+        },
+        "B03-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 2.0,
+          "exit_latency_s": 13.600000000000001
+        }
+      },
+      "statics": [
+        {
+          "recording_id": "B01-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 0.015151515151515152,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-02-STATIONARY-A02",
+          "label": "STATIONARY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        }
+      ]
+    },
+    "deployed_tracker": {
+      "per_trial": {
+        "B02-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": -0.40000000000000036,
+          "entry_onset_estimate_s": -0.8000000000000007,
+          "exit_latency_s": 13.600000000000001,
+          "exit_onset_estimate_s": 3.6000000000000014,
+          "events": [
+            {
+              "kind": "TRACKING_STARTED",
+              "t_s": 6.0,
+              "confirmed_s": 6.0,
+              "basis": "Phase 8 decision VACANT"
+            },
+            {
+              "kind": "ENTRY",
+              "t_s": 9.2,
+              "confirmed_s": 9.6,
+              "basis": "Phase 8 decision OCCUPIED with a radar holding a person"
+            },
+            {
+              "kind": "EXIT",
+              "t_s": 33.6,
+              "confirmed_s": 43.6,
+              "basis": "Phase 8 decision VACANT and no radar holds a person"
+            }
+          ]
+        },
+        "B03-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 2.4000000000000004,
+          "entry_onset_estimate_s": 2.0,
+          "exit_latency_s": 13.600000000000001,
+          "exit_onset_estimate_s": 4.0,
+          "events": [
+            {
+              "kind": "TRACKING_STARTED",
+              "t_s": 6.0,
+              "confirmed_s": 6.0,
+              "basis": "Phase 8 decision VACANT"
+            },
+            {
+              "kind": "ENTRY",
+              "t_s": 12.0,
+              "confirmed_s": 12.4,
+              "basis": "Phase 8 decision OCCUPIED with a radar holding a person"
+            },
+            {
+              "kind": "EXIT",
+              "t_s": 34.0,
+              "confirmed_s": 43.6,
+              "basis": "Phase 8 decision VACANT and no radar holds a person"
+            }
+          ]
+        }
+      },
+      "statics": [
+        {
+          "recording_id": "B01-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-02-STATIONARY-A02",
+          "label": "STATIONARY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        }
+      ]
+    },
+    "dual_timescale": {
+      "per_trial": {
+        "B02-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 0.0,
+          "exit_latency_s": 11.200000000000003
+        },
+        "B03-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 2.0,
+          "exit_latency_s": 14.0
+        }
+      },
+      "statics": [
+        {
+          "recording_id": "B01-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 1,
+          "false_transitions": 2,
+          "occupied_fraction": 0.696969696969697,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 2,
+          "false_transitions": 1,
+          "occupied_fraction": 0.7878787878787878,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-02-STATIONARY-A02",
+          "label": "STATIONARY",
+          "block": 3,
+          "false_transitions": 4,
+          "occupied_fraction": 0.6212121212121212,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        }
+      ]
+    },
+    "spr": {
+      "per_trial": {
+        "B02-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 0.40000000000000036,
+          "exit_latency_s": 14.399999999999999
+        },
+        "B03-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 2.4000000000000004,
+          "exit_latency_s": null
+        }
+      },
+      "statics": [
+        {
+          "recording_id": "B01-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 1,
+          "false_transitions": 1,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9545454545454546,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 2,
+          "false_transitions": 1,
+          "occupied_fraction": 0.5757575757575758,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-02-STATIONARY-A02",
+          "label": "STATIONARY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9848484848484849,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        }
+      ]
+    },
+    "hmm": {
+      "per_trial": {
+        "B02-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 0.0,
+          "exit_latency_s": 12.799999999999997
+        },
+        "B03-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 2.0,
+          "exit_latency_s": null
+        }
+      },
+      "statics": [
+        {
+          "recording_id": "B01-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 1,
+          "false_transitions": 1,
+          "occupied_fraction": 0.9848484848484849,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 1,
+          "false_transitions": 1,
+          "occupied_fraction": 0.9848484848484849,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 2,
+          "false_transitions": 2,
+          "occupied_fraction": 0.7727272727272727,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 3,
+          "false_transitions": 1,
+          "occupied_fraction": 0.06060606060606061,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-02-STATIONARY-A02",
+          "label": "STATIONARY",
+          "block": 3,
+          "false_transitions": 2,
+          "occupied_fraction": 0.8333333333333334,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        }
+      ]
+    },
+    "cusum": {
+      "per_trial": {
+        "B02-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 0.8000000000000007,
+          "exit_latency_s": null
+        },
+        "B03-05-ENTRY_EXIT-A01": {
+          "entry_latency_s": 3.5999999999999996,
+          "exit_latency_s": null
+        }
+      },
+      "statics": [
+        {
+          "recording_id": "B01-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B01-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 1,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-02-STATIONARY-A01",
+          "label": "STATIONARY",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 0.9242424242424242,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B02-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 2,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-01-EMPTY-A01",
+          "label": "EMPTY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.0,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-02-STATIONARY-A02",
+          "label": "STATIONARY",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 0.8333333333333334,
+          "n_hops": 66
+        },
+        {
+          "recording_id": "B03-03-WALKING-A01",
+          "label": "WALKING",
+          "block": 3,
+          "false_transitions": 0,
+          "occupied_fraction": 1.0,
+          "n_hops": 66
+        }
+      ]
+    }
+  },
+  "summary": {
+    "phase8_sustained": {
+      "entry_latency_s": [
+        0.0,
+        2.0
+      ],
+      "exit_latency_s": [
+        13.600000000000001,
+        13.600000000000001
+      ],
+      "n_entry_exit": 2,
+      "exits_detected": 2,
+      "false_entries_on_empty": 0,
+      "false_exits_on_occupied": 0,
+      "empty_occupied_fraction": 0.005050505050505051,
+      "empty_trials": 3,
+      "occupied_static_trials": 6
+    },
+    "deployed_tracker": {
+      "entry_latency_s": [
+        -0.40000000000000036,
+        2.4000000000000004
+      ],
+      "exit_latency_s": [
+        13.600000000000001,
+        13.600000000000001
+      ],
+      "n_entry_exit": 2,
+      "exits_detected": 2,
+      "false_entries_on_empty": 0,
+      "false_exits_on_occupied": 0,
+      "empty_occupied_fraction": 0.0,
+      "empty_trials": 3,
+      "occupied_static_trials": 6
+    },
+    "dual_timescale": {
+      "entry_latency_s": [
+        0.0,
+        2.0
+      ],
+      "exit_latency_s": [
+        11.200000000000003,
+        14.0
+      ],
+      "n_entry_exit": 2,
+      "exits_detected": 2,
+      "false_entries_on_empty": 0,
+      "false_exits_on_occupied": 7,
+      "empty_occupied_fraction": 0.3333333333333333,
+      "empty_trials": 3,
+      "occupied_static_trials": 6
+    },
+    "spr": {
+      "entry_latency_s": [
+        0.40000000000000036,
+        2.4000000000000004
+      ],
+      "exit_latency_s": [
+        14.399999999999999,
+        null
+      ],
+      "n_entry_exit": 2,
+      "exits_detected": 1,
+      "false_entries_on_empty": 1,
+      "false_exits_on_occupied": 1,
+      "empty_occupied_fraction": 0.30808080808080807,
+      "empty_trials": 3,
+      "occupied_static_trials": 6
+    },
+    "hmm": {
+      "entry_latency_s": [
+        0.0,
+        2.0
+      ],
+      "exit_latency_s": [
+        12.799999999999997,
+        null
+      ],
+      "n_entry_exit": 2,
+      "exits_detected": 1,
+      "false_entries_on_empty": 2,
+      "false_exits_on_occupied": 5,
+      "empty_occupied_fraction": 0.34848484848484845,
+      "empty_trials": 3,
+      "occupied_static_trials": 6
+    },
+    "cusum": {
+      "entry_latency_s": [
+        0.8000000000000007,
+        3.5999999999999996
+      ],
+      "exit_latency_s": [
+        null,
+        null
+      ],
+      "n_entry_exit": 2,
+      "exits_detected": 0,
+      "false_entries_on_empty": 0,
+      "false_exits_on_occupied": 0,
+      "empty_occupied_fraction": 0.0,
+      "empty_trials": 3,
+      "occupied_static_trials": 6
+    }
+  },
+  "budget": {
+    "acquisition": {
+      "measured": {
+        "csi_interarrival_median_s": 0.20105133391916752,
+        "csi_interarrival_p95_s": 0.215572987543419,
+        "window_end_staleness_median_s": 0.10895504138898104,
+        "window_end_staleness_p95_s": 0.19274878117721528,
+        "basis": "Collector host_ns arrival timestamps on the labeled 5 Hz session (n=11 trials)"
+      },
+      "note": "Legacy 5 Hz labeled session; the live 20 Hz collector's quantum is 50 ms (csi20-01). Radio/USB transport upstream of host_ns is not observable."
+    },
+    "feature_window": {
+      "window_s": 4.0,
+      "hop_s": 0.4,
+      "note": "Dominant component. After the planned 30 s exit cue the causal 4 s window contains person data until ~34 s; the hop quantizes detection to 0.4 s. Attribution on labeled transitions (improve-01, planned cues): retrained causal windows 2/4/8 s gave B02-05 exit latencies 14.4/12.8/16.8 s and B03-05 14.0 s/not-detected/not-detected."
+    },
+    "model_inference": {
+      "median_ms_improve01": 8.96,
+      "median_ms_this_study": 29.869479476474226,
+      "note": "improve-01 measured 8.96 ms median for the deployed RF (predict_proba + fuse on precomputed features); this study measures the full per-hop evidence+decide path on replay. Not a dominant term."
+    },
+    "decision_cadence": {
+      "hop_s": 0.4,
+      "hz": 2.5,
+      "note": "phantom_live9 interval_s=.4 (2.5 Hz); adds up to one hop of quantization."
+    },
+    "tracker_dwell": {
+      "constants_s": {
+        "confirm_entry_s": 2.0,
+        "release_s": 1.0,
+        "vacate_s": 1.0,
+        "settle_s": 2.0,
+        "exit_max_s": 15.0,
+        "abort_entry_s": 4.0,
+        "csi_confirm_votes": 4,
+        "csi_vacate_votes": 6
+      },
+      "measured": {
+        "B02-05-ENTRY_EXIT-A01": {
+          "tracker_exit_s": 13.600000000000001,
+          "phase8_exit_s": 13.600000000000001,
+          "tracker_minus_phase8_s": 0.0
+        },
+        "B03-05-ENTRY_EXIT-A01": {
+          "tracker_exit_s": 13.600000000000001,
+          "phase8_exit_s": 13.600000000000001,
+          "tracker_minus_phase8_s": 0.0
+        }
+      },
+      "note": "Entry confirmation costs up to confirm_entry_s=2 s; exit uses release_s=1 s per radar plus vacate_s=1 s clear dwell, or the Phase-8-VACANT path. Measured on labeled transitions where both paths detected (planned cues)."
+    },
+    "automation": {
+      "live_delays_s": {
+        "light_off_s": 120.0,
+        "hvac_setback_s": 600.0,
+        "arm_s": 1800.0,
+        "alert_hold_s": 60.0
+      },
+      "note": "phantom_automation live profile: deliberate downstream delays AFTER the tracker declares VACANT (light_off 120 s), doubled at LOW reliability. Not part of detection latency; dominates end-to-end actuation latency by design."
+    },
+    "dominant": "feature_window (4 s) plus tracker entry/exit dwell; inference and cadence are negligible."
+  }
+}

@@ -51,6 +51,13 @@ min) unlock the most research value.
   frame). Measure detection latency vs planned cue for the deployed tracker and
   the cycle-3 multi-timescale candidates; report the false-transition rate in
   the 60 s empty gaps.
+- Requirements from temporal-01 (the coexistence finding): >= 5 ENTRY_EXIT
+  trials per block across >= 2 sessions (session A tuning, session B scored
+  once); crossing timestamps operator-marked at the crossing moment (a door
+  contact sensor is better if available); run at native 20 Hz so sub-second
+  windows are scoreable; deliberately include a post-activity empty block
+  (walk for 2 min, leave, record 5 min empty) so the drifted-EMPTY condition
+  that broke every fast path is scored, not assumed.
 
 ### E5. Movement outside radar coverage (~10 min) — tests Wi-Fi complementary value
 
