@@ -43,6 +43,23 @@ class DecideTests(unittest.TestCase):
     def test_stop_is_terminal(self):
         self.assertEqual(decide(100*GIB, 8*GIB, 2*GIB, True), "stopped")
 
+    def test_budget_pauses_before_emergency_and_after_warn(self):
+        # Budget fires on dir size even with plenty of disk free...
+        self.assertEqual(decide(100*GIB, 8*GIB, 2*GIB, False,
+                                dir_sizes=[6*GIB], budget_bytes=6*GIB), "budget")
+        # ...but not below the budget...
+        self.assertEqual(decide(100*GIB, 8*GIB, 2*GIB, False,
+                                dir_sizes=[5*GIB], budget_bytes=6*GIB), "ok")
+        # ...the emergency floor still wins over the budget...
+        self.assertEqual(decide(1*GIB, 8*GIB, 2*GIB, False,
+                                dir_sizes=[60*GIB], budget_bytes=6*GIB), "stop")
+        # ...and warn still precedes budget when the budget is larger.
+        self.assertEqual(decide(7*GIB, 8*GIB, 2*GIB, False,
+                                dir_sizes=[3*GIB], budget_bytes=6*GIB), "warn")
+        # No budget configured: identical legacy behavior.
+        self.assertEqual(decide(100*GIB, 8*GIB, 2*GIB, False,
+                                dir_sizes=[60*GIB], budget_bytes=None), "ok")
+
 
 class DirSizeTests(unittest.TestCase):
     def test_counts_files_and_tolerates_missing(self):

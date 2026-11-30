@@ -39,3 +39,5 @@ experiments/*/live-sessions/
 managed_components/
 # Collection monitor journals: runtime artifact appended while acquisition runs
 experiments/collection-monitor/
+# Detached launcher logs (collector/Studio/monitor stdout)
+logs/
