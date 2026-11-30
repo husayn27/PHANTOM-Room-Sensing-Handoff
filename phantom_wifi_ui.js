@@ -79,19 +79,62 @@
     const comp=s.comparison, env=s.environment || {};
     el('inferenceMode').value=s.inference_mode || 'combined';
     el('wifiEnvironment').textContent=`${env.name || env.id || 'Environment'} · ${s.input_source || s.mode}`;
-    el('wifiDisagreement').textContent=comp ? (comp.disagreement ? 'Sensors disagree' : 'No occupancy disagreement') : 'Waiting for predictions';
+    el('wifiDisagreement').textContent=comp ? (comp.disagreement ? `Sensors disagree${comp.disagreement_kind?` (${comp.disagreement_kind.toLowerCase()})`:''}${comp.disagreement_detail?`: ${comp.disagreement_detail}`:''}` : 'No cross-modal disagreement') : 'Waiting for predictions';
     el('wifiDisagreement').style.color=comp?.disagreement?'var(--warn)':'var(--text-muted)';
     const host=el('modalityComparison');host.replaceChildren();
     Object.entries(names).forEach(([key,name])=>{
       const d=comp?.predictions?.[key] || {},card=document.createElement('div');
-      card.style.cssText=`padding:12px;border:1px solid ${s.inference_mode===key?'var(--primary)':'var(--border)'};border-radius:6px;`;
+      const active=s.inference_mode===key;
+      card.style.cssText=`padding:12px;border:1px solid ${active?'var(--primary)':'var(--border)'};border-radius:6px;`;
       const title=document.createElement('strong');title.textContent=name;card.appendChild(title);
+      if(active){
+        const badge=document.createElement('span');badge.className='tag tag-live';badge.style.marginLeft='8px';
+        badge.textContent='ACTIVE DECISION ENGINE';card.appendChild(badge);
+      } else {
+        const badge=document.createElement('span');badge.className='tag tag-neutral';badge.style.marginLeft='8px';
+        badge.textContent='comparison';card.appendChild(badge);
+      }
       const label=document.createElement('div');label.className='metric-big';label.style.fontSize='1.3rem';label.textContent=`${d.occupancy || 'UNKNOWN'} · ${d.label || 'UNKNOWN'}`;card.appendChild(label);
       const details=document.createElement('div');details.style.cssText='font-size:.8rem;line-height:1.6';
       const p=d.probabilities || {};
       details.textContent=`P(occupied) ${percent(d.p_occupied)} · occupancy confidence ${percent(d.occupancy_confidence)} · ${d.uncertain?'UNCERTAIN':'model decision'}\nEmpty ${percent(p.EMPTY)} / Still ${percent(p.STATIONARY)} / Walking ${percent(p.WALKING)}\nInference ${fmt(d.compute_ms)} ms · ${d.reason || d.basis || 'Waiting'}`;
       details.style.whiteSpace='pre-line';card.appendChild(details);host.appendChild(card);
     });
+    // Decision-history timeline: one occupancy lane per pipeline, disagreement marks on top.
+    const hist=s.decision_history || [];
+    const hc=el('modalityHistory'),hctx=hc?.getContext('2d');
+    if(hctx){
+      hctx.fillStyle='#0d131d';hctx.fillRect(0,0,hc.width,hc.height);
+      const lanes=[['wifi','Wi-Fi'],['radar','Radar'],['combined','Combined']];
+      const colors={OCCUPIED:'#6bb4ff',VACANT:'#3f8f6f',UNKNOWN:'#3a4556'};
+      lanes.forEach(([key,label],li)=>{
+        const y=8+li*30,laneH=22;
+        hctx.fillStyle='var(--text-muted)';hctx.font='10px sans-serif';hctx.fillText(label,4,y+laneH-8);
+        hist.forEach((row,i)=>{
+          const x=50+i*(hc.width-56)/Math.max(1,hist.length-1);
+          hctx.fillStyle=colors[row[key]?.occupancy]||colors.UNKNOWN;
+          hctx.fillRect(x,y,Math.max(1.5,(hc.width-56)/Math.max(1,hist.length)),laneH-4);
+        });
+      });
+      hctx.fillStyle='#e0a13e';
+      hist.forEach((row,i)=>{
+        if(!row.disagreement)return;
+        const x=50+i*(hc.width-56)/Math.max(1,hist.length-1);
+        hctx.fillRect(x,2,2,6);
+      });
+    }
+    const events=s.disagreement_events || [];
+    el('disagreementEvents').textContent=events.length
+      ? events.map(e=>`${new Date(e.t_ns/1e6).toLocaleTimeString()} · ${e.kind} · ${e.detail}${e.active_mode?` · active: ${e.active_mode}`:''}`).join('  |  ')
+      : 'No cross-modal disagreement events recorded.';
+    // Wi-Fi-only mode: radar-derived spatial estimates must not read as Wi-Fi localization.
+    const wifiMode=s.inference_mode==='wifi';
+    const note=el('wifiSpatialNote');if(note)note.style.display=wifiMode?'block':'none';
+    const spatialTab=document.querySelector('.tab-btn[data-tab="page-spatial"]');
+    if(spatialTab){
+      spatialTab.style.opacity=wifiMode?'0.55':'1';
+      spatialTab.title=wifiMode?'Radar-derived estimates; not available from Wi-Fi-only sensing':'';
+    }
     const w=s.wifi || {};
     el('wifiStatus').textContent=w.available ? 'Live CSI signal available · model accuracy unvalidated in this environment' : (w.reason || 'Waiting for CSI');
     el('wifiMetrics').textContent=`Acquisition ${fmt(w.observed_hz)} Hz · packet interval p95 ${fmt(w.timestamp_interval_ms?.p95)} ms · counter gap fraction ${percent(w.sequence_gap_fraction)} · motion index ${fmt(w.motion_index,3)} · diagnostics ${fmt(w.compute_ms)} ms · empty-reference change ${fmt(w.environmental_change_db)} dB`;

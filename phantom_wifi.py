@@ -58,6 +58,42 @@ def radar_only(points, end_ns, engine, mask=()):
     return out
 
 
+def route_prediction(pred, out, mode):
+    """Adapts a single-modality prediction into the decision dict the downstream
+    pipeline (tracker, anomaly monitor, guide, supervisor, automation, history)
+    consumes, so an inference-mode selection genuinely re-routes decisions.
+
+    The combined engine's own decision is preserved under combined_* keys.
+    Routed modes get empty context flags: neither Wi-Fi-only nor radar-only
+    inference may use the accelerometer or light sensor, so automation must not
+    see a LIGHTS_OFF flag borrowed from the combined engine. Reliability is
+    reported LOW for the experimental Wi-Fi path so downstream consumers stay
+    conservative; radar keeps the combined engine's reliability assessment.
+    A None/UNKNOWN prediction routes as UNKNOWN, never as an empty room.
+    """
+    if mode not in MODES or mode == "combined":
+        return out
+    routed = dict(out)
+    routed.update(
+        occupancy=pred["occupancy"],
+        label=pred["label"],
+        probabilities=pred.get("probabilities"),
+        p_occupied=pred.get("p_occupied"),
+        confidence=pred.get("confidence"),
+        occupancy_confidence=pred.get("occupancy_confidence"),
+        reliability="LOW" if mode == "wifi" else out.get("reliability"),
+        mode=mode,
+        context=dict(flags=[]),
+        routed_from=mode,
+        combined_occupancy=out.get("occupancy"),
+        combined_label=out.get("label"),
+        routing_note=(f"Decision routed to the {mode}-only pipeline; the combined "
+                      "engine's decision is preserved under combined_* keys. "
+                      "Confidence is an uncalibrated model score."),
+    )
+    return routed
+
+
 class Transitions:
     """Debounced inferred occupancy transitions; never measured doorway crossings."""
     def __init__(self):

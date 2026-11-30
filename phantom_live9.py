@@ -80,6 +80,7 @@ class Live9(Live8):
         self.perf9 = deque(maxlen=60)
         self.perf10 = deque(maxlen=60)
         self.tamper = None
+        self.combined_decision = None
         super().__init__(engines, deployment, trials, None, source, evaluation, interval_s=interval_s, **kw)
 
     def bands(self):
@@ -107,6 +108,7 @@ class Live9(Live8):
         if self.tamper:
             self.tamper["start_ns"] = None
         super().reset()
+        self.combined_decision = None
         self.tracker = T.Tracker(self.tracker_cfg, self.bands())
         self.stable = SP.SpatialTracker(self.room, bands=self.bands())
         self.zone_log = SP.ZoneLog(ZONE_WINDOW_S)
@@ -135,6 +137,17 @@ class Live9(Live8):
         if self.replay:
             e["replay"] = self.replay["trial"]["recording_id"]
         self.log.append(e, persist and self.mode == "LIVE" and not e["simulated"])
+
+    def route_decision(self, out, pts, end, mask, engine):
+        """Decision-routing hook called with the combined engine's decision.
+
+        The base class always keeps the combined decision. Applications that
+        support independent modality pipelines override this to re-route the
+        decision consumed by the tracker, monitor, guide, supervisor, automation
+        and history. The combined engine's decision stays available as
+        self.combined_decision regardless of routing.
+        """
+        return out
 
     def decide_once(self):
         with self.lock:
@@ -168,6 +181,12 @@ class Live9(Live8):
         engine_ms = (time.perf_counter()-t0)*1000
         out.update(compute_ms=engine_ms, window_end_ns=end, status=A.STATUS, caveat=A.CAVEAT,
                    simulated_mask=sorted(mask), **engine.info)
+        # Decision routing hook. The base class keeps the combined engine's decision;
+        # applications may re-route to an independent modality pipeline. The combined
+        # engine's untouched decision remains available as self.combined_decision.
+        with self.lock:
+            self.combined_decision = dict(out)
+        out = self.route_decision(out, pts, end, mask, engine)
         dyn = T.dynamics(pts, end, self.tracker.cfg, mask)
         ref = instant_reference(trial, end) if trial else None
         with self.lock:

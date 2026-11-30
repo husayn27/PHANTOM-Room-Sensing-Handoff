@@ -11,6 +11,7 @@ Integrates:
 """
 import argparse
 import bisect
+from collections import deque
 import copy
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
@@ -167,13 +168,26 @@ class UnifiedApp(L9.Live9):
     def __init__(self, deployment_dir, recordings_dir, run9_dir=None, history_file=None, room_file=None,
                  source=None, mode=None, baseline=None, session_dir=None, environment=None, **kw):
         self.environment = dict(environment or {"id": "original-room", "name": "Original room"})
-        self.inference_mode = "wifi" if self.environment["id"] == "bedroom" else "combined"
+        # Active decision engine. All three modality pipelines always run (see
+        # _compare_modalities); this selects which one is routed to the tracker,
+        # automation, supervisor and history. Default is the combined engine:
+        # Wi-Fi-only is experimental and radar-only is a degradation mode, so
+        # routing to them is always an explicit operator choice.
+        self.inference_mode = "combined"
         self.comparison = None
         self.wifi_diagnostics = dict(available=False, reason="Waiting for CSI")
         self.wifi_transitions = W.Transitions()
         self.wifi_reference = None
         self.wifi_calibration = None
         self._comparison_end = None
+        # Cache of per-tick modality predictions computed inside route_decision so
+        # the comparison step reuses them instead of running the models twice.
+        self._modality_cache = None
+        # Bounded per-tick decision history across all three pipelines, plus a
+        # bounded log of cross-modal disagreement events.
+        self.decision_history = deque(maxlen=720)
+        self.disagreement_events = deque(maxlen=50)
+        self._disagreement_state = None
         deployment = Path(deployment_dir)
         engine, dep = A.load_engine(deployment, "final")
         engines = {"final": engine}
@@ -288,6 +302,10 @@ class UnifiedApp(L9.Live9):
         self._comparison_end = None
         self.comparison = None
         self.wifi_transitions = W.Transitions()
+        self._modality_cache = None
+        self.decision_history.clear()
+        self.disagreement_events.clear()
+        self._disagreement_state = None
 
     def _log_live(self):
         with self.lock:
@@ -408,25 +426,61 @@ class UnifiedApp(L9.Live9):
             except Exception as exc:
                 self.session.error = f"{type(exc).__name__}: {exc}"
 
+    def route_decision(self, out, pts, end, mask, engine):
+        """Computes the independent Wi-Fi-only and radar-only predictions for this
+        tick, caches them for the comparison step, and re-routes the downstream
+        decision when the operator selected a single-modality inference mode.
+
+        Combined mode returns the combined engine's decision untouched. Wi-Fi-only
+        and radar-only predictions are computed from their designated sensors only
+        (phantom_wifi.wifi_only accepts no radar/context; radar_only uses radar
+        experts with empty context). An UNKNOWN prediction routes as UNKNOWN,
+        never as an empty room.
+        """
+        # Uses the same simulated evidence window the combined engine just consumed
+        # (LOOKBACK_NS covers the feature span), so no second window fetch is needed
+        # and all three pipelines decide on identical inputs each tick.
+        wifi = W.wifi_only([] if "csi1" in mask else pts.get("csi1", []), end,
+                           engine.models["csi1"], engine.csi_variant)
+        radar = W.radar_only(pts, end, engine, mask)
+        with self.lock:
+            self._modality_cache = dict(end=end, wifi=wifi, radar=radar)
+            mode = self.inference_mode
+        if mode == "combined":
+            return out
+        selected = wifi if mode == "wifi" else radar
+        return W.route_prediction(selected, out, mode)
+
     def _compare_modalities(self):
         with self.lock:
             if self.result is None or self.last_end == self._comparison_end:
                 return
             end, generation, engine = self.last_end, self.generation, self.engine
-            raw = self.window_points(end, 30_000_000_000)
-            pts = L8.simulate(raw, dict(self.sim))
             mask = set(self.sim["missing"])
-            combined = copy.deepcopy(self.result["adaptive"])
-        wifi = W.wifi_only([] if "csi1" in mask else pts.get("csi1", []), end,
-                           engine.models["csi1"], engine.csi_variant)
-        radar = W.radar_only(pts, end, engine, mask)
+            # The combined engine's own decision; result["adaptive"] may already be
+            # re-routed to a single modality, so never read it from there.
+            combined = copy.deepcopy(self.combined_decision or self.result["adaptive"])
+            cache = self._modality_cache
+        if cache is not None and cache["end"] == end:
+            wifi, radar = cache["wifi"], cache["radar"]
+        else:
+            # route_decision did not run this tick (e.g. replay seek); compute directly.
+            with self.lock:
+                raw = self.window_points(end, 30_000_000_000)
+                pts = L8.simulate(raw, dict(self.sim))
+            wifi = W.wifi_only([] if "csi1" in mask else pts.get("csi1", []), end,
+                               engine.models["csi1"], engine.csi_variant)
+            radar = W.radar_only(pts, end, engine, mask)
         probs = combined.get("probabilities")
         fusion = W.prediction(None if not probs else [probs[c] for c in A.CLASSES],
                               combined["basis"], combined.get("compute_ms", 0.))
         # Preserve the original combined engine's decisions and benchmark semantics.
         fusion.update(label=combined["label"], occupancy=combined["occupancy"],
                       validation=A.STATUS, sensors=combined.get("available", []))
-        diag = W.diagnostics([] if "csi1" in mask else pts.get("csi1", []), end, self.wifi_reference)
+        with self.lock:
+            raw30 = self.window_points(end, 30_000_000_000)
+            pts30 = L8.simulate(raw30, dict(self.sim))
+        diag = W.diagnostics([] if "csi1" in mask else pts30.get("csi1", []), end, self.wifi_reference)
         with self.lock:
             if generation != self.generation:
                 return
@@ -434,13 +488,39 @@ class UnifiedApp(L9.Live9):
                 self.wifi_transitions = W.Transitions()
             wifi["transitions"] = self.wifi_transitions.update(wifi, end)
             paths = dict(wifi=wifi, radar=radar, combined=fusion)
-            known = {d["occupancy"] for d in paths.values() if d["occupancy"] != "UNKNOWN"}
-            self.comparison = dict(t_ns=end, predictions=paths, disagreement=len(known)>1,
+            known = {k: d["occupancy"] for k, d in paths.items() if d["occupancy"] != "UNKNOWN"}
+            occ_disagreement = len(set(known.values())) > 1
+            occupied = {k: d["label"] for k, d in paths.items()
+                        if d["occupancy"] == "OCCUPIED" and d["label"] not in ("EMPTY", "UNKNOWN")}
+            act_disagreement = not occ_disagreement and len(set(occupied.values())) > 1
+            disagreement = occ_disagreement or act_disagreement
+            detail = None
+            if occ_disagreement:
+                detail = "occupancy: " + ", ".join(f"{k}={v}" for k, v in sorted(known.items()))
+            elif act_disagreement:
+                detail = "activity: " + ", ".join(f"{k}={v}" for k, v in sorted(occupied.items()))
+            state_key = (occ_disagreement, act_disagreement, detail)
+            if disagreement and state_key != self._disagreement_state:
+                self.disagreement_events.appendleft(dict(
+                    t_ns=end, kind="OCCUPANCY" if occ_disagreement else "ACTIVITY",
+                    detail=detail, active_mode=self.inference_mode))
+            self._disagreement_state = state_key if disagreement else None
+            self.decision_history.append(dict(
+                t=end, active=self.inference_mode, disagreement=disagreement,
+                **{k: dict(occupancy=d["occupancy"], label=d["label"],
+                           p_occupied=d.get("p_occupied"), confidence=d.get("confidence"),
+                           uncertain=d.get("uncertain"), compute_ms=d.get("compute_ms"))
+                   for k, d in paths.items()}))
+            self.comparison = dict(t_ns=end, predictions=paths, disagreement=disagreement,
+                                   disagreement_kind="OCCUPANCY" if occ_disagreement else
+                                   ("ACTIVITY" if act_disagreement else None),
+                                   disagreement_detail=detail,
+                                   active_mode=self.inference_mode,
                                    confidence_basis="Uncalibrated model probabilities, not measured accuracy")
             self.wifi_diagnostics = diag
             if self.wifi_calibration and self.mode == "LIVE" and not self.simulated() and not self.sim_live:
                 previous = self.wifi_calibration.state
-                self.wifi_calibration.update(raw.get("csi1", []), end)
+                self.wifi_calibration.update(raw30.get("csi1", []), end)
                 if previous != "COMPLETE" and self.wifi_calibration.state == "COMPLETE":
                     from phantom_recording import write_new
                     ref = dict(self.wifi_calibration.reference, environment=self.environment["id"])
@@ -977,6 +1057,22 @@ class UnifiedApp(L9.Live9):
         base["inference_mode"] = self.inference_mode
         base["comparison"] = self.comparison
         base["selected_decision"] = ((self.comparison or {}).get("predictions") or {}).get(self.inference_mode)
+        # Decision routing: which pipeline actually drives tracker/automation/history.
+        history = list(self.decision_history)
+        base["decision_routing"] = dict(
+            active=self.inference_mode,
+            modes=list(W.MODES),
+            note=("The selected mode is the ACTIVE decision engine: its predictions drive "
+                  "tracking, automation, supervisor and history. All three pipelines always "
+                  "run for comparison. Wi-Fi-only is experimental; radar-only is a "
+                  "degradation mode; combined is the validated default."),
+            spatial_provenance=(None if self.inference_mode != "wifi" else
+                                "Wi-Fi-only mode: spatial and zone estimates are radar-derived "
+                                "and are NOT Wi-Fi localization; they are de-emphasized in the UI."),
+        )
+        base["decision_history"] = history[-240:]
+        base["decision_history_span_s"] = (history[-1]["t"]-history[0]["t"])/1e9 if len(history) > 1 else 0
+        base["disagreement_events"] = list(self.disagreement_events)[:20]
         base["wifi"] = self.wifi_diagnostics
         base["wifi_calibration"] = self.wifi_calibration.summary(self.clock()) if self.wifi_calibration else dict(state="NOT_STARTED")
         base["wifi_research"] = self.wifi_research

@@ -516,13 +516,19 @@ header::after {
   <section class="card" style="margin-bottom:16px;" aria-label="Simultaneous inference comparison">
     <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
       <strong>Live sensing comparison</strong>
-      <label for="inferenceMode">Inspect:</label>
+      <label for="inferenceMode">Active decision engine:</label>
       <select id="inferenceMode"><option value="wifi">Wi-Fi Only</option><option value="radar">Radar Only</option><option value="combined" selected>Combined Sensor Fusion</option></select>
       <span id="wifiEnvironment" class="tag tag-neutral"></span>
       <span id="wifiDisagreement" role="status"></span>
     </div>
+    <div id="wifiSpatialNote" style="display:none;margin-top:8px;padding:8px 12px;border:1px solid var(--warn);border-radius:6px;color:var(--warn);font-size:.8rem;">Wi-Fi-only mode: spatial and zone estimates on the Spatial Intelligence page are radar-derived. They are NOT Wi-Fi localization and are de-emphasized while this mode is active.</div>
     <div id="modalityComparison" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:12px;"></div>
-    <div class="text-muted" style="font-size:.78rem;margin-top:8px;">All three paths run simultaneously. Confidence is an uncalibrated model score. Tracking, spatial estimates and simulated automation continue to use the original combined engine.</div>
+    <div style="margin-top:12px;">
+      <div class="text-muted" style="font-size:.75rem;margin-bottom:4px;">Decision history per pipeline (occupancy over time; marks = cross-modal disagreement)</div>
+      <canvas id="modalityHistory" width="900" height="96" style="width:100%;border:1px solid var(--border);border-radius:6px;"></canvas>
+      <div id="disagreementEvents" class="text-muted" style="font-size:.75rem;margin-top:6px;">No cross-modal disagreement events recorded.</div>
+    </div>
+    <div class="text-muted" style="font-size:.78rem;margin-top:8px;">All three pipelines run simultaneously on identical inputs. The selected mode is the ACTIVE decision engine: its predictions drive tracking, automation, supervisor and history. The other two are comparison models. Confidence is an uncalibrated model score.</div>
   </section>
   <div id="page-wifi" class="page-view">
     <div id="wifiExperimentalBanner" style="padding:10px 14px;margin-bottom:12px;border:1px solid var(--warn);border-radius:6px;background:var(--warn-bg);color:var(--warn);font-weight:600;">EXPERIMENTAL — CSI-only sensing is not adopted. The deployed radar fusion remains the decision source; everything CSI-only below is research evidence, not a live capability.</div>
