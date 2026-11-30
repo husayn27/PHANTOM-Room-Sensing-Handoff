@@ -1,0 +1,35 @@
+{
+  "PASS": true,
+  "source": "recordings/bedroom/acquisition-20261130T032309Z-sustained-20hz/radar2",
+  "target": "/tmp/soak-replay-check",
+  "kinds": {
+    "csi_packet": {
+      "source": 36611,
+      "replayed": 36611,
+      "mismatches": 0,
+      "match": true
+    },
+    "packet": {
+      "source": 18348,
+      "replayed": 18348,
+      "mismatches": 0,
+      "match": true
+    },
+    "peripheral_packet": {
+      "source": 18347,
+      "replayed": 18347,
+      "mismatches": 0,
+      "match": true
+    }
+  },
+  "mismatches": [],
+  "wireless_receipts": 18310,
+  "receiver_stats": {
+    "received": 0,
+    "sequence_gaps": 0,
+    "duplicates": 0,
+    "bad_tag": 0,
+    "bad_format": 0
+  },
+  "receiver_stats_per_node": {}
+}
