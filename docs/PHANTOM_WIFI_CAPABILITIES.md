@@ -227,3 +227,21 @@ Last updated: 2026-11-30.
 4. Capability 4 (environmental change) — demonstrate the metric with the declared-change
    protocol; keep the drift caveat on screen.
 Avoid leading with 5, 6, 8, 9; present 9 and 10 as future work with written protocols.
+
+## Live workspace panels (cycle 3, phase 13)
+
+The Wi-Fi workspace now renders two additional live panels, both labeled
+EXPERIMENTAL and neither feeding any deployed decision:
+
+- **Sanitized phase heatmap** — carrier-referenced phase (wrapped to ±π) decoded
+  on demand from the journal's raw CSI payloads (`phantom_csi20.iq_from_line` +
+  `sanitize_phase_iq`), with a 1-second phase-coherence stability indicator
+  (0.998 measured on the 20 Hz soak, matching the offline csi20-01 result).
+  Display diagnostic only; unwrapped phase never leaves the process.
+- **Candidate periodic-component analysis** — the offline-validated
+  `phantom_periodic.analyze_window` pipeline runs on the live 30-second window
+  (~32 ms on real data). Verdicts are shown as CANDIDATE / NO CANDIDATE /
+  UNAVAILABLE with machine-readable reasons, and a candidate is always labeled
+  as a research detection of a periodic signal component, never a breathing
+  measurement. Consistent with the phase-4 soak result, the live panel reports
+  no candidate on real recordings.

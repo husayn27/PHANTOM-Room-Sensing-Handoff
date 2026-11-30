@@ -122,3 +122,75 @@ def test_unlabeled_session_never_gets_accuracy(tmp_path):
     path.write_text(''.join(json.dumps(r)+'\n' for r in records))
     report=evaluate([path])
     assert report['status']=='NOT_MEASURED' and report['groups']==[]
+
+
+# ---- Phase-13 live panels: sanitized phase + candidate periodic analysis ----
+
+def _b64_line(seq, device_us, payload):
+    import base64, zlib
+    b64 = base64.b64encode(bytes(v & 0xFF for v in payload)).decode()
+    head = f"CSI_B64,{seq},-60,11,1,0,0,0,-97,11,0,{device_us},256,1,".encode()
+    crc = zlib.crc32(base64.b64decode(b64), zlib.crc32(head))
+    return (head + f"{crc:08x},{b64}\r\n".encode()).decode()
+
+
+def _iq_payload(phase, amp=50.0):
+    import math
+    payload = [0]*256
+    for k in range(-32, 32):
+        idx = 2*(64 + k % 64)
+        payload[idx] = int(round(amp*math.cos(phase)))
+        payload[idx+1] = int(round(amp*math.sin(phase)))
+    return payload
+
+
+def _points_with_raw(n=40, hz=20):
+    out = []
+    for i in range(n):
+        payload = _iq_payload(0.02*i)
+        out.append(dict(host_ns=int((i+1)*1e9/hz), epoch=1, sequence=i,
+                        values=dict(spectrum=[50.]*56, rssi=-60),
+                        raw_hex=_b64_line(i, i*50_000, payload).encode().hex()))
+    return out
+
+
+def test_iq_from_line_roundtrip():
+    import phantom_csi20
+    payload = _iq_payload(0.7)
+    iq = phantom_csi20.iq_from_line(_b64_line(3, 123456, payload).encode())
+    assert np.allclose(iq, phantom_csi20.iq_from_payload(payload))
+
+
+def test_diagnostics_phase_decoded_from_journal_payloads():
+    p = _points_with_raw()
+    d = W.diagnostics(p, p[-1]['host_ns'])
+    ph = d['phase']
+    assert ph['available'] and ph['packets'] == 40
+    assert len(ph['wrapped']) == 40 and len(ph['wrapped'][0]) == 56
+    assert -3.15 <= min(map(min, ph['wrapped'])) and max(map(max, ph['wrapped'])) <= 3.15
+    # common phase rotation is carrier-referenced away -> near-perfect stability
+    assert ph['coherence_1s'] > 0.99
+    assert 'EXPERIMENTAL' in ph['basis']
+
+
+def test_diagnostics_phase_unavailable_without_payloads():
+    p = points()
+    d = W.diagnostics(p, p[-1]['host_ns'])
+    assert not d['phase']['available'] and d['phase']['reason']
+    assert d['phase']['wrapped'] is None
+
+
+def test_diagnostics_periodic_integration_finds_synthetic_candidate():
+    import json, phantom_periodic
+    synth = phantom_periodic.make_synthetic(freq_hz=0.25, snr_db=6.0, dur_s=30.0,
+                                            fs=20, channel="amplitude", seed=1)
+    t, amp = synth['t_s'], synth['amp']
+    p = [dict(host_ns=int((x+1e-6)*1e9), epoch=1, sequence=i,
+              values=dict(spectrum=[max(0.0, float(v)) for v in amp[i]], rssi=-60))
+         for i, x in enumerate(t)]
+    d = W.diagnostics(p, p[-1]['host_ns'])
+    per = d['periodic']
+    assert per['status'] == 'candidate'
+    assert per['freq_hz'] == pytest.approx(0.25, abs=0.05)
+    assert 'never a breathing measurement' in per['label']
+    json.dumps(d)  # whole diagnostics payload stays JSON-safe

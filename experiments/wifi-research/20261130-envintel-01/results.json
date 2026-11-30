@@ -1,0 +1,920 @@
+{
+  "date": "2026-11-30",
+  "phase": "10",
+  "scope": "SIGNAL-LEVEL, UNLABELED",
+  "ethics": "every detection is an environmental change candidate; no cause attribution",
+  "thresholds": {
+    "motion": 0.001042302092133442,
+    "level": 0.16974923195545827,
+    "pca_mon": 1.1664542354978482,
+    "cov_mon": 0.6029357304329898,
+    "geo_mon": 9.465218923872232
+  },
+  "cusum_params": {
+    "cusum_level": {
+      "mu": 0.04870611306515542,
+      "drift": 0.02734345317041025,
+      "threshold": 0.328121438044923,
+      "confirm": 0.16974923195545827
+    },
+    "cusum_cov": {
+      "mu": 0.5532954296797516,
+      "drift": 0.005526253271888305,
+      "threshold": 0.1105250654377661,
+      "confirm": 0.6029357304329898
+    }
+  },
+  "synthetic_validation": {
+    "motion": {
+      "gain_step": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.5,
+        "pre_onset_events": 1,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "slow_drift": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.5,
+        "pre_onset_events": 1,
+        "typing": {
+          "persistence": "transient",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "subcarrier_failure": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "broadband_transient": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.5,
+        "pre_onset_events": 1,
+        "typing": {
+          "persistence": "transient",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "multipath_change": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.5,
+        "pre_onset_events": 1,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "common-mode"
+        }
+      },
+      "variance_doubling": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.5,
+        "pre_onset_events": 1,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      }
+    },
+    "level": {
+      "gain_step": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 1.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "slow_drift": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 83.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "subcarrier_failure": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "broadband_transient": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "multipath_change": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 1.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "common-mode"
+        }
+      },
+      "variance_doubling": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      }
+    },
+    "pca": {
+      "gain_step": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "slow_drift": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "subcarrier_failure": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 2.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "subcarrier-specific"
+        }
+      },
+      "broadband_transient": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 2.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "transient",
+          "change_kind": "variance-change",
+          "scope": "subcarrier-specific"
+        }
+      },
+      "multipath_change": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 2.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "common-mode"
+        }
+      },
+      "variance_doubling": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 2.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      }
+    },
+    "cov": {
+      "gain_step": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "slow_drift": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "subcarrier_failure": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "subcarrier-specific"
+        }
+      },
+      "broadband_transient": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "multipath_change": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "common-mode"
+        }
+      },
+      "variance_doubling": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      }
+    },
+    "geodesic": {
+      "gain_step": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 15.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "slow_drift": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "subcarrier_failure": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "subcarrier-specific"
+        }
+      },
+      "broadband_transient": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "multipath_change": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "common-mode"
+        }
+      },
+      "variance_doubling": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      }
+    },
+    "cusum_level": {
+      "gain_step": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 1.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "level-shift",
+          "scope": "common-mode"
+        }
+      },
+      "slow_drift": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 83.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "subcarrier_failure": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "broadband_transient": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "multipath_change": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 1.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "common-mode"
+        }
+      },
+      "variance_doubling": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      }
+    },
+    "cusum_cov": {
+      "gain_step": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "slow_drift": {
+        "in_scope": false,
+        "detected": false,
+        "latency_s": null,
+        "pre_onset_events": 0,
+        "typing": null
+      },
+      "subcarrier_failure": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "subcarrier-specific"
+        }
+      },
+      "broadband_transient": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "transient",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      },
+      "multipath_change": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "shape-change",
+          "scope": "common-mode"
+        }
+      },
+      "variance_doubling": {
+        "in_scope": true,
+        "detected": true,
+        "latency_s": 0.0,
+        "pre_onset_events": 0,
+        "typing": {
+          "persistence": "persistent",
+          "change_kind": "variance-change",
+          "scope": "common-mode"
+        }
+      }
+    }
+  },
+  "false_alarms_per_hour_quiet": {
+    "motion": {
+      "runs": [
+        0.0,
+        6.0,
+        0.0
+      ],
+      "mean": 2.0,
+      "budget": 1.0,
+      "note": "calibrated on one 10 min quiet baseline; measured on three independent 10 min realizations"
+    },
+    "level": {
+      "runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "budget": 1.0,
+      "note": "calibrated on one 10 min quiet baseline; measured on three independent 10 min realizations"
+    },
+    "pca": {
+      "runs": [
+        6.0,
+        6.0,
+        6.0
+      ],
+      "mean": 6.0,
+      "budget": 1.0,
+      "note": "calibrated on one 10 min quiet baseline; measured on three independent 10 min realizations"
+    },
+    "cov": {
+      "runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "budget": 1.0,
+      "note": "calibrated on one 10 min quiet baseline; measured on three independent 10 min realizations"
+    },
+    "geodesic": {
+      "runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "budget": 1.0,
+      "note": "calibrated on one 10 min quiet baseline; measured on three independent 10 min realizations"
+    },
+    "cusum_level": {
+      "runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "budget": 1.0,
+      "note": "calibrated on one 10 min quiet baseline; measured on three independent 10 min realizations"
+    },
+    "cusum_cov": {
+      "runs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "mean": 0.0,
+      "budget": 1.0,
+      "note": "calibrated on one 10 min quiet baseline; measured on three independent 10 min realizations"
+    }
+  },
+  "typing_correctness": {
+    "gain_step": {
+      "expected": {
+        "persistence": "persistent",
+        "change_kind": "level-shift",
+        "scope": "common-mode"
+      },
+      "got": {
+        "persistence": "persistent",
+        "change_kind": "variance-change",
+        "scope": "common-mode"
+      },
+      "correct": false,
+      "fields_correct": {
+        "persistence": true,
+        "change_kind": false,
+        "scope": true
+      }
+    },
+    "slow_drift": {
+      "expected": {
+        "persistence": "persistent",
+        "change_kind": "level-shift",
+        "scope": "common-mode"
+      },
+      "got": {
+        "persistence": "transient",
+        "change_kind": "variance-change",
+        "scope": "common-mode"
+      },
+      "correct": false,
+      "fields_correct": {
+        "persistence": false,
+        "change_kind": false,
+        "scope": true
+      }
+    },
+    "subcarrier_failure": {
+      "expected": {
+        "persistence": "persistent",
+        "change_kind": "shape-change",
+        "scope": "subcarrier-specific"
+      },
+      "got": {
+        "persistence": "persistent",
+        "change_kind": "shape-change",
+        "scope": "subcarrier-specific"
+      },
+      "correct": true,
+      "fields_correct": {
+        "persistence": true,
+        "change_kind": true,
+        "scope": true
+      }
+    },
+    "broadband_transient": {
+      "expected": {
+        "persistence": "transient",
+        "change_kind": "variance-change",
+        "scope": "common-mode"
+      },
+      "got": {
+        "persistence": "persistent",
+        "change_kind": "variance-change",
+        "scope": "common-mode"
+      },
+      "correct": false,
+      "fields_correct": {
+        "persistence": false,
+        "change_kind": true,
+        "scope": true
+      }
+    },
+    "multipath_change": {
+      "expected": {
+        "persistence": "persistent",
+        "change_kind": "shape-change",
+        "scope": "common-mode"
+      },
+      "got": {
+        "persistence": "persistent",
+        "change_kind": "shape-change",
+        "scope": "common-mode"
+      },
+      "correct": true,
+      "fields_correct": {
+        "persistence": true,
+        "change_kind": true,
+        "scope": true
+      }
+    },
+    "variance_doubling": {
+      "expected": {
+        "persistence": "persistent",
+        "change_kind": "variance-change",
+        "scope": "common-mode"
+      },
+      "got": {
+        "persistence": "persistent",
+        "change_kind": "variance-change",
+        "scope": "common-mode"
+      },
+      "correct": true,
+      "fields_correct": {
+        "persistence": true,
+        "change_kind": true,
+        "scope": true
+      }
+    }
+  },
+  "soak_calibration": {
+    "quiet_window_start_s": 1080
+  },
+  "soak": {
+    "acquisition": "recordings/bedroom/acquisition-20261130T032309Z-sustained-20hz/radar2/events.jsonl",
+    "note": "UNLABELED soak; room state unknown; events are environmental change candidates only. Self-referenced calibration on the soak's quietest 600 s (motion-median scan) because the opening minutes contain the strongest structured episode.",
+    "duration_s": 1834.6000000000001,
+    "thresholds": {
+      "motion": 0.12879348648971417,
+      "level": 0.7883789053144532,
+      "pca_mon": 1.2660390274383317,
+      "cov_mon": 0.25719953947466345,
+      "geo_mon": 5.95871332575919
+    },
+    "event_counts": {
+      "motion": 1,
+      "level": 1,
+      "pca": 7,
+      "cov": 0,
+      "geodesic": 0,
+      "cusum_level": 0,
+      "cusum_cov": 0
+    },
+    "events": {
+      "motion": [
+        {
+          "onset_s": 1.5,
+          "offset_s": 5.5,
+          "duration_s": 4.0,
+          "peak_s": 1.5,
+          "magnitude": 0.22972678718915043,
+          "typing": {
+            "persistence": "unknown",
+            "change_kind": "unknown",
+            "scope": "unknown",
+            "evidence": {
+              "pre_level_db": null,
+              "post_level_db": null,
+              "shape_rms_db": null,
+              "variance_ratio": null,
+              "concentration": null
+            }
+          }
+        }
+      ],
+      "level": [
+        {
+          "onset_s": 445.0,
+          "offset_s": 447.0,
+          "duration_s": 2.0,
+          "peak_s": 447.0,
+          "magnitude": 1.1789547367271211,
+          "typing": {
+            "persistence": "transient",
+            "change_kind": "level-shift",
+            "scope": "common-mode",
+            "evidence": {
+              "pre_level_db": 0.0,
+              "post_level_db": -0.0605,
+              "shape_rms_db": 0.3917,
+              "variance_ratio": 1.1028,
+              "concentration": 1.2419,
+              "during_level_db": -1.2681
+            }
+          }
+        }
+      ],
+      "pca": [
+        {
+          "onset_s": 6.0,
+          "offset_s": 422.0,
+          "duration_s": 416.0,
+          "peak_s": 242.0,
+          "magnitude": 1.7189608831495746,
+          "typing": {
+            "persistence": "persistent",
+            "change_kind": "level-shift",
+            "scope": "subcarrier-specific",
+            "evidence": {
+              "pre_level_db": 0.0,
+              "post_level_db": 0.0205,
+              "shape_rms_db": 0.0846,
+              "variance_ratio": 0.7798,
+              "concentration": 14.9411,
+              "during_level_db": -0.0103
+            }
+          }
+        },
+        {
+          "onset_s": 430.0,
+          "offset_s": 478.0,
+          "duration_s": 48.0,
+          "peak_s": 446.0,
+          "magnitude": 1.4619016674072638,
+          "typing": {
+            "persistence": "persistent",
+            "change_kind": "level-shift",
+            "scope": "subcarrier-specific",
+            "evidence": {
+              "pre_level_db": 0.0,
+              "post_level_db": -0.1327,
+              "shape_rms_db": 0.0363,
+              "variance_ratio": 1.0968,
+              "concentration": 3.3539,
+              "during_level_db": -0.0752
+            }
+          }
+        },
+        {
+          "onset_s": 486.0,
+          "offset_s": 490.0,
+          "duration_s": 4.0,
+          "peak_s": 486.0,
+          "magnitude": 1.3232563409450946,
+          "typing": {
+            "persistence": "persistent",
+            "change_kind": "level-shift",
+            "scope": "subcarrier-specific",
+            "evidence": {
+              "pre_level_db": 0.0,
+              "post_level_db": -0.0656,
+              "shape_rms_db": 0.0413,
+              "variance_ratio": 0.7976,
+              "concentration": 5.3715,
+              "during_level_db": 0.0088
+            }
+          }
+        },
+        {
+          "onset_s": 506.0,
+          "offset_s": 518.0,
+          "duration_s": 12.0,
+          "peak_s": 514.0,
+          "magnitude": 1.4352938910440405,
+          "typing": {
+            "persistence": "persistent",
+            "change_kind": "level-shift",
+            "scope": "common-mode",
+            "evidence": {
+              "pre_level_db": 0.0,
+              "post_level_db": -0.0942,
+              "shape_rms_db": 0.0418,
+              "variance_ratio": 0.9198,
+              "concentration": 2.5832,
+              "during_level_db": -0.0663
+            }
+          }
+        },
+        {
+          "onset_s": 526.0,
+          "offset_s": 530.0,
+          "duration_s": 4.0,
+          "peak_s": 526.0,
+          "magnitude": 1.3119520101378845,
+          "typing": {
+            "persistence": "persistent",
+            "change_kind": "level-shift",
+            "scope": "common-mode",
+            "evidence": {
+              "pre_level_db": 0.0,
+              "post_level_db": -0.0154,
+              "shape_rms_db": 0.1777,
+              "variance_ratio": 0.9666,
+              "concentration": 1.4634,
+              "during_level_db": -0.3293
+            }
+          }
+        },
+        {
+          "onset_s": 550.0,
+          "offset_s": 554.0,
+          "duration_s": 4.0,
+          "peak_s": 550.0,
+          "magnitude": 1.3039367757494102,
+          "typing": {
+            "persistence": "transient",
+            "change_kind": "level-shift",
+            "scope": "subcarrier-specific",
+            "evidence": {
+              "pre_level_db": 0.0,
+              "post_level_db": 0.0897,
+              "shape_rms_db": 0.0664,
+              "variance_ratio": 1.0691,
+              "concentration": 7.6046,
+              "during_level_db": 0.0543
+            }
+          }
+        },
+        {
+          "onset_s": 582.0,
+          "offset_s": 586.0,
+          "duration_s": 4.0,
+          "peak_s": 582.0,
+          "magnitude": 1.2782084519174806,
+          "typing": {
+            "persistence": "transient",
+            "change_kind": "level-shift",
+            "scope": "subcarrier-specific",
+            "evidence": {
+              "pre_level_db": 0.0,
+              "post_level_db": -0.0338,
+              "shape_rms_db": 0.0742,
+              "variance_ratio": 1.0021,
+              "concentration": 11.0014,
+              "during_level_db": -0.0173
+            }
+          }
+        }
+      ],
+      "cov": [],
+      "geodesic": [],
+      "cusum_level": [],
+      "cusum_cov": []
+    },
+    "signature_counts": [
+      {
+        "method": "level",
+        "persistence": "transient",
+        "change_kind": "level-shift",
+        "scope": "common-mode",
+        "count": 1
+      },
+      {
+        "method": "motion",
+        "persistence": "unknown",
+        "change_kind": "unknown",
+        "scope": "unknown",
+        "count": 1
+      },
+      {
+        "method": "pca",
+        "persistence": "persistent",
+        "change_kind": "level-shift",
+        "scope": "common-mode",
+        "count": 2
+      },
+      {
+        "method": "pca",
+        "persistence": "persistent",
+        "change_kind": "level-shift",
+        "scope": "subcarrier-specific",
+        "count": 3
+      },
+      {
+        "method": "pca",
+        "persistence": "transient",
+        "change_kind": "level-shift",
+        "scope": "subcarrier-specific",
+        "count": 2
+      }
+    ],
+    "events_per_session_third": {
+      "motion": [
+        1,
+        0,
+        0
+      ],
+      "level": [
+        1,
+        0,
+        0
+      ],
+      "pca": [
+        7,
+        0,
+        0
+      ],
+      "cov": [
+        0,
+        0,
+        0
+      ],
+      "geodesic": [
+        0,
+        0,
+        0
+      ],
+      "cusum_level": [
+        0,
+        0,
+        0
+      ],
+      "cusum_cov": [
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -68,6 +68,15 @@ def iq56_from_payload(payload):
     return np.array([h[(k % 64)] for k in CARRIERS])
 
 
+def iq_from_line(line):
+    """Raw serial line (bytes, CSI_B64 or CSI_DATA) -> complex I/Q, 64 carriers.
+
+    Public so the live app can recover phase from journal raw_hex without
+    duplicating the compact/legacy parsing paths.
+    """
+    return _parse_raw_line(line)[1]
+
+
 def _parse_raw_line(line):
     """One serial line (bytes) -> (spectrum[56], iq[64], payload) via csi_packet."""
     text = line.decode("utf-8").strip()

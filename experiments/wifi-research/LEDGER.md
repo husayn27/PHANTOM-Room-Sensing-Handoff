@@ -111,3 +111,21 @@ from commit 8db7731 (cycle-3 checkpoint).
   norm + pca_residual + corr anchor.
 - Artifacts: phantom_csi_reps.py (34 tests),
   experiments/wifi-research/20261130-sigproc-01/.
+
+## 20261130-phase13-01 — live workspace panels (sanitized phase + periodic candidate)
+- Question: can the Studio workspace surface the new phase/periodic capability
+  live, honestly labeled, without touching the deployed decision path?
+- Design: server-side additions to phantom_wifi.diagnostics (phase decode from
+  journal raw_hex via phantom_csi20.iq_from_line + sanitize_phase_iq, wrapped
+  ±π for display, 1 s coherence scalar; phantom_periodic.analyze_window on the
+  live 30 s window), canvas panels in phantom_wifi_ui.js reusing existing
+  heatmap conventions; EXPERIMENTAL tags; candidate labeled research-detection-
+  only. No model or decision changes.
+- Verified: 30/30 tests in test_phantom_wifi.py + test_phantom_csi20.py
+  (5 new: iq_from_line roundtrip, phase decode/stability from synthetic
+  payloads, unavailable-without-payloads, synthetic periodic candidate
+  integration, JSON-safety). Real 30 s soak window: phase 599/599 packets,
+  coherence 0.998; periodic correctly NO CANDIDATE (no spectral peak), 32 ms;
+  full diagnostics 331 ms per tick.
+- Artifacts: phantom_wifi.py, phantom_wifi_ui.js, phantom_app.html,
+  phantom_csi20.py (public iq_from_line), test_phantom_wifi.py.

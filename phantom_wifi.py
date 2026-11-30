@@ -206,6 +206,55 @@ def diagnostics(points, end_ns, reference=None):
     change = None
     if reference and len(reference.get("shape_db", [])) == a.shape[1]:
         change = float(np.sqrt(np.mean((np.median(shape[-min(20,len(shape)):], axis=0)-reference["shape_db"])**2)))
+    # Sanitized phase from raw payloads (I/Q stays in journals; decode on demand).
+    # Wrapped to [-pi, pi] for display; unwrapped series never leaves the process.
+    phase = dict(available=False, reason="No decodable raw CSI payloads in window",
+                 wrapped=None, coherence_1s=None, packets=0)
+    iq_rows = []
+    try:
+        from phantom_csi20 import iq_from_line, sanitize_phase_iq
+        for p in pts:
+            raw = p.get("raw_hex")
+            if not raw:
+                continue
+            try:
+                iq_rows.append(iq_from_line(bytes.fromhex(raw)))
+            except Exception:
+                continue
+    except Exception:
+        iq_rows = []
+    ph = None
+    if len(iq_rows) >= 20:
+        iq = np.asarray(iq_rows, dtype=np.complex128)
+        ph = sanitize_phase_iq(iq)  # [T, 56] unwrapped, carrier-referenced
+        lag = max(1, int(round(hz))) if hz else 20
+        steps = ph[lag:] - ph[:-lag]
+        coherence = float(np.abs(np.mean(np.exp(1j*steps)))) if steps.size else None
+        phase = dict(available=True, reason=None, coherence_1s=coherence,
+                     packets=len(iq_rows),
+                     wrapped=np.round(np.angle(np.exp(1j*ph)), 3).tolist(),
+                     basis="Carrier-referenced sanitized phase; EXPERIMENTAL display, not a presence signal")
+    # Candidate periodic-component analysis on the same 30 s window (E7 groundwork).
+    periodic = dict(status="unavailable", reasons=["analysis not run"], elapsed_ms=None)
+    if hz and hz >= 1 and len(a) >= int(20*hz):
+        try:
+            import phantom_periodic
+            aligned = ph if ph is not None and len(ph) == len(a) else None
+            v = phantom_periodic.analyze_window(times-times[0], a, aligned, hz)
+            periodic = dict(status=v.get("status"), reasons=list(v.get("reasons", [])),
+                            elapsed_ms=round(float(v.get("elapsed_ms", 0.)), 2))
+            if v.get("freq_hz") is not None:
+                periodic.update(freq_hz=float(v["freq_hz"]), confidence=float(v["confidence"]),
+                                agreement=float(v["agreement"]), channel=v.get("channel"),
+                                autocorr_strength=None if v.get("autocorr_strength") is None
+                                else float(v["autocorr_strength"]),
+                                motion_ratio=float(v.get("motion_ratio", 0.)))
+        except Exception as exc:
+            periodic = dict(status="unavailable", reasons=[f"analysis error: {exc}"],
+                            elapsed_ms=None)
+    periodic["label"] = ("Candidate periodic component (research detection, "
+                         "never a breathing measurement)" if periodic["status"] == "candidate"
+                         else "No validated periodic candidate")
     out = dict(available=True, packet_count=len(pts), rate_hz=hz,
                observed_hz=None if len(times)<2 or times[-1]<=times[0] else float((len(times)-1)/(times[-1]-times[0])),
                timestamp_interval_ms=None if not len(dt) else dict(median=float(np.median(dt)*1000), p95=float(np.quantile(dt,.95)*1000), std=float(dt.std()*1000)),
@@ -217,7 +266,7 @@ def diagnostics(points, end_ns, reference=None):
                raw_signal=a[:,int(np.argmax(std))].tolist(), filtered_signal=filtered[:,int(np.argmax(std))].tolist(),
                pca_signal=pca, spectrogram_db=spectrogram, frequencies_hz=freqs, spectrogram_times_s=spec_t,
                environmental_change_db=change, reference_kind=None if not reference else reference.get("kind"),
-               latest_shape_db=shape[-1].tolist(),
+               latest_shape_db=shape[-1].tolist(), phase=phase, periodic=periodic,
                neural_activations=None, neural_status="Existing live CSI expert is a Random Forest; no CSI neural model deployed",
                compute_ms=(time.perf_counter()-began)*1000)
     return out

@@ -240,6 +240,31 @@
     }
     if(currentTab!=='page-wifi')return;
     matrix('wifiHeatmap',w.raw_amplitude,null,true);
+    const ph=w.phase || {};
+    matrix('wifiPhaseHeatmap',ph.available ? ph.wrapped : null,[-Math.PI,Math.PI],true);
+    el('wifiPhaseStatus').textContent=ph.available
+      ? `Carrier-referenced sanitized phase · ${ph.packets} packets · 1 s phase coherence ${fmt(ph.coherence_1s,3)} (1.0 = perfectly stable). EXPERIMENTAL display — not an input to any deployed decision.`
+      : `Phase unavailable: ${ph.reason || 'no decodable payloads'}.`;
+    const per=w.periodic || {};
+    const perStatus=el('wifiPeriodicStatus'), perBody=el('wifiPeriodicBody');
+    perBody.replaceChildren();
+    if(!per.status){
+      perStatus.textContent='Periodic analysis not reported';
+    } else {
+      const badge=per.status==='candidate'
+        ? '<span class="tag tag-sim">CANDIDATE — research detection</span>'
+        : (per.status==='unreliable' ? '<span class="tag tag-neutral">NO CANDIDATE</span>'
+           : '<span class="tag tag-neutral">UNAVAILABLE</span>');
+      perStatus.innerHTML=`${badge} ${per.freq_hz!=null ? `· ${fmt(per.freq_hz,3)} Hz · confidence ${fmt(per.confidence,2)} · agreement ${fmt(per.agreement,2)}` : ''}${per.elapsed_ms!=null ? ` · ${fmt(per.elapsed_ms,1)} ms` : ''}`;
+      (per.reasons || []).forEach(r=>{
+        const p=document.createElement('p');p.style.cssText='margin:2px 0;color:var(--text-muted)';p.textContent=r;perBody.appendChild(p);
+      });
+      if(per.status==='candidate'){
+        const warn=document.createElement('p');warn.style.cssText='margin:4px 0;color:var(--warn);font-weight:600';
+        warn.textContent='Candidate periodic component only — this is not a breathing measurement and must not be treated as one.';
+        perBody.appendChild(warn);
+      }
+    }
     matrix('wifiFilteredHeatmap',w.filtered_shape_db,[-6,6],true);
     matrix('wifiSpectrogram',w.spectrogram_db,null,true);
     matrix('wifiCorrelation',w.correlation,[-1,1]);
