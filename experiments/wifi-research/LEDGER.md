@@ -93,3 +93,21 @@ from commit 8db7731 (cycle-3 checkpoint).
   >= 2 sessions, native 20 Hz, drifted-empty condition scored).
 - Artifacts: phantom_temporal_study.py (15 tests),
   experiments/wifi-research/20261130-temporal-01/.
+
+### 2026-11-30 sigproc-01 — representation screen (Phase 2, DONE)
+
+- Config: 18 representations -> scalar motion index; synthetic Rician CSI
+  matched to the soak; perturbations: gain drift/step, common mode, multipath
+  drift; motion retention d' vs false-alarm inflation. Soak characterization
+  exploratory only.
+- Result: gain normalization mandatory (raw amp/IQ -11 dB under gain step,
+  40-54x inflation); pca_residual best compromise (d' 10.8, inflation 1.4x);
+  phase reps best retention (11.3-11.5) but 13-40x inflation (secondary only);
+  subcarrier_correlation robust but weak (d' 2.76); CUSUM not a motion
+  detector. ICA/BOCPD excluded with reasons.
+- Compute: all fit the 0.4 s budget with >15x margin at Pi 5 estimates.
+- Carry-forward: Phase 3 candidates = pca_residual, adaptive_background,
+  fine_variance, stft_band_ratio, spectral_entropy; Phase 5 front-end = gain
+  norm + pca_residual + corr anchor.
+- Artifacts: phantom_csi_reps.py (34 tests),
+  experiments/wifi-research/20261130-sigproc-01/.
