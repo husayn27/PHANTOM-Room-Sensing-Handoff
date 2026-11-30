@@ -129,3 +129,19 @@ from commit 8db7731 (cycle-3 checkpoint).
   full diagnostics 331 ms per tick.
 - Artifacts: phantom_wifi.py, phantom_wifi_ui.js, phantom_app.html,
   phantom_csi20.py (public iq_from_line), test_phantom_wifi.py.
+
+## 20261130-novelty-01 — literature comparison + defensible contributions (Phase 16)
+- Question: what does the published Wi-Fi sensing / fusion literature already do,
+  and what can PHANTOM defensibly claim as contribution?
+- Design: desk research only (web sources; no recordings re-analyzed); honesty
+  frame ESTABLISHED / PHANTOM VALIDATED / EXPERIMENTAL / GAP matching the handoff;
+  13-capability comparison table vs foundational, respiration, localization and
+  ESP32-ecosystem columns; 48 references (one flagged unverified, re-verify before
+  external use).
+- Headline: defensible today = 20 Hz complex-CSI ESP32 transport engineering with
+  measured reliability envelope; live cross-modal disagreement monitoring; open
+  evidence-linked Studio; honest pre-registered methodology incl. rejected
+  variants; quantified cross-environment failure instance. Cannot claim: novel
+  algorithm, SOTA accuracy, validated breathing, cross-room, localization,
+  multi-person. Top gap: disagreement-as-sensor-health.
+- Artifacts: docs/PHANTOM_RESEARCH_COMPARISON.md.
