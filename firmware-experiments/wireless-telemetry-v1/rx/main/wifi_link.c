@@ -1,0 +1,211 @@
+/* STA association per docs/PHANTOM_WIRELESS_FIRMWARE.md section 1.1.
+ *
+ * - Credentials from NVS "phantom" keys ssid/pass; absent -> emit
+ *   PHANTOM_LINK_FAULT,nvs_missing and run association-less (deployed
+ *   behavior, fail-open).
+ * - Static IPv4 from NVS keys ip/gw/netmask when all present, else DHCP.
+ * - Channel forced to the sensing channel (11) after connect so association
+ *   never moves the single radio off the ESP-NOW sensing link.
+ * - WIFI_PS_NONE (also set by app_main wifi_init), WPA2-PSK, PMF off.
+ * - Watchdog task retries with backoff 1/2/5/10/30 s (capped) and emits
+ *   PHANTOM_LINK_FAULT,<state> records; never reboots, never erases NVS.
+ */
+#include <stdio.h>
+#include <string.h>
+#include <inttypes.h>
+#include "nvs.h"
+#include "esp_err.h"
+#include "esp_event.h"
+#include "esp_log.h"
+#include "esp_netif.h"
+#include "esp_timer.h"
+#include "esp_wifi.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "freertos/queue.h"
+#include "wifi_link.h"
+#include "telemetry.h"
+
+#define PHANTOM_NVS_NAMESPACE "phantom"
+#define PHANTOM_CHANNEL       11
+
+/* Watchdog events posted from the Wi-Fi event handler. */
+#define EV_DISCONNECTED 1
+#define EV_GOT_IP       2
+
+static const char *TAG = "wifi_link";
+static esp_netif_t *s_netif;
+static QueueHandle_t s_events;
+static volatile bool s_associated;
+static volatile int s_rssi;
+static int64_t s_assoc_since_us;
+static int s_last_reason;
+
+bool wifi_link_associated(void)
+{
+    return s_associated;
+}
+
+int wifi_link_rssi(void)
+{
+    return s_rssi;
+}
+
+uint32_t wifi_link_assoc_uptime_s(void)
+{
+    if (!s_associated) {
+        return 0;
+    }
+    return (uint32_t)((esp_timer_get_time() - s_assoc_since_us) / 1000000LL);
+}
+
+static void link_fault(const char *state)
+{
+    char line[96];
+    int n = snprintf(line, sizeof(line), "PHANTOM_LINK_FAULT,%s,%d\n", state, s_last_reason);
+    if (n > 0) {
+        emit_line(line, (size_t)(n < (int)sizeof(line) ? n : (int)sizeof(line) - 1));
+    }
+}
+
+static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, void *data)
+{
+    (void)arg;
+    if (base == WIFI_EVENT && id == WIFI_EVENT_STA_CONNECTED) {
+        /* Pin the radio to the sensing channel so association cannot move
+         * the ESP-NOW link; both sides stay on channel 11. */
+        esp_wifi_set_channel(PHANTOM_CHANNEL, WIFI_SECOND_CHAN_NONE);
+        esp_wifi_set_ps(WIFI_PS_NONE);
+    } else if (base == WIFI_EVENT && id == WIFI_EVENT_STA_DISCONNECTED) {
+        const wifi_event_sta_disconnected_t *d = (const wifi_event_sta_disconnected_t *)data;
+        s_last_reason = d ? d->reason : -1;
+        s_associated = false;
+        uint8_t ev = EV_DISCONNECTED;
+        xQueueSend(s_events, &ev, 0);
+    } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
+        wifi_ap_record_t ap;
+        if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
+            s_rssi = ap.rssi;
+        }
+        s_associated = true;
+        s_assoc_since_us = esp_timer_get_time();
+        uint8_t ev = EV_GOT_IP;
+        xQueueSend(s_events, &ev, 0);
+    }
+}
+
+static void wifi_link_watchdog(void *unused)
+{
+    (void)unused;
+    static const int backoff_ms[] = {1000, 2000, 5000, 10000, 30000};
+    size_t attempt = 0;
+    esp_err_t err = esp_wifi_connect();
+    if (err != ESP_OK) {
+        ESP_LOGW(TAG, "esp_wifi_connect: %s", esp_err_to_name(err));
+    }
+    for (;;) {
+        uint8_t ev;
+        if (xQueueReceive(s_events, &ev, portMAX_DELAY) != pdTRUE) {
+            continue;
+        }
+        if (ev == EV_GOT_IP) {
+            attempt = 0;
+            continue;
+        }
+        /* EV_DISCONNECTED */
+        link_fault("disconnected");
+        size_t idx = attempt < sizeof(backoff_ms) / sizeof(backoff_ms[0])
+                         ? attempt
+                         : sizeof(backoff_ms) / sizeof(backoff_ms[0]) - 1;
+        vTaskDelay(pdMS_TO_TICKS(backoff_ms[idx]));
+        if (attempt < SIZE_MAX - 1) {
+            attempt++;
+        }
+        err = esp_wifi_connect();
+        if (err != ESP_OK) {
+            link_fault("connect_call");
+        }
+    }
+}
+
+static bool read_str(nvs_handle_t nvs, const char *key, char *out, size_t out_size)
+{
+    size_t len = out_size;
+    if (nvs_get_str(nvs, key, out, &len) != ESP_OK || len == 0 || len > out_size) {
+        return false;
+    }
+    return true;
+}
+
+void wifi_link_start(void)
+{
+    nvs_handle_t nvs;
+    if (nvs_open(PHANTOM_NVS_NAMESPACE, NVS_READONLY, &nvs) != ESP_OK) {
+        link_fault("nvs_missing");
+        ESP_LOGW(TAG, "no NVS namespace '%s'; running association-less", PHANTOM_NVS_NAMESPACE);
+        return;
+    }
+    char ssid[33] = {0};
+    char pass[65] = {0};
+    const bool have_cred = read_str(nvs, "ssid", ssid, sizeof(ssid)) &&
+                           read_str(nvs, "pass", pass, sizeof(pass));
+    char ip_s[16] = {0}, gw_s[16] = {0}, nm_s[16] = {0};
+    const bool have_static = read_str(nvs, "ip", ip_s, sizeof(ip_s)) &&
+                             read_str(nvs, "gw", gw_s, sizeof(gw_s)) &&
+                             read_str(nvs, "netmask", nm_s, sizeof(nm_s));
+    nvs_close(nvs);
+    if (!have_cred) {
+        link_fault("nvs_missing");
+        ESP_LOGW(TAG, "no phantom/ssid+pass in NVS; running association-less");
+        return;
+    }
+
+    s_netif = esp_netif_create_default_wifi_sta();
+    if (!s_netif) {
+        link_fault("netif_alloc");
+        return;
+    }
+    if (have_static) {
+        esp_netif_ip_info_t info = {0};
+        if (esp_netif_str_to_ip4(ip_s, &info.ip) == ESP_OK &&
+            esp_netif_str_to_ip4(gw_s, &info.gw) == ESP_OK &&
+            esp_netif_str_to_ip4(nm_s, &info.netmask) == ESP_OK) {
+            esp_netif_dhcpc_stop(s_netif);
+            if (esp_netif_set_ip_info(s_netif, &info) != ESP_OK) {
+                link_fault("static_ip");
+            }
+        } else {
+            link_fault("static_ip_parse");
+        }
+    }
+
+    wifi_config_t cfg = {0};
+    strncpy((char *)cfg.sta.ssid, ssid, sizeof(cfg.sta.ssid) - 1);
+    strncpy((char *)cfg.sta.password, pass, sizeof(cfg.sta.password) - 1);
+    cfg.sta.channel = PHANTOM_CHANNEL; /* restrict scan to the sensing channel */
+    cfg.sta.scan_method = WIFI_FAST_SCAN;
+    cfg.sta.sort_method = WIFI_CONNECT_AP_BY_SIGNAL;
+    cfg.sta.threshold.authmode = WIFI_AUTH_WPA2_PSK;
+    cfg.sta.pmf_cfg.capable = false;
+    cfg.sta.pmf_cfg.required = false;
+    if (esp_wifi_set_config(WIFI_IF_STA, &cfg) != ESP_OK) {
+        link_fault("config");
+        return;
+    }
+    memset(&cfg, 0, sizeof(cfg)); /* do not retain the passphrase */
+    memset(pass, 0, sizeof(pass));
+
+    ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID,
+                                               wifi_event_handler, NULL));
+    ESP_ERROR_CHECK(esp_event_handler_register(IP_EVENT, IP_EVENT_STA_GOT_IP,
+                                               wifi_event_handler, NULL));
+    esp_wifi_set_ps(WIFI_PS_NONE);
+
+    s_events = xQueueCreate(8, sizeof(uint8_t));
+    if (!s_events ||
+        xTaskCreatePinnedToCore(wifi_link_watchdog, "wifi_link", 3072, NULL, 2,
+                                NULL, 1) != pdPASS) {
+        link_fault("task_alloc");
+        ESP_ERROR_CHECK(ESP_ERR_NO_MEM);
+    }
+}
