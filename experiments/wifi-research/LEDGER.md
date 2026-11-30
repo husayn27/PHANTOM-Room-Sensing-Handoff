@@ -27,5 +27,22 @@ from commit 8db7731 (cycle-3 checkpoint).
 
 ## Entries
 
-(none yet — wave-1 studies in flight: sigproc-01, corr-01, periodic-01,
-temporal-01, dataset assessment, novelty assessment)
+### 2026-11-30 dataset-01 — public CSI dataset assessment (Phase 6, DONE)
+
+- Config: web survey of 10+ public CSI datasets; one download (ESP32 Strohmayer
+  & Kampel 2023, Zenodo 8021099, ~34 MB, gitignored datasets/public/,
+  md5-verified, non-commercial research license).
+- Result: no public dataset matches PHANTOM's configuration (ESP32 1x1, 56
+  HT-LTF bins, 20 Hz, complex I/Q). Intel 5300/Atheros datasets differ in
+  antennas, subcarrier mapping, rate (1.5-50x), and amplitude units; all
+  multi-antenna feature families are unreproducible on our link. Pretrain ->
+  adapt verdict WEAK TO NEGATIVE; defensible only as feature-level transfer
+  with hardware-invariant window features decimated to 20 Hz, and cannot
+  replace the labeled bedroom trials or unlock H4.
+- Verdicts: ESP32 Strohmayer USE (amplitude-only rasters, tiny); WiMANS
+  USE_WITH_CAVEATS (0-user + multi-person labels we lack; Kaggle registration
+  blocker); WiAR USE_WITH_CAVEATS (no license, 918 MB); SignFi/Widar3.0/WiHF
+  SKIP. NIST breathing-manikin dataset noted as method reference for H4.
+- Artifact: docs/PHANTOM_PUBLIC_CSI_DATASETS.md.
+- Limitation: registration-gated datasets were assessed from papers/metadata
+  only, not inspected.
