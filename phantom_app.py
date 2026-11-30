@@ -39,6 +39,7 @@ import phantom_live9 as L9
 from phantom_live_session import LiveSession
 from phantom_modular_adapters import CrossEnvironmentManager
 from phantom_recording import encode, sha
+import phantom_sensing_modes as SM
 import phantom_spatial as S
 import phantom_spatial10 as SP
 import phantom_supervisor as V
@@ -236,9 +237,21 @@ class UnifiedApp(L9.Live9):
 
         # Load Research & Benchmark results
         self.benchmarks = self._load_benchmarks()
-        reports = sorted((HERE/"experiments"/"wifi-research").glob("*/results.json"))
-        self.wifi_research = json.loads(reports[-1].read_text()) if reports else None
-        self.wifi_research_dir = reports[-1].parent if reports else None
+        # Wi-Fi Intelligence workspace evidence. The capability study (run-03) is loaded
+        # explicitly so the workspace never silently switches to whatever sorts last;
+        # the cross-room study is loaded separately. Missing files degrade to None.
+        capability = HERE/"experiments"/"wifi-research"/"20261129-run-03"/"results.json"
+        if not capability.is_file():
+            reports = sorted((HERE/"experiments"/"wifi-research").glob("*/results.json"))
+            capability = reports[-1] if reports else None
+        self.wifi_research = json.loads(capability.read_text()) if capability else None
+        self.wifi_research_dir = capability.parent if capability else None
+        crossroom = HERE/"experiments"/"wifi-research"/"20261130-crossroom-01"/"results.json"
+        self.wifi_crossroom = json.loads(crossroom.read_text()) if crossroom.is_file() else None
+
+        # Sensing-mode workspace selection (advisory/display-scoped; see SM.ADVISORY_NOTE).
+        # Persisted next to the Studio data dir when one exists, in-memory otherwise.
+        self.sensing_mode = SM.load_selection(self.data)
         if self.data:
             references = sorted((self.data/"wifi-calibration").glob("empty-*.json"))
             if references:
@@ -621,6 +634,17 @@ class UnifiedApp(L9.Live9):
                 return self.state()
             if name in ("mode", "simulation", "sim_live_start") and self.session and self.session.truth:
                 self.session.mark(None, "Ground truth cleared on source or simulation change", self.clock())
+            if name == "sensing_mode":
+                # Advisory/display-scoped only: selects which workspace panel and metrics
+                # are emphasized. This deliberately does NOT change inference_mode or any
+                # part of the live prediction pipeline (see SM.ADVISORY_NOTE).
+                mode_id = body.get("mode")
+                if mode_id not in SM.REGISTRY:
+                    raise ValueError(f"Sensing mode must be one of {sorted(SM.REGISTRY)}")
+                self.sensing_mode = mode_id
+                if self.data:
+                    SM.save_selection(self.data, mode_id)
+                return self.state()
             if name == "inference_mode":
                 choice = body.get("mode")
                 if choice not in W.MODES:
@@ -956,6 +980,14 @@ class UnifiedApp(L9.Live9):
         base["wifi"] = self.wifi_diagnostics
         base["wifi_calibration"] = self.wifi_calibration.summary(self.clock()) if self.wifi_calibration else dict(state="NOT_STARTED")
         base["wifi_research"] = self.wifi_research
+        base["wifi_crossroom"] = self.wifi_crossroom
+        # Evidence is resolved from results files on disk on every state call.
+        base["sensing_modes"] = dict(
+            active=self.sensing_mode,
+            advisory_only=True,
+            note=SM.ADVISORY_NOTE,
+            modes=SM.load_registry(HERE),
+        )
         return base
 
 

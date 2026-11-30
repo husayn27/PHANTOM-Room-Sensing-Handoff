@@ -6,7 +6,7 @@ import re
 import threading
 import time
 
-from csi_packet import decode
+from csi_packet import COMPACT_HEADER, compact_row, decode
 from csi_serial import receiver_mac
 from phantom_ld2450 import BAUD, LD2450Parser
 from phantom_recording import encode, example_config, validate_config, validate_packet
@@ -85,14 +85,19 @@ class CSIParser:
             if text.startswith("type,"):
                 if next(csv.reader([text])) != self.sensor["csi_header"]:
                     raise OSError("CSI firmware header mismatch")
-            if not text.startswith("CSI_DATA,"):
+            if text.startswith("type_b64,") and text.split(",") != COMPACT_HEADER:
+                raise OSError("CSI compact firmware header mismatch")
+            if not text.startswith(("CSI_DATA,", "CSI_B64,")):
                 continue
             if self.identity is None:
                 continue
-            fields = next(csv.reader([text]))
-            if len(fields) != len(self.sensor["csi_header"]):
-                raise ValueError("CSI column mismatch")
-            point = decode(dict(zip(self.sensor["csi_header"], fields)))
+            if text.startswith("CSI_B64,"):
+                point = decode(compact_row(text))
+            else:
+                fields = next(csv.reader([text]))
+                if len(fields) != len(self.sensor["csi_header"]):
+                    raise ValueError("CSI column mismatch")
+                point = decode(dict(zip(self.sensor["csi_header"], fields)))
             raw = point["device_us"]
             # The deployed ESP-IDF CSI CSV uses %d for uint32_t timestamp.
             # Preserve its exact 32 bits, including the signed half of the cycle.

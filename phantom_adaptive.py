@@ -80,13 +80,33 @@ def radar_features(points, end_ns):
     return np.concatenate([x.mean(0), x.std(0), x.max(0)-x.min(0), np.abs(np.diff(x, axis=0)).mean(0)]), info
 
 
+def at_training_rate(w, rate_hz=RATES["csi1"]):
+    """Keep every k-th transmitter packet when CSI arrives faster than the experts' training rate.
+
+    Features use consecutive-packet differences and correlations, so they scale with packet spacing;
+    feeding 20 Hz packets to 5 Hz-trained experts would understate motion. k comes from the
+    transmitter counter over the radio clock, so loss does not bias it and k == 1 at 5 Hz.
+    """
+    if len(w) < 2 or any(p.get("sequence") is None or p.get("device_us") is None for p in w):
+        return w
+    span_s = (w[-1]["device_us"]-w[0]["device_us"])/1e6
+    steps = w[-1]["sequence"]-w[0]["sequence"]
+    if span_s <= 0 or steps <= 0:
+        return w
+    k = round(steps/span_s/rate_hz)
+    return w if k <= 1 else [p for p in w if p["sequence"] % k == 0]
+
+
 def csi_features(points, end_ns, variant="dynamic"):
     """Packet-based features from whatever packets arrived; tolerant to drops, gain-normalized per packet.
 
     Absolute amplitude and RSSI levels are excluded: their static-person effect reverses between blocks.
     """
     w = [p for p in points if end_ns-WINDOW_NS < p["host_ns"] <= end_ns and p["values"] is not None]
-    info = dict(packets=len(w), expected=int(WINDOW_NS/1e9*RATES["csi1"]), required=MIN_CSI_PACKETS)
+    received = len(w)
+    w = at_training_rate(w)
+    info = dict(packets=len(w), expected=int(WINDOW_NS/1e9*RATES["csi1"]), required=MIN_CSI_PACKETS,
+                received=received)
     if len(w) < MIN_CSI_PACKETS:
         return None, info
     a = np.array([p["values"]["spectrum"] for p in w], dtype=float)

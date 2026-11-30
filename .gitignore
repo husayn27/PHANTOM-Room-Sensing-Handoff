@@ -16,6 +16,7 @@ events.jsonl
 timing.jsonl
 # Rebuildable firmware output
 build/
+build-*/
 *.elf
 *.map
 # Phone photos carry GPS location metadata

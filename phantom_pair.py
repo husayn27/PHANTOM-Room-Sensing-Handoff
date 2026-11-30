@@ -15,7 +15,8 @@ RX_MAC = "e0:8c:fe:e6:79:d0"
 
 
 class Pair:
-    def __init__(self, root, tx_port, rx_port, factory=None, peripherals_wired=False, rx_baud=115200):
+    def __init__(self, root, tx_port, rx_port, factory=None, peripherals_wired=False, rx_baud=115200,
+                 rx_cohort=None, tx_cohort=None):
         if str(Path(tx_port).resolve()) == str(Path(rx_port).resolve()):
             raise ValueError("Independent serial ports required")
         self.root = Path(root)
@@ -27,11 +28,12 @@ class Pair:
         try:
             self.streams["radar1"] = Commission(self.root/"radar1", tx_port, factory,
                                                expected_mac=TX_MAC, clock_domain=domain,
-                                               auto_reconnect=True)
+                                               auto_reconnect=True,
+                                               **(dict(cohort=tx_cohort) if tx_cohort else {}))
             self.streams["radar2"] = Commission(self.root/"radar2", rx_port, factory,
                                                expected_mac=RX_MAC, sensor_id="radar2",
                                                csi_enabled=True,
-                                               cohort=(f"rx-csi-rate-study-{rx_baud}" if rx_baud != 115200 else
+                                               cohort=rx_cohort or (f"rx-csi-rate-study-{rx_baud}" if rx_baud != 115200 else
                                                        "rx-fixed-scale-aux-v1" if peripherals_wired else "rx-fixed-scale-radar-v1"),
                                                clock_domain=domain, peripherals_enabled=peripherals_wired,
                                                auto_reconnect=True, host_baud=rx_baud)
@@ -110,6 +112,8 @@ def main():
     serve.add_argument("--rx-port", required=True)
     serve.add_argument("--http-port", type=int, default=8772)
     serve.add_argument("--rx-baud", type=int, default=115200, help="Explicit receiver console baud for separate acquisition studies")
+    serve.add_argument("--rx-cohort", help="Explicit receiver firmware cohort label (e.g. compact CSI encoding)")
+    serve.add_argument("--tx-cohort", help="Explicit transmitter firmware cohort label (e.g. CSI packet rate)")
     serve.add_argument("--allow-hardware-open", action="store_true")
     serve.add_argument("--peripherals-wired", action="store_true",
                        help="Operator confirmed second-board ADXL345/TEMT6000 wiring; ADC cannot detect disconnection")
@@ -121,7 +125,8 @@ def main():
         return
     if not args.allow_hardware_open:
         p.error("--allow-hardware-open is required")
-    app = Pair(args.root, args.tx_port, args.rx_port, peripherals_wired=args.peripherals_wired, rx_baud=args.rx_baud)
+    app = Pair(args.root, args.tx_port, args.rx_port, peripherals_wired=args.peripherals_wired, rx_baud=args.rx_baud,
+               rx_cohort=args.rx_cohort, tx_cohort=args.tx_cohort)
     server = None
     def stop(*_):
         raise KeyboardInterrupt

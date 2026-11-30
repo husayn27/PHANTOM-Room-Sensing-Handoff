@@ -25,6 +25,7 @@
 #include "esp_netif.h"
 #include "esp_now.h"
 #include "esp_csi_gain_ctrl.h"
+#include "esp_rom_crc.h"
 #include "radar_uart.h"
 #include "csi_serial.h"
 #include "peripherals.h"
@@ -172,6 +173,40 @@ static void wifi_csi_rx_cb(void *ctx, wifi_csi_info_t *info)
 
     uint32_t rx_id = *(uint32_t *)(info->payload + 15);
     csi_serial_begin();
+#if PHANTOM_CSI_B64
+    /* Compact variant: identical CSI bytes and metadata, base64 payload plus CRC32 so
+     * corruption on the USB-serial link is detected instead of silently parsed. */
+    if (!s_count) {
+        csi_serial_printf("type_b64,id,rssi,rate,sig_mode,mcs,bandwidth,stbc,noise_floor,channel,"
+                          "secondary_channel,local_timestamp,len,first_word,crc32,data_b64\n");
+    }
+    static const char b64[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+    static char encoded[4 * ((384 + 2) / 3) + 1];
+    const uint8_t *src = (const uint8_t *)info->buf;
+    const int n = info->len > 384 ? 384 : info->len;
+    int o = 0;
+    for (int i = 0; i < n; i += 3) {
+        const uint32_t v = (uint32_t)src[i] << 16 | (i + 1 < n ? (uint32_t)src[i + 1] << 8 : 0)
+                           | (i + 2 < n ? src[i + 2] : 0);
+        encoded[o++] = b64[(v >> 18) & 63];
+        encoded[o++] = b64[(v >> 12) & 63];
+        encoded[o++] = i + 1 < n ? b64[(v >> 6) & 63] : '=';
+        encoded[o++] = i + 2 < n ? b64[v & 63] : '=';
+    }
+    encoded[o] = 0;
+    /* CRC covers the metadata text (everything before the crc field) and the raw bytes. */
+    char head[160];
+    const int head_len = snprintf(head, sizeof(head), "CSI_B64,%lu,%d,%d,%d,%d,%d,%d,%d,%d,%d,%lu,%d,%d,",
+                                  (unsigned long)rx_id, rx_ctrl->rssi, rx_ctrl->rate, rx_ctrl->sig_mode,
+                                  rx_ctrl->mcs, rx_ctrl->cwb, rx_ctrl->stbc, rx_ctrl->noise_floor,
+                                  rx_ctrl->channel, rx_ctrl->secondary_channel,
+                                  (unsigned long)rx_ctrl->timestamp, n, info->first_word_invalid);
+    const uint32_t crc = esp_rom_crc32_le(esp_rom_crc32_le(0, (const uint8_t *)head, head_len), src, n);
+    csi_serial_printf("%s%08lx,%s\n", head, (unsigned long)crc, encoded);
+    csi_serial_end();
+    s_count++;
+    return;
+#endif
 #if CONFIG_IDF_TARGET_ESP32C5 || CONFIG_IDF_TARGET_ESP32C6 || CONFIG_IDF_TARGET_ESP32C61
     if (!s_count) {
         ESP_LOGI(TAG, "================ CSI RECV ================");

@@ -58,6 +58,21 @@ class AdaptiveTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             A.csi_features(pts, end, "absolute")
 
+    def test_faster_csi_is_decimated_to_training_rate(self):
+        rng = np.random.default_rng(3)
+        base = 10+rng.random((80, 64))
+        fast = [dict(host_ns=BASE+i*50_000_000, sequence=1000+i, device_us=7_000_000+i*50_000, epoch=1,
+                     values=dict(spectrum=base[i].tolist(), rssi=-60.)) for i in range(80)]
+        end = BASE+79*50_000_000
+        f_fast, info = A.csi_features(fast, end)
+        f_slow, _ = A.csi_features([p for p in fast if p["sequence"] % 4 == 0], end)
+        self.assertTrue(np.allclose(f_fast, f_slow))
+        self.assertEqual((info["received"], info["packets"]), (80, 20))
+        five = [p for p in fast if p["sequence"] % 4 == 0][:-1]
+        self.assertEqual(A.at_training_rate(five), five)
+        lossy = [p for p in fast if p["sequence"] % 7]
+        self.assertEqual(A.at_training_rate(lossy), [p for p in lossy if p["sequence"] % 4 == 0])
+
     def test_radar_features_need_fifteen_fresh_steps(self):
         pts = stream(40, 100_000_000, lambda i: radar_values(True))
         end = BASE+39*100_000_000

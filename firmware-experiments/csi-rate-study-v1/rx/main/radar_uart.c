@@ -57,8 +57,8 @@ void radar_uart_start(void)
     ESP_ERROR_CHECK(uart_driver_install(UART_NUM_2, 4096, 0, 32, &events, 0));
     uint8_t mac[6];
     ESP_ERROR_CHECK(esp_efuse_mac_get_default(mac));
-    printf("PHANTOM_BRIDGE_V1," MACSTR ",rx_gpio=16,radar_baud=256000,console_baud=921600,read_only=1\n",
-           MAC2STR(mac));
+    printf("PHANTOM_BRIDGE_V1," MACSTR ",rx_gpio=16,radar_baud=256000,console_baud=%d,read_only=1\n",
+           MAC2STR(mac), CONFIG_ESP_CONSOLE_UART_BAUDRATE);
     fflush(stdout);
     if (xTaskCreatePinnedToCore(radar_reader, "radar_read", 4096, NULL, 2, NULL, 1) != pdPASS) {
         ESP_ERROR_CHECK(ESP_ERR_NO_MEM);

@@ -12,6 +12,40 @@
     await request('wifi_empty_reference', {confirmed_empty:true});
     await fetchState();
   };
+  el('sensingMode').onchange = async event => {
+    // Advisory/display-scoped switch; the live pipeline is never re-routed.
+    await request('sensing_mode', {mode:event.target.value});
+    await fetchState();
+  };
+  const statusBadge = status => {
+    const cls = status==='validated' ? 'tag tag-live' : status==='experimental' ? 'tag tag-sim' : 'tag tag-neutral';
+    const label = status==='not-measured' ? 'NOT MEASURED' : status.toUpperCase();
+    return `<span class="${cls}">${label}</span>`;
+  };
+  function renderSensingModes(sm) {
+    const select=el('sensingMode');
+    select.replaceChildren();
+    Object.values(sm.modes || {}).forEach(m=>{
+      const opt=document.createElement('option');
+      opt.value=m.id;opt.textContent=m.display_name;opt.selected=m.id===sm.active;
+      select.appendChild(opt);
+    });
+    const active=(sm.modes || {})[sm.active];
+    el('sensingModeBadges').innerHTML=active ? statusBadge(active.status) : '';
+    el('sensingModeNote').textContent=sm.note || 'Advisory only — does not re-route the live prediction pipeline.';
+    const host=el('sensingModeEvidence');host.replaceChildren();
+    if(!active) return;
+    const notes=document.createElement('p');notes.className='text-muted';notes.textContent=active.notes;host.appendChild(notes);
+    const list=document.createElement('div');list.style.cssText='font-size:.8rem;line-height:1.7';
+    (active.evidence || []).forEach(ev=>{
+      const row=document.createElement('div');
+      const value=ev.missing ? `missing (${ev.detail || 'no file'})` : (Array.isArray(ev.value) ? ev.value.map(x=>fmt(x,3)).join(' – ') : (typeof ev.value==='number' ? fmt(ev.value,3) : String(ev.value)));
+      row.textContent=`${ev.metric}: ${value} · source: ${ev.source_path}`;
+      if(ev.missing) row.style.color='var(--warn)';
+      list.appendChild(row);
+    });
+    host.appendChild(list);
+  }
   function matrix(id, data, fixed, transpose=false) {
     const c=el(id), ctx=c.getContext('2d');
     if (!ctx) return;
@@ -67,18 +101,56 @@
     const cal=s.wifi_calibration || {};
     el('wifiCalibrationStatus').textContent=`${cal.state || 'NOT_STARTED'} · ${fmt(cal.remaining_s,1)} s remaining · ${cal.reason || cal.instruction || ''}`;
     el('wifiEmptyReference').disabled=s.input_source!=='LIVE_HARDWARE' || s.is_simulated || ['COUNTDOWN','RECORDING'].includes(cal.state);
+    if(s.sensing_modes) renderSensingModes(s.sensing_modes);
     const research=s.wifi_research;
-    el('wifiResearchStatus').textContent=research ? research.caveat : 'Research comparison not loaded';
+    el('wifiResearchStatus').textContent=research ? research.caveat : 'Capability study not loaded';
+    // Pre-registered capability verdict (numbers read from the run-03 results file served in state).
+    const promo=research?.promotion, rule=research?.promotion_rule, deployed=research?.cv?.rf_deployed;
+    el('wifiVerdict').textContent=promo ? `Verdict: ${promo.verdict} · ${promo.multiplicity_note || ''}` : 'Verdict unavailable (results file missing)';
+    const verdictBody=el('wifiVerdictBody');verdictBody.replaceChildren();
+    if(research && promo && rule && deployed){
+      const ci=deployed.macro_f1_ci95 || [];
+      const lines=[
+        `Pre-registered rule: candidates must beat the deployed baseline (${rule.baseline}) by at least ${fmt(rule.min_macro_f1_gain,2)} macro F1 with a cluster-bootstrap CI excluding zero, positive gain in every fold, and no regression on the external cohort. Action on any outcome: ${rule.action}`,
+        `Deployed baseline on P7: macro F1 ${fmt(deployed.macro_f1,3)} [${fmt(ci[0],3)}, ${fmt(ci[1],3)}] · occupancy false-empty rate ${percent(deployed.occupancy_false_empty_rate)} · n=${deployed.n} windows`,
+        `Source: experiments/wifi-research/20261129-run-03/results.json`,
+      ];
+      lines.forEach(text=>{const p=document.createElement('p');p.textContent=text;p.style.fontSize='.85rem';verdictBody.appendChild(p);});
+      const candidates=(promo.per_candidate || []).map(c=>`${c.model}: gain ${fmt(c.cv_gain,3)} [${fmt((c.gain_ci95||[])[0],3)}, ${fmt((c.gain_ci95||[])[1],3)}] ${c.passes?'PASSES':'fails'}`);
+      if(candidates.length){const p=document.createElement('p');p.className='text-muted';p.style.whiteSpace='pre-line';p.textContent=candidates.join('\n');verdictBody.appendChild(p);}
+    }
     const tableHost=el('wifiResearchTable');tableHost.replaceChildren();
-    if(research){
+    if(research && research.cv){
       const table=document.createElement('table'),header=document.createElement('tr');
-      ['Model','Accuracy','Macro F1','Precision','Recall','Inference ms','Model bytes','Windows'].forEach(text=>{const th=document.createElement('th');th.textContent=text;header.appendChild(th);});
+      ['Model','Role','Accuracy','Macro F1','Macro F1 CI95','Occupancy acc','False-empty rate','Inference ms','Windows'].forEach(text=>{const th=document.createElement('th');th.textContent=text;header.appendChild(th);});
       table.appendChild(header);
-      Object.entries(research.models || {}).forEach(([name,m])=>{
+      Object.entries(research.cv).forEach(([name,m])=>{
         const row=document.createElement('tr');
-        [name,percent(m.accuracy),fmt(m.macro_f1,3),fmt(m.precision,3),fmt(m.recall,3),fmt(m.inference_median_ms,3),m.parameter_or_serialized_bytes,m.n].forEach(text=>{const td=document.createElement('td');td.textContent=String(text);row.appendChild(td);});
+        const ci=m.macro_f1_ci95 || [];
+        [name,m.role || 'candidate',percent(m.accuracy),fmt(m.macro_f1,3),`[${fmt(ci[0],3)}, ${fmt(ci[1],3)}]`,percent(m.occupancy_accuracy),percent(m.occupancy_false_empty_rate),fmt(m.inference_median_ms,3),m.n].forEach(text=>{const td=document.createElement('td');td.textContent=String(text);row.appendChild(td);});
         table.appendChild(row);
       });tableHost.appendChild(table);
+    }
+    // External-cohort and cross-room generalization (NOT_MEASURED badges where applicable).
+    const cross=s.wifi_crossroom, ext=research?.external;
+    const crossroomStatus=el('wifiCrossroomStatus'), crossBody=el('wifiCrossroomBody');
+    crossBody.replaceChildren();
+    if(!cross && !ext){
+      crossroomStatus.textContent='Generalization results not loaded';
+    } else {
+      const labeled=cross?.headline?.labeled_crossroom_accuracy;
+      crossroomStatus.innerHTML=`Bedroom labeled cross-room accuracy: ${labeled==='NOT_MEASURED' ? '<span class="tag tag-neutral">NOT MEASURED</span>' : (labeled ?? '<span class="tag tag-neutral">NOT MEASURED</span>')}`;
+      const add=text=>{const p=document.createElement('p');p.style.fontSize='.85rem';p.textContent=text;crossBody.appendChild(p);};
+      if(ext){
+        const un=ext.variants?.unadapted?.rf_deployed, sn=ext.variants?.session_robust?.logistic_new;
+        add(`External Nov-18 cohort (${ext.session_id || 'session'}): unadapted deployed model macro F1 ${fmt(un?.macro_f1,3)} — near chance. Unsupervised per-session normalization (not pre-registered): logistic_new macro F1 ${fmt(sn?.macro_f1,3)}, occupancy accuracy ${percent(sn?.occupancy_accuracy)}, FPR ${percent(sn?.occupancy_fpr)}.`);
+      }
+      if(cross){
+        const sh=cross.shift?.summary || {};
+        add(`Cross-room to bedroom: ${cross.caveat || ''}`);
+        add(`Distribution shift: median |standardized shift| ${fmt(sh.median_abs_standardized_shift,2)} std · p90 ${fmt(sh.p90_abs_standardized_shift,2)} · max ${fmt(sh.max_abs_standardized_shift,2)}. Thresholds trained in the original room do not transfer.`);
+        add(`Source: experiments/wifi-research/20261130-crossroom-01/results.json`);
+      }
     }
     if(currentTab!=='page-wifi')return;
     matrix('wifiHeatmap',w.raw_amplitude,null,true);

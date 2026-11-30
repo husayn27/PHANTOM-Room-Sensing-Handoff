@@ -1,0 +1,406 @@
+{
+  "schema": "phantom-csi-rate-study-v1",
+  "unlabeled": true,
+  "capture": "recordings/bedroom/csi-rate-study-20261130T023839Z-921600-text",
+  "rx_baud": 921600,
+  "criteria": {
+    "max_loss_fraction": 0.01,
+    "max_firmware_drops": 0,
+    "max_malformed_lines": 0,
+    "other_stream_hz_tolerance": 0.02,
+    "max_excess_latency_p99_ms": 100.0
+  },
+  "stage_guard_s": 2.0,
+  "latency_basis": "Host receipt minus RX radio timestamp above a fitted lower envelope; queueing+USB delay beyond the fastest observed path, not absolute latency",
+  "stages": [
+    {
+      "stage": 0,
+      "nominal_hz": 5,
+      "duration_s": 119.99,
+      "sequence_range": [
+        0,
+        600
+      ],
+      "expected_packets": 600,
+      "received_packets": 575,
+      "duplicate_packets": 0,
+      "loss_fraction": 0.04166666666666663,
+      "serial_corruption_fraction": 0.03833333333333333,
+      "radio_loss_fraction": 0.0033333333333332993,
+      "gap_events": 24,
+      "max_gap_packets": 2,
+      "firmware_queue_drops": 0,
+      "tx_send_errors": 0,
+      "device_rate_hz": 4.787454576473664,
+      "host_rate_hz": 4.791933197984417,
+      "device_interval_jitter_ms": {
+        "std": 0.9823679140652382,
+        "p99_abs_error": 3.3826000000000005
+      },
+      "host_interval_ms": {
+        "std": 2.321134269349895,
+        "p99": 205.23563292,
+        "max": 217.669958
+      },
+      "excess_latency_ms": {
+        "p50": 2.46539697265625,
+        "p95": 4.305462866210938,
+        "p99": 6.661294011230472,
+        "max": 20.39553369140625
+      },
+      "rssi_dbm_median": -64,
+      "rx_serial_bytes_per_s": 6067.737492615787,
+      "rx_serial_utilization": 0.06583916550147338,
+      "radar1_hz": 10.000565667589393,
+      "radar2_hz": 10.000565667589393,
+      "aux_hz": 16.017855179444027,
+      "malformed_lines": 23,
+      "non_protocol_lines": 1432,
+      "firmware_faults": [],
+      "rx_silent_s": 0.037358459,
+      "recorder_cpu_pct_mean": 0.9285714285714286,
+      "recorder_rss_mb_max": 27.296875,
+      "reliable": false,
+      "failed_criteria": [
+        "loss",
+        "malformed lines",
+        "aux_hz degraded"
+      ]
+    },
+    {
+      "stage": 1,
+      "nominal_hz": 10,
+      "duration_s": 119.99,
+      "sequence_range": [
+        600,
+        1800
+      ],
+      "expected_packets": 1200,
+      "received_packets": 1124,
+      "duplicate_packets": 0,
+      "loss_fraction": 0.06333333333333335,
+      "serial_corruption_fraction": 0.0325,
+      "radio_loss_fraction": 0.03083333333333338,
+      "gap_events": 71,
+      "max_gap_packets": 2,
+      "firmware_queue_drops": 0,
+      "tx_send_errors": 0,
+      "device_rate_hz": 9.36394027685677,
+      "host_rate_hz": 9.36708697566517,
+      "device_interval_jitter_ms": {
+        "std": 2.228026558753862,
+        "p99_abs_error": 8.984209999999988
+      },
+      "host_interval_ms": {
+        "std": 4.090684690234864,
+        "p99": 111.95260735999997,
+        "max": 141.941792
+      },
+      "excess_latency_ms": {
+        "p50": 2.64350732421875,
+        "p95": 4.462579931640624,
+        "p99": 8.687786464843782,
+        "max": 45.562564453125
+      },
+      "rssi_dbm_median": -65.0,
+      "rx_serial_bytes_per_s": 11507.791364188337,
+      "rx_serial_utilization": 0.12486752782322415,
+      "radar1_hz": 10.000456334382479,
+      "radar2_hz": 9.983506408392,
+      "aux_hz": 24.484168093246595,
+      "malformed_lines": 40,
+      "non_protocol_lines": 4052,
+      "firmware_faults": [],
+      "rx_silent_s": 0.043089625,
+      "recorder_cpu_pct_mean": 1.150420168067227,
+      "recorder_rss_mb_max": 15.234375,
+      "reliable": false,
+      "failed_criteria": [
+        "loss",
+        "malformed lines",
+        "aux_hz degraded"
+      ]
+    },
+    {
+      "stage": 2,
+      "nominal_hz": 20,
+      "duration_s": 120.0,
+      "sequence_range": [
+        1800,
+        4200
+      ],
+      "expected_packets": 2400,
+      "received_packets": 2300,
+      "duplicate_packets": 0,
+      "loss_fraction": 0.04166666666666663,
+      "serial_corruption_fraction": 0.022916666666666665,
+      "radio_loss_fraction": 0.018750000000000044,
+      "gap_events": 88,
+      "max_gap_packets": 3,
+      "firmware_queue_drops": 0,
+      "tx_send_errors": 0,
+      "device_rate_hz": 19.148251040369235,
+      "host_rate_hz": 19.166979055202503,
+      "device_interval_jitter_ms": {
+        "std": 7.405248260032115,
+        "p99_abs_error": 26.583700000000093
+      },
+      "host_interval_ms": {
+        "std": 7.626483436047654,
+        "p99": 73.3942457,
+        "max": 98.376375
+      },
+      "excess_latency_ms": {
+        "p50": 2.8039617919921875,
+        "p95": 4.945598242187499,
+        "p99": 7.4277886572265315,
+        "max": 33.43464477539062
+      },
+      "rssi_dbm_median": -66.0,
+      "rx_serial_bytes_per_s": 19715.321325564382,
+      "rx_serial_utilization": 0.21392492757773854,
+      "radar1_hz": 10.000165747831934,
+      "radar2_hz": 10.008640464567385,
+      "aux_hz": 10.890011005054268,
+      "malformed_lines": 58,
+      "non_protocol_lines": 4112,
+      "firmware_faults": [],
+      "rx_silent_s": 0.015105917,
+      "recorder_cpu_pct_mean": 1.6608333333333334,
+      "recorder_rss_mb_max": 15.34375,
+      "reliable": false,
+      "failed_criteria": [
+        "loss",
+        "malformed lines",
+        "aux_hz degraded"
+      ]
+    },
+    {
+      "stage": 3,
+      "nominal_hz": 50,
+      "duration_s": 120.0,
+      "sequence_range": [
+        4200,
+        10200
+      ],
+      "expected_packets": 6000,
+      "received_packets": 5654,
+      "duplicate_packets": 0,
+      "loss_fraction": 0.057666666666666644,
+      "serial_corruption_fraction": 0.037,
+      "radio_loss_fraction": 0.020666666666666722,
+      "gap_events": 291,
+      "max_gap_packets": 4,
+      "firmware_queue_drops": 0,
+      "tx_send_errors": 0,
+      "device_rate_hz": 47.11747110234388,
+      "host_rate_hz": 47.11735847395742,
+      "device_interval_jitter_ms": {
+        "std": 6.440811684361363,
+        "p99_abs_error": 22.115499999999997
+      },
+      "host_interval_ms": {
+        "std": 6.227396864096706,
+        "p99": 42.39303639,
+        "max": 127.328917
+      },
+      "excess_latency_ms": {
+        "p50": 2.6949705810546876,
+        "p95": 8.81605057373049,
+        "p99": 15.128579860839828,
+        "max": 89.80838623046874
+      },
+      "rssi_dbm_median": -65.0,
+      "rx_serial_bytes_per_s": 45568.41073131275,
+      "rx_serial_utilization": 0.4944489011644179,
+      "radar1_hz": 10.00014931722953,
+      "radar2_hz": 10.00014931722953,
+      "aux_hz": 11.254405333288826,
+      "malformed_lines": 246,
+      "non_protocol_lines": 4457,
+      "firmware_faults": [],
+      "rx_silent_s": 0.012293916,
+      "recorder_cpu_pct_mean": 3.2369747899159664,
+      "recorder_rss_mb_max": 14.609375,
+      "reliable": false,
+      "failed_criteria": [
+        "loss",
+        "malformed lines",
+        "aux_hz degraded"
+      ]
+    },
+    {
+      "stage": 4,
+      "nominal_hz": 100,
+      "duration_s": 120.0,
+      "sequence_range": [
+        10200,
+        22200
+      ],
+      "expected_packets": 12000,
+      "received_packets": 11423,
+      "duplicate_packets": 0,
+      "loss_fraction": 0.04808333333333337,
+      "serial_corruption_fraction": 0.029666666666666668,
+      "radio_loss_fraction": 0.018416666666666637,
+      "gap_events": 437,
+      "max_gap_packets": 4,
+      "firmware_queue_drops": 0,
+      "tx_send_errors": 0,
+      "device_rate_hz": 95.12103176691605,
+      "host_rate_hz": 95.19363803409655,
+      "device_interval_jitter_ms": {
+        "std": 0.9890487817383309,
+        "p99_abs_error": 4.3145999999999844
+      },
+      "host_interval_ms": {
+        "std": 1.909284536827505,
+        "p99": 15.345480289999967,
+        "max": 56.97675
+      },
+      "excess_latency_ms": {
+        "p50": 3.774475341796875,
+        "p95": 7.625453662109372,
+        "p99": 10.620680957031263,
+        "max": 63.78235815429687
+      },
+      "rssi_dbm_median": -64,
+      "rx_serial_bytes_per_s": 88219.30193572927,
+      "rx_serial_utilization": 0.9572406894067846,
+      "radar1_hz": 10.000210604689578,
+      "radar2_hz": 9.745967962197469,
+      "aux_hz": 8.322209164241665,
+      "malformed_lines": 403,
+      "non_protocol_lines": 177,
+      "firmware_faults": [],
+      "rx_silent_s": 0.007527417,
+      "recorder_cpu_pct_mean": 5.132499999999999,
+      "recorder_rss_mb_max": 14.609375,
+      "reliable": false,
+      "failed_criteria": [
+        "loss",
+        "malformed lines",
+        "radar2_hz degraded",
+        "aux_hz degraded"
+      ]
+    },
+    {
+      "stage": 5,
+      "nominal_hz": 5,
+      "duration_s": 159.55,
+      "sequence_range": [
+        22200,
+        22998
+      ],
+      "expected_packets": 798,
+      "received_packets": 765,
+      "duplicate_packets": 0,
+      "loss_fraction": 0.041353383458646586,
+      "serial_corruption_fraction": 0.03258145363408521,
+      "radio_loss_fraction": 0.00877192982456143,
+      "gap_events": 33,
+      "max_gap_packets": 1,
+      "firmware_queue_drops": 0,
+      "tx_send_errors": null,
+      "device_rate_hz": 4.790364774651108,
+      "host_rate_hz": 4.7947694643472785,
+      "device_interval_jitter_ms": {
+        "std": 1.1900994891461294,
+        "p99_abs_error": 4.2412
+      },
+      "host_interval_ms": {
+        "std": 2.2674854659977655,
+        "p99": 205.47440859999998,
+        "max": 218.373667
+      },
+      "excess_latency_ms": {
+        "p50": 2.814740234375,
+        "p95": 4.492079492187499,
+        "p99": 6.608414785156258,
+        "max": 19.757296142578127
+      },
+      "rssi_dbm_median": -56,
+      "rx_serial_bytes_per_s": 6044.78153288387,
+      "rx_serial_utilization": 0.06559007739674337,
+      "radar1_hz": 9.996898766317363,
+      "radar2_hz": 9.990551529005415,
+      "aux_hz": 15.315883633729394,
+      "malformed_lines": 27,
+      "non_protocol_lines": 999,
+      "firmware_faults": [],
+      "rx_silent_s": 0.016217833,
+      "recorder_cpu_pct_mean": 1.010126582278481,
+      "recorder_rss_mb_max": 14.40625,
+      "reliable": false,
+      "failed_criteria": [
+        "loss",
+        "malformed lines",
+        "aux_hz degraded"
+      ]
+    }
+  ],
+  "highest_reliable_hz": null,
+  "malformed_examples": [
+    {
+      "host_ns": 1211594696533833,
+      "reason": "value count",
+      "head": "CSI_DATA,45,1a:00:00:00:00:00,-69,11,1,0,0,1,1,0,0,0,0,-96,0",
+      "seq": 45
+    },
+    {
+      "host_ns": 1211595895204833,
+      "reason": "value count",
+      "head": "CSI_DATA,51,1a:00:00:00:00:00,-71,11,1,0,0,1,1,0,0,0,0,-96,0",
+      "seq": 51
+    },
+    {
+      "host_ns": 1211596495278916,
+      "reason": "value count",
+      "head": "CSI_DATA,54,1a:00:00:00:00:00,-71,11,1,0,0,1,1,0,0,0,0,-96,0",
+      "seq": 54
+    },
+    {
+      "host_ns": 1211598494475333,
+      "reason": "value count",
+      "head": "CSI_DATA,64,1a:00:00:00:00:00,-67,11,1,0,0,1,1,0,0,0,0,-96,0",
+      "seq": 64
+    },
+    {
+      "host_ns": 1211605094516791,
+      "reason": "value count",
+      "head": "CSI_DATA,97,1a:00:00:00:00:00,-72,11,1,0,0,1,1,0,0,0,0,-96,0",
+      "seq": 97
+    },
+    {
+      "host_ns": 1211605895176625,
+      "reason": "value count",
+      "head": "CSI_DATA,101,1a:00:00:00:00:00,-71,11,1,0,0,1,1,0,0,0,0,-96,",
+      "seq": 101
+    },
+    {
+      "host_ns": 1211607097404500,
+      "reason": "data framing",
+      "head": "CSI_DATA,107,1a:00:00:00:00:00,-72,11,1,0,0,1,1,0,0,0,0,-96,",
+      "seq": 107
+    },
+    {
+      "host_ns": 1211641494442958,
+      "reason": "value count",
+      "head": "CSI_DATA,279,1a:00:00:00:00:00,-64,11,1,0,0,1,1,0,0,0,0,-96,",
+      "seq": 279
+    },
+    {
+      "host_ns": 1211643499455875,
+      "reason": "value count",
+      "head": "CSI_DATA,289,1a:00:00:00:00:00,-64,11,1,0,0,1,1,0,0,0,0,-96,",
+      "seq": 289
+    },
+    {
+      "host_ns": 1211644092117916,
+      "reason": "value count",
+      "head": "CSI_DATA,292,1a:00:00:00:00:00,-64,11,1,0,0,1,1,0,0,0,0,-96,",
+      "seq": 292
+    }
+  ],
+  "non_protocol_lines": 15229
+}

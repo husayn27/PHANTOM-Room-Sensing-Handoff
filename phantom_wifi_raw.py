@@ -10,6 +10,7 @@ from pathlib import Path
 
 import numpy as np
 
+from csi_packet import compact_row
 from phantom_hardware import CSI_HEADER
 
 CARRIERS=np.r_[np.arange(-28,0),np.arange(1,29)]
@@ -38,10 +39,14 @@ def analyze(path,limit=1000):
     rows=[]
     with Path(path).open('rb') as f:
         for raw in f:
-            if not raw.startswith(b'CSI_DATA,'):continue
-            fields=next(csv.reader([raw.decode().strip()]))
-            if len(fields)!=len(CSI_HEADER):continue
-            row=dict(zip(CSI_HEADER,fields))
+            if raw.startswith(b'CSI_B64,'):
+                try:row=compact_row(raw.decode())
+                except (ValueError,UnicodeError):continue
+            elif raw.startswith(b'CSI_DATA,'):
+                fields=next(csv.reader([raw.decode().strip()]))
+                if len(fields)!=len(CSI_HEADER):continue
+                row=dict(zip(CSI_HEADER,fields))
+            else:continue
             try:z=complex_csi(row)
             except (ValueError,KeyError):continue
             rows.append(z)

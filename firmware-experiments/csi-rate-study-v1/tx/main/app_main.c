@@ -24,6 +24,8 @@
 #include "esp_netif.h"
 #include "esp_now.h"
 #include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "radar_uart.h"
 
 #define CONFIG_LESS_INTERFERENCE_CHANNEL   11
@@ -160,25 +162,36 @@ void app_main()
 
     radar_uart_start();
 
-    /* Unattended rate sweep: 30 s per setting, then return to 5 Hz.
-     * Separate acquisition study only; original model sampling stays unchanged. */
-    const int rates[] = {5, 20, 50, 100, 5};
+    /* Unattended rate sweep, 120 s per setting, ending at the deployed 5 Hz.
+     * Separate acquisition study only; original model sampling stays unchanged.
+     * Deadline pacing (1 kHz tick) keeps the period exact; usleep() after the
+     * send would add send time to every period and undershoot high rates. */
+#ifdef PHANTOM_TX_FIXED_HZ
+    const int rates[] = {PHANTOM_TX_FIXED_HZ};
+#else
+    const int rates[] = {5, 10, 20, 50, 100, 5};
+#endif
+    const int stages = sizeof(rates) / sizeof(rates[0]);
+    const int64_t stage_us = 120000000LL;
     int previous_rate = 0;
     const int64_t sweep_start = esp_timer_get_time();
+    TickType_t last_wake = xTaskGetTickCount();
+    uint32_t send_errors = 0;
     for (uint32_t count = 0; ; ++count) {
-        int stage = (int)((esp_timer_get_time() - sweep_start) / 30000000LL);
-        if (stage > 4) stage = 4;
+        int stage = (int)((esp_timer_get_time() - sweep_start) / stage_us);
+        if (stage > stages - 1) stage = stages - 1;
         const int current_rate = rates[stage];
         if (current_rate != previous_rate) {
-            printf("PHANTOM_CSI_RATE_V1,%d,%lld\n", current_rate, (long long)esp_timer_get_time());
+            printf("PHANTOM_CSI_RATE_V1,%d,%lld,%lu,%lu\n", current_rate, (long long)esp_timer_get_time(),
+                   (unsigned long)count, (unsigned long)send_errors);
             fflush(stdout);
             previous_rate = current_rate;
+            last_wake = xTaskGetTickCount();
         }
         esp_err_t ret = esp_now_send(peer.peer_addr, (const uint8_t *)&count, sizeof(count));
         if (ret != ESP_OK) {
-            ESP_LOGW(TAG, "free_heap: %ld <%s> ESP-NOW send error", esp_get_free_heap_size(), esp_err_to_name(ret));
+            send_errors++;
         }
-
-        usleep(1000 * 1000 / current_rate);
+        xTaskDelayUntil(&last_wake, pdMS_TO_TICKS(1000 / current_rate));
     }
 }

@@ -525,7 +525,11 @@ header::after {
     <div class="text-muted" style="font-size:.78rem;margin-top:8px;">All three paths run simultaneously. Confidence is an uncalibrated model score. Tracking, spatial estimates and simulated automation continue to use the original combined engine.</div>
   </section>
   <div id="page-wifi" class="page-view">
+    <div id="wifiExperimentalBanner" style="padding:10px 14px;margin-bottom:12px;border:1px solid var(--warn);border-radius:6px;background:var(--warn-bg);color:var(--warn);font-weight:600;">EXPERIMENTAL — CSI-only sensing is not adopted. The deployed radar fusion remains the decision source; everything CSI-only below is research evidence, not a live capability.</div>
+    <div class="card"><h3>Sensing mode</h3><p class="text-muted" id="sensingModeNote">Advisory only — does not re-route the live prediction pipeline.</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;"><label for="sensingMode">Active workspace mode:</label><select id="sensingMode"></select><span id="sensingModeBadges"></span></div><div id="sensingModeEvidence" style="margin-top:10px;"></div></div>
+    <div class="card"><h3>CSI capability verdict · pre-registered study</h3><p id="wifiVerdict" role="status">Loading verdict</p><div id="wifiVerdictBody"></div></div>
     <div class="card"><h3>CSI model comparison · original-room trials</h3><p id="wifiResearchStatus"></p><div id="wifiResearchTable"></div><p><a href="/wifi-model-comparison.png" target="_blank" rel="noopener">Model comparison plot</a> · <a href="/wifi-confusion-matrices.png" target="_blank" rel="noopener">Confusion matrices</a></p></div>
+    <div class="card"><h3>Generalization · external cohort and cross-room</h3><p id="wifiCrossroomStatus" role="status"></p><div id="wifiCrossroomBody"></div></div>
     <div class="card"><h2>Wi-Fi Intelligence</h2><p id="wifiStatus" role="status">Waiting for CSI</p><p class="text-muted">CSI-only inference uses the existing frozen Random Forest. Bedroom accuracy is unmeasured until labeled trials are available. Spectral peaks are signal diagnostics, not breathing measurements.</p><div id="wifiMetrics"></div><p id="wifiTransitions"></p></div>
     <div class="grid">
       <div class="card"><h3>Raw amplitude · time × 56 subcarriers</h3><canvas id="wifiHeatmap" width="900" height="260" style="width:100%;"></canvas></div>

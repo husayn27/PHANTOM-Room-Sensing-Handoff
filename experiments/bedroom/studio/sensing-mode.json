@@ -1,0 +1,4 @@
+{
+  "active": "multimodal",
+  "scope": "Sensing-mode selection is advisory and display-scoped: it changes which panel and metrics the workspace emphasizes. It does NOT re-route the live prediction pipeline, which continues to run the deployed fusion."
+}

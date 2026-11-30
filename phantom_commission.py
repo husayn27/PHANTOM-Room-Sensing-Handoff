@@ -224,7 +224,7 @@ class Commission:
                                         epoch=self.epoch, host_ns=now, reason=self.peripherals.fault))
                             if line.startswith(b"PHANTOM_CSI_DROP,"):
                                 raise OSError("CSI firmware output queue overflow; explicit new segment required")
-                            if self.csi_parser and line.startswith((b"CSI_DATA,", b"type,")):
+                            if self.csi_parser and line.startswith((b"CSI_DATA,", b"type,", b"CSI_B64,", b"type_b64,")):
                                 for raw_line, point in self.csi_parser.feed(bytes(line)+b"\n"):
                                     with self.lock:
                                         if self.csi_last is not None:
