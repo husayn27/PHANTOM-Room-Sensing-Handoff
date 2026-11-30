@@ -1,7 +1,8 @@
 # PHANTOM Wi-Fi handoff (bedroom recovery + Wi-Fi-centric study)
 
 Status: cycle 1 COMPLETE (all seven phases, 2026-11-29); cycle 2 COMPLETE (all thirteen phases,
-2026-11-30). Last updated 2026-11-30.
+2026-11-30); cycle 3 COMPLETE (seventeen phases, 2026-11-30); wireless transition IN PROGRESS.
+Last updated 2026-11-30.
 This document is the persistent handoff for the Wi-Fi-centric PHANTOM effort:
 CSI primary, radars supplementary, bedroom as an independent environment, all data preserved.
 
@@ -272,6 +273,47 @@ Commits: 8db7731 monitor budget + detached relaunch, 39ac831 spatial, db1d9f2 da
 - Labeled cross-room accuracy remains NOT_MEASURED; breathing remains unvalidated; the next
   gate is unchanged: run `docs/PHANTOM_WIFI_VALIDATION_PROTOCOL.md` / TRIAL_PLAN with a
   participant.
+
+## Wireless transition (2026-11-30, seven-phase directive) — IN PROGRESS
+
+Objective: remove the USB data connections; distribute nodes through the apartment with all
+telemetry over Wi-Fi, while preserving the dedicated CSI sensing link. Governing docs:
+`docs/PHANTOM_WIRELESS_ARCHITECTURE.md` (audit, coexistence, channel plan),
+`docs/PHANTOM_CSI_INTEGRITY.md` (invariants + acceptance thresholds),
+`docs/PHANTOM_DISTRIBUTED_ARCHITECTURE.md` (multi-node design),
+`docs/PHANTOM_WIRELESS_FIRMWARE.md` (firmware design + user physical steps).
+
+- Phase 1 audit + preservation (DONE, d0883ad): full data-plane documentation; current-firmware
+  recovery checkpoint `backups/bedroom-wireless-transition-20261130/` (gitignored); older
+  checkpoint hashes re-verified; fresh baseline (CSI 19.87-19.96/s, gaps 0.2-0.7%, radar/aux
+  10.00/s, coherence 0.998-0.999).
+- Phase 2 telemetry protocol (DONE, bbd955b): PHW1 UDP datagrams (magic/version/node MAC/
+  payload seq/device µs/records + 12-byte HMAC-SHA256, PSK from env PHANTOM_SENSOR_KEY only,
+  fail-closed); UDP chosen over TCP/MQTT (measurable loss, no retransmit bursts);
+  `phantom_wireless.py` + 18 tests. Line records stay byte-identical to the UART formats.
+- Phase 3 CSI integrity (DONE, 9289833): six invariants (dedicated ESP-NOW link, MAC filter
+  first, record content, non-blocking callback with visible drops, channel unity, pacing),
+  forbidden list, A/B acceptance thresholds, bench checklist.
+- Phase 4 wireless collector (DONE, 7527040 + d6a3b56): `route_line` extraction (serial
+  bit-identical), `WirelessCommission` over UDP with `wireless_receipt` events, ClockOffset
+  estimation, health/gap events, `--tx-source/--rx-source serial:|udp:` in phantom_pair
+  (backward compatible), PHANTOM_NODE_HEALTH routing; 211 regression tests green.
+- Phase 5 acceptance harness (DONE groundwork, dc9cc82): `phantom_ab_validation.py`
+  implements the thresholds; control arm measured on the 30.6 min soak (19.955 pkt/s, gaps
+  0.226%, 0 CRC failures, coherence 0.9982). Physical A/B run pending firmware deployment.
+- Phase 6 distributed design (DONE, 98e9951): broadcast property (1 TX = N-1 links free),
+  TDMA for multi-TX, quality-gated per-link fusion, per-room calibration, Pi 5 budget.
+- Phase 7 Studio nodes UI (IN PROGRESS, worker): read-only nodes/links card, room_layout.json
+  config surfaced when present.
+- Firmware `wireless-telemetry-v1` (IN PROGRESS, worker; tx/rx trees forked from deployed
+  sources; association + UDP telemetry queued from writer tasks, never the CSI callback;
+  sync beacons + health records). Bench checklist + my diff review gate any flash.
+- Simulated-node E2E validation (IN PROGRESS, worker): real 36k-packet soak replayed through
+  UDP into WirelessCommission must reproduce the serial journal exactly.
+- Toolchain ready (636f344): IDF 5.4.2 env rebuilt, cmake/ninja installed, both deployed
+  projects rebuild cleanly.
+- NOT DONE: physical wireless A/B, firmware flash, deployment notice to the user with the
+  physical steps (channel decision, one-time USB NVS provisioning, node placement).
 
 ## Honest assessment (running)
 
