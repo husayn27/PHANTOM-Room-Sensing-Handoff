@@ -1,0 +1,2540 @@
+{
+  "schema": "phantom-fusion-study-v1",
+  "status": "EXPLORATORY_WITHIN_SESSION_OFFLINE",
+  "caveat": "Single session/room/person/placement; same 54 test windows (9 trials, 3 per class) and whole-block folds as run-02/run-03/ablation-01; deployed holdout-B0x engines. Degradation scenarios are synthetic transforms of the same evidence, not new hardware data. Learned-fusion and gate tuning used training folds only, but expert probabilities on training windows are in-sample (the experts were trained on them), so training-fit quality is optimistic; test windows were never used for tuning.",
+  "seed": 1729,
+  "bootstrap_reps": 5000,
+  "bootstrap": "Stratified cluster bootstrap: resample whole test trials with replacement within each class",
+  "python": "3.14.2",
+  "code_sha256": "55cce2975aecc31dea7013d253f9debd74184dd50b4aef3203c6437a8a540db5",
+  "splits": [
+    {
+      "held": 1,
+      "train_trials": [
+        "B02-01-EMPTY-A01",
+        "B02-02-STATIONARY-A01",
+        "B02-03-WALKING-A01",
+        "B03-01-EMPTY-A01",
+        "B03-02-STATIONARY-A02",
+        "B03-03-WALKING-A01"
+      ],
+      "test_trials": [
+        "B01-01-EMPTY-A01",
+        "B01-02-STATIONARY-A01",
+        "B01-03-WALKING-A01"
+      ],
+      "test_windows": 18,
+      "train_windows": 138,
+      "tau": 0.5,
+      "csi_dist_threshold": 9.942742536751814
+    },
+    {
+      "held": 2,
+      "train_trials": [
+        "B01-01-EMPTY-A01",
+        "B01-02-STATIONARY-A01",
+        "B01-03-WALKING-A01",
+        "B03-01-EMPTY-A01",
+        "B03-02-STATIONARY-A02",
+        "B03-03-WALKING-A01"
+      ],
+      "test_trials": [
+        "B02-01-EMPTY-A01",
+        "B02-02-STATIONARY-A01",
+        "B02-03-WALKING-A01"
+      ],
+      "test_windows": 18,
+      "train_windows": 138,
+      "tau": 0.5,
+      "csi_dist_threshold": 10.785816097921014
+    },
+    {
+      "held": 3,
+      "train_trials": [
+        "B01-01-EMPTY-A01",
+        "B01-02-STATIONARY-A01",
+        "B01-03-WALKING-A01",
+        "B02-01-EMPTY-A01",
+        "B02-02-STATIONARY-A01",
+        "B02-03-WALKING-A01"
+      ],
+      "test_trials": [
+        "B03-01-EMPTY-A01",
+        "B03-02-STATIONARY-A02",
+        "B03-03-WALKING-A01"
+      ],
+      "test_windows": 18,
+      "train_windows": 138,
+      "tau": 0.5,
+      "csi_dist_threshold": 10.587242042823124
+    }
+  ],
+  "excluded_trials": [
+    {
+      "recording_id": "B03-02-STATIONARY-A01",
+      "session_id": "P7-S01",
+      "room": "ROOM01",
+      "activity": "STATIONARY",
+      "block": 3,
+      "source": "/Users/shivam/esp/phantom-hardware/recordings/phase7/P7-S01/B03-02-STATIONARY-A01",
+      "reason": "Failed acquisition quality: radar2: Invalid signed CSI bytes; radar2: invalid literal for int() with base 10: b'1617748424PHANTOM_UART_V1'"
+    }
+  ],
+  "variants": {
+    "deployed_adaptive": "Deployed adaptive fusion: occupancy = any radar; CSI votes on activity only; single-radar CSI blindspot compensation.",
+    "confidence_weighted": "Weighted average of available expert probabilities, weights = each expert's self-confidence (max class probability); CSI votes on occupancy.",
+    "learned_late_fusion": "Multinomial logistic regression on concatenated expert probabilities plus missing flags, trained per fold on training windows only.",
+    "reliability_gated": "Deployed adaptive fusion, but CSI rejected when its own occupancy confidence max(P_occ, 1-P_occ) < tau (tau tuned per fold on training windows only).",
+    "env_shift_gated": "Deployed adaptive fusion, but CSI rejected when its feature vector's standardized distance to the training median exceeds the training-distance quantile threshold."
+  },
+  "scenarios": {
+    "nominal": {
+      "dropped": [],
+      "degrade_csi": false,
+      "note": "Unmodified evidence, identical windows as ablation-01."
+    },
+    "radar1_dropped": {
+      "dropped": [
+        "radar1"
+      ],
+      "degrade_csi": false,
+      "note": "Synthetic: radar1 expert treated as unavailable (single-radar + CSI blindspot case)."
+    },
+    "radar2_dropped": {
+      "dropped": [
+        "radar2"
+      ],
+      "degrade_csi": false,
+      "note": "Synthetic: radar2 expert treated as unavailable."
+    },
+    "both_radar_dropped": {
+      "dropped": [
+        "radar1",
+        "radar2"
+      ],
+      "degrade_csi": false,
+      "note": "Synthetic: CSI-only fallback (no radar available)."
+    },
+    "csi_dropped": {
+      "dropped": [
+        "csi1"
+      ],
+      "degrade_csi": false,
+      "note": "Synthetic: radar-only (dual radar, no CSI)."
+    },
+    "csi_degraded": {
+      "dropped": [],
+      "degrade_csi": true,
+      "note": "Synthetic: CSI probabilities mixed toward the false-occupied mode: p' = 0.4*p + 0.6*(0.45, 0.4, 0.15)."
+    }
+  },
+  "csi_noise_model": {
+    "alpha": 0.6,
+    "q_bad": [
+      0.45,
+      0.4,
+      0.15
+    ],
+    "basis": "Deterministic mixture toward a majority-occupied distribution, reproducing the false-occupied failure mode of the CSI expert seen in run-03 and ablation-01 (33% of EMPTY windows called occupied, errors leaning STATIONARY)."
+  },
+  "gates": {
+    "reliability": {
+      "rule": "reject CSI when max(P_occ, 1-P_occ) < tau",
+      "grid": [
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8,
+        0.85,
+        0.9,
+        0.95
+      ],
+      "tau_per_fold": {
+        "B01": 0.5,
+        "B02": 0.5,
+        "B03": 0.5
+      },
+      "train_f1_at_tau": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      }
+    },
+    "env_shift": {
+      "rule": "reject CSI when standardized Euclidean distance of the CSI feature vector to the training median exceeds the training-distance quantile",
+      "quantile": 0.95,
+      "threshold_per_fold": {
+        "B01": 9.942742536751814,
+        "B02": 10.785816097921014,
+        "B03": 10.587242042823124
+      },
+      "train_dist_median": {
+        "B01": 1.0190087051992316,
+        "B02": 1.6230047115947812,
+        "B03": 1.3615705630344719
+      }
+    }
+  },
+  "results": {
+    "deployed_adaptive@nominal": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "deployed_adaptive@radar1_dropped": {
+      "n": 54,
+      "accuracy": 0.8703703703703703,
+      "macro_f1": 0.8678206136900078,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1": 0.7741935483870968,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.7391304347826086,
+          "recall": 0.9444444444444444,
+          "f1": 0.8292682926829268,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8703703703703703,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.027777777777777776,
+      "stationary_recall": 0.9444444444444444,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5471698113207547,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 0.5555555555555555,
+        "B02": 1.0,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "deployed_adaptive@radar2_dropped": {
+      "n": 54,
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8857142857142857,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8888888888888888,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5555555555555555,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 0.5555555555555555,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "deployed_adaptive@both_radar_dropped": {
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.6666666666666666,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.48936170212765956,
+        0.9232456140350876
+      ],
+      "fold_macro_f1": {
+        "B01": 0.4523809523809524,
+        "B02": 0.8222222222222223,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "deployed_adaptive@csi_dropped": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "deployed_adaptive@csi_degraded": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "confidence_weighted@nominal": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "confidence_weighted@radar1_dropped": {
+      "n": 54,
+      "accuracy": 0.9814814814814815,
+      "macro_f1": 0.9814671814671815,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.9814814814814815,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.027777777777777776,
+      "stationary_recall": 0.9444444444444444,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.9440559440559441,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "confidence_weighted@radar2_dropped": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "confidence_weighted@both_radar_dropped": {
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.6666666666666666,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.48936170212765956,
+        0.9232456140350876
+      ],
+      "fold_macro_f1": {
+        "B01": 0.4523809523809524,
+        "B02": 0.8222222222222223,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "confidence_weighted@csi_dropped": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "confidence_weighted@csi_degraded": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "learned_late_fusion@nominal": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "learned_late_fusion@radar1_dropped": {
+      "n": 54,
+      "accuracy": 0.9814814814814815,
+      "macro_f1": 0.9814671814671815,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 0.9444444444444444,
+          "f1": 0.9714285714285714,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.9814814814814815,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.027777777777777776,
+      "stationary_recall": 0.9444444444444444,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.9440559440559441,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "learned_late_fusion@radar2_dropped": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "learned_late_fusion@both_radar_dropped": {
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.6666666666666666,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.48936170212765956,
+        0.9232456140350876
+      ],
+      "fold_macro_f1": {
+        "B01": 0.4523809523809524,
+        "B02": 0.8222222222222223,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "learned_late_fusion@csi_dropped": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "learned_late_fusion@csi_degraded": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "reliability_gated@nominal": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "reliability_gated@radar1_dropped": {
+      "n": 54,
+      "accuracy": 0.8703703703703703,
+      "macro_f1": 0.8678206136900078,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1": 0.7741935483870968,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.7391304347826086,
+          "recall": 0.9444444444444444,
+          "f1": 0.8292682926829268,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8703703703703703,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.027777777777777776,
+      "stationary_recall": 0.9444444444444444,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5471698113207547,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 0.5555555555555555,
+        "B02": 1.0,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "reliability_gated@radar2_dropped": {
+      "n": 54,
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8857142857142857,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8888888888888888,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5555555555555555,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 0.5555555555555555,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "reliability_gated@both_radar_dropped": {
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.6666666666666666,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.48936170212765956,
+        0.9232456140350876
+      ],
+      "fold_macro_f1": {
+        "B01": 0.4523809523809524,
+        "B02": 0.8222222222222223,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "reliability_gated@csi_dropped": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "reliability_gated@csi_degraded": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "env_shift_gated@nominal": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "env_shift_gated@radar1_dropped": {
+      "n": 54,
+      "accuracy": 0.8703703703703703,
+      "macro_f1": 0.8678206136900078,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          1,
+          17,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.9230769230769231,
+          "recall": 0.6666666666666666,
+          "f1": 0.7741935483870968,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.7391304347826086,
+          "recall": 0.9444444444444444,
+          "f1": 0.8292682926829268,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8703703703703703,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.027777777777777776,
+      "stationary_recall": 0.9444444444444444,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5471698113207547,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 0.5555555555555555,
+        "B02": 1.0,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 0
+    },
+    "env_shift_gated@radar2_dropped": {
+      "n": 54,
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8857142857142857,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 0.6666666666666666,
+          "f1": 0.8,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.75,
+          "recall": 1.0,
+          "f1": 0.8571428571428571,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8888888888888888,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5555555555555555,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 0.5555555555555555,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "env_shift_gated@both_radar_dropped": {
+      "n": 54,
+      "accuracy": 0.6851851851851852,
+      "macro_f1": 0.68997668997669,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          5,
+          0,
+          13
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.5714285714285714,
+          "recall": 0.6666666666666666,
+          "f1": 0.6153846153846154,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.8666666666666667,
+          "recall": 0.7222222222222222,
+          "f1": 0.7878787878787878,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7222222222222222,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.25,
+      "stationary_recall": 0.6666666666666666,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.4244897959183674,
+        0.9038942167974425
+      ],
+      "fold_macro_f1": {
+        "B01": 0.24074074074074073,
+        "B02": 0.8222222222222223,
+        "B03": 0.9440559440559441
+      },
+      "unknown_windows": 5
+    },
+    "env_shift_gated@csi_dropped": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    },
+    "env_shift_gated@csi_degraded": {
+      "n": 54,
+      "accuracy": 1.0,
+      "macro_f1": 1.0,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 1.0,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.0,
+      "stationary_recall": 1.0,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        1.0,
+        1.0
+      ],
+      "fold_macro_f1": {
+        "B01": 1.0,
+        "B02": 1.0,
+        "B03": 1.0
+      },
+      "unknown_windows": 0
+    }
+  },
+  "paired_vs_deployed": {
+    "confidence_weighted@nominal": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "confidence_weighted@radar1_dropped": {
+      "macro_f1_gain": 0.11364656777717363,
+      "gain_ci95": [
+        0.0,
+        0.4342973701464268
+      ],
+      "fold_gain": {
+        "B01": 0.44444444444444453,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "confidence_weighted@radar2_dropped": {
+      "macro_f1_gain": 0.11428571428571432,
+      "gain_ci95": [
+        0.0,
+        0.44444444444444453
+      ],
+      "fold_gain": {
+        "B01": 0.44444444444444453,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "confidence_weighted@both_radar_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "confidence_weighted@csi_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "confidence_weighted@csi_degraded": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "learned_late_fusion@nominal": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "learned_late_fusion@radar1_dropped": {
+      "macro_f1_gain": 0.11364656777717363,
+      "gain_ci95": [
+        0.0,
+        0.4342973701464268
+      ],
+      "fold_gain": {
+        "B01": 0.44444444444444453,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "learned_late_fusion@radar2_dropped": {
+      "macro_f1_gain": 0.11428571428571432,
+      "gain_ci95": [
+        0.0,
+        0.44444444444444453
+      ],
+      "fold_gain": {
+        "B01": 0.44444444444444453,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "learned_late_fusion@both_radar_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "learned_late_fusion@csi_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "learned_late_fusion@csi_degraded": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "reliability_gated@nominal": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "reliability_gated@radar1_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "reliability_gated@radar2_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "reliability_gated@both_radar_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "reliability_gated@csi_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "reliability_gated@csi_degraded": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "env_shift_gated@nominal": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "env_shift_gated@radar1_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "env_shift_gated@radar2_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "env_shift_gated@both_radar_dropped": {
+      "macro_f1_gain": -0.08332912357680144,
+      "gain_ci95": [
+        -0.2950923520923521,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": -0.21164021164021166,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "env_shift_gated@csi_dropped": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    },
+    "env_shift_gated@csi_degraded": {
+      "macro_f1_gain": 0.0,
+      "gain_ci95": [
+        0.0,
+        0.0
+      ],
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": 0.0,
+        "B03": 0.0
+      }
+    }
+  },
+  "disagreement": {
+    "summary": {
+      "windows": 10,
+      "of": 54,
+      "csi_correct": 0,
+      "radar_correct": 10,
+      "csi_false_occupied": 6,
+      "csi_false_vacant": 4,
+      "reliability_gate_rejects": 0,
+      "reliability_gate_rejects_false_occupied": 0,
+      "env_shift_gate_rejects": 0,
+      "env_shift_gate_rejects_false_occupied": 0,
+      "reliability_gated_rejects_on_all_windows": 0,
+      "env_shift_gated_rejects_on_all_windows": 0
+    },
+    "windows": [
+      {
+        "trial": "B01-01-EMPTY-A01",
+        "block": 1,
+        "end_ns": 1115254528749625,
+        "label": "EMPTY",
+        "csi_p_occupied": 0.6261666666666665,
+        "csi_confidence": 0.6261666666666665,
+        "csi_says_occupied": true,
+        "truth_occupied": false,
+        "csi_correct": false,
+        "csi_dist": 1.619290090222408,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B01-01-EMPTY-A01",
+        "block": 1,
+        "end_ns": 1115258528749625,
+        "label": "EMPTY",
+        "csi_p_occupied": 0.587,
+        "csi_confidence": 0.587,
+        "csi_says_occupied": true,
+        "truth_occupied": false,
+        "csi_correct": false,
+        "csi_dist": 1.3153239515362165,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B01-01-EMPTY-A01",
+        "block": 1,
+        "end_ns": 1115262528749625,
+        "label": "EMPTY",
+        "csi_p_occupied": 0.6441666666666668,
+        "csi_confidence": 0.6441666666666668,
+        "csi_says_occupied": true,
+        "truth_occupied": false,
+        "csi_correct": false,
+        "csi_dist": 1.5146004996219893,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B01-01-EMPTY-A01",
+        "block": 1,
+        "end_ns": 1115266528749625,
+        "label": "EMPTY",
+        "csi_p_occupied": 0.6015833333333334,
+        "csi_confidence": 0.6015833333333334,
+        "csi_says_occupied": true,
+        "truth_occupied": false,
+        "csi_correct": false,
+        "csi_dist": 1.3919850579002189,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B01-01-EMPTY-A01",
+        "block": 1,
+        "end_ns": 1115270528749625,
+        "label": "EMPTY",
+        "csi_p_occupied": 0.6136666666666667,
+        "csi_confidence": 0.6136666666666667,
+        "csi_says_occupied": true,
+        "truth_occupied": false,
+        "csi_correct": false,
+        "csi_dist": 1.4774797524519376,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B01-01-EMPTY-A01",
+        "block": 1,
+        "end_ns": 1115274528749625,
+        "label": "EMPTY",
+        "csi_p_occupied": 0.7141666666666666,
+        "csi_confidence": 0.7141666666666666,
+        "csi_says_occupied": true,
+        "truth_occupied": false,
+        "csi_correct": false,
+        "csi_dist": 1.6396203048982452,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B02-02-STATIONARY-A01",
+        "block": 2,
+        "end_ns": 1118172845217125,
+        "label": "STATIONARY",
+        "csi_p_occupied": 0.44766666666666655,
+        "csi_confidence": 0.5523333333333335,
+        "csi_says_occupied": false,
+        "truth_occupied": true,
+        "csi_correct": false,
+        "csi_dist": 1.5778572069183647,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B02-02-STATIONARY-A01",
+        "block": 2,
+        "end_ns": 1118180845217125,
+        "label": "STATIONARY",
+        "csi_p_occupied": 0.4258333333333334,
+        "csi_confidence": 0.5741666666666666,
+        "csi_says_occupied": false,
+        "truth_occupied": true,
+        "csi_correct": false,
+        "csi_dist": 1.573080089438339,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B02-02-STATIONARY-A01",
+        "block": 2,
+        "end_ns": 1118188845217125,
+        "label": "STATIONARY",
+        "csi_p_occupied": 0.3959999999999999,
+        "csi_confidence": 0.6040000000000001,
+        "csi_says_occupied": false,
+        "truth_occupied": true,
+        "csi_correct": false,
+        "csi_dist": 1.6042316743291076,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      },
+      {
+        "trial": "B03-02-STATIONARY-A02",
+        "block": 3,
+        "end_ns": 1118987857502458,
+        "label": "STATIONARY",
+        "csi_p_occupied": 0.3566666666666667,
+        "csi_confidence": 0.6433333333333333,
+        "csi_says_occupied": false,
+        "truth_occupied": true,
+        "csi_correct": false,
+        "csi_dist": 0.8680899033954101,
+        "reliability_gate_would_reject": false,
+        "env_shift_gate_would_reject": false
+      }
+    ]
+  },
+  "unknown_check": {
+    "all_missing_decisions": {
+      "deployed_adaptive": "UNKNOWN",
+      "confidence_weighted": "UNKNOWN",
+      "learned_late_fusion": "UNKNOWN",
+      "reliability_gated": "UNKNOWN",
+      "env_shift_gated": "UNKNOWN"
+    },
+    "unknown_on_labeled_windows": {
+      "env_shift_gated@both_radar_dropped": 5
+    },
+    "passed": true
+  },
+  "fidelity_vs_ablation01": {
+    "deployed_adaptive@nominal": {
+      "ablation_condition": "csi_dual_radar",
+      "ours": 1.0,
+      "ablation": 1.0,
+      "match": true
+    },
+    "deployed_adaptive@radar1_dropped": {
+      "ablation_condition": "csi_radar2",
+      "ours": 0.8678206136900078,
+      "ablation": 0.8678206136900078,
+      "match": true
+    },
+    "deployed_adaptive@radar2_dropped": {
+      "ablation_condition": "csi_radar1",
+      "ours": 0.8857142857142857,
+      "ablation": 0.8857142857142857,
+      "match": true
+    },
+    "deployed_adaptive@csi_dropped": {
+      "ablation_condition": "dual_radar",
+      "ours": 1.0,
+      "ablation": 1.0,
+      "match": true
+    },
+    "deployed_adaptive@both_radar_dropped": {
+      "ablation_condition": "csi_only",
+      "ours": 0.7733058135534915,
+      "ablation": 0.7733058135534915,
+      "match": true
+    }
+  },
+  "verdict": {
+    "deployed_nominal_f1": 1.0,
+    "deployed_worst_degradation_f1": 0.7733058135534915,
+    "variants": {
+      "confidence_weighted": {
+        "nominal_gain": 0.0,
+        "nominal_gain_ci95": [
+          0.0,
+          0.0
+        ],
+        "nominal_rule": {
+          "gain_ge_0p05": false,
+          "ci_excludes_0": false,
+          "positive_all_folds": false
+        },
+        "nominal_passes_run03_rule": false,
+        "nominal_not_worse": true,
+        "worst_degradation_f1": 0.7733058135534915,
+        "degradation_gain_vs_deployed": {
+          "radar1_dropped": 0.11364656777717363,
+          "radar2_dropped": 0.11428571428571432,
+          "both_radar_dropped": 0.0,
+          "csi_dropped": 0.0,
+          "csi_degraded": 0.0
+        },
+        "failure_improvements_ci_excluding_0": {},
+        "failure_regressions_ci_excluding_0": {},
+        "recommendation": "NO_CHANGE"
+      },
+      "learned_late_fusion": {
+        "nominal_gain": 0.0,
+        "nominal_gain_ci95": [
+          0.0,
+          0.0
+        ],
+        "nominal_rule": {
+          "gain_ge_0p05": false,
+          "ci_excludes_0": false,
+          "positive_all_folds": false
+        },
+        "nominal_passes_run03_rule": false,
+        "nominal_not_worse": true,
+        "worst_degradation_f1": 0.7733058135534915,
+        "degradation_gain_vs_deployed": {
+          "radar1_dropped": 0.11364656777717363,
+          "radar2_dropped": 0.11428571428571432,
+          "both_radar_dropped": 0.0,
+          "csi_dropped": 0.0,
+          "csi_degraded": 0.0
+        },
+        "failure_improvements_ci_excluding_0": {},
+        "failure_regressions_ci_excluding_0": {},
+        "recommendation": "NO_CHANGE"
+      },
+      "reliability_gated": {
+        "nominal_gain": 0.0,
+        "nominal_gain_ci95": [
+          0.0,
+          0.0
+        ],
+        "nominal_rule": {
+          "gain_ge_0p05": false,
+          "ci_excludes_0": false,
+          "positive_all_folds": false
+        },
+        "nominal_passes_run03_rule": false,
+        "nominal_not_worse": true,
+        "worst_degradation_f1": 0.7733058135534915,
+        "degradation_gain_vs_deployed": {
+          "radar1_dropped": 0.0,
+          "radar2_dropped": 0.0,
+          "both_radar_dropped": 0.0,
+          "csi_dropped": 0.0,
+          "csi_degraded": 0.0
+        },
+        "failure_improvements_ci_excluding_0": {},
+        "failure_regressions_ci_excluding_0": {},
+        "recommendation": "NO_CHANGE"
+      },
+      "env_shift_gated": {
+        "nominal_gain": 0.0,
+        "nominal_gain_ci95": [
+          0.0,
+          0.0
+        ],
+        "nominal_rule": {
+          "gain_ge_0p05": false,
+          "ci_excludes_0": false,
+          "positive_all_folds": false
+        },
+        "nominal_passes_run03_rule": false,
+        "nominal_not_worse": true,
+        "worst_degradation_f1": 0.68997668997669,
+        "degradation_gain_vs_deployed": {
+          "radar1_dropped": 0.0,
+          "radar2_dropped": 0.0,
+          "both_radar_dropped": -0.08332912357680144,
+          "csi_dropped": 0.0,
+          "csi_degraded": 0.0
+        },
+        "failure_improvements_ci_excluding_0": {},
+        "failure_regressions_ci_excluding_0": {},
+        "recommendation": "NO_CHANGE"
+      }
+    },
+    "deployed_adaptive_stays_default": true,
+    "note": "No variant is adopted directly; the deployed adaptive fusion stays the default. Variants that keep nominal performance and improve the worst failure scenario are follow-up candidates only, pending validation on new (multi-session, cross-room) data."
+  },
+  "post_hoc": {
+    "disagreement_confidence": {
+      "confidences": [
+        0.6261666666666665,
+        0.587,
+        0.6441666666666668,
+        0.6015833333333334,
+        0.6136666666666667,
+        0.7141666666666666,
+        0.5523333333333335,
+        0.5741666666666666,
+        0.6040000000000001,
+        0.6433333333333333
+      ],
+      "max_confidence": 0.7141666666666666,
+      "all_disagreement_windows_csi_wrong": true,
+      "hypothetical_gate_tau_0p75_would_reject": 10,
+      "of": 10,
+      "note": "Every CSI/radar disagreement window had CSI occupancy confidence <= 0.71 and CSI was wrong on all of them; a reliability gate at tau=0.75 would have rejected exactly those votes. However, training-fold tuning selected tau=0.50 (the grid floor: gating did not improve in-sample training-fold F1), so this threshold is a post-hoc observation on 10 windows, not a validated rule."
+    },
+    "disagreement_distance": {
+      "distances": [
+        1.619290090222408,
+        1.3153239515362165,
+        1.5146004996219893,
+        1.3919850579002189,
+        1.4774797524519376,
+        1.6396203048982452,
+        1.5778572069183647,
+        1.573080089438339,
+        1.6042316743291076,
+        0.8680899033954101
+      ],
+      "max_distance": 1.6396203048982452,
+      "thresholds": {
+        "B01": 9.942742536751814,
+        "B02": 10.785816097921014,
+        "B03": 10.587242042823124
+      },
+      "note": "Disagreement-window CSI feature distances (max 1.6) sit far inside the environment-shift thresholds (~10), so the env-shift gate cannot see the false-occupied failure mode on this session."
+    },
+    "single_radar_point_gains": {
+      "note": "confidence_weighted and learned_late_fusion raise the single-radar failure scenarios from 0.868/0.886 to 0.981/1.000 (occupancy FPR 0.333 -> 0.000) with nominal performance unchanged, but the paired CI includes 0 and only fold B01 differs, so this does not meet the adoption rule; it is a follow-up hypothesis for multi-session data."
+    }
+  },
+  "runtime_s": 17.97532606124878
+}
