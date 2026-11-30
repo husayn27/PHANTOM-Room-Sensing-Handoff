@@ -1,0 +1,959 @@
+{
+  "schema": "phantom-stationary-study-v1",
+  "status": "EXPLORATORY_WITHIN_SESSION",
+  "caveat": "One visit, one room, one participant, 54 test windows from 9 trials, legacy 5 Hz Phase 7 session. Report only: nothing is deployed. CSI-only evidence throughout.",
+  "seed": 1729,
+  "bootstrap_reps": 5000,
+  "python": "3.14.2",
+  "code_sha256": "3b9c26661d51eb2a0741ce92901489246a5ec0b01eaa38a8f4a7bf0262bc99af",
+  "declaration": {
+    "variants": [
+      "subtle_channels_rf",
+      "subtle_plus_corr_rf",
+      "bayes_presence_filter",
+      "hmm_2state",
+      "adaptive_threshold_presence"
+    ],
+    "channels": [
+      "fv_0p5s",
+      "fv_1s",
+      "fv_4s",
+      "stft_slow_ratio",
+      "spec_entropy",
+      "pca_resid_energy",
+      "bg_dev",
+      "ac_strength",
+      "long_pca_resid",
+      "long_fv_1s",
+      "long_stft_slow_ratio"
+    ],
+    "adaptive_channels": [
+      "pca_resid_energy",
+      "fv_1s",
+      "bg_dev"
+    ],
+    "unknown_margin_log": 1.0986122886681098,
+    "long_span_s": 30.0,
+    "long_min_packets": 100,
+    "p_stay_grid": [
+      0.8,
+      0.9,
+      0.95
+    ],
+    "tau_grid": [
+      0.5,
+      0.7,
+      0.9
+    ],
+    "quantile_grid": [
+      0.9,
+      0.95,
+      0.99
+    ],
+    "adoption_rule": {
+      "min_macro_f1_gain": 0.05,
+      "ci_must_exclude_zero": true,
+      "gain_positive_in_every_fold": true,
+      "note": "Identical to improve-01; evaluated vs baseline_deployed_rf and, in the same form, vs corr_only_rf."
+    },
+    "note": "Declared in code before any held-out window was scored by this study; the held-out set was scored exactly once. All tuning used training folds only (inner leave-one-block-out)."
+  },
+  "tuning": {
+    "B01": {
+      "bayes": {
+        "p_stay": 0.95,
+        "tau": 0.7,
+        "inner_accuracy": 0.8656716417910448,
+        "grid_scores": {
+          "0.8,0.5": 0.8582089552238806,
+          "0.8,0.7": 0.8582089552238806,
+          "0.8,0.9": 0.8582089552238806,
+          "0.9,0.5": 0.8656716417910448,
+          "0.9,0.7": 0.8582089552238806,
+          "0.9,0.9": 0.8582089552238806,
+          "0.95,0.5": 0.8656716417910448,
+          "0.95,0.7": 0.8656716417910448,
+          "0.95,0.9": 0.8582089552238806
+        }
+      },
+      "hmm": {
+        "p_stay": 0.95,
+        "tau": 0.5,
+        "inner_accuracy": 0.8656716417910448,
+        "grid_scores": {
+          "0.8,0.5": 0.8582089552238806,
+          "0.9,0.5": 0.8656716417910448,
+          "0.95,0.5": 0.8656716417910448
+        }
+      },
+      "adaptive": {
+        "quantile": 0.9,
+        "inner_accuracy": 0.6666666666666666,
+        "grid_scores": {
+          "0.9": 0.6666666666666666,
+          "0.95": 0.6666666666666666,
+          "0.99": 0.6666666666666666
+        }
+      }
+    },
+    "B02": {
+      "bayes": {
+        "p_stay": 0.95,
+        "tau": 0.9,
+        "inner_accuracy": 0.6521739130434783,
+        "grid_scores": {
+          "0.8,0.5": 0.6521739130434783,
+          "0.8,0.7": 0.6521739130434783,
+          "0.8,0.9": 0.6521739130434783,
+          "0.9,0.5": 0.6521739130434783,
+          "0.9,0.7": 0.6521739130434783,
+          "0.9,0.9": 0.6521739130434783,
+          "0.95,0.5": 0.6521739130434783,
+          "0.95,0.7": 0.6521739130434783,
+          "0.95,0.9": 0.6521739130434783
+        }
+      },
+      "hmm": {
+        "p_stay": 0.95,
+        "tau": 0.5,
+        "inner_accuracy": 0.6594202898550725,
+        "grid_scores": {
+          "0.8,0.5": 0.6521739130434783,
+          "0.9,0.5": 0.6521739130434783,
+          "0.95,0.5": 0.6594202898550725
+        }
+      },
+      "adaptive": {
+        "quantile": 0.9,
+        "inner_accuracy": 0.8333333333333333,
+        "grid_scores": {
+          "0.9": 0.8333333333333333,
+          "0.95": 0.8333333333333333,
+          "0.99": 0.8333333333333333
+        }
+      }
+    },
+    "B03": {
+      "bayes": {
+        "p_stay": 0.95,
+        "tau": 0.9,
+        "inner_accuracy": 0.6568627450980392,
+        "grid_scores": {
+          "0.8,0.5": 0.6568627450980392,
+          "0.8,0.7": 0.6568627450980392,
+          "0.8,0.9": 0.6568627450980392,
+          "0.9,0.5": 0.6568627450980392,
+          "0.9,0.7": 0.6568627450980392,
+          "0.9,0.9": 0.6568627450980392,
+          "0.95,0.5": 0.6568627450980392,
+          "0.95,0.7": 0.6568627450980392,
+          "0.95,0.9": 0.6568627450980392
+        }
+      },
+      "hmm": {
+        "p_stay": 0.95,
+        "tau": 0.5,
+        "inner_accuracy": 0.6642156862745098,
+        "grid_scores": {
+          "0.8,0.5": 0.6568627450980392,
+          "0.9,0.5": 0.6642156862745098,
+          "0.95,0.5": 0.6642156862745098
+        }
+      },
+      "adaptive": {
+        "quantile": 0.9,
+        "inner_accuracy": 0.8333333333333333,
+        "grid_scores": {
+          "0.9": 0.8333333333333333,
+          "0.95": 0.8333333333333333,
+          "0.99": 0.8333333333333333
+        }
+      }
+    }
+  },
+  "main": {
+    "baseline_deployed_rf": {
+      "n": 54,
+      "accuracy": 0.7777777777777778,
+      "macro_f1": 0.7733058135534915,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          4,
+          12,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.75,
+          "recall": 0.6666666666666666,
+          "f1": 0.7058823529411765,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.6666666666666666,
+          "f1": 0.6666666666666666,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.1111111111111111,
+      "stationary_recall": 0.6666666666666666,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.48936170212765956,
+        0.9232456140350876
+      ]
+    },
+    "corr_only_rf": {
+      "n": 54,
+      "accuracy": 0.8888888888888888,
+      "macro_f1": 0.8856481481481482,
+      "confusion_matrix": [
+        [
+          17,
+          1,
+          0
+        ],
+        [
+          1,
+          13,
+          4
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.9444444444444444,
+          "recall": 0.9444444444444444,
+          "f1": 0.9444444444444444,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.9285714285714286,
+          "recall": 0.7222222222222222,
+          "f1": 0.8125,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "f1": 0.9,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.9629629629629629,
+      "occupancy_fpr": 0.05555555555555555,
+      "occupancy_fnr": 0.027777777777777776,
+      "stationary_recall": 0.7222222222222222,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.7338095238095238,
+        0.9814671814671815
+      ]
+    },
+    "subtle_channels_rf": {
+      "n": 54,
+      "accuracy": 0.7222222222222222,
+      "macro_f1": 0.7160078739026107,
+      "confusion_matrix": [
+        [
+          10,
+          8,
+          0
+        ],
+        [
+          5,
+          11,
+          2
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.5555555555555556,
+          "f1": 0.6060606060606061,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.5789473684210527,
+          "recall": 0.6111111111111112,
+          "f1": 0.5945945945945946,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7592592592592593,
+      "occupancy_fpr": 0.4444444444444444,
+      "occupancy_fnr": 0.1388888888888889,
+      "stationary_recall": 0.6111111111111112,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.48245614035087714,
+        0.8885448916408668
+      ]
+    },
+    "subtle_plus_corr_rf": {
+      "n": 54,
+      "accuracy": 0.7962962962962963,
+      "macro_f1": 0.7928072303072303,
+      "confusion_matrix": [
+        [
+          11,
+          7,
+          0
+        ],
+        [
+          3,
+          14,
+          1
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.7857142857142857,
+          "recall": 0.6111111111111112,
+          "f1": 0.6875,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.6666666666666666,
+          "recall": 0.7777777777777778,
+          "f1": 0.717948717948718,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.9473684210526315,
+          "recall": 1.0,
+          "f1": 0.972972972972973,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.8148148148148148,
+      "occupancy_fpr": 0.3888888888888889,
+      "occupancy_fnr": 0.08333333333333333,
+      "stationary_recall": 0.7777777777777778,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5118679050567595,
+        0.9247482776894541
+      ]
+    },
+    "bayes_presence_filter": {
+      "n": 54,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.643859649122807,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.6,
+          "recall": 0.6666666666666666,
+          "f1": 0.631578947368421,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "f1": 0.9,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7407407407407407,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.2222222222222222,
+      "stationary_recall": 0.3333333333333333,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.39999999999999997,
+        0.8380952380952381
+      ]
+    },
+    "hmm_2state": {
+      "n": 54,
+      "accuracy": 0.6666666666666666,
+      "macro_f1": 0.643859649122807,
+      "confusion_matrix": [
+        [
+          12,
+          6,
+          0
+        ],
+        [
+          8,
+          6,
+          4
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.6,
+          "recall": 0.6666666666666666,
+          "f1": 0.631578947368421,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 0.5,
+          "recall": 0.3333333333333333,
+          "f1": 0.4,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "f1": 0.9,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7407407407407407,
+      "occupancy_fpr": 0.3333333333333333,
+      "occupancy_fnr": 0.2222222222222222,
+      "stationary_recall": 0.3333333333333333,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.39999999999999997,
+        0.8380952380952381
+      ]
+    },
+    "adaptive_threshold_presence": {
+      "n": 54,
+      "accuracy": 0.7037037037037037,
+      "macro_f1": 0.6166666666666667,
+      "confusion_matrix": [
+        [
+          18,
+          0,
+          0
+        ],
+        [
+          12,
+          2,
+          4
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_class": {
+        "EMPTY": {
+          "precision": 0.6,
+          "recall": 1.0,
+          "f1": 0.75,
+          "n": 18
+        },
+        "STATIONARY": {
+          "precision": 1.0,
+          "recall": 0.1111111111111111,
+          "f1": 0.2,
+          "n": 18
+        },
+        "WALKING": {
+          "precision": 0.8181818181818182,
+          "recall": 1.0,
+          "f1": 0.9,
+          "n": 18
+        }
+      },
+      "occupancy_accuracy": 0.7777777777777778,
+      "occupancy_fpr": 0.0,
+      "occupancy_fnr": 0.3333333333333333,
+      "stationary_recall": 0.1111111111111111,
+      "occupancy_rule": "occupied iff fused label is not EMPTY (engine decide path)",
+      "macro_f1_ci95": [
+        0.5555555555555555,
+        0.75
+      ]
+    }
+  },
+  "paired_vs_baseline": {
+    "corr_only_rf": {
+      "macro_f1_gain": 0.1123423345946567,
+      "gain_ci95": [
+        -0.10206641496964064,
+        0.39160839160839156
+      ],
+      "prob_gain_positive": 0.8252,
+      "fold_gain": {
+        "B01": 0.2976190476190476,
+        "B02": 0.1777777777777777,
+        "B03": -0.05516705516705511
+      }
+    },
+    "subtle_channels_rf": {
+      "macro_f1_gain": -0.057297939650880814,
+      "gain_ci95": [
+        -0.16781045751633994,
+        0.03706563706563715
+      ],
+      "prob_gain_positive": 0.103,
+      "fold_gain": {
+        "B01": -0.07142857142857145,
+        "B02": 0.06349206349206338,
+        "B03": -0.11188811188811187
+      }
+    },
+    "subtle_plus_corr_rf": {
+      "macro_f1_gain": 0.019501416753738843,
+      "gain_ci95": [
+        -0.02113899613899617,
+        0.05945545682387776
+      ],
+      "prob_gain_positive": 0.7518,
+      "fold_gain": {
+        "B01": 0.051389786683904315,
+        "B02": 0.06349206349206338,
+        "B03": -0.05516705516705511
+      }
+    },
+    "bayes_presence_filter": {
+      "macro_f1_gain": -0.12944616443068446,
+      "gain_ci95": [
+        -0.22293233082706765,
+        -0.05439005439005451
+      ],
+      "prob_gain_positive": 0.0,
+      "fold_gain": {
+        "B01": -0.1071428571428572,
+        "B02": -0.26666666666666683,
+        "B03": -0.05834165834165839
+      }
+    },
+    "hmm_2state": {
+      "macro_f1_gain": -0.12944616443068446,
+      "gain_ci95": [
+        -0.22293233082706765,
+        -0.05439005439005451
+      ],
+      "prob_gain_positive": 0.0,
+      "fold_gain": {
+        "B01": -0.1071428571428572,
+        "B02": -0.26666666666666683,
+        "B03": -0.05834165834165839
+      }
+    },
+    "adaptive_threshold_presence": {
+      "macro_f1_gain": -0.1566391468868248,
+      "gain_ci95": [
+        -0.3500305970801645,
+        0.11421052631578954
+      ],
+      "prob_gain_positive": 0.124,
+      "fold_gain": {
+        "B01": 0.2976190476190476,
+        "B02": -0.26666666666666683,
+        "B03": -0.3885003885003886
+      }
+    }
+  },
+  "paired_vs_corr": {
+    "baseline_deployed_rf": {
+      "macro_f1_gain": -0.1123423345946567,
+      "gain_ci95": [
+        -0.39160839160839156,
+        0.10206641496964064
+      ],
+      "prob_gain_positive": 0.1732,
+      "fold_gain": {
+        "B01": -0.2976190476190476,
+        "B02": -0.1777777777777777,
+        "B03": 0.05516705516705511
+      }
+    },
+    "subtle_channels_rf": {
+      "macro_f1_gain": -0.16964027424553751,
+      "gain_ci95": [
+        -0.41485166793990236,
+        -0.018360687091337202
+      ],
+      "prob_gain_positive": 0.0,
+      "fold_gain": {
+        "B01": -0.36904761904761907,
+        "B02": -0.11428571428571432,
+        "B03": -0.05672105672105676
+      }
+    },
+    "subtle_plus_corr_rf": {
+      "macro_f1_gain": -0.09284091784091786,
+      "gain_ci95": [
+        -0.36205338465400383,
+        0.12289413373004698
+      ],
+      "prob_gain_positive": 0.232,
+      "fold_gain": {
+        "B01": -0.2462292609351433,
+        "B02": -0.11428571428571432,
+        "B03": 0.0
+      }
+    },
+    "bayes_presence_filter": {
+      "macro_f1_gain": -0.24178849902534116,
+      "gain_ci95": [
+        -0.5083028426681677,
+        0.009259222326372996
+      ],
+      "prob_gain_positive": 0.0298,
+      "fold_gain": {
+        "B01": -0.4047619047619048,
+        "B02": -0.44444444444444453,
+        "B03": -0.0031746031746032743
+      }
+    },
+    "hmm_2state": {
+      "macro_f1_gain": -0.24178849902534116,
+      "gain_ci95": [
+        -0.5083028426681677,
+        0.009259222326372996
+      ],
+      "prob_gain_positive": 0.0298,
+      "fold_gain": {
+        "B01": -0.4047619047619048,
+        "B02": -0.44444444444444453,
+        "B03": -0.0031746031746032743
+      }
+    },
+    "adaptive_threshold_presence": {
+      "macro_f1_gain": -0.2689814814814815,
+      "gain_ci95": [
+        -0.425911625911626,
+        0.0161904761904762
+      ],
+      "prob_gain_positive": 0.0252,
+      "fold_gain": {
+        "B01": 0.0,
+        "B02": -0.44444444444444453,
+        "B03": -0.3333333333333335
+      }
+    }
+  },
+  "adoption_vs_baseline": {
+    "corr_only_rf": {
+      "checks": {
+        "gain_ge_0_05": true,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "subtle_channels_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "subtle_plus_corr_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "bayes_presence_filter": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "hmm_2state": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "adaptive_threshold_presence": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    }
+  },
+  "adoption_vs_corr": {
+    "baseline_deployed_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "subtle_channels_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "subtle_plus_corr_rf": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "bayes_presence_filter": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "hmm_2state": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    },
+    "adaptive_threshold_presence": {
+      "checks": {
+        "gain_ge_0_05": false,
+        "ci_excludes_zero": false,
+        "positive_every_fold": false
+      },
+      "passes": false
+    }
+  },
+  "per_block_empty": {
+    "adaptive_threshold_presence": {
+      "per_block": {
+        "B01": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B02": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B03": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        }
+      },
+      "stationary_recall": 0.1111111111111111
+    },
+    "baseline_deployed_rf": {
+      "per_block": {
+        "B01": {
+          "n_empty": 6,
+          "empty_recall": 0.0,
+          "empty_occupied_fraction": 1.0
+        },
+        "B02": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B03": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        }
+      },
+      "stationary_recall": 0.6666666666666666
+    },
+    "bayes_presence_filter": {
+      "per_block": {
+        "B01": {
+          "n_empty": 6,
+          "empty_recall": 0.0,
+          "empty_occupied_fraction": 1.0
+        },
+        "B02": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B03": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        }
+      },
+      "stationary_recall": 0.3333333333333333
+    },
+    "corr_only_rf": {
+      "per_block": {
+        "B01": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B02": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B03": {
+          "n_empty": 6,
+          "empty_recall": 0.8333333333333334,
+          "empty_occupied_fraction": 0.16666666666666666
+        }
+      },
+      "stationary_recall": 0.7222222222222222
+    },
+    "hmm_2state": {
+      "per_block": {
+        "B01": {
+          "n_empty": 6,
+          "empty_recall": 0.0,
+          "empty_occupied_fraction": 1.0
+        },
+        "B02": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B03": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        }
+      },
+      "stationary_recall": 0.3333333333333333
+    },
+    "subtle_channels_rf": {
+      "per_block": {
+        "B01": {
+          "n_empty": 6,
+          "empty_recall": 0.0,
+          "empty_occupied_fraction": 1.0
+        },
+        "B02": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B03": {
+          "n_empty": 6,
+          "empty_recall": 0.6666666666666667,
+          "empty_occupied_fraction": 0.3333333333333333
+        }
+      },
+      "stationary_recall": 0.6111111111111112
+    },
+    "subtle_plus_corr_rf": {
+      "per_block": {
+        "B01": {
+          "n_empty": 6,
+          "empty_recall": 0.0,
+          "empty_occupied_fraction": 1.0
+        },
+        "B02": {
+          "n_empty": 6,
+          "empty_recall": 1.0,
+          "empty_occupied_fraction": 0.0
+        },
+        "B03": {
+          "n_empty": 6,
+          "empty_recall": 0.8333333333333334,
+          "empty_occupied_fraction": 0.16666666666666666
+        }
+      },
+      "stationary_recall": 0.7777777777777778
+    }
+  },
+  "disagreement_b01": {
+    "n_b01_deployed_empty_errors": 6,
+    "channel_z": {
+      "fv_0p5s": -3.4257329092320195,
+      "fv_1s": -4.341032266215724,
+      "fv_4s": -2.892968191320592,
+      "stft_slow_ratio": 0.5361568562633547,
+      "spec_entropy": 0.0,
+      "pca_resid_energy": -2.3847124302592126,
+      "bg_dev": -3.432544844535664,
+      "ac_strength": -0.24015095099237482,
+      "long_pca_resid": -3.017099181469016,
+      "long_fv_1s": -6.820650299598542,
+      "long_stft_slow_ratio": -0.7035661466073649
+    }
+  },
+  "reproduction_vs_improve01": {
+    "improve01_corr_macro_f1": 0.8856481481481482,
+    "this_macro_f1": 0.8856481481481482,
+    "improve01_corr_occ_fpr": 0.05555555555555555,
+    "this_occ_fpr": 0.05555555555555555,
+    "exact_match": true
+  },
+  "runtime_s": 6.419069766998291
+}

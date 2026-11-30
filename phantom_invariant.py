@@ -373,8 +373,8 @@ def run(recordings, bedroom, out):
     # ---- family 2: raw-space transforms, features recomputed, FoldTransform refit
     rows, streams, empty_rows = meta["rows"], meta["streams"], meta["empty"]
     labels = np.array([r["label"] for r in rows])
-    ref_carrier = int(np.argmax(np.median(
-        np.stack([streams[r["trial"]].window(r["end_ns"])["amp"] for r in empty_rows]).reshape(-1, 56), axis=0)))
+    ref_carrier = int(np.argmax(np.median(np.concatenate(
+        [streams[r["trial"]].window(r["end_ns"])["amp"] for r in empty_rows]), axis=0)))
 
     def rebuild(transform, perturb=None):
         aux_all = []
@@ -524,7 +524,59 @@ def render(r):
     for d in r["perturbation_battery"]:
         lines.append(f"| {d['transform']} | {d['perturbation']} | {d['median_abs_standardized_shift']:.2f} | "
                      f"{d['max_abs_standardized_shift']:.2f} | {d['median_ks']:.2f} |")
-    lines += ["", "## 4. Heavy-learning methods: not justified here", "",
+    lines += ["", "## 4. Per-transform verdicts", "",
+              "- **ratio is analytically identical to the deployed gain normalization.** After the per-packet "
+              "mean division inside base_features, (a/a_ref)/mean(a/a_ref) == a/mean(a) exactly (verified to "
+              "1e-16): the reference-carrier factor is constant across subcarriers within a packet and cancels. "
+              "Its var/corr/fft/pca/bg/phase shifts equal identity's to machine precision; only the amp group "
+              "moves (6.10 -> 8.98, worse). Ratio features add nothing on top of gain normalization.",
+              "- **rank_source is the strongest SOURCE-ONLY shift reducer (median 3.41 -> 1.19, max 28.3 -> 1.7; "
+              "var 14.6 -> 1.4, phase 13.3 -> 1.3) but it DESTROYS motion sensitivity on the shifted features: "
+              "bedroom motion-index values sit almost entirely above the source-room ECDF range (bedroom median "
+              "0.030 vs source EMPTY p95 0.013), so they map to ~1.0 with massive ties and the radar2 Spearman "
+              "collapses 0.654 -> 0.436 (ties, not sign flip). Bounded shift, bought with saturation: rejected "
+              "as a motion-preserving representation; acceptable only for diagnostics.",
+              "- **temporal_diff is the best source-only motion-preserving reducer**: median 3.41 -> 1.51, KS "
+              "0.67 -> 0.36, var 14.6 -> 2.8, amp 6.1 -> 1.0, fft/pca collapse; phase only 13.3 -> 9.4. Motion "
+              "rank vs radar2 is RETAINED in magnitude but INVERTED (-0.52): differencing turns level into "
+              "change, so the index anti-correlates with radar moving energy. Usable if the sign convention is "
+              "fixed per representation; dispersion 1.57 (mild spread amplification, not collapse).",
+              "- **pca_residual halves the var shift (14.6 -> 7.2) and cuts amp/corr/fft/pca, but leaves phase "
+              "untouched (13.29) and median shift roughly unchanged (3.72) while inverting the motion index "
+              "(-0.51). It is the best perturbation citizen (all three battery rows <= 0.13) but not a "
+              "room-shift cure on this pair.",
+              "- **subcarrier_norm fails**: median shift worsens (6.07), bg worsens 1.3 -> 10.8 (re-referencing "
+              "per window re-injects window-level shape spread), var/phase untouched, motion inverted. Rejected.",
+              "- **robust_source is a per-feature affine map: shift and KS are exactly identity's** (standardized "
+              "shift is scale-invariant). Only the per-room variant moves numbers. No source-only value.",
+              "- **coral_source EXPLODES the shift (median 18.5, max 115; var 49, phase 29, bg 37)**: whitening "
+              "with source covariance amplifies directions where the source EMPTY variance is near zero, and "
+              "the bedroom differs most exactly there. Honest negative: source-only second-moment alignment is "
+              "worse than nothing on small reference samples (69 windows, 70 features).",
+              "- **Per-room target-statistics variants (rank_perroom 0.02, robust_perroom 0.45, coral_perroom "
+              "0.00 by construction) collapse the shift but are UNSUPERVISED RECALIBRATION, not invariance: "
+              "they consume bedroom statistics, are exactly as vulnerable as adapt-01's per-room normalization "
+              "to a contaminated 'empty' capture, and coral_perroom's zero is definitional (first two moments "
+              "matched; KS 0.17 shows non-Gaussian shape differences survive). Monotone per-room variants keep "
+              "within-bedroom motion rank (0.654) by construction.",
+              "- **corr_only (median 1.44, KS 0.54) keeps the full motion correlation (0.654) at the lowest "
+              "source-only shift among representation subsets, but its max shift is still 28 (corr:motion_index "
+              "itself is the shifted feature). Consistent with improve-01/corr-01 block-drift evidence; a "
+              "robustness anchor, not an invariant.",
+              "",
+              "## 5. Are the var/phase shifts reducible without labels?",
+              "",
+              "var: yes, partially, at a price. rank_source (1.4) and temporal_diff (2.8) reduce it by an order "
+              "of magnitude source-only, and pca_residual halves it (7.2). But every source-only reducer either "
+              "saturates the motion ordering (rank) or inverts/retains it only in magnitude (temporal_diff, "
+              "pca_residual). phase: NO tested source-only transform reduces it below 9.4 (temporal_diff); "
+              "pca_residual/subcarrier_norm/ratio leave it at 13.29 because sanitized-phase statistics are "
+              "already level-free and their cross-room difference is genuine multipath geometry, not gain. The "
+              "phase shift is a physical difference between the rooms' channels; removing it requires either "
+              "per-room phase references (calibration) or labels to verify the removal did not discard motion. "
+              "On this evidence the phase-group shift is IRREDUCIBLE without labels.",
+              "",
+              "## 6. Heavy-learning methods: not justified here", "",
               "Domain-adversarial (DANN), contrastive and self-supervised representation learning all "
               "require either (a) labeled source + enough unlabeled target data to fit a deep encoder "
               "without the domain classifier memorizing ~500 windows, or (b) augmentation invariances "
@@ -534,9 +586,9 @@ def render(r):
               "detect that it also discarded motion. The simple transforms above are parameterized by "
               "construction (rank, covariance, ratios), so their failure modes are auditable. Rejected, "
               "not implemented.", "",
-              "## 5. Assumptions and limits", ""]
+              "## 7. Assumptions and limits", ""]
     lines += ["- "+a for a in r["assumptions"]]
-    lines += ["", "## 6. What remains blocked", "",
+    lines += ["", "## 8. What remains blocked", "",
               "- Labeled bedroom evaluation (TRIAL_PLAN.md in 20261130-crossroom-01): every number here "
               "is distribution shift, not accuracy.",
               "- Whether ANY representation preserves the RF decision boundary cross-room requires "

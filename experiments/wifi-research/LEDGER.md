@@ -188,3 +188,42 @@ from commit 8db7731 (cycle-3 checkpoint).
 - Artifacts: phantom_fusionq.py, experiments/wifi-research/20261130-fusionq-01/
   (calibrator.json, results.json, REPORT.md), phantom_app.py, phantom_app.html,
   phantom_wifi_ui.js, test_phantom_fusionq.py (10 tests).
+
+## 20261130-invariant-01 — environment-invariant representations (Phase 5)
+- Question: can any label-free transform reduce the 3.41-std cross-room feature
+  shift while retaining motion sensitivity?
+- Design: UNSUPERVISED_FEATURE_SHIFT_ONLY (bedroom unlabeled); 12 transforms
+  (rank/robust/CORAL source-only and per-room, corr_only, temporal_diff,
+  subcarrier_norm, ratio, pca_residual) x shift/KS/dispersion/retention
+  (Spearman vs radar moving energy, weak label) + perturbation battery
+  (gain step/drift/common-mode).
+- Headline: ratio == deployed gain norm exactly (1e-16); rank_source strongest
+  source-only reducer (3.41->1.19) but saturates motion (ties, retention
+  0.65->0.44) — rejected; temporal_diff best source-only motion-preserving
+  reducer (3.41->1.51, KS 0.36) with inverted sign convention; pca_residual
+  best perturbation citizen, halves var shift only; coral_source EXPLODES shift
+  (18.5) — honest negative; per-room variants are recalibration, not
+  invariance. Phase-group shift IRREDUCIBLE without labels (physical multipath
+  difference). Self-supervised/DANN rejected: ~50 effective samples, no
+  label-free motion-retention check.
+- Artifacts: phantom_invariant.py, test_phantom_invariant.py,
+  experiments/wifi-research/20261130-invariant-01/.
+
+## 20261130-stationary-01 — stationary presence vs empty, CSI-only (Phase 3)
+- Question: can presence-evidence channels (fine variance, slow-band ratio,
+  spectral entropy, PCA residual, bg deviation, autocorrelation; gain-immune,
+  causal) separate stationary presence from empty better than deployed?
+- Design: 5 pre-declared candidates (subtle-channel RFs, Bayesian presence
+  filter, 2-state HMM, adaptive threshold) vs deployed and corr_only on the
+  identical 54 held-out windows scored exactly once; inner-LOBO tuning;
+  UNKNOWN degradation |llr|<log(3); improve-01 adoption rule.
+- Headline: ALL candidates FAIL the adoption rule vs deployed (gains negative
+  or CI includes 0; Bayes/HMM significantly worse -0.129). Deployed stays
+  default. B01 whole-block EMPTY failure persists in every variant except
+  adaptive_threshold (which pays with 0.111 STATIONARY recall and worse F1);
+  B01 error windows show subtle channels 3.4-4.3 robust-z BELOW training empty
+  — the drift moves features away from occupied, consistent with corr-01's
+  directional-protection mechanism. corr_only_rf remains best CSI-only
+  (F1 0.886, B01 EMPTY recall 1.000) but still fails CI.
+- Artifacts: phantom_stationary.py, test_phantom_stationary.py,
+  experiments/wifi-research/20261130-stationary-01/.
