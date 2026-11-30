@@ -34,6 +34,40 @@ Item 1 is the only real uncertainty and it resolves itself at first boot:
 fail-closed, zero side effects. Items 3+4 are one single observation
 (UDP arrives or not) with UART health as the discriminant.
 
+## 1b. Path A bench results (2026-11-30, decisive)
+
+Flashed TX with `wireless-telemetry-v1` (+ two bench-found fixes, commits
+f7b709b / 4922f50) and observed 4+ minutes of operation:
+
+| Item | Result |
+|---|---|
+| 2.4 GHz ch 11 | **PASS** — `wifi:connected with WhiteSky-MonarchHeights, aid=1, channel 11, BW20` on the first attempt, every boot |
+| Association | **PASS** — stable, zero `PHANTOM_LINK_FAULT` after fixes |
+| Sensing preserved | **PASS** — 0 ESP-NOW errors once associated; health beacons clean; 0 panics |
+| DHCP | **FAIL** — no lease after 4+ minutes, with the custom sensing MAC *and* with the factory MAC (LAA-refusal hypothesis refuted by direct test). Network associates unregistered devices at L2 but never answers DHCP DISCOVER |
+| Client isolation | Untestable — moot, no L3 at all |
+| Reconnection | **PASS** — watchdog behaved; association stable |
+
+Two firmware bugs were found and fixed by the bench process (the phased
+deployment worked as designed): (1) default STA netif created after
+`esp_wifi_start()` missed `STA_START` → lwIP never initialized → first RX
+frame crashed the CPU (InstrFetchProhibited, symbolized) and DHCP could never
+start — fixed by driving `esp_netif_action_start` manually at creation;
+(2) `sta.channel=11` is a scan *hint*, not a restriction, and forcing
+`esp_wifi_set_channel(11)` on a live link desynced the STA (flapping) and
+killed every ESP-NOW send — fixed by refusing wrong-channel APs at CONNECTED
+(disconnect + watchdog retry) instead of re-channeling a live link.
+
+**Path A blocker**: WhiteSky requires per-device registration for L3 service.
+This is not fixable firmware-side. Unblock options: (a) the resident
+device-registration portal (if the user's WhiteSky account offers one — this
+is a resident feature, not router admin); note the TX associates with the
+custom LAA sensing MAC `1a:00:00:00:00:00`, so if the portal rejects LAA
+addresses the sensing MAC must move to the TX factory MAC on both firmwares
+(bounded change: filter constant only; channel/pacing/records/callback
+untouched, A/B re-validates). Or (b) Path B, which needs nothing from
+WhiteSky at all.
+
 ## 2. Path B — PHANTOM-LOCAL private AP (fallback architecture)
 
 Topology: **TX hosts** a WPA2-PSK SoftAP `PHANTOM-LOCAL` on channel 11
