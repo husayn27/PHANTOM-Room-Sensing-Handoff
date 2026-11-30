@@ -92,6 +92,8 @@ static void wifi_event_handler(void *arg, esp_event_base_t base, int32_t id, voi
         uint8_t ev = EV_DISCONNECTED;
         xQueueSend(s_events, &ev, 0);
     } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
+        const ip_event_got_ip_t *ip = (const ip_event_got_ip_t *)data;
+        ESP_LOGI(TAG, "GOT_IP " IPSTR, IP2STR(&ip->ip_info.ip));
         wifi_ap_record_t ap;
         if (esp_wifi_sta_get_ap_info(&ap) == ESP_OK) {
             s_rssi = ap.rssi;
@@ -181,6 +183,7 @@ void wifi_link_start(void)
      * bench: InstrFetchProhibited in esp_netif_receive). Drive the start
      * action manually, exactly as the default handler does on STA_START. */
     esp_netif_action_start(s_netif, WIFI_EVENT, WIFI_EVENT_STA_START, NULL);
+    ESP_LOGI(TAG, "netif start driven manually (created after wifi start)");
     if (have_static) {
         esp_netif_ip_info_t info = {0};
         if (esp_netif_str_to_ip4(ip_s, &info.ip) == ESP_OK &&
