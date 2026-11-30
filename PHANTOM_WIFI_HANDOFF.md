@@ -1,7 +1,8 @@
 # PHANTOM Wi-Fi handoff (bedroom recovery + Wi-Fi-centric study)
 
-Status: COMPLETE (all seven phases). Last updated 2026-11-29 23:05 EST.
-This document is the persistent handoff for the seven-phase Wi-Fi-centric PHANTOM effort:
+Status: cycle 1 COMPLETE (all seven phases, 2026-11-29); cycle 2 COMPLETE (all thirteen phases,
+2026-11-30). Last updated 2026-11-30.
+This document is the persistent handoff for the Wi-Fi-centric PHANTOM effort:
 CSI primary, radars supplementary, bedroom as an independent environment, all data preserved.
 
 ## Hardware inventory and recovery path
@@ -138,11 +139,73 @@ CSI primary, radars supplementary, bedroom as an independent environment, all da
 - Regenerate `experiments/live-physical-benchmark.json` later if needed (hardcoded RF latency/F1
   and unprovenanced Phase8/Pi5 rows were removed in commit 3f5447c).
 
+## Cycle 2 (2026-11-30, thirteen phases, branch codex/wifi-first-bedroom) — COMPLETE
+
+Scientific synthesis: `experiments/wifi-research/20261130-eval-01/REPORT.md` (read that first).
+Commits: 7762289 routing, 052b0c3 workspace/annotation/docs, ddfce34 monitor, 60b79bb adapt-01,
+5d48042 csi20-01, e64fbf5 fusion-01, ca5662b improve-01, 9c597ec screenshots, 188f226 eval-01.
+
+- Live operation: collector `phantom_pair.py serve` ->
+  `recordings/bedroom/acquisition-20261130T054204Z-live20` (20 Hz adopted cohorts, http 8772);
+  Studio LIVE on 8777. Continuous, unlabeled, un-scored unless the operator marks truth.
+- Decision routing (Phase 2): real independent engines. `phantom_app` computes wifi-only and
+  radar-only predictions per tick on the same points as the fused engine; the "Active decision
+  engine" selector (`inference_mode`: wifi/radar/combined, default combined) routes the chosen
+  pipeline to tracking/automation/supervisor/history. Decision history (720 ticks) and
+  disagreement events (occupancy vs activity, both directions) are recorded and served in
+  `/api/state`. Verified live: switching engines changes the actual headline decision.
+- Native 20 Hz (Phase 3, csi20-01): I/Q (and thus phase) survives the compact b64 format,
+  verified by exact amplitude reproduction; sanitized phase coherence 0.999. The 2.5-10 Hz
+  Doppler band is noise on the soak (below the time-shuffled surrogate); 20 Hz buys 50 ms
+  timing quantum and unbiased sub-second variance, not spectrum. `phantom_csi20.py` + 14 tests.
+- CSI root-cause (Phases 4-5, improve-01): empty-room false-occupied is one drifted block
+  (B01), confident whole-block EMPTY->STATIONARY misclassification in correlation/variance
+  structure (not amplitude normalization, not borderline votes). Exit lag is causal-window
+  dominated; the B03-05 exit is never detected at most settings. Nine variants evaluated under
+  the run-03 rule: KEEP_DEPLOYED_RF. Hypotheses registered: H1 corr-only features
+  (+0.112, FPR 0.333->0.056), H3/H4 below. `phantom_wifi_improve.py` + 7 tests.
+- Fusion (Phase 7, fusion-01): reproduces ablation-01 exactly; all four fusion variants
+  NO_CHANGE; deployed adaptive stays default. CSI is wrong on 10/10 disagreement windows
+  (confidence <= 0.71; post-hoc tau=0.75 gate observation only). H2 registered:
+  confidence-weighted/learned fusion repairs single-radar failure scenarios
+  (0.868/0.886 -> 0.981/1.000, FPR -> 0.000) with nominal unchanged, CI includes 0.
+  UNKNOWN-never-EMPTY verified for all variants. `phantom_fusion_study.py` + 11 tests.
+- Cross-room adaptation (Phase 6, adapt-01): per-room normalization collapses only the
+  background-reference group (1.34 -> 0.56 std); var/phase/amp stay room-absolute; per-room
+  p95 thresholds drift +0.24 held-out within one session, so periodic operator-confirmed
+  empty re-captures are required. Protocol mapped to existing hooks (per-environment profile,
+  EmptyReference, per-room thresholds, data-sufficiency-gated retrain).
+  `phantom_wifi_adapt.py` + 10 tests. Labeled cross-room accuracy remains NOT_MEASURED.
+- Workspace (Phase 8): per-tick CSI signal-quality history (motion index, measured acquisition
+  Hz, gap fraction, environmental change) with live timelines; P(occupied)-per-pipeline
+  timeline in the comparison section; decision-history occupancy lanes with disagreement marks.
+- Annotation (Phase 10): activity-level ground truth (EMPTY/STATIONARY/WALKING, keys E/S/W)
+  alongside occupancy marks; occupancy derived; per-pipeline (phase8/tracker/cnn/wifi/radar/
+  combined) occupancy AND activity scoring with 5 s settle window; unlabeled decisions
+  recorded but unscored. `phantom_live_session.py` + tests.
+- Bounded collection (Phase 12): `phantom_monitor.py` daemon (5 min cadence) journals disk
+  free / acquisition size / collector+Studio CPU+RSS to `experiments/collection-monitor/`
+  (gitignored); warns below 8 GiB free, SIGTERMs the collector only below 2 GiB (safety floor,
+  never deletes data, never touches Studio). + 6 tests.
+- Feasibility (Phases 9/13): `docs/PHANTOM_WIFI_CAPABILITIES.md` (10 candidate capabilities,
+  honest FEASIBLE/EXPERIMENTAL/NOT FEASIBLE verdicts; multi-link and breathing protocols),
+  `docs/PHANTOM_PI5_COMPATIBILITY.md` (stdlib+numpy/scipy/sklearn only; Mac-measured costs,
+  clearly labeled Pi estimates, no physical Pi validation claimed).
+- Screenshots: `docs/screenshots/cycle2_{command_center,wifi_workspace,wifi_signal_quality}.png`.
+
 ## Honest assessment (running)
 
-- Deployed RF fusion remains the only validated capability (macro F1 0.773, wide CI).
+- Deployed RF fusion remains the only validated capability (macro F1 0.773, wide CI); cycle 2
+  re-confirmed KEEP_DEPLOYED_RF against nine CSI variants and kept the deployed adaptive fusion
+  against four fusion variants.
 - CSI-only is EXPERIMENTAL: it did not beat the deployed stack under the pre-registered rule,
-  and both distribution shift and threshold non-transfer to the bedroom are measured facts.
+  both distribution shift and threshold non-transfer to the bedroom are measured facts, and its
+  empty-room failure is now attributed (whole-block correlation/variance drift, not gain
+  normalization) — fixable in principle (H1) but unproven on new data.
 - Cross-room labeled accuracy is unknown by construction until the bedroom trial plan is run.
 - 20 Hz compact CSI @ 115200 is adopted after a clean 30.6 min soak (loss ≤0.37%, util 0.82);
   10 Hz remains the documented fallback if future soaks degrade (thin 18% link headroom).
+  Native 20 Hz buys timing resolution, not Doppler spectrum (surrogate-tested); phase is
+  available in practice (I/Q preserved, coherence 0.999) for future breathing work (H4).
+- Next data gates: labeled bedroom trials (TRIAL_PLAN.md, ~2.5 h, one participant) unlock H1/H2
+  and cross-room accuracy; labeled fast-motion and breathing protocols unlock H3/H4.
