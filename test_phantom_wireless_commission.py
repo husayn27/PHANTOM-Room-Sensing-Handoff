@@ -239,3 +239,37 @@ def test_serial_commission_state_gains_serial_transport(tmp_path):
         assert session["hardware"]["transport"] == "serial"
     finally:
         c.close()
+
+
+def test_node_health_record_journaled(tmp_path):
+    c = make_commission(tmp_path / "run")
+    c.connect()
+    assert wait_for(lambda: c.receiver is not None and c.receiver.port)
+    send = sender(KEY, ("127.0.0.1", c.receiver.port), MAC)
+    send(42, ["PHANTOM_NODE_HEALTH,7,123456789,60,200000,180000,-55,55,0,0,0"])
+    assert wait_for(lambda: len(kinds(c.root, "node_health")) == 1)
+    c.close()
+    send.close()
+    (health,) = [e["payload"] for e in kinds(c.root, "node_health")]
+    assert health["sequence"] == 7 and health["device_us"] == 123456789
+    assert health["uptime_s"] == 60 and health["rssi"] == -55
+    assert health["heap_free"] == 200000 and health["heap_min"] == 180000
+    assert health["association_uptime_s"] == 55
+    assert (health["telemetry_drops"], health["csi_drops"], health["uart_faults"]) == (0, 0, 0)
+
+
+def test_node_health_na_rssi_and_malformed(tmp_path):
+    c = make_commission(tmp_path / "run")
+    c.connect()
+    assert wait_for(lambda: c.receiver is not None and c.receiver.port)
+    send = sender(KEY, ("127.0.0.1", c.receiver.port), MAC)
+    send(1, ["PHANTOM_NODE_HEALTH,1,1000,5,150000,140000,NA,0,2,0,0",
+             "PHANTOM_NODE_HEALTH,2,1001,too,few,fields"])
+    assert wait_for(lambda: len(kinds(c.root, "node_health")) == 1)
+    assert wait_for(lambda: len(kinds(c.root, "reject")) == 1)
+    c.close()
+    send.close()
+    (health,) = [e["payload"] for e in kinds(c.root, "node_health")]
+    assert health["rssi"] is None and health["telemetry_drops"] == 2
+    (reject,) = [e["payload"] for e in kinds(c.root, "reject")]
+    assert "Malformed node-health record" in reject["reason"]

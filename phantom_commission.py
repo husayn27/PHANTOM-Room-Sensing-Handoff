@@ -188,6 +188,21 @@ class Commission:
                         epoch=self.epoch, host_ns=now, reason=self.peripherals.fault))
             if line.startswith(b"PHANTOM_CSI_DROP,"):
                 raise OSError("CSI firmware output queue overflow; explicit new segment required")
+            if line.startswith(b"PHANTOM_NODE_HEALTH,"):
+                fields = line.decode("ascii", "replace").strip().split(",")
+                if len(fields) != 11:
+                    raise ValueError("Malformed node-health record")
+                (_, seq, device_us, uptime_s, heap_free, heap_min, rssi,
+                 assoc_s, tele_drops, csi_drops, uart_faults) = fields
+                with self.lock:
+                    self.event("node_health", dict(
+                        epoch=self.epoch, host_ns=now, sequence=int(seq),
+                        device_us=int(device_us), uptime_s=int(uptime_s),
+                        heap_free=int(heap_free), heap_min=int(heap_min),
+                        rssi=None if rssi == "NA" else int(rssi),
+                        association_uptime_s=int(assoc_s),
+                        telemetry_drops=int(tele_drops), csi_drops=int(csi_drops),
+                        uart_faults=int(uart_faults)))
             if self.csi_parser and line.startswith((b"CSI_DATA,", b"type,", b"CSI_B64,", b"type_b64,")):
                 for raw_line, point in self.csi_parser.feed(bytes(line)+b"\n"):
                     with self.lock:
