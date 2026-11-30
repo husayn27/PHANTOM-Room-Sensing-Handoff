@@ -75,6 +75,13 @@ features, models, Studio) consumes only the journals, never the serial ports.
 - Rule for this transition: no firmware is flashed until the experimental wireless
   build exists, its own checkpoint is written, and the user has been notified with the
   physical steps.
+- Toolchain verification (2026-11-30): ESP-IDF v5.4.2 python env rebuilt
+  (`esp-idf/install.sh`), cmake 4.5.1 + ninja via Homebrew, xtensa-esp-elf tools
+  present. Both deployed projects REBUILD cleanly from their unchanged sources to
+  scratch dirs (rx 783552 B, tx 759776 B). Rebuilt hashes differ from the deployed
+  binaries by build metadata (sizes within 64 B); the checkpoint binaries in
+  `backups/bedroom-wireless-transition-20261130/` remain the authoritative restore
+  images.
 
 ## 4. Current sensing performance baseline (pre-modification)
 
