@@ -163,3 +163,28 @@ from commit 8db7731 (cycle-3 checkpoint).
 - Artifacts: phantom_pi5_bench.py, test_phantom_pi5_bench.py (5 tests),
   experiments/wifi-research/20261130-pi5bench-01/,
   docs/PHANTOM_PI5_COMPATIBILITY.md section 6.
+
+## 20261130-fusionq-01 — deployed CSI probability calibrator + advisory fusion quality (Phase 12)
+- Question: can the deployed CSI model's raw p_occupied be calibrated on training
+  folds only, and surfaced live as advisory fusion-quality indicators, without
+  touching any decision path?
+- Design: isotonic calibrator (Platt fallback if degenerate) fitted ONLY on
+  out-of-fold inner leave-one-block-out training-fold predictions of the
+  deployed-features RF (identical protocol to corr-01's calibration study;
+  held-out windows never scored); phantom_app loads calibrator.json gracefully,
+  adds p_occupied_calibrated to the Wi-Fi comparison path and decision_history
+  (wifi only) plus a fusion_quality state block (calibrator status, training-fold
+  ECE raw vs calibrated, corr-01 reference ECEs, trailing 30-min disagreement
+  stats, fraction of disagreements with CSI raw confidence < 0.5); one
+  ADVISORY / EXPERIMENTAL card on the Wi-Fi page.
+- Result: isotonic, n=414 training-fold predictions; training-fold ECE raw
+  0.103 -> calibrated 0.016 (in-sample on fitting predictions, optimistic sanity
+  check, not an honest generalization estimate). corr-01 reference ECEs:
+  corr_only_rf 0.053, deployed_features_rf 0.103. Deployed fusion, labels,
+  occupancy and fusion weights bit-identical with and without the artifact
+  (tested).
+- Verdict: ADVISORY ONLY. Calibrated display values and monitoring indicators
+  live; deployed adaptive fusion stays the default (CI rule) and is unchanged.
+- Artifacts: phantom_fusionq.py, experiments/wifi-research/20261130-fusionq-01/
+  (calibrator.json, results.json, REPORT.md), phantom_app.py, phantom_app.html,
+  phantom_wifi_ui.js, test_phantom_fusionq.py (10 tests).

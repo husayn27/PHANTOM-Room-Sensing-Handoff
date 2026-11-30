@@ -544,6 +544,7 @@ header::after {
     <div class="card"><h3>Generalization · external cohort and cross-room</h3><p id="wifiCrossroomStatus" role="status"></p><div id="wifiCrossroomBody"></div></div>
     <div class="card"><h2>Wi-Fi Intelligence</h2><p id="wifiStatus" role="status">Waiting for CSI</p><p class="text-muted">CSI-only inference uses the existing frozen Random Forest. Bedroom accuracy is unmeasured until labeled trials are available. Spectral peaks are signal diagnostics, not breathing measurements.</p><div id="wifiMetrics"></div><p id="wifiTransitions"></p></div>
     <div class="card"><h3>CSI signal quality · native 20 Hz stream</h3><div class="text-muted" style="font-size:.75rem;margin-bottom:4px;">Motion intensity and measured acquisition rate over time (hardware stream, before any model decimation)</div><canvas id="wifiSignalQuality" width="900" height="110" style="width:100%;"></canvas></div>
+    <div class="card"><h3>Fusion quality · <span class="tag tag-sim">ADVISORY / EXPERIMENTAL</span></h3><p id="fusionQualityStatus" role="status">Loading</p><div id="fusionQualityBody" style="font-size:.85rem;"></div></div>
     <div class="grid">
       <div class="card"><h3>Raw amplitude · time × 56 subcarriers</h3><canvas id="wifiHeatmap" width="900" height="260" style="width:100%;"></canvas></div>
       <div class="card"><h3>Filtered signal shape · dB, common gain removed</h3><canvas id="wifiFilteredHeatmap" width="900" height="260" style="width:100%;"></canvas></div>

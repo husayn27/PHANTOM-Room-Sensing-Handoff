@@ -34,6 +34,7 @@ import phantom_benchmarks as B
 import phantom_calibration as C
 import phantom_uncertainty as U
 import phantom_five_prelim as P7
+import phantom_fusionq as FQ
 import phantom_history as H
 import phantom_live8 as L8
 import phantom_live9 as L9
@@ -265,6 +266,22 @@ class UnifiedApp(L9.Live9):
         crossroom = HERE/"experiments"/"wifi-research"/"20261130-crossroom-01"/"results.json"
         self.wifi_crossroom = json.loads(crossroom.read_text()) if crossroom.is_file() else None
 
+        # ADVISORY ONLY (fusionq-01): isotonic probability calibrator for the deployed CSI
+        # model's raw p_occupied, fitted on training folds only. The deployed fusion and all
+        # decision paths are unchanged; this only adds calibrated display values and the
+        # fusion_quality indicators. Loads gracefully when the artifact is absent.
+        self.fusion_calibrator, self.fusion_calibrator_info = FQ.load(FQ.DEFAULT_ARTIFACT)
+        corr01 = HERE/"experiments"/"wifi-research"/"20261130-corr-01"/"results.json"
+        self.fusion_reference_ece = None
+        if corr01.is_file():
+            try:
+                cal = json.loads(corr01.read_text())["calibration"]
+                self.fusion_reference_ece = dict(
+                    corr_only_rf=cal["corr_only_rf"]["expected_calibration_error"],
+                    deployed_features_rf=cal["deployed_features_rf"]["expected_calibration_error"])
+            except Exception:
+                self.fusion_reference_ece = None
+
         # Sensing-mode workspace selection (advisory/display-scoped; see SM.ADVISORY_NOTE).
         # Persisted next to the Studio data dir when one exists, in-memory otherwise.
         self.sensing_mode = SM.load_selection(self.data)
@@ -490,6 +507,9 @@ class UnifiedApp(L9.Live9):
             if self._comparison_end is not None and end <= self._comparison_end:
                 self.wifi_transitions = W.Transitions()
             wifi["transitions"] = self.wifi_transitions.update(wifi, end)
+            # Advisory calibrated display value; never consumed by any decision path.
+            wifi["p_occupied_calibrated"] = FQ.predict_scalar(self.fusion_calibrator,
+                                                              wifi.get("p_occupied"))
             paths = dict(wifi=wifi, radar=radar, combined=fusion)
             known = {k: d["occupancy"] for k, d in paths.items() if d["occupancy"] != "UNKNOWN"}
             occ_disagreement = len(set(known.values())) > 1
@@ -512,6 +532,8 @@ class UnifiedApp(L9.Live9):
                 t=end, active=self.inference_mode, disagreement=disagreement,
                 **{k: dict(occupancy=d["occupancy"], label=d["label"],
                            p_occupied=d.get("p_occupied"), confidence=d.get("confidence"),
+                           **({"p_occupied_calibrated": d.get("p_occupied_calibrated")}
+                              if k == "wifi" else {}),
                            uncertain=d.get("uncertain"), compute_ms=d.get("compute_ms"))
                    for k, d in paths.items()}))
             self.comparison = dict(t_ns=end, predictions=paths, disagreement=disagreement,
@@ -1083,6 +1105,15 @@ class UnifiedApp(L9.Live9):
         base["decision_history"] = history[-240:]
         base["decision_history_span_s"] = (history[-1]["t"]-history[0]["t"])/1e9 if len(history) > 1 else 0
         base["disagreement_events"] = list(self.disagreement_events)[:20]
+        # ADVISORY / EXPERIMENTAL (fusionq-01): calibrator status + rolling fusion-quality
+        # indicators. Deployed fusion is unchanged; nothing here re-routes decisions.
+        base["fusion_quality"] = dict(
+            advisory="ADVISORY / EXPERIMENTAL",
+            note=FQ.ADVISORY_NOTE,
+            calibrator=self.fusion_calibrator_info,
+            reference_ece_corr01=self.fusion_reference_ece,
+            rolling_disagreement=FQ.rolling_disagreement_stats(history),
+        )
         base["signal_history"] = list(self.signal_history)[-240:]
         base["wifi"] = self.wifi_diagnostics
         base["wifi_calibration"] = self.wifi_calibration.summary(self.clock()) if self.wifi_calibration else dict(state="NOT_STARTED")

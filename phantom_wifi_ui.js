@@ -170,6 +170,22 @@
     el('disagreementEvents').textContent=events.length
       ? events.map(e=>`${new Date(e.t_ns/1e6).toLocaleTimeString()} · ${e.kind} · ${e.detail}${e.active_mode?` · active: ${e.active_mode}`:''}`).join('  |  ')
       : 'No cross-modal disagreement events recorded.';
+    // Fusion quality indicators (fusionq-01): advisory only, deployed fusion unchanged.
+    const fq=s.fusion_quality || {}, fqBody=el('fusionQualityBody');
+    fqBody.replaceChildren();
+    const fqCal=fq.calibrator || {}, fqRef=fq.reference_ece_corr01 || {}, fqRoll=fq.rolling_disagreement || {};
+    const fqAdd=(text,cls)=>{const p=document.createElement('p');if(cls)p.className=cls;p.textContent=text;fqBody.appendChild(p);};
+    if(fqCal.status==='loaded'){
+      el('fusionQualityStatus').textContent=`Calibrator loaded (${fqCal.method || 'isotonic'}, n=${fqCal.n ?? '—'} training-fold windows) · deployed fusion unchanged`;
+    } else {
+      el('fusionQualityStatus').textContent=`Calibrator missing — ${fqCal.reason || 'artifact not loaded'} · indicators below are raw-only`;
+    }
+    const wifiPred=comp?.predictions?.wifi || {};
+    fqAdd(`Live CSI confidence: raw P(occupied) ${percent(wifiPred.p_occupied)} · calibrated P(occupied) ${percent(wifiPred.p_occupied_calibrated)} (calibrated value is display-only and never enters any decision).`);
+    if(fqCal.training_fold_ece_raw!=null) fqAdd(`Training-fold calibration error (ECE): raw ${fmt(fqCal.training_fold_ece_raw,3)} → calibrated ${fmt(fqCal.training_fold_ece_calibrated,3)} (in-sample on the fitting predictions, optimistic).`);
+    if(fqRef.corr_only_rf!=null) fqAdd(`corr-01 reference ECEs: corr_only_rf ${fmt(fqRef.corr_only_rf,3)} · deployed_features_rf ${fmt(fqRef.deployed_features_rf,3)} (same legacy 5 Hz session, training folds only).`);
+    fqAdd(`Trailing ${Math.round((fqRoll.window_s || 1800)/60)} min: ${fqRoll.disagreements ?? 0} cross-modal disagreements in ${fqRoll.decisions ?? 0} decisions (${percent(fqRoll.disagreement_rate)}) · fraction with CSI raw confidence < ${fqRoll.low_confidence_threshold ?? 0.5}: ${percent(fqRoll.low_confidence_fraction)}.`);
+    fqAdd(fq.note || 'ADVISORY / EXPERIMENTAL: deployed fusion and all decision paths are unchanged; these are calibration and monitoring indicators only.','text-muted');
     // Wi-Fi-only mode: radar-derived spatial estimates must not read as Wi-Fi localization.
     const wifiMode=s.inference_mode==='wifi';
     const note=el('wifiSpatialNote');if(note)note.style.display=wifiMode?'block':'none';
