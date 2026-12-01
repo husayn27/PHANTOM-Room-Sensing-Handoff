@@ -1,0 +1,632 @@
+{
+ "schema": "phantom-segmentation-v1",
+ "structure": [
+  {
+   "trial": "T045",
+   "activity": "entering",
+   "dur_s": 7.2,
+   "mi_thr": 3.62025,
+   "active_segments": [],
+   "active_frac": 0.0,
+   "change_points_frac": [
+    0.097,
+    0.16,
+    0.854,
+    0.931
+   ],
+   "hmm_states": 3,
+   "hmm_segments": [
+    [
+     0.25,
+     0.45,
+     1
+    ],
+    [
+     1.35,
+     1.6,
+     0
+    ],
+    [
+     1.7,
+     2.6,
+     0
+    ],
+    [
+     2.65,
+     2.85,
+     0
+    ],
+    [
+     2.9,
+     3.2,
+     0
+    ],
+    [
+     3.4,
+     3.6,
+     0
+    ],
+    [
+     4.05,
+     4.35,
+     0
+    ],
+    [
+     4.45,
+     4.85,
+     0
+    ],
+    [
+     5.15,
+     5.7,
+     1
+    ],
+    [
+     5.75,
+     6.0,
+     0
+    ],
+    [
+     6.0,
+     6.25,
+     1
+    ],
+    [
+     6.25,
+     7.0,
+     2
+    ]
+   ]
+  },
+  {
+   "trial": "T046",
+   "activity": "entering",
+   "dur_s": 9.35,
+   "mi_thr": 2.77378,
+   "active_segments": [
+    [
+     7.8,
+     8.9
+    ]
+   ],
+   "active_frac": 0.118,
+   "change_points_frac": [
+    0.412,
+    0.545,
+    0.797,
+    0.904
+   ],
+   "hmm_states": 3,
+   "hmm_segments": [
+    [
+     0.0,
+     2.1,
+     0
+    ],
+    [
+     2.1,
+     3.2,
+     1
+    ],
+    [
+     3.3,
+     3.9,
+     1
+    ],
+    [
+     3.95,
+     4.2,
+     1
+    ],
+    [
+     4.25,
+     4.55,
+     1
+    ],
+    [
+     4.65,
+     5.45,
+     1
+    ],
+    [
+     5.45,
+     5.85,
+     2
+    ],
+    [
+     5.85,
+     7.3,
+     1
+    ],
+    [
+     7.35,
+     7.8,
+     1
+    ],
+    [
+     7.8,
+     8.1,
+     2
+    ],
+    [
+     8.1,
+     8.3,
+     1
+    ],
+    [
+     8.3,
+     8.85,
+     2
+    ]
+   ]
+  },
+  {
+   "trial": "T047",
+   "activity": "exiting",
+   "dur_s": 13.2,
+   "mi_thr": 4.33489,
+   "active_segments": [
+    [
+     2.85,
+     3.5
+    ],
+    [
+     12.85,
+     13.2
+    ]
+   ],
+   "active_frac": 0.076,
+   "change_points_frac": [
+    0.148,
+    0.246,
+    0.292,
+    0.337
+   ],
+   "hmm_states": 3,
+   "hmm_segments": [
+    [
+     0.0,
+     1.2,
+     0
+    ],
+    [
+     1.3,
+     1.95,
+     0
+    ],
+    [
+     2.05,
+     2.4,
+     1
+    ],
+    [
+     2.4,
+     2.6,
+     2
+    ],
+    [
+     3.35,
+     3.85,
+     0
+    ],
+    [
+     3.85,
+     4.1,
+     1
+    ],
+    [
+     4.1,
+     4.45,
+     0
+    ],
+    [
+     4.45,
+     4.65,
+     2
+    ],
+    [
+     5.25,
+     5.65,
+     1
+    ],
+    [
+     5.75,
+     6.85,
+     1
+    ],
+    [
+     6.85,
+     7.05,
+     2
+    ],
+    [
+     7.05,
+     7.35,
+     1
+    ]
+   ]
+  },
+  {
+   "trial": "T048",
+   "activity": "exiting",
+   "dur_s": 13.2,
+   "mi_thr": 3.07708,
+   "active_segments": [
+    [
+     3.55,
+     3.95
+    ],
+    [
+     9.65,
+     10.0
+    ]
+   ],
+   "active_frac": 0.057,
+   "change_points_frac": [
+    0.246,
+    0.303,
+    0.352,
+    0.67
+   ],
+   "hmm_states": 3,
+   "hmm_segments": [
+    [
+     0.4,
+     0.65,
+     1
+    ],
+    [
+     0.75,
+     1.65,
+     1
+    ],
+    [
+     1.75,
+     2.45,
+     1
+    ],
+    [
+     2.5,
+     3.3,
+     1
+    ],
+    [
+     3.3,
+     3.5,
+     0
+    ],
+    [
+     3.85,
+     4.1,
+     0
+    ],
+    [
+     4.1,
+     4.3,
+     2
+    ],
+    [
+     4.3,
+     4.65,
+     0
+    ],
+    [
+     4.65,
+     4.9,
+     1
+    ],
+    [
+     5.1,
+     5.3,
+     0
+    ],
+    [
+     5.4,
+     5.75,
+     1
+    ],
+    [
+     6.1,
+     6.5,
+     1
+    ]
+   ]
+  },
+  {
+   "trial": "T049",
+   "activity": "sit_to_stand",
+   "dur_s": 7.3,
+   "mi_thr": 3.9023,
+   "active_segments": [],
+   "active_frac": 0.0,
+   "change_points_frac": [
+    0.226,
+    0.479,
+    0.596,
+    0.685
+   ],
+   "hmm_states": 3,
+   "hmm_segments": [
+    [
+     0.0,
+     2.0,
+     2
+    ],
+    [
+     2.05,
+     3.45,
+     2
+    ],
+    [
+     3.45,
+     3.8,
+     1
+    ],
+    [
+     3.85,
+     5.0,
+     1
+    ],
+    [
+     5.15,
+     5.6,
+     1
+    ],
+    [
+     5.85,
+     6.25,
+     0
+    ],
+    [
+     6.25,
+     6.65,
+     1
+    ]
+   ]
+  },
+  {
+   "trial": "T050",
+   "activity": "sit_to_stand",
+   "dur_s": 5.65,
+   "mi_thr": 2.35264,
+   "active_segments": [
+    [
+     4.0,
+     4.45
+    ],
+    [
+     4.8,
+     5.25
+    ]
+   ],
+   "active_frac": 0.159,
+   "change_points_frac": [
+    0.496,
+    0.593,
+    0.752,
+    0.92
+   ],
+   "hmm_states": 3,
+   "hmm_segments": [
+    [
+     0.0,
+     0.8,
+     0
+    ],
+    [
+     0.9,
+     1.2,
+     1
+    ],
+    [
+     1.2,
+     2.55,
+     0
+    ],
+    [
+     2.55,
+     2.9,
+     1
+    ],
+    [
+     3.0,
+     4.0,
+     1
+    ],
+    [
+     4.15,
+     4.45,
+     2
+    ],
+    [
+     4.45,
+     4.75,
+     1
+    ],
+    [
+     5.0,
+     5.25,
+     2
+    ],
+    [
+     5.25,
+     5.5,
+     1
+    ]
+   ]
+  },
+  {
+   "trial": "T051",
+   "activity": "stand_to_sit",
+   "dur_s": 5.55,
+   "mi_thr": 4.64618,
+   "active_segments": [],
+   "active_frac": 0.0,
+   "change_points_frac": [
+    0.081,
+    0.243,
+    0.514,
+    0.73
+   ],
+   "hmm_states": 3,
+   "hmm_segments": [
+    [
+     0.0,
+     0.6,
+     1
+    ],
+    [
+     0.6,
+     0.85,
+     2
+    ],
+    [
+     1.15,
+     2.0,
+     1
+    ],
+    [
+     2.15,
+     2.35,
+     1
+    ],
+    [
+     2.65,
+     3.05,
+     1
+    ],
+    [
+     3.15,
+     3.4,
+     0
+    ],
+    [
+     3.85,
+     4.55,
+     0
+    ],
+    [
+     4.7,
+     5.45,
+     0
+    ]
+   ]
+  }
+ ],
+ "event_segments": {
+  "count": 81,
+  "trials": 28
+ },
+ "classification": {
+  "event/fine/logreg": {
+   "balanced_acc": 0.1423,
+   "balanced_acc_perfold": 0.2373,
+   "balanced_acc_perfold_std": 0.0891,
+   "macro_f1": 0.1143,
+   "n_splits": 2,
+   "n_windows": 78,
+   "classes": [
+    "bending",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "entering",
+    "sit_to_stand"
+   ]
+  },
+  "event/fine/histgb": {
+   "balanced_acc": 0.0185,
+   "balanced_acc_perfold": 0.0625,
+   "balanced_acc_perfold_std": 0.0625,
+   "macro_f1": 0.0087,
+   "n_splits": 2,
+   "n_windows": 78,
+   "classes": [
+    "bending",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "entering",
+    "sit_to_stand"
+   ]
+  },
+  "event/cls3/logreg": {
+   "balanced_acc": 0.9048,
+   "balanced_acc_perfold": 0.9107,
+   "balanced_acc_perfold_std": 0.1455,
+   "macro_f1": 0.8918,
+   "n_splits": 5,
+   "n_windows": 37,
+   "classes": [
+    "STATIONARY",
+    "WALKING"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "event/cls3/histgb": {
+   "balanced_acc": 0.3646,
+   "balanced_acc_perfold": 0.5,
+   "balanced_acc_perfold_std": 0.0,
+   "macro_f1": 0.3217,
+   "n_splits": 5,
+   "n_windows": 37,
+   "classes": [
+    "STATIONARY",
+    "WALKING"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "fixed4s/fine/logreg": {
+   "balanced_acc": 0.1455,
+   "balanced_acc_perfold": 0.2148,
+   "balanced_acc_perfold_std": 0.068,
+   "macro_f1": 0.116,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ]
+  },
+  "fixed4s/cls3/logreg": {
+   "balanced_acc": 0.6302,
+   "balanced_acc_perfold": 0.8371,
+   "balanced_acc_perfold_std": 0.1252,
+   "macro_f1": 0.6214,
+   "n_splits": 3,
+   "n_windows": 451,
+   "classes": [
+    "EMPTY",
+    "STATIONARY",
+    "WALKING"
+   ],
+   "dropped_lt2_trials": []
+  }
+ }
+}

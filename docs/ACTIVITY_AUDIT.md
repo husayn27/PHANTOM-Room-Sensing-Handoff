@@ -79,3 +79,14 @@ R4 → Ph6 (dedicated activity models incl. temporal NN on the 80×56 CSI matrix
 R5 → Ph12 (novelty on improved embeddings, leave-one-activity-out).
 
 Baseline to beat (train-split grouped CV, one-shot evaluations): 11-class .424 bal-acc / .248 macro-F1 · core5 .584 · macro4 .666 · cls3 .882 (deployed) · per-class recalls in §1.
+
+## 5. Protocol reconciliation (Ph4 addendum, verified 2026-12-01)
+
+The §4 baselines carry two conventions that must be made explicit before any "improvement" is claimed:
+
+1. **They are fused, not CSI-only.** P6 `task_rows` trains on `X_fused` (CSI 224 + radar 12 + aux 6). Re-running the exact original pipeline today reproduces the recorded numbers to 4 decimals (fused logreg per-fold .4238/.0899 std), and shows the CSI-only control is **.3104** under the identical protocol. Radar/aux therefore contribute **+.11** to the 11-class fused score (a Ph9 datum: low-rate motion sensors carry fine-activity information the amplitude reps miss).
+2. **They are per-fold means, not pooled out-of-fold.** `cv_eval` averages per-fold balanced accuracy; pooled OOF scoring on the identical X gives **.2242** (CSI-only, 2 folds). With n_splits=2 and 11 imbalanced classes the per-fold mean is materially higher than the pooled score.
+
+Controls for all later phases (same folds, one-shot): `shipped_fused` and `shipped_csi`, each reported with pooled BA (primary) and per-fold BA (historical comparability). Parity of the Ph2 stream cache is proven numerically: pooled OOF on the original pipeline's own X_csi equals the `shipped` family extracted from `streams.npz` to 4 decimals (.2242 == .2242).
+
+Historical results are preserved as recorded; nothing above rewrites them - it states what they measure.

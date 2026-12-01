@@ -1,0 +1,4302 @@
+{
+ "schema": "phantom-family-eval-v1",
+ "baselines": {
+  "fine": 0.4238,
+  "core5": 0.5837,
+  "macro4": 0.6656
+ },
+ "results": {
+  "control/fine/shipped_csi/logreg": {
+   "balanced_acc": 0.2231,
+   "balanced_acc_perfold": 0.3095,
+   "balanced_acc_perfold_std": 0.0109,
+   "macro_f1": 0.1719,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 240,
+   "historical_perfold": null
+  },
+  "control/fine/shipped_fused/logreg": {
+   "balanced_acc": 0.3171,
+   "balanced_acc_perfold": 0.4238,
+   "balanced_acc_perfold_std": 0.0899,
+   "macro_f1": 0.2144,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 274,
+   "historical_perfold": 0.4238
+  },
+  "control/core5/shipped_csi/logreg": {
+   "balanced_acc": 0.3434,
+   "balanced_acc_perfold": 0.4872,
+   "balanced_acc_perfold_std": 0.0376,
+   "macro_f1": 0.3273,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240,
+   "historical_perfold": null
+  },
+  "control/core5/shipped_fused/logreg": {
+   "balanced_acc": 0.4411,
+   "balanced_acc_perfold": 0.5795,
+   "balanced_acc_perfold_std": 0.0737,
+   "macro_f1": 0.4299,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 274,
+   "historical_perfold": 0.5837
+  },
+  "control/macro4/shipped_csi/logreg": {
+   "balanced_acc": 0.5384,
+   "balanced_acc_perfold": 0.6181,
+   "balanced_acc_perfold_std": 0.1088,
+   "macro_f1": 0.4572,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240,
+   "historical_perfold": null
+  },
+  "control/macro4/shipped_fused/logreg": {
+   "balanced_acc": 0.5932,
+   "balanced_acc_perfold": 0.6665,
+   "balanced_acc_perfold_std": 0.1067,
+   "macro_f1": 0.5228,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 274,
+   "historical_perfold": 0.6656
+  },
+  "4s/fine/amp_basic/logreg": {
+   "balanced_acc": 0.1829,
+   "balanced_acc_perfold": 0.2766,
+   "balanced_acc_perfold_std": 0.0396,
+   "macro_f1": 0.1304,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 560
+  },
+  "4s/fine/amp_basic/histgb": {
+   "balanced_acc": 0.1404,
+   "balanced_acc_perfold": 0.2192,
+   "balanced_acc_perfold_std": 0.0144,
+   "macro_f1": 0.124,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 560
+  },
+  "4s/fine/amp_temporal/logreg": {
+   "balanced_acc": 0.1536,
+   "balanced_acc_perfold": 0.2069,
+   "balanced_acc_perfold_std": 0.027,
+   "macro_f1": 0.1183,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 74
+  },
+  "4s/fine/amp_temporal/histgb": {
+   "balanced_acc": 0.1308,
+   "balanced_acc_perfold": 0.2,
+   "balanced_acc_perfold_std": 0.0638,
+   "macro_f1": 0.1144,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 74
+  },
+  "4s/fine/amp_bg/logreg": {
+   "balanced_acc": 0.1644,
+   "balanced_acc_perfold": 0.2222,
+   "balanced_acc_perfold_std": 0.0788,
+   "macro_f1": 0.1259,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 114
+  },
+  "4s/fine/amp_bg/histgb": {
+   "balanced_acc": 0.1131,
+   "balanced_acc_perfold": 0.1731,
+   "balanced_acc_perfold_std": 0.0739,
+   "macro_f1": 0.0801,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 114
+  },
+  "4s/fine/phase/logreg": {
+   "balanced_acc": 0.0986,
+   "balanced_acc_perfold": 0.1333,
+   "balanced_acc_perfold_std": 0.0085,
+   "macro_f1": 0.0985,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 123
+  },
+  "4s/fine/phase/histgb": {
+   "balanced_acc": 0.1037,
+   "balanced_acc_perfold": 0.1508,
+   "balanced_acc_perfold_std": 0.0111,
+   "macro_f1": 0.1057,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 123
+  },
+  "4s/fine/freq/logreg": {
+   "balanced_acc": 0.1073,
+   "balanced_acc_perfold": 0.1426,
+   "balanced_acc_perfold_std": 0.0382,
+   "macro_f1": 0.0803,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 24
+  },
+  "4s/fine/freq/histgb": {
+   "balanced_acc": 0.0345,
+   "balanced_acc_perfold": 0.0686,
+   "balanced_acc_perfold_std": 0.0381,
+   "macro_f1": 0.0348,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 24
+  },
+  "4s/fine/periodicity/logreg": {
+   "balanced_acc": 0.0693,
+   "balanced_acc_perfold": 0.0942,
+   "balanced_acc_perfold_std": 0.0017,
+   "macro_f1": 0.0659,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 10
+  },
+  "4s/fine/periodicity/histgb": {
+   "balanced_acc": 0.0524,
+   "balanced_acc_perfold": 0.0889,
+   "balanced_acc_perfold_std": 0.0199,
+   "macro_f1": 0.0523,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 10
+  },
+  "4s/fine/burst/logreg": {
+   "balanced_acc": 0.0471,
+   "balanced_acc_perfold": 0.0547,
+   "balanced_acc_perfold_std": 0.006,
+   "macro_f1": 0.0488,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 8
+  },
+  "4s/fine/burst/histgb": {
+   "balanced_acc": 0.0456,
+   "balanced_acc_perfold": 0.0845,
+   "balanced_acc_perfold_std": 0.0289,
+   "macro_f1": 0.047,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 8
+  },
+  "4s/fine/corr/logreg": {
+   "balanced_acc": 0.1612,
+   "balanced_acc_perfold": 0.2112,
+   "balanced_acc_perfold_std": 0.0149,
+   "macro_f1": 0.1346,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 11
+  },
+  "4s/fine/corr/histgb": {
+   "balanced_acc": 0.1353,
+   "balanced_acc_perfold": 0.187,
+   "balanced_acc_perfold_std": 0.0181,
+   "macro_f1": 0.1291,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 11
+  },
+  "4s/fine/shape/logreg": {
+   "balanced_acc": 0.1834,
+   "balanced_acc_perfold": 0.2135,
+   "balanced_acc_perfold_std": 0.0114,
+   "macro_f1": 0.1387,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 7
+  },
+  "4s/fine/shape/histgb": {
+   "balanced_acc": 0.1074,
+   "balanced_acc_perfold": 0.1526,
+   "balanced_acc_perfold_std": 0.0092,
+   "macro_f1": 0.1016,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 7
+  },
+  "4s/fine/shipped/logreg": {
+   "balanced_acc": 0.2242,
+   "balanced_acc_perfold": 0.3104,
+   "balanced_acc_perfold_std": 0.0099,
+   "macro_f1": 0.1724,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 240
+  },
+  "4s/fine/shipped/histgb": {
+   "balanced_acc": 0.2188,
+   "balanced_acc_perfold": 0.3262,
+   "balanced_acc_perfold_std": 0.0151,
+   "macro_f1": 0.1715,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 240
+  },
+  "4s/core5/amp_basic/logreg": {
+   "balanced_acc": 0.2808,
+   "balanced_acc_perfold": 0.4285,
+   "balanced_acc_perfold_std": 0.1001,
+   "macro_f1": 0.2327,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "4s/core5/amp_basic/histgb": {
+   "balanced_acc": 0.2438,
+   "balanced_acc_perfold": 0.4011,
+   "balanced_acc_perfold_std": 0.1028,
+   "macro_f1": 0.2176,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "4s/core5/amp_temporal/logreg": {
+   "balanced_acc": 0.2019,
+   "balanced_acc_perfold": 0.2577,
+   "balanced_acc_perfold_std": 0.0944,
+   "macro_f1": 0.1819,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "4s/core5/amp_temporal/histgb": {
+   "balanced_acc": 0.1668,
+   "balanced_acc_perfold": 0.2275,
+   "balanced_acc_perfold_std": 0.0676,
+   "macro_f1": 0.1713,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "4s/core5/amp_bg/logreg": {
+   "balanced_acc": 0.2574,
+   "balanced_acc_perfold": 0.3819,
+   "balanced_acc_perfold_std": 0.114,
+   "macro_f1": 0.2175,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "4s/core5/amp_bg/histgb": {
+   "balanced_acc": 0.202,
+   "balanced_acc_perfold": 0.3273,
+   "balanced_acc_perfold_std": 0.1416,
+   "macro_f1": 0.1722,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "4s/core5/phase/logreg": {
+   "balanced_acc": 0.2431,
+   "balanced_acc_perfold": 0.3007,
+   "balanced_acc_perfold_std": 0.0503,
+   "macro_f1": 0.2416,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "4s/core5/phase/histgb": {
+   "balanced_acc": 0.1603,
+   "balanced_acc_perfold": 0.2728,
+   "balanced_acc_perfold_std": 0.04,
+   "macro_f1": 0.161,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "4s/core5/freq/logreg": {
+   "balanced_acc": 0.1838,
+   "balanced_acc_perfold": 0.1967,
+   "balanced_acc_perfold_std": 0.0359,
+   "macro_f1": 0.1833,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "4s/core5/freq/histgb": {
+   "balanced_acc": 0.1009,
+   "balanced_acc_perfold": 0.1697,
+   "balanced_acc_perfold_std": 0.0171,
+   "macro_f1": 0.1016,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "4s/core5/periodicity/logreg": {
+   "balanced_acc": 0.1829,
+   "balanced_acc_perfold": 0.1783,
+   "balanced_acc_perfold_std": 0.0648,
+   "macro_f1": 0.1788,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "4s/core5/periodicity/histgb": {
+   "balanced_acc": 0.0903,
+   "balanced_acc_perfold": 0.1186,
+   "balanced_acc_perfold_std": 0.0611,
+   "macro_f1": 0.0875,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "4s/core5/burst/logreg": {
+   "balanced_acc": 0.1703,
+   "balanced_acc_perfold": 0.1593,
+   "balanced_acc_perfold_std": 0.0153,
+   "macro_f1": 0.164,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "4s/core5/burst/histgb": {
+   "balanced_acc": 0.0924,
+   "balanced_acc_perfold": 0.1162,
+   "balanced_acc_perfold_std": 0.0738,
+   "macro_f1": 0.0917,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "4s/core5/corr/logreg": {
+   "balanced_acc": 0.3494,
+   "balanced_acc_perfold": 0.4101,
+   "balanced_acc_perfold_std": 0.2119,
+   "macro_f1": 0.3417,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "4s/core5/corr/histgb": {
+   "balanced_acc": 0.3083,
+   "balanced_acc_perfold": 0.4099,
+   "balanced_acc_perfold_std": 0.178,
+   "macro_f1": 0.3049,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "4s/core5/shape/logreg": {
+   "balanced_acc": 0.2944,
+   "balanced_acc_perfold": 0.3326,
+   "balanced_acc_perfold_std": 0.1024,
+   "macro_f1": 0.2704,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "4s/core5/shape/histgb": {
+   "balanced_acc": 0.1813,
+   "balanced_acc_perfold": 0.2643,
+   "balanced_acc_perfold_std": 0.0501,
+   "macro_f1": 0.1625,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "4s/core5/shipped/logreg": {
+   "balanced_acc": 0.3457,
+   "balanced_acc_perfold": 0.4914,
+   "balanced_acc_perfold_std": 0.0412,
+   "macro_f1": 0.3299,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "4s/core5/shipped/histgb": {
+   "balanced_acc": 0.2351,
+   "balanced_acc_perfold": 0.3995,
+   "balanced_acc_perfold_std": 0.0586,
+   "macro_f1": 0.2037,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "4s/macro4/amp_basic/logreg": {
+   "balanced_acc": 0.4865,
+   "balanced_acc_perfold": 0.5632,
+   "balanced_acc_perfold_std": 0.0864,
+   "macro_f1": 0.3998,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "4s/macro4/amp_basic/histgb": {
+   "balanced_acc": 0.4504,
+   "balanced_acc_perfold": 0.4997,
+   "balanced_acc_perfold_std": 0.0046,
+   "macro_f1": 0.4477,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "4s/macro4/amp_temporal/logreg": {
+   "balanced_acc": 0.4595,
+   "balanced_acc_perfold": 0.4795,
+   "balanced_acc_perfold_std": 0.0048,
+   "macro_f1": 0.4438,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "4s/macro4/amp_temporal/histgb": {
+   "balanced_acc": 0.4028,
+   "balanced_acc_perfold": 0.4587,
+   "balanced_acc_perfold_std": 0.0332,
+   "macro_f1": 0.3925,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "4s/macro4/amp_bg/logreg": {
+   "balanced_acc": 0.3754,
+   "balanced_acc_perfold": 0.4121,
+   "balanced_acc_perfold_std": 0.034,
+   "macro_f1": 0.3494,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "4s/macro4/amp_bg/histgb": {
+   "balanced_acc": 0.3127,
+   "balanced_acc_perfold": 0.3658,
+   "balanced_acc_perfold_std": 0.0489,
+   "macro_f1": 0.2895,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "4s/macro4/phase/logreg": {
+   "balanced_acc": 0.3801,
+   "balanced_acc_perfold": 0.3969,
+   "balanced_acc_perfold_std": 0.0138,
+   "macro_f1": 0.3793,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "4s/macro4/phase/histgb": {
+   "balanced_acc": 0.3995,
+   "balanced_acc_perfold": 0.4395,
+   "balanced_acc_perfold_std": 0.0052,
+   "macro_f1": 0.405,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "4s/macro4/freq/logreg": {
+   "balanced_acc": 0.3241,
+   "balanced_acc_perfold": 0.3599,
+   "balanced_acc_perfold_std": 0.1214,
+   "macro_f1": 0.2641,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "4s/macro4/freq/histgb": {
+   "balanced_acc": 0.2393,
+   "balanced_acc_perfold": 0.2969,
+   "balanced_acc_perfold_std": 0.0244,
+   "macro_f1": 0.2375,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "4s/macro4/periodicity/logreg": {
+   "balanced_acc": 0.225,
+   "balanced_acc_perfold": 0.2404,
+   "balanced_acc_perfold_std": 0.0166,
+   "macro_f1": 0.2287,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "4s/macro4/periodicity/histgb": {
+   "balanced_acc": 0.1964,
+   "balanced_acc_perfold": 0.2469,
+   "balanced_acc_perfold_std": 0.0193,
+   "macro_f1": 0.1949,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "4s/macro4/burst/logreg": {
+   "balanced_acc": 0.228,
+   "balanced_acc_perfold": 0.2301,
+   "balanced_acc_perfold_std": 0.024,
+   "macro_f1": 0.2424,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "4s/macro4/burst/histgb": {
+   "balanced_acc": 0.2332,
+   "balanced_acc_perfold": 0.2903,
+   "balanced_acc_perfold_std": 0.0274,
+   "macro_f1": 0.2322,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "4s/macro4/corr/logreg": {
+   "balanced_acc": 0.4956,
+   "balanced_acc_perfold": 0.4941,
+   "balanced_acc_perfold_std": 0.0364,
+   "macro_f1": 0.5061,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "4s/macro4/corr/histgb": {
+   "balanced_acc": 0.4526,
+   "balanced_acc_perfold": 0.5009,
+   "balanced_acc_perfold_std": 0.0514,
+   "macro_f1": 0.4519,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "4s/macro4/shape/logreg": {
+   "balanced_acc": 0.4488,
+   "balanced_acc_perfold": 0.4559,
+   "balanced_acc_perfold_std": 0.0072,
+   "macro_f1": 0.4291,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "4s/macro4/shape/histgb": {
+   "balanced_acc": 0.4044,
+   "balanced_acc_perfold": 0.4537,
+   "balanced_acc_perfold_std": 0.0123,
+   "macro_f1": 0.3989,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "4s/macro4/shipped/logreg": {
+   "balanced_acc": 0.5384,
+   "balanced_acc_perfold": 0.6181,
+   "balanced_acc_perfold_std": 0.1088,
+   "macro_f1": 0.4572,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "4s/macro4/shipped/histgb": {
+   "balanced_acc": 0.5284,
+   "balanced_acc_perfold": 0.6272,
+   "balanced_acc_perfold_std": 0.094,
+   "macro_f1": 0.4688,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "0.5s/fine/ALL/logreg": {
+   "balanced_acc": 0.2706,
+   "balanced_acc_perfold": 0.3557,
+   "balanced_acc_perfold_std": 0.0055,
+   "macro_f1": 0.2291,
+   "n_splits": 2,
+   "n_windows": 4907,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 1167
+  },
+  "0.5s/fine/ALL/histgb": {
+   "balanced_acc": 0.1766,
+   "balanced_acc_perfold": 0.2674,
+   "balanced_acc_perfold_std": 0.0183,
+   "macro_f1": 0.157,
+   "n_splits": 2,
+   "n_windows": 4907,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 1167
+  },
+  "0.5s/core5/ALL/logreg": {
+   "balanced_acc": 0.496,
+   "balanced_acc_perfold": 0.518,
+   "balanced_acc_perfold_std": 0.0506,
+   "macro_f1": 0.496,
+   "n_splits": 3,
+   "n_windows": 3484,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1167
+  },
+  "0.5s/core5/ALL/histgb": {
+   "balanced_acc": 0.4289,
+   "balanced_acc_perfold": 0.4666,
+   "balanced_acc_perfold_std": 0.0333,
+   "macro_f1": 0.4303,
+   "n_splits": 3,
+   "n_windows": 3484,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1167
+  },
+  "0.5s/macro4/ALL/logreg": {
+   "balanced_acc": 0.5751,
+   "balanced_acc_perfold": 0.5756,
+   "balanced_acc_perfold_std": 0.0333,
+   "macro_f1": 0.5542,
+   "n_splits": 2,
+   "n_windows": 4907,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1167
+  },
+  "0.5s/macro4/ALL/histgb": {
+   "balanced_acc": 0.4926,
+   "balanced_acc_perfold": 0.4861,
+   "balanced_acc_perfold_std": 0.0025,
+   "macro_f1": 0.4737,
+   "n_splits": 2,
+   "n_windows": 4907,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1167
+  },
+  "1s/fine/ALL/logreg": {
+   "balanced_acc": 0.3185,
+   "balanced_acc_perfold": 0.3632,
+   "balanced_acc_perfold_std": 0.0445,
+   "macro_f1": 0.2888,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 1171
+  },
+  "1s/fine/ALL/histgb": {
+   "balanced_acc": 0.2856,
+   "balanced_acc_perfold": 0.3266,
+   "balanced_acc_perfold_std": 0.0056,
+   "macro_f1": 0.2626,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 1171
+  },
+  "1s/core5/ALL/logreg": {
+   "balanced_acc": 0.5079,
+   "balanced_acc_perfold": 0.5253,
+   "balanced_acc_perfold_std": 0.0501,
+   "macro_f1": 0.5075,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "1s/core5/ALL/histgb": {
+   "balanced_acc": 0.436,
+   "balanced_acc_perfold": 0.479,
+   "balanced_acc_perfold_std": 0.0523,
+   "macro_f1": 0.4353,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "1s/macro4/ALL/logreg": {
+   "balanced_acc": 0.5269,
+   "balanced_acc_perfold": 0.5439,
+   "balanced_acc_perfold_std": 0.0645,
+   "macro_f1": 0.48,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "1s/macro4/ALL/histgb": {
+   "balanced_acc": 0.4926,
+   "balanced_acc_perfold": 0.5147,
+   "balanced_acc_perfold_std": 0.031,
+   "macro_f1": 0.4616,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "2s/fine/ALL/logreg": {
+   "balanced_acc": 0.2034,
+   "balanced_acc_perfold": 0.2473,
+   "balanced_acc_perfold_std": 0.0418,
+   "macro_f1": 0.1678,
+   "n_splits": 2,
+   "n_windows": 1193,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 1171
+  },
+  "2s/fine/ALL/histgb": {
+   "balanced_acc": 0.1936,
+   "balanced_acc_perfold": 0.2389,
+   "balanced_acc_perfold_std": 0.0282,
+   "macro_f1": 0.1852,
+   "n_splits": 2,
+   "n_windows": 1193,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 1171
+  },
+  "2s/core5/ALL/logreg": {
+   "balanced_acc": 0.2967,
+   "balanced_acc_perfold": 0.3714,
+   "balanced_acc_perfold_std": 0.1877,
+   "macro_f1": 0.2599,
+   "n_splits": 3,
+   "n_windows": 849,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "2s/core5/ALL/histgb": {
+   "balanced_acc": 0.234,
+   "balanced_acc_perfold": 0.3162,
+   "balanced_acc_perfold_std": 0.1191,
+   "macro_f1": 0.1954,
+   "n_splits": 3,
+   "n_windows": 849,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "2s/macro4/ALL/logreg": {
+   "balanced_acc": 0.4274,
+   "balanced_acc_perfold": 0.435,
+   "balanced_acc_perfold_std": 0.074,
+   "macro_f1": 0.4169,
+   "n_splits": 2,
+   "n_windows": 1193,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "2s/macro4/ALL/histgb": {
+   "balanced_acc": 0.5689,
+   "balanced_acc_perfold": 0.5818,
+   "balanced_acc_perfold_std": 0.0413,
+   "macro_f1": 0.5648,
+   "n_splits": 2,
+   "n_windows": 1193,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "4s/fine/ALL/logreg": {
+   "balanced_acc": 0.1455,
+   "balanced_acc_perfold": 0.2148,
+   "balanced_acc_perfold_std": 0.068,
+   "macro_f1": 0.116,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 1171
+  },
+  "4s/fine/ALL/histgb": {
+   "balanced_acc": 0.1607,
+   "balanced_acc_perfold": 0.2434,
+   "balanced_acc_perfold_std": 0.0454,
+   "macro_f1": 0.1448,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 1171
+  },
+  "4s/core5/ALL/logreg": {
+   "balanced_acc": 0.2539,
+   "balanced_acc_perfold": 0.3992,
+   "balanced_acc_perfold_std": 0.0931,
+   "macro_f1": 0.2044,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "4s/core5/ALL/histgb": {
+   "balanced_acc": 0.2281,
+   "balanced_acc_perfold": 0.4063,
+   "balanced_acc_perfold_std": 0.0634,
+   "macro_f1": 0.1977,
+   "n_splits": 3,
+   "n_windows": 410,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "4s/macro4/ALL/logreg": {
+   "balanced_acc": 0.5036,
+   "balanced_acc_perfold": 0.5846,
+   "balanced_acc_perfold_std": 0.1078,
+   "macro_f1": 0.4289,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "4s/macro4/ALL/histgb": {
+   "balanced_acc": 0.4664,
+   "balanced_acc_perfold": 0.5231,
+   "balanced_acc_perfold_std": 0.0101,
+   "macro_f1": 0.4641,
+   "n_splits": 2,
+   "n_windows": 572,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "6s/fine/ALL/logreg": {
+   "balanced_acc": 0.2876,
+   "balanced_acc_perfold": 0.325,
+   "balanced_acc_perfold_std": 0.0201,
+   "macro_f1": 0.2593,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 1171
+  },
+  "6s/fine/ALL/histgb": {
+   "balanced_acc": 0.2775,
+   "balanced_acc_perfold": 0.3154,
+   "balanced_acc_perfold_std": 0.0392,
+   "macro_f1": 0.2646,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 1171
+  },
+  "6s/core5/ALL/logreg": {
+   "balanced_acc": 0.3903,
+   "balanced_acc_perfold": 0.5522,
+   "balanced_acc_perfold_std": 0.1001,
+   "macro_f1": 0.3784,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "6s/core5/ALL/histgb": {
+   "balanced_acc": 0.2838,
+   "balanced_acc_perfold": 0.4631,
+   "balanced_acc_perfold_std": 0.0331,
+   "macro_f1": 0.2762,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "6s/macro4/ALL/logreg": {
+   "balanced_acc": 0.5793,
+   "balanced_acc_perfold": 0.5256,
+   "balanced_acc_perfold_std": 0.1683,
+   "macro_f1": 0.5537,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 1171
+  },
+  "6s/macro4/ALL/histgb": {
+   "balanced_acc": 0.67,
+   "balanced_acc_perfold": 0.6372,
+   "balanced_acc_perfold_std": 0.1891,
+   "macro_f1": 0.6693,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 1171
+  },
+  "8s/fine/ALL/logreg": {
+   "balanced_acc": 0.0876,
+   "balanced_acc_perfold": 0.1656,
+   "balanced_acc_perfold_std": 0.1493,
+   "macro_f1": 0.0852,
+   "n_splits": 2,
+   "n_windows": 264,
+   "classes": [
+    "bending",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "entering"
+   ],
+   "dim": 1171
+  },
+  "8s/fine/ALL/histgb": {
+   "balanced_acc": 0.1065,
+   "balanced_acc_perfold": 0.1897,
+   "balanced_acc_perfold_std": 0.1709,
+   "macro_f1": 0.1206,
+   "n_splits": 2,
+   "n_windows": 264,
+   "classes": [
+    "bending",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "entering"
+   ],
+   "dim": 1171
+  },
+  "8s/core5/ALL/logreg": {
+   "balanced_acc": 0.4768,
+   "balanced_acc_perfold": 0.5331,
+   "balanced_acc_perfold_std": 0.1747,
+   "macro_f1": 0.4516,
+   "n_splits": 3,
+   "n_windows": 192,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "8s/core5/ALL/histgb": {
+   "balanced_acc": 0.4855,
+   "balanced_acc_perfold": 0.5091,
+   "balanced_acc_perfold_std": 0.1201,
+   "macro_f1": 0.4857,
+   "n_splits": 3,
+   "n_windows": 192,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "8s/macro4/ALL/logreg": {
+   "balanced_acc": 0.6051,
+   "balanced_acc_perfold": 0.6309,
+   "balanced_acc_perfold_std": 0.1936,
+   "macro_f1": 0.5847,
+   "n_splits": 5,
+   "n_windows": 265,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "8s/macro4/ALL/histgb": {
+   "balanced_acc": 0.6702,
+   "balanced_acc_perfold": 0.6878,
+   "balanced_acc_perfold_std": 0.1539,
+   "macro_f1": 0.6692,
+   "n_splits": 5,
+   "n_windows": 265,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 1171
+  },
+  "1s/fine/amp_basic/logreg": {
+   "balanced_acc": 0.3095,
+   "balanced_acc_perfold": 0.3512,
+   "balanced_acc_perfold_std": 0.0199,
+   "macro_f1": 0.2812,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 560
+  },
+  "1s/fine/amp_basic/histgb": {
+   "balanced_acc": 0.2131,
+   "balanced_acc_perfold": 0.2391,
+   "balanced_acc_perfold_std": 0.0318,
+   "macro_f1": 0.1777,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 560
+  },
+  "1s/fine/amp_temporal/logreg": {
+   "balanced_acc": 0.2174,
+   "balanced_acc_perfold": 0.2461,
+   "balanced_acc_perfold_std": 0.0168,
+   "macro_f1": 0.1913,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 74
+  },
+  "1s/fine/amp_temporal/histgb": {
+   "balanced_acc": 0.2156,
+   "balanced_acc_perfold": 0.236,
+   "balanced_acc_perfold_std": 0.0643,
+   "macro_f1": 0.1958,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 74
+  },
+  "1s/fine/amp_bg/logreg": {
+   "balanced_acc": 0.2872,
+   "balanced_acc_perfold": 0.3229,
+   "balanced_acc_perfold_std": 0.0122,
+   "macro_f1": 0.2473,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 114
+  },
+  "1s/fine/amp_bg/histgb": {
+   "balanced_acc": 0.1828,
+   "balanced_acc_perfold": 0.203,
+   "balanced_acc_perfold_std": 0.0479,
+   "macro_f1": 0.1433,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 114
+  },
+  "1s/fine/phase/logreg": {
+   "balanced_acc": 0.1498,
+   "balanced_acc_perfold": 0.1661,
+   "balanced_acc_perfold_std": 0.0084,
+   "macro_f1": 0.136,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 123
+  },
+  "1s/fine/phase/histgb": {
+   "balanced_acc": 0.158,
+   "balanced_acc_perfold": 0.1789,
+   "balanced_acc_perfold_std": 0.0175,
+   "macro_f1": 0.1597,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 123
+  },
+  "1s/fine/freq/logreg": {
+   "balanced_acc": 0.0932,
+   "balanced_acc_perfold": 0.1015,
+   "balanced_acc_perfold_std": 0.0136,
+   "macro_f1": 0.0628,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 24
+  },
+  "1s/fine/freq/histgb": {
+   "balanced_acc": 0.065,
+   "balanced_acc_perfold": 0.0758,
+   "balanced_acc_perfold_std": 0.0147,
+   "macro_f1": 0.0647,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 24
+  },
+  "1s/fine/periodicity/logreg": {
+   "balanced_acc": 0.0738,
+   "balanced_acc_perfold": 0.0811,
+   "balanced_acc_perfold_std": 0.0048,
+   "macro_f1": 0.0604,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 10
+  },
+  "1s/fine/periodicity/histgb": {
+   "balanced_acc": 0.069,
+   "balanced_acc_perfold": 0.0801,
+   "balanced_acc_perfold_std": 0.0143,
+   "macro_f1": 0.0685,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 10
+  },
+  "1s/fine/burst/logreg": {
+   "balanced_acc": 0.0639,
+   "balanced_acc_perfold": 0.0692,
+   "balanced_acc_perfold_std": 0.0137,
+   "macro_f1": 0.0413,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 8
+  },
+  "1s/fine/burst/histgb": {
+   "balanced_acc": 0.0786,
+   "balanced_acc_perfold": 0.0904,
+   "balanced_acc_perfold_std": 0.0136,
+   "macro_f1": 0.079,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 8
+  },
+  "1s/fine/corr/logreg": {
+   "balanced_acc": 0.2063,
+   "balanced_acc_perfold": 0.2291,
+   "balanced_acc_perfold_std": 0.0046,
+   "macro_f1": 0.2037,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 11
+  },
+  "1s/fine/corr/histgb": {
+   "balanced_acc": 0.2019,
+   "balanced_acc_perfold": 0.2288,
+   "balanced_acc_perfold_std": 0.0285,
+   "macro_f1": 0.1951,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 11
+  },
+  "1s/fine/shape/logreg": {
+   "balanced_acc": 0.2171,
+   "balanced_acc_perfold": 0.2413,
+   "balanced_acc_perfold_std": 0.0149,
+   "macro_f1": 0.1662,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 7
+  },
+  "1s/fine/shape/histgb": {
+   "balanced_acc": 0.178,
+   "balanced_acc_perfold": 0.199,
+   "balanced_acc_perfold_std": 0.0067,
+   "macro_f1": 0.1661,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 7
+  },
+  "1s/fine/shipped/logreg": {
+   "balanced_acc": 0.3479,
+   "balanced_acc_perfold": 0.3963,
+   "balanced_acc_perfold_std": 0.0189,
+   "macro_f1": 0.2905,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 240
+  },
+  "1s/fine/shipped/histgb": {
+   "balanced_acc": 0.2631,
+   "balanced_acc_perfold": 0.2988,
+   "balanced_acc_perfold_std": 0.0291,
+   "macro_f1": 0.2382,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sit_to_stand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "stand_to_sit"
+   ],
+   "dim": 240
+  },
+  "1s/core5/amp_basic/logreg": {
+   "balanced_acc": 0.5745,
+   "balanced_acc_perfold": 0.5733,
+   "balanced_acc_perfold_std": 0.1017,
+   "macro_f1": 0.5735,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "1s/core5/amp_basic/histgb": {
+   "balanced_acc": 0.4853,
+   "balanced_acc_perfold": 0.5334,
+   "balanced_acc_perfold_std": 0.0602,
+   "macro_f1": 0.4967,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "1s/core5/amp_temporal/logreg": {
+   "balanced_acc": 0.4773,
+   "balanced_acc_perfold": 0.4812,
+   "balanced_acc_perfold_std": 0.0888,
+   "macro_f1": 0.4643,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "1s/core5/amp_temporal/histgb": {
+   "balanced_acc": 0.3431,
+   "balanced_acc_perfold": 0.3641,
+   "balanced_acc_perfold_std": 0.1057,
+   "macro_f1": 0.3241,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "1s/core5/amp_bg/logreg": {
+   "balanced_acc": 0.4392,
+   "balanced_acc_perfold": 0.4472,
+   "balanced_acc_perfold_std": 0.0255,
+   "macro_f1": 0.4256,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "1s/core5/amp_bg/histgb": {
+   "balanced_acc": 0.3368,
+   "balanced_acc_perfold": 0.3935,
+   "balanced_acc_perfold_std": 0.0169,
+   "macro_f1": 0.2938,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "1s/core5/phase/logreg": {
+   "balanced_acc": 0.3409,
+   "balanced_acc_perfold": 0.3468,
+   "balanced_acc_perfold_std": 0.0615,
+   "macro_f1": 0.3405,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "1s/core5/phase/histgb": {
+   "balanced_acc": 0.3181,
+   "balanced_acc_perfold": 0.3502,
+   "balanced_acc_perfold_std": 0.0721,
+   "macro_f1": 0.321,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "1s/core5/freq/logreg": {
+   "balanced_acc": 0.2001,
+   "balanced_acc_perfold": 0.1989,
+   "balanced_acc_perfold_std": 0.0025,
+   "macro_f1": 0.1968,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "1s/core5/freq/histgb": {
+   "balanced_acc": 0.1086,
+   "balanced_acc_perfold": 0.1229,
+   "balanced_acc_perfold_std": 0.0497,
+   "macro_f1": 0.1088,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "1s/core5/periodicity/logreg": {
+   "balanced_acc": 0.227,
+   "balanced_acc_perfold": 0.2261,
+   "balanced_acc_perfold_std": 0.0111,
+   "macro_f1": 0.2255,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "1s/core5/periodicity/histgb": {
+   "balanced_acc": 0.1172,
+   "balanced_acc_perfold": 0.1348,
+   "balanced_acc_perfold_std": 0.0428,
+   "macro_f1": 0.1183,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "1s/core5/burst/logreg": {
+   "balanced_acc": 0.223,
+   "balanced_acc_perfold": 0.2089,
+   "balanced_acc_perfold_std": 0.0264,
+   "macro_f1": 0.2215,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "1s/core5/burst/histgb": {
+   "balanced_acc": 0.1355,
+   "balanced_acc_perfold": 0.1566,
+   "balanced_acc_perfold_std": 0.035,
+   "macro_f1": 0.1332,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "1s/core5/corr/logreg": {
+   "balanced_acc": 0.5232,
+   "balanced_acc_perfold": 0.5202,
+   "balanced_acc_perfold_std": 0.1107,
+   "macro_f1": 0.5096,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "1s/core5/corr/histgb": {
+   "balanced_acc": 0.3679,
+   "balanced_acc_perfold": 0.4228,
+   "balanced_acc_perfold_std": 0.0346,
+   "macro_f1": 0.36,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "1s/core5/shape/logreg": {
+   "balanced_acc": 0.401,
+   "balanced_acc_perfold": 0.4032,
+   "balanced_acc_perfold_std": 0.1276,
+   "macro_f1": 0.3904,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "1s/core5/shape/histgb": {
+   "balanced_acc": 0.2794,
+   "balanced_acc_perfold": 0.3146,
+   "balanced_acc_perfold_std": 0.0398,
+   "macro_f1": 0.264,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "1s/core5/shipped/logreg": {
+   "balanced_acc": 0.4933,
+   "balanced_acc_perfold": 0.5062,
+   "balanced_acc_perfold_std": 0.0814,
+   "macro_f1": 0.4898,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "1s/core5/shipped/histgb": {
+   "balanced_acc": 0.4322,
+   "balanced_acc_perfold": 0.4718,
+   "balanced_acc_perfold_std": 0.0692,
+   "macro_f1": 0.435,
+   "n_splits": 3,
+   "n_windows": 1726,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "1s/macro4/amp_basic/logreg": {
+   "balanced_acc": 0.5248,
+   "balanced_acc_perfold": 0.5413,
+   "balanced_acc_perfold_std": 0.0691,
+   "macro_f1": 0.4717,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "1s/macro4/amp_basic/histgb": {
+   "balanced_acc": 0.4499,
+   "balanced_acc_perfold": 0.4576,
+   "balanced_acc_perfold_std": 0.008,
+   "macro_f1": 0.4373,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "1s/macro4/amp_temporal/logreg": {
+   "balanced_acc": 0.4698,
+   "balanced_acc_perfold": 0.4553,
+   "balanced_acc_perfold_std": 0.0447,
+   "macro_f1": 0.4773,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "1s/macro4/amp_temporal/histgb": {
+   "balanced_acc": 0.4208,
+   "balanced_acc_perfold": 0.4203,
+   "balanced_acc_perfold_std": 0.0311,
+   "macro_f1": 0.3917,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "1s/macro4/amp_bg/logreg": {
+   "balanced_acc": 0.4095,
+   "balanced_acc_perfold": 0.4285,
+   "balanced_acc_perfold_std": 0.0206,
+   "macro_f1": 0.3763,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "1s/macro4/amp_bg/histgb": {
+   "balanced_acc": 0.3675,
+   "balanced_acc_perfold": 0.3796,
+   "balanced_acc_perfold_std": 0.04,
+   "macro_f1": 0.331,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "1s/macro4/phase/logreg": {
+   "balanced_acc": 0.3952,
+   "balanced_acc_perfold": 0.401,
+   "balanced_acc_perfold_std": 0.0048,
+   "macro_f1": 0.3822,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "1s/macro4/phase/histgb": {
+   "balanced_acc": 0.4109,
+   "balanced_acc_perfold": 0.4308,
+   "balanced_acc_perfold_std": 0.0025,
+   "macro_f1": 0.4109,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "1s/macro4/freq/logreg": {
+   "balanced_acc": 0.2186,
+   "balanced_acc_perfold": 0.2231,
+   "balanced_acc_perfold_std": 0.0133,
+   "macro_f1": 0.1945,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "1s/macro4/freq/histgb": {
+   "balanced_acc": 0.2174,
+   "balanced_acc_perfold": 0.2371,
+   "balanced_acc_perfold_std": 0.0115,
+   "macro_f1": 0.2126,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "1s/macro4/periodicity/logreg": {
+   "balanced_acc": 0.2368,
+   "balanced_acc_perfold": 0.2308,
+   "balanced_acc_perfold_std": 0.0017,
+   "macro_f1": 0.242,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "1s/macro4/periodicity/histgb": {
+   "balanced_acc": 0.2346,
+   "balanced_acc_perfold": 0.2519,
+   "balanced_acc_perfold_std": 0.0042,
+   "macro_f1": 0.231,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "1s/macro4/burst/logreg": {
+   "balanced_acc": 0.2199,
+   "balanced_acc_perfold": 0.2099,
+   "balanced_acc_perfold_std": 0.0343,
+   "macro_f1": 0.2114,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "1s/macro4/burst/histgb": {
+   "balanced_acc": 0.2517,
+   "balanced_acc_perfold": 0.2719,
+   "balanced_acc_perfold_std": 0.0078,
+   "macro_f1": 0.2495,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "1s/macro4/corr/logreg": {
+   "balanced_acc": 0.4312,
+   "balanced_acc_perfold": 0.441,
+   "balanced_acc_perfold_std": 0.006,
+   "macro_f1": 0.4382,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "1s/macro4/corr/histgb": {
+   "balanced_acc": 0.4813,
+   "balanced_acc_perfold": 0.4842,
+   "balanced_acc_perfold_std": 0.0129,
+   "macro_f1": 0.4774,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "1s/macro4/shape/logreg": {
+   "balanced_acc": 0.429,
+   "balanced_acc_perfold": 0.4326,
+   "balanced_acc_perfold_std": 0.0118,
+   "macro_f1": 0.3888,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "1s/macro4/shape/histgb": {
+   "balanced_acc": 0.38,
+   "balanced_acc_perfold": 0.3871,
+   "balanced_acc_perfold_std": 0.0105,
+   "macro_f1": 0.3666,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "1s/macro4/shipped/logreg": {
+   "balanced_acc": 0.5701,
+   "balanced_acc_perfold": 0.5837,
+   "balanced_acc_perfold_std": 0.0546,
+   "macro_f1": 0.4814,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "1s/macro4/shipped/histgb": {
+   "balanced_acc": 0.5057,
+   "balanced_acc_perfold": 0.529,
+   "balanced_acc_perfold_std": 0.0531,
+   "macro_f1": 0.4691,
+   "n_splits": 2,
+   "n_windows": 2428,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static",
+    "transition"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "6s/fine/amp_basic/logreg": {
+   "balanced_acc": 0.2949,
+   "balanced_acc_perfold": 0.3345,
+   "balanced_acc_perfold_std": 0.0048,
+   "macro_f1": 0.2681,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 560
+  },
+  "6s/fine/amp_basic/histgb": {
+   "balanced_acc": 0.2612,
+   "balanced_acc_perfold": 0.3018,
+   "balanced_acc_perfold_std": 0.0204,
+   "macro_f1": 0.2338,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 560
+  },
+  "6s/fine/amp_temporal/logreg": {
+   "balanced_acc": 0.2463,
+   "balanced_acc_perfold": 0.282,
+   "balanced_acc_perfold_std": 0.0341,
+   "macro_f1": 0.2052,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 74
+  },
+  "6s/fine/amp_temporal/histgb": {
+   "balanced_acc": 0.2292,
+   "balanced_acc_perfold": 0.2714,
+   "balanced_acc_perfold_std": 0.0192,
+   "macro_f1": 0.2089,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 74
+  },
+  "6s/fine/amp_bg/logreg": {
+   "balanced_acc": 0.293,
+   "balanced_acc_perfold": 0.3266,
+   "balanced_acc_perfold_std": 0.0292,
+   "macro_f1": 0.259,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 114
+  },
+  "6s/fine/amp_bg/histgb": {
+   "balanced_acc": 0.1817,
+   "balanced_acc_perfold": 0.2166,
+   "balanced_acc_perfold_std": 0.0215,
+   "macro_f1": 0.1559,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 114
+  },
+  "6s/fine/phase/logreg": {
+   "balanced_acc": 0.1616,
+   "balanced_acc_perfold": 0.1773,
+   "balanced_acc_perfold_std": 0.0154,
+   "macro_f1": 0.1604,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 123
+  },
+  "6s/fine/phase/histgb": {
+   "balanced_acc": 0.1583,
+   "balanced_acc_perfold": 0.1841,
+   "balanced_acc_perfold_std": 0.0087,
+   "macro_f1": 0.1555,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 123
+  },
+  "6s/fine/freq/logreg": {
+   "balanced_acc": 0.151,
+   "balanced_acc_perfold": 0.1536,
+   "balanced_acc_perfold_std": 0.0199,
+   "macro_f1": 0.1416,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 24
+  },
+  "6s/fine/freq/histgb": {
+   "balanced_acc": 0.075,
+   "balanced_acc_perfold": 0.0925,
+   "balanced_acc_perfold_std": 0.0093,
+   "macro_f1": 0.0706,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 24
+  },
+  "6s/fine/periodicity/logreg": {
+   "balanced_acc": 0.113,
+   "balanced_acc_perfold": 0.1127,
+   "balanced_acc_perfold_std": 0.0311,
+   "macro_f1": 0.1142,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 10
+  },
+  "6s/fine/periodicity/histgb": {
+   "balanced_acc": 0.1125,
+   "balanced_acc_perfold": 0.1265,
+   "balanced_acc_perfold_std": 0.0002,
+   "macro_f1": 0.1111,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 10
+  },
+  "6s/fine/burst/logreg": {
+   "balanced_acc": 0.1602,
+   "balanced_acc_perfold": 0.1507,
+   "balanced_acc_perfold_std": 0.0236,
+   "macro_f1": 0.1311,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 8
+  },
+  "6s/fine/burst/histgb": {
+   "balanced_acc": 0.0898,
+   "balanced_acc_perfold": 0.1062,
+   "balanced_acc_perfold_std": 0.0085,
+   "macro_f1": 0.0899,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 8
+  },
+  "6s/fine/corr/logreg": {
+   "balanced_acc": 0.2343,
+   "balanced_acc_perfold": 0.2349,
+   "balanced_acc_perfold_std": 0.0227,
+   "macro_f1": 0.2193,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 11
+  },
+  "6s/fine/corr/histgb": {
+   "balanced_acc": 0.2325,
+   "balanced_acc_perfold": 0.2561,
+   "balanced_acc_perfold_std": 0.0306,
+   "macro_f1": 0.2324,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 11
+  },
+  "6s/fine/shape/logreg": {
+   "balanced_acc": 0.3135,
+   "balanced_acc_perfold": 0.32,
+   "balanced_acc_perfold_std": 0.0168,
+   "macro_f1": 0.2321,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 7
+  },
+  "6s/fine/shape/histgb": {
+   "balanced_acc": 0.2394,
+   "balanced_acc_perfold": 0.2727,
+   "balanced_acc_perfold_std": 0.0104,
+   "macro_f1": 0.2221,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 7
+  },
+  "6s/fine/shipped/logreg": {
+   "balanced_acc": 0.3614,
+   "balanced_acc_perfold": 0.3959,
+   "balanced_acc_perfold_std": 0.0698,
+   "macro_f1": 0.3115,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 240
+  },
+  "6s/fine/shipped/histgb": {
+   "balanced_acc": 0.3455,
+   "balanced_acc_perfold": 0.3808,
+   "balanced_acc_perfold_std": 0.0599,
+   "macro_f1": 0.3233,
+   "n_splits": 2,
+   "n_windows": 365,
+   "classes": [
+    "bending",
+    "entering",
+    "exiting",
+    "fast_walking",
+    "hand_waving",
+    "raising_hand",
+    "sitting",
+    "squatting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [
+    "sit_to_stand"
+   ],
+   "dim": 240
+  },
+  "6s/core5/amp_basic/logreg": {
+   "balanced_acc": 0.4044,
+   "balanced_acc_perfold": 0.5781,
+   "balanced_acc_perfold_std": 0.0886,
+   "macro_f1": 0.3841,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "6s/core5/amp_basic/histgb": {
+   "balanced_acc": 0.2823,
+   "balanced_acc_perfold": 0.459,
+   "balanced_acc_perfold_std": 0.0772,
+   "macro_f1": 0.2629,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 560
+  },
+  "6s/core5/amp_temporal/logreg": {
+   "balanced_acc": 0.3272,
+   "balanced_acc_perfold": 0.4577,
+   "balanced_acc_perfold_std": 0.03,
+   "macro_f1": 0.334,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "6s/core5/amp_temporal/histgb": {
+   "balanced_acc": 0.1911,
+   "balanced_acc_perfold": 0.2852,
+   "balanced_acc_perfold_std": 0.0313,
+   "macro_f1": 0.1878,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 74
+  },
+  "6s/core5/amp_bg/logreg": {
+   "balanced_acc": 0.3621,
+   "balanced_acc_perfold": 0.4944,
+   "balanced_acc_perfold_std": 0.0127,
+   "macro_f1": 0.3593,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "6s/core5/amp_bg/histgb": {
+   "balanced_acc": 0.2288,
+   "balanced_acc_perfold": 0.3397,
+   "balanced_acc_perfold_std": 0.0433,
+   "macro_f1": 0.2066,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 114
+  },
+  "6s/core5/phase/logreg": {
+   "balanced_acc": 0.2692,
+   "balanced_acc_perfold": 0.3648,
+   "balanced_acc_perfold_std": 0.0639,
+   "macro_f1": 0.2664,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "6s/core5/phase/histgb": {
+   "balanced_acc": 0.1665,
+   "balanced_acc_perfold": 0.2644,
+   "balanced_acc_perfold_std": 0.0672,
+   "macro_f1": 0.1663,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 123
+  },
+  "6s/core5/freq/logreg": {
+   "balanced_acc": 0.1625,
+   "balanced_acc_perfold": 0.2057,
+   "balanced_acc_perfold_std": 0.0132,
+   "macro_f1": 0.154,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "6s/core5/freq/histgb": {
+   "balanced_acc": 0.1029,
+   "balanced_acc_perfold": 0.1544,
+   "balanced_acc_perfold_std": 0.1092,
+   "macro_f1": 0.1094,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 24
+  },
+  "6s/core5/periodicity/logreg": {
+   "balanced_acc": 0.1957,
+   "balanced_acc_perfold": 0.2154,
+   "balanced_acc_perfold_std": 0.1197,
+   "macro_f1": 0.1822,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "6s/core5/periodicity/histgb": {
+   "balanced_acc": 0.1057,
+   "balanced_acc_perfold": 0.1358,
+   "balanced_acc_perfold_std": 0.0711,
+   "macro_f1": 0.1013,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 10
+  },
+  "6s/core5/burst/logreg": {
+   "balanced_acc": 0.098,
+   "balanced_acc_perfold": 0.0855,
+   "balanced_acc_perfold_std": 0.0279,
+   "macro_f1": 0.1044,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "6s/core5/burst/histgb": {
+   "balanced_acc": 0.0725,
+   "balanced_acc_perfold": 0.099,
+   "balanced_acc_perfold_std": 0.0542,
+   "macro_f1": 0.0708,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 8
+  },
+  "6s/core5/corr/logreg": {
+   "balanced_acc": 0.3541,
+   "balanced_acc_perfold": 0.4343,
+   "balanced_acc_perfold_std": 0.095,
+   "macro_f1": 0.3346,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "6s/core5/corr/histgb": {
+   "balanced_acc": 0.2672,
+   "balanced_acc_perfold": 0.3931,
+   "balanced_acc_perfold_std": 0.1741,
+   "macro_f1": 0.2555,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 11
+  },
+  "6s/core5/shape/logreg": {
+   "balanced_acc": 0.3181,
+   "balanced_acc_perfold": 0.4383,
+   "balanced_acc_perfold_std": 0.1085,
+   "macro_f1": 0.2853,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "6s/core5/shape/histgb": {
+   "balanced_acc": 0.2327,
+   "balanced_acc_perfold": 0.3676,
+   "balanced_acc_perfold_std": 0.1502,
+   "macro_f1": 0.2201,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 7
+  },
+  "6s/core5/shipped/logreg": {
+   "balanced_acc": 0.3965,
+   "balanced_acc_perfold": 0.5949,
+   "balanced_acc_perfold_std": 0.1101,
+   "macro_f1": 0.3521,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "6s/core5/shipped/histgb": {
+   "balanced_acc": 0.3135,
+   "balanced_acc_perfold": 0.5068,
+   "balanced_acc_perfold_std": 0.1046,
+   "macro_f1": 0.3079,
+   "n_splits": 3,
+   "n_windows": 264,
+   "classes": [
+    "fast_walking",
+    "hand_waving",
+    "sitting",
+    "standing",
+    "walking"
+   ],
+   "dropped_lt2_trials": [],
+   "dim": 240
+  },
+  "6s/macro4/amp_basic/logreg": {
+   "balanced_acc": 0.5537,
+   "balanced_acc_perfold": 0.5003,
+   "balanced_acc_perfold_std": 0.1449,
+   "macro_f1": 0.523,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 560
+  },
+  "6s/macro4/amp_basic/histgb": {
+   "balanced_acc": 0.6005,
+   "balanced_acc_perfold": 0.5679,
+   "balanced_acc_perfold_std": 0.1826,
+   "macro_f1": 0.5997,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 560
+  },
+  "6s/macro4/amp_temporal/logreg": {
+   "balanced_acc": 0.5799,
+   "balanced_acc_perfold": 0.525,
+   "balanced_acc_perfold_std": 0.1935,
+   "macro_f1": 0.5726,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 74
+  },
+  "6s/macro4/amp_temporal/histgb": {
+   "balanced_acc": 0.5883,
+   "balanced_acc_perfold": 0.5412,
+   "balanced_acc_perfold_std": 0.2066,
+   "macro_f1": 0.5828,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 74
+  },
+  "6s/macro4/amp_bg/logreg": {
+   "balanced_acc": 0.5421,
+   "balanced_acc_perfold": 0.4944,
+   "balanced_acc_perfold_std": 0.1813,
+   "macro_f1": 0.5158,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 114
+  },
+  "6s/macro4/amp_bg/histgb": {
+   "balanced_acc": 0.4759,
+   "balanced_acc_perfold": 0.4251,
+   "balanced_acc_perfold_std": 0.219,
+   "macro_f1": 0.445,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 114
+  },
+  "6s/macro4/phase/logreg": {
+   "balanced_acc": 0.5745,
+   "balanced_acc_perfold": 0.549,
+   "balanced_acc_perfold_std": 0.0535,
+   "macro_f1": 0.5792,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 123
+  },
+  "6s/macro4/phase/histgb": {
+   "balanced_acc": 0.5596,
+   "balanced_acc_perfold": 0.537,
+   "balanced_acc_perfold_std": 0.1403,
+   "macro_f1": 0.5642,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 123
+  },
+  "6s/macro4/freq/logreg": {
+   "balanced_acc": 0.391,
+   "balanced_acc_perfold": 0.3772,
+   "balanced_acc_perfold_std": 0.1031,
+   "macro_f1": 0.3918,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 24
+  },
+  "6s/macro4/freq/histgb": {
+   "balanced_acc": 0.3346,
+   "balanced_acc_perfold": 0.3384,
+   "balanced_acc_perfold_std": 0.0669,
+   "macro_f1": 0.3326,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 24
+  },
+  "6s/macro4/periodicity/logreg": {
+   "balanced_acc": 0.3424,
+   "balanced_acc_perfold": 0.3016,
+   "balanced_acc_perfold_std": 0.055,
+   "macro_f1": 0.3319,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 10
+  },
+  "6s/macro4/periodicity/histgb": {
+   "balanced_acc": 0.3156,
+   "balanced_acc_perfold": 0.3329,
+   "balanced_acc_perfold_std": 0.0526,
+   "macro_f1": 0.315,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 10
+  },
+  "6s/macro4/burst/logreg": {
+   "balanced_acc": 0.4152,
+   "balanced_acc_perfold": 0.3867,
+   "balanced_acc_perfold_std": 0.0848,
+   "macro_f1": 0.4041,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 8
+  },
+  "6s/macro4/burst/histgb": {
+   "balanced_acc": 0.3091,
+   "balanced_acc_perfold": 0.316,
+   "balanced_acc_perfold_std": 0.0308,
+   "macro_f1": 0.3084,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 8
+  },
+  "6s/macro4/corr/logreg": {
+   "balanced_acc": 0.6978,
+   "balanced_acc_perfold": 0.649,
+   "balanced_acc_perfold_std": 0.0735,
+   "macro_f1": 0.7,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 11
+  },
+  "6s/macro4/corr/histgb": {
+   "balanced_acc": 0.6819,
+   "balanced_acc_perfold": 0.6544,
+   "balanced_acc_perfold_std": 0.0976,
+   "macro_f1": 0.6873,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 11
+  },
+  "6s/macro4/shape/logreg": {
+   "balanced_acc": 0.5399,
+   "balanced_acc_perfold": 0.4885,
+   "balanced_acc_perfold_std": 0.1949,
+   "macro_f1": 0.5272,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 7
+  },
+  "6s/macro4/shape/histgb": {
+   "balanced_acc": 0.5475,
+   "balanced_acc_perfold": 0.4945,
+   "balanced_acc_perfold_std": 0.1713,
+   "macro_f1": 0.5479,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 7
+  },
+  "6s/macro4/shipped/logreg": {
+   "balanced_acc": 0.6359,
+   "balanced_acc_perfold": 0.5949,
+   "balanced_acc_perfold_std": 0.0802,
+   "macro_f1": 0.6165,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 240
+  },
+  "6s/macro4/shipped/histgb": {
+   "balanced_acc": 0.5995,
+   "balanced_acc_perfold": 0.5626,
+   "balanced_acc_perfold_std": 0.215,
+   "macro_f1": 0.5878,
+   "n_splits": 5,
+   "n_windows": 365,
+   "classes": [
+    "gesture",
+    "locomotion",
+    "static"
+   ],
+   "dropped_lt2_trials": [
+    "transition"
+   ],
+   "dim": 240
+  }
+ }
+}
