@@ -1,9 +1,32 @@
 # PH17 — Final report: fine-grained Wi-Fi sensing + four-ESP32 readiness
 
-Date: 2026-12-01 · Branch: `codex/wifi-first-bedroom` · Frozen test set: **never touched**
-Discipline: grouped-by-trial CV throughout; Ph13 paired-seed protocol is the
-final arbiter; no metric in this report comes from mock or simulated data
-(simulated data appears only in mechanics tests, clearly marked).
+Date: 2026-12-01 · Branch: `codex/wifi-first-bedroom`
+Discipline: grouped-by-trial CV throughout; Ph13 paired-seed protocol was the
+dev arbiter; the frozen test was reserved for a single pre-registered
+validation, executed once at mission close (below). No metric here comes from
+mock or simulated data (simulated data appears only in mechanics tests).
+
+## 0. Frozen-test validation (single, pre-registered, `eval/frozen-test-results.json`)
+
+The frozen test set (T005,T008,T011,T014,T020,T023,T026,T029,T032,T038) was
+evaluated exactly once, after all modeling decisions were final. Candidate:
+1s/shipped/logreg + win_l2 (the only Ph13-supported improvement). Control:
+identical pipeline, raw amplitude. Train-fit ctx/scaler; 1271 test windows
+covering 5 classes (the frozen set contains no transition-class trials).
+
+| Model | BA | macro F1 |
+|---|---|---|
+| candidate (win_l2) | **.4339** | **.2111** |
+| control (raw) | .3900 | .1905 |
+| **delta** | **+.0439** | +.0206 |
+
+The dev-estimated improvement (+.034 paired-seed) **held on the frozen test**
+(+.044). Per-class: win_l2 lifts walking (.128→.500) and standing (.500→.544),
+costs fast_walking (.519→.378); sitting and hand_waving unchanged. Absolute
+BA is higher than the 11-class dev numbers because the frozen set is 5-class
+(statics + gaits + hand_waving only) — composition, not generalization.
+The frozen set is now **spent**; Phase-10 declares its own split at
+acquisition time and this report's test numbers must not be optimized against.
 
 ## 1. What was asked
 

@@ -1,0 +1,81 @@
+{
+ "schema": "phantom-frozen-test-v1",
+ "window_s": 1.0,
+ "classes": [
+  "bending",
+  "entering",
+  "exiting",
+  "fast_walking",
+  "hand_waving",
+  "raising_hand",
+  "sit_to_stand",
+  "sitting",
+  "squatting",
+  "standing",
+  "walking"
+ ],
+ "protocol": "single evaluation, pre-registered; train-fit ctx and scaler; no tuning permitted on these numbers",
+ "candidate_F_win_l2": {
+  "ba": 0.4339,
+  "macro_f1": 0.2111,
+  "n_test_windows": 1271,
+  "test_trials": [
+   "T005",
+   "T008",
+   "T011",
+   "T014",
+   "T020",
+   "T023",
+   "T026",
+   "T029",
+   "T032",
+   "T038"
+  ],
+  "test_classes": [
+   "fast_walking",
+   "hand_waving",
+   "sitting",
+   "standing",
+   "walking"
+  ],
+  "per_class_recall": {
+   "fast_walking": 0.378,
+   "hand_waving": 0.172,
+   "sitting": 0.576,
+   "standing": 0.544,
+   "walking": 0.5
+  }
+ },
+ "control_raw": {
+  "ba": 0.39,
+  "macro_f1": 0.1905,
+  "n_test_windows": 1271,
+  "test_trials": [
+   "T005",
+   "T008",
+   "T011",
+   "T014",
+   "T020",
+   "T023",
+   "T026",
+   "T029",
+   "T032",
+   "T038"
+  ],
+  "test_classes": [
+   "fast_walking",
+   "hand_waving",
+   "sitting",
+   "standing",
+   "walking"
+  ],
+  "per_class_recall": {
+   "fast_walking": 0.519,
+   "hand_waving": 0.172,
+   "sitting": 0.632,
+   "standing": 0.5,
+   "walking": 0.128
+  }
+ },
+ "delta_candidate_minus_control": 0.0439
+}

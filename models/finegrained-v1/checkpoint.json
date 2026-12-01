@@ -51,5 +51,20 @@
   "standing",
   "walking"
  ],
- "notes": "research bundle: task schema (fine-activity-11) differs from the studio activity-v1 engine (occ/count/cls3/movement); not wired into live inference. Selector: --activity-bundle only loads phantom-activity-bundle-v1 schema dirs."
+ "notes": "research bundle: task schema (fine-activity-11) differs from the studio activity-v1 engine (occ/count/cls3/movement); not wired into live inference. Selector: --activity-bundle only loads phantom-activity-bundle-v1 schema dirs.",
+ "test_metrics": {
+  "evaluation": "single pre-registered frozen-test run (eval/frozen-test-results.json)",
+  "candidate_ba": 0.4339,
+  "candidate_macro_f1": 0.2111,
+  "control_ba": 0.39,
+  "delta_vs_control": 0.0439,
+  "per_class_recall": {
+   "fast_walking": 0.378,
+   "hand_waving": 0.172,
+   "sitting": 0.576,
+   "standing": 0.544,
+   "walking": 0.5
+  },
+  "note": "5-class frozen set (no transition classes); set is now spent - do not optimize against these numbers"
+ }
 }
