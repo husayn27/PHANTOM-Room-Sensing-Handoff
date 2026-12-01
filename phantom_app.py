@@ -403,6 +403,7 @@ class UnifiedApp(L9.Live9):
         # fallback path. Loads from models/activity-v1, never retrains.
         self.activity = None
         self.activity_error = None
+        self.activity_checkpoint = None
         try:
             import phantom_activity_live as PAL
             import phantom_activity_model as PAM
@@ -411,6 +412,11 @@ class UnifiedApp(L9.Live9):
                 self.activity = PAL.ActivityEngine(
                     PAM.load(str(bundle_dir)),
                     events_dir=str(HERE / "experiments" / "unknown-events"))
+                ck = json.loads((bundle_dir / "checkpoint.json").read_text())
+                self.activity_checkpoint = {k: ck.get(k) for k in
+                                            ("cv_metrics", "labels", "feature_spec",
+                                             "created_utc", "deployable", "research_only",
+                                             "provenance", "lof_thr")}
         except Exception as exc:  # never block the studio on the experimental engine
             self.activity = None
             self.activity_error = f"{type(exc).__name__}: {exc}"
@@ -1394,6 +1400,7 @@ class UnifiedApp(L9.Live9):
         base["collection_trials"] = self.trial_conductor.state() if self.trial_conductor else None
         if self.activity is not None:
             base["activity"] = self.activity.state()
+            base["activity"]["checkpoint"] = self.activity_checkpoint
             if self.activity_error:
                 base["activity"]["error"] = self.activity_error
         else:

@@ -32,7 +32,12 @@ from phantom_rep_study_classroom import trial_grid
 CARRIERS = csi_metrics.CARRIERS
 FS = 20.0
 WIN_S = 4.0
-MIN_PACKETS = 24
+# 12 packets/4 s = 3 Hz floor. The 20 Hz classroom stream is the reference, but
+# trial_grid interpolates gaps < 0.5 s and the overnight rate study showed 5 Hz
+# retains ~95% of 20 Hz accuracy, so sparser streams are accepted (the health
+# card always shows the measured rate). Below ~3 Hz the window is genuinely
+# undersampled and the engine reports UNAVAILABLE.
+MIN_PACKETS = 12
 MIN_COVERAGE = 0.7
 NOVEL_SUSTAIN_TICKS = 3
 POST_CONTEXT_S = 10.0

@@ -448,6 +448,7 @@ header::after {
     <button class="tab-btn" data-tab="page-automation">7. Automation</button>
     <button class="tab-btn" data-tab="page-research">8. Research & Benchmarking</button>
     <button class="tab-btn" data-tab="page-wifi">9. Wi-Fi Intelligence</button>
+    <button class="tab-btn" data-tab="page-activity">10. Activity Intelligence</button>
   </nav>
 </header>
 
@@ -556,6 +557,32 @@ header::after {
     </div>
     <div class="card"><h3>Candidate periodic-component analysis · <span class="tag tag-neutral">EXPERIMENTAL</span></h3><p id="wifiPeriodicStatus" role="status">Waiting for CSI</p><div id="wifiPeriodicBody" style="font-size:.85rem;"></div><p class="text-muted" style="font-size:.78rem;">Offline-validated detector (phantom_periodic) run on the live 30-second window. A "candidate" is a research detection of a periodic signal component, never a breathing measurement. Per cycle-3 soak results, no candidate has ever fired on real recordings; synthetic injection confirms the detector works.</p></div>
     <div class="card"><h3>Validation and model status</h3><p id="wifiModelStatus"></p><p>Raw signed complex I/Q remains in the collector's serial stream and CSI packet records. The live classifier uses amplitude features. Phase, neural networks, counting and localization require separate evaluation.</p><h3>Optional empty-room reference</h3><p>When available: press below, leave during the 15-second countdown, and stay out during the 10-second recording. This adds a channel-change reference and leaves the trained model unchanged.</p><button id="wifiEmptyReference">I can leave the room empty — start countdown</button><p id="wifiCalibrationStatus" role="status">Not started</p></div>
+  </div>
+  <!-- 10. ACTIVITY INTELLIGENCE -->
+  <div id="page-activity" class="page-view">
+    <div id="actSourceBanner" style="padding:10px 14px;margin-bottom:12px;border:1px solid var(--warn);border-radius:6px;background:var(--warn-bg);color:var(--warn);font-weight:600;">ACTIVITY INTELLIGENCE — EXPERIMENTAL. Models trained on the 2026-12-01 classroom dataset (grouped CV, frozen test split). Physical live validation is PENDING: everything shown here runs on recorded streams (replay / simulated live) unless the hardware link is up. Predictions are never ground truth.</div>
+    <div class="card" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <h2 style="margin:0;">Activity Intelligence</h2>
+      <span id="actStatusPill" class="status-pill REPLAY">OFFLINE</span>
+      <span id="actStatusSince" class="text-muted" style="font-size:.8rem;"></span>
+      <span style="flex:1;"></span>
+      <button id="actFreeMovementBtn">Enable Free Movement</button>
+      <span id="actOpenEvent" class="text-muted" style="font-size:.8rem;"></span>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Occupancy</h3><div id="actOcc" style="font-size:1.6rem;font-weight:700;">-</div><div id="actOccConf" class="text-muted"></div></div>
+      <div class="card"><h3>Occupant count</h3><div id="actCount" style="font-size:1.6rem;font-weight:700;">-</div><div class="text-muted">0 / 1 / 2 (training support)</div></div>
+      <div class="card"><h3>Activity class (3-way)</h3><div id="actCls3" style="font-size:1.6rem;font-weight:700;">-</div><div id="actCls3Conf" class="text-muted"></div></div>
+      <div class="card"><h3>Movement state</h3><div id="actMovement" style="font-size:1.3rem;font-weight:700;">-</div><canvas id="actIntensity" width="300" height="18" style="width:100%;margin-top:6px;"></canvas><div class="text-muted" id="actIntensityLbl" style="font-size:.75rem;"></div></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h3>Novelty (LOF gate)</h3><canvas id="actNovelty" width="600" height="40" style="width:100%;"></canvas><div id="actNoveltyLbl" class="text-muted" style="font-size:.8rem;margin-top:4px;"></div><div id="actClosest" style="margin-top:6px;font-size:.85rem;"></div></div>
+      <div class="card"><h3>Stream health</h3><div id="actHealth" style="font-size:.85rem;line-height:1.7;"></div></div>
+    </div>
+    <div class="card"><h3>Per-view predictions · CV badges</h3><p class="text-muted" style="font-size:.78rem;">Badges derive from grouped 3-fold CV on the train split only (checkpoint cv_metrics): VALIDATED ≥ .85, PROVISIONAL .70-.85, EXPERIMENTAL &lt; .70 balanced accuracy. The frozen test partition was evaluated once, after packaging.</p><div id="actViews"></div></div>
+    <div class="card"><h3>Status history</h3><div class="text-muted" style="font-size:.75rem;margin-bottom:4px;">Last engine ticks (newest right)</div><canvas id="actHistory" width="900" height="46" style="width:100%;"></canvas></div>
+    <div class="card"><h3>Unknown events (Free Movement)</h3><p class="text-muted" style="font-size:.78rem;">Recorded only while Free Movement is enabled and novelty sustains. User-assigned labels only — predictions are never ground truth.</p><div id="actEvents"></div></div>
+    <div class="card"><h3>Provenance</h3><div id="actProvenance" style="font-size:.8rem;line-height:1.7;"></div></div>
   </div>
   <!-- 1. COMMAND CENTER -->
   <div id="page-command" class="page-view active">
@@ -1658,6 +1685,7 @@ document.addEventListener("keydown", (e) => {
 
 function render(s) {
   if (window.renderWifi) window.renderWifi(s);
+  renderActivity(s);
   renderTruth(s.input_source === "LIVE_HARDWARE" && !s.is_simulated ? s.live_session : null, s.decision);
   $("connectionStatus").textContent = "Connected";
   $("connectionStatus").style.color = "var(--good)";
@@ -1953,6 +1981,168 @@ function renderNodes(s) {
 }
 
 // 2. Spatial Intelligence Render
+// ---- Activity Intelligence (P3/P4) ----
+const ACT_STATUS_COLORS = { KNOWN: "var(--good)", UNCERTAIN: "var(--warn)",
+  POSSIBLE_NOVEL: "#b26cff", ENV_SHIFT: "#ff8c42", UNAVAILABLE: "var(--text-muted)" };
+let actEventsCache = null, actEventsFetchedAt = 0;
+
+function actCvBadge(m) {
+  if (!m) return '<span class="tag tag-neutral">NO CV</span>';
+  const a = m.balanced_acc;
+  const cls = a >= 0.85 ? "tag-sim" : (a >= 0.70 ? "tag-neutral" : "tag-neutral");
+  const lbl = a >= 0.85 ? "VALIDATED" : (a >= 0.70 ? "PROVISIONAL" : "EXPERIMENTAL");
+  const color = a >= 0.85 ? "var(--good)" : (a >= 0.70 ? "var(--warn)" : "#ff5c5c");
+  return `<span class="tag" style="border:1px solid ${color};color:${color};">${lbl} ${(a * 100).toFixed(1)}</span>`;
+}
+
+function renderActivity(s) {
+  const pill = $("actStatusPill");
+  if (!pill) return;
+  const a = s.activity;
+  if (!a || a.available === false) {
+    pill.textContent = "ENGINE UNAVAILABLE";
+    pill.style.background = "var(--text-muted)";
+    return;
+  }
+  const last = a.last || {};
+  const st = a.status || "UNAVAILABLE";
+  pill.textContent = st;
+  pill.style.background = ACT_STATUS_COLORS[st] || "var(--text-muted)";
+  pill.style.color = "#000";
+  $("actStatusSince").textContent = `tick #${a.ticks || 0}` +
+    (a.infer_ms_ema ? ` · ${a.infer_ms_ema.toFixed(0)} ms/inference` : "") +
+    (s.input_source === "SIMULATED_LIVE" ? " · SIMULATED LIVE source" :
+     (s.mode === "LIVE" ? " · LIVE source" : " · REPLAY source"));
+
+  const txt = (v) => (v === null || v === undefined) ? "-" : String(v);
+  $("actOcc").textContent = txt(last.occ);
+  $("actOccConf").textContent = last.occ_conf != null ? `confidence ${(last.occ_conf * 100).toFixed(0)}%` : "";
+  $("actCount").textContent = txt(last.count);
+  $("actCls3").textContent = txt(last.cls3);
+  $("actCls3Conf").textContent = last.cls3_conf != null ? `confidence ${(last.cls3_conf * 100).toFixed(0)}%` : "";
+  $("actMovement").textContent = txt(last.movement);
+
+  // intensity bar
+  const ci = $("actIntensity").getContext("2d");
+  const iw = $("actIntensity").width;
+  ci.clearRect(0, 0, iw, 18);
+  ci.fillStyle = "rgba(255,255,255,.08)"; ci.fillRect(0, 4, iw, 10);
+  ci.fillStyle = last.moving ? "var(--warn)" : "var(--good)";
+  ci.fillRect(0, 4, iw * Math.min(1, last.intensity || 0), 10);
+  $("actIntensityLbl").textContent = `intensity ${(100 * (last.intensity || 0)).toFixed(0)}%` + (last.moving ? " · moving" : " · still");
+
+  // novelty gauge: score vs threshold
+  const cv = $("actNovelty").getContext("2d");
+  const nw = $("actNovelty").width;
+  cv.clearRect(0, 0, nw, 40);
+  const nov = last.novelty || {};
+  const thr = nov.threshold || 1, score = nov.score || 0;
+  const xmax = Math.max(thr * 2, score * 1.1, 1e-6);
+  cv.fillStyle = "rgba(255,255,255,.08)"; cv.fillRect(0, 14, nw, 12);
+  cv.fillStyle = nov.novel ? "#b26cff" : "var(--good)";
+  cv.fillRect(0, 14, nw * Math.min(1, score / xmax), 12);
+  cv.strokeStyle = "#ff5c5c"; cv.lineWidth = 2;
+  const tx = nw * thr / xmax;
+  cv.beginPath(); cv.moveTo(tx, 8); cv.lineTo(tx, 32); cv.stroke();
+  $("actNoveltyLbl").textContent = `LOF score ${score.toFixed(2)} · threshold ${thr.toFixed(2)} (calibrated 5% train FPR) · ${nov.novel ? "OUTSIDE known manifold" : "inside known manifold"}`;
+  $("actClosest").innerHTML = last.closest_known ?
+    `Closest known class: <strong>${last.closest_known.cls3 || "-"}</strong> (distance ${(last.closest_known.distance || 0).toFixed(2)})` : "";
+
+  // health
+  const h = last.health || {};
+  $("actHealth").innerHTML = [
+    `CSI rate: <strong>${h.csi_rate ?? "-"} Hz</strong> (nominal 20)`,
+    `CSI packets in window: <strong>${h.csi_packets ?? "-"}</strong>`,
+    `CRC failures (lifetime): <strong>${a.crc_fail ?? 0}</strong>`,
+    `Legacy no-CRC rows: <strong>${a.legacy_rows ?? 0}</strong>`,
+    `Radar 1: <strong>${h.radar1 ? "present" : "missing"}</strong> · Radar 2: <strong>${h.radar2 ? "present" : "missing"}</strong>`,
+    `Events dir: <span class="text-mono" style="font-size:.72rem;">${a.events_dir || "-"}</span>`,
+  ].join("<br>");
+
+  // per-view table with CV badges
+  const ck = a.checkpoint || {};
+  const cvm = ck.cv_metrics || {};
+  const views = last.views || {};
+  const heads = [["occ", "Occupancy"], ["count", "Count"], ["cls3", "Activity"], ["movement", "Movement"]];
+  let rows = heads.map(([hk, hl]) => {
+    const cells = ["fused", "csi", "radar"].map(v =>
+      `<td><strong>${txt(((views[v] || {})[hk]))}</strong><br>${actCvBadge(cvm[v + ":" + hk])}</td>`).join("");
+    return `<tr><td>${hl}</td>${cells}</tr>`;
+  }).join("");
+  $("actViews").innerHTML = `<table style="width:100%;font-size:.85rem;"><thead><tr><th style="text-align:left;">Head</th><th>Fused</th><th>CSI only</th><th>Radar only</th></tr></thead><tbody>${rows}</tbody></table>`;
+
+  // status history strip
+  const hc = $("actHistory").getContext("2d");
+  const hw = $("actHistory").width;
+  hc.clearRect(0, 0, hw, 46);
+  const hist = (a.history || []).slice(-60);
+  hist.forEach((e, i) => {
+    hc.fillStyle = ACT_STATUS_COLORS[e.status] || "var(--text-muted)";
+    hc.fillRect(i * (hw / 60), 6, Math.max(2, hw / 60 - 2), 34);
+  });
+
+  // free movement + events
+  const fm = $("actFreeMovementBtn");
+  fm.textContent = a.free_movement ? "Disable Free Movement" : "Enable Free Movement";
+  fm.style.background = a.free_movement ? "var(--warn)" : "";
+  fm.style.color = a.free_movement ? "#000" : "";
+  $("actOpenEvent").textContent = a.open_event ? `recording ${a.open_event}…` : "";
+
+  const now = Date.now();
+  if (now - actEventsFetchedAt > 5000) {
+    actEventsFetchedAt = now;
+    request("activity_events", {}).then(r => { if (r) { actEventsCache = r.events || []; renderActEvents(); } });
+  } else if (actEventsCache) {
+    renderActEvents();
+  }
+
+  // provenance
+  const prov = ck.provenance || {};
+  $("actProvenance").innerHTML = [
+    `Bundle: <span class="text-mono">models/activity-v1</span> · created ${ck.created_utc || "-"}`,
+    `Training: ${prov.dataset || "classroom 2026-12-01"} · grouped 3-fold CV on train split; frozen test evaluated once after packaging`,
+    `LOF threshold ${ck.lof_thr != null ? Number(ck.lof_thr).toFixed(3) : "-"} · window ${((ck.feature_spec || {}).window_s || 4)}s · reps ${((ck.feature_spec || {}).reps || []).join(", ")}`,
+    `<span style="color:var(--warn);font-weight:600;">Physical live validation PENDING.</span> Current evidence: offline replay of the frozen partition + sim-live pipeline checks.`,
+  ].join("<br>");
+}
+
+function renderActEvents() {
+  const el = $("actEvents");
+  if (!el) return;
+  if (!actEventsCache || !actEventsCache.length) {
+    el.innerHTML = '<p class="text-muted">No unknown events recorded. Enable Free Movement and do something the model has not seen.</p>';
+    return;
+  }
+  el.innerHTML = actEventsCache.slice(0, 12).map(ev => `
+    <div style="display:flex;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);flex-wrap:wrap;">
+      <span class="text-mono" style="font-size:.75rem;">${ev.event_id}</span>
+      <span>${ev.duration_s}s · ${ev.n_windows} windows</span>
+      <span class="text-muted" style="font-size:.78rem;">nearest: ${(ev.nearest_known || {}).cls3 || "-"}</span>
+      <span class="tag ${ev.status === "labeled" ? "tag-sim" : "tag-neutral"}">${(ev.status || "unlabeled").toUpperCase()}${ev.label ? ": " + ev.label : ""}</span>
+      <input type="text" placeholder="label" value="${ev.label || ""}" style="width:110px;" onchange="actLabel('${ev.event_id}', this.value)">
+      <input type="text" placeholder="group" value="${ev.group || ""}" style="width:110px;" onchange="actGroup('${ev.event_id}', this.value)">
+    </div>`).join("");
+}
+
+async function actLabel(eventId, label) {
+  if (!label.trim()) return;
+  await request("activity_label", { event_id: eventId, label: label.trim() });
+  actEventsFetchedAt = 0;
+}
+
+async function actGroup(eventId, group) {
+  await request("activity_group", { event_id: eventId, group: group.trim() || null });
+  actEventsFetchedAt = 0;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const fm = $("actFreeMovementBtn");
+  if (fm) fm.addEventListener("click", async () => {
+    const enable = fm.textContent.startsWith("Enable");
+    await request("free_movement", { enabled: enable });
+  });
+});
+
 function renderSpatialIntelligence(s) {
   const sp = s.spatial || {};
   const cov = sp.coverage;
