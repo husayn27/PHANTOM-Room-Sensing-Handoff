@@ -1,0 +1,479 @@
+{
+ "schema": "phantom-trial-audit-v1",
+ "generated_utc": "2026-12-01T06:13:01Z",
+ "acquisition": "recordings/bedroom/acquisition-20261130T191200Z-wireless-pathb-b64",
+ "offset_ns": 0,
+ "offset_uncertainty_s": 0.5,
+ "trim_margin_s": 1.0,
+ "journal_stats": {
+  "radar1": {
+   "packets": 35431,
+   "span_s": 4228.29,
+   "hz": 8.379,
+   "max_gap_s": 685.02,
+   "gaps_over_1s": 1,
+   "monotonic": true,
+   "expected_hz": 10.0
+  },
+  "csi1": {
+   "packets": 69829,
+   "span_s": 4228.46,
+   "hz": 16.514,
+   "max_gap_s": 684.869,
+   "gaps_over_1s": 3,
+   "monotonic": true,
+   "expected_hz": 20.0
+  },
+  "radar2": {
+   "packets": 35212,
+   "span_s": 4228.42,
+   "hz": 8.327,
+   "max_gap_s": 684.297,
+   "gaps_over_1s": 3,
+   "monotonic": true,
+   "expected_hz": 10.0
+  },
+  "accelerometer1": {
+   "packets": 35209,
+   "span_s": 4228.39,
+   "hz": 8.327,
+   "max_gap_s": 684.289,
+   "gaps_over_1s": 3,
+   "monotonic": true,
+   "expected_hz": 10.0
+  },
+  "light1": {
+   "packets": 35209,
+   "span_s": 4228.39,
+   "hz": 8.327,
+   "max_gap_s": 684.289,
+   "gaps_over_1s": 3,
+   "monotonic": true,
+   "expected_hz": 10.0
+  }
+ },
+ "board_kinds": {
+  "radar1": {
+   "start": 1,
+   "segment": 2,
+   "connection": 4,
+   "wireless_receipt": 36136,
+   "packet": 35431,
+   "health": 10,
+   "node_health": 708,
+   "fault": 1,
+   "stop": 1
+  },
+  "radar2": {
+   "start": 1,
+   "segment": 4,
+   "connection": 8,
+   "wireless_receipt": 140948,
+   "csi_packet": 69829,
+   "packet": 35212,
+   "peripheral_packet": 35209,
+   "health": 22,
+   "node_health": 705,
+   "fault": 3,
+   "stop": 1
+  }
+ },
+ "parse_errors": {
+  "radar1": 0,
+  "radar2": 0
+ },
+ "journal_events": [
+  {
+   "board": "radar1",
+   "kind": "segment",
+   "host_ns": 1796084983289718000,
+   "reason": "Operator connect",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "segment",
+   "host_ns": 1796084983290111000,
+   "reason": "Operator connect",
+   "epoch": 1
+  },
+  {
+   "board": "radar1",
+   "kind": "connection",
+   "host_ns": 1796084983290275000,
+   "reason": "connected",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "connection",
+   "host_ns": 1796084983290577000,
+   "reason": "connected",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796084983394385000,
+   "reason": "AVAILABLE",
+   "epoch": 1
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796084983395607000,
+   "reason": "AVAILABLE",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796085208364513000,
+   "reason": "STALE",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "fault",
+   "host_ns": 1796085211165693000,
+   "reason": "CSI device reset; explicit new run required",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "connection",
+   "host_ns": 1796085211189205000,
+   "reason": "disconnected",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796085211189370000,
+   "reason": "DISCONNECTED",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "segment",
+   "host_ns": 1796085211694717000,
+   "reason": "CSI device reset; explicit new run required",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "connection",
+   "host_ns": 1796085211695224000,
+   "reason": "connected",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796085211796195000,
+   "reason": "AVAILABLE",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796086319307737000,
+   "reason": null,
+   "epoch": 2
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796086433061310000,
+   "reason": null,
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796086433062203000,
+   "reason": null,
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796086560677547000,
+   "reason": "STALE",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "fault",
+   "host_ns": 1796086577152778000,
+   "reason": "CSI device reset; explicit new run required",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "connection",
+   "host_ns": 1796086577166781000,
+   "reason": "disconnected",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796086577166920000,
+   "reason": "DISCONNECTED",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "segment",
+   "host_ns": 1796086577672525000,
+   "reason": "CSI device reset; explicit new run required",
+   "epoch": 3
+  },
+  {
+   "board": "radar2",
+   "kind": "connection",
+   "host_ns": 1796086577674247000,
+   "reason": "connected",
+   "epoch": 3
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796086577779208000,
+   "reason": "AVAILABLE",
+   "epoch": 3
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796086580167235000,
+   "reason": "STALE",
+   "epoch": 3
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796086580292901000,
+   "reason": "STALE",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796087263454710000,
+   "reason": null,
+   "epoch": 3
+  },
+  {
+   "board": "radar2",
+   "kind": "fault",
+   "host_ns": 1796087263536023000,
+   "reason": "CSI sequence reset; explicit new run required",
+   "epoch": 3
+  },
+  {
+   "board": "radar2",
+   "kind": "connection",
+   "host_ns": 1796087263554964000,
+   "reason": "disconnected",
+   "epoch": 3
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796087263555132000,
+   "reason": "DISCONNECTED",
+   "epoch": 3
+  },
+  {
+   "board": "radar1",
+   "kind": "fault",
+   "host_ns": 1796087263581796000,
+   "reason": "Bridge reset/nonmonotonic data; explicit new segment required",
+   "epoch": 1
+  },
+  {
+   "board": "radar1",
+   "kind": "connection",
+   "host_ns": 1796087263614859000,
+   "reason": "disconnected",
+   "epoch": 1
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796087263614960000,
+   "reason": "DISCONNECTED",
+   "epoch": 1
+  },
+  {
+   "board": "radar2",
+   "kind": "segment",
+   "host_ns": 1796087264060616000,
+   "reason": "Serial disconnected",
+   "epoch": 4
+  },
+  {
+   "board": "radar2",
+   "kind": "connection",
+   "host_ns": 1796087264061521000,
+   "reason": "connected",
+   "epoch": 4
+  },
+  {
+   "board": "radar1",
+   "kind": "segment",
+   "host_ns": 1796087264120219000,
+   "reason": "Bridge reset/nonmonotonic data; explicit new segment required",
+   "epoch": 2
+  },
+  {
+   "board": "radar1",
+   "kind": "connection",
+   "host_ns": 1796087264120661000,
+   "reason": "connected",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796087264166673000,
+   "reason": "AVAILABLE",
+   "epoch": 4
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796087264229301000,
+   "reason": "AVAILABLE",
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796087447031786000,
+   "reason": null,
+   "epoch": 4
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796087832181077000,
+   "reason": null,
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796088633532532000,
+   "reason": null,
+   "epoch": 4
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796088717292248000,
+   "reason": null,
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796088717621065000,
+   "reason": null,
+   "epoch": 4
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796088717663111000,
+   "reason": null,
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796088835581069000,
+   "reason": null,
+   "epoch": 4
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796088947771608000,
+   "reason": null,
+   "epoch": 4
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796088955112727000,
+   "reason": null,
+   "epoch": 4
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796088955145725000,
+   "reason": null,
+   "epoch": 2
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796089051890528000,
+   "reason": null,
+   "epoch": 4
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796089071812460000,
+   "reason": null,
+   "epoch": 4
+  },
+  {
+   "board": "radar1",
+   "kind": "connection",
+   "host_ns": 1796089211737213000,
+   "reason": "disconnected",
+   "epoch": 2
+  },
+  {
+   "board": "radar1",
+   "kind": "health",
+   "host_ns": 1796089211737916000,
+   "reason": "DISCONNECTED",
+   "epoch": 2
+  },
+  {
+   "board": "radar1",
+   "kind": "stop",
+   "host_ns": 1796089211738410000,
+   "reason": null,
+   "epoch": null
+  },
+  {
+   "board": "radar2",
+   "kind": "connection",
+   "host_ns": 1796089211819889000,
+   "reason": "disconnected",
+   "epoch": 4
+  },
+  {
+   "board": "radar2",
+   "kind": "health",
+   "host_ns": 1796089211820109000,
+   "reason": "DISCONNECTED",
+   "epoch": 4
+  },
+  {
+   "board": "radar2",
+   "kind": "stop",
+   "host_ns": 1796089211820329000,
+   "reason": null,
+   "epoch": null
+  }
+ ]
+}

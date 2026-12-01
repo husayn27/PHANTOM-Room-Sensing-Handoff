@@ -1,0 +1,2 @@
+{"ts": "2026-12-01T06:13:39Z", "load1": 4.49, "load5": 6.42, "load15": 5.91, "disk_free_gib": 68.45, "swap_gib": 4.69, "mem": {}, "level": "warn"}
+{"ts": "2026-12-01T06:14:39Z", "load1": 5.15, "load5": 6.19, "load15": 5.85, "disk_free_gib": 68.45, "swap_gib": 4.69, "mem": {}, "level": "warn"}

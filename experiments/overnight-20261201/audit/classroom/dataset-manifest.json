@@ -1,0 +1,1379 @@
+{
+ "schema": "phantom-dataset-v1",
+ "frozen_utc": "2026-12-01T06:12:22Z",
+ "acquisition": "recordings/classroom/acquisition-20261201T014041Z-classroom",
+ "trials_path": "experiments/classroom/trials/session-20261201T014051Z/trials.jsonl",
+ "trials_sha256": "343b150f00e92bc49c7cc9686deac3b848c173c62ac8a437062f46d4e9244f97",
+ "offset_ns": 1796081063865600000,
+ "trim_margin_s": 1.0,
+ "splits": {
+  "train": [
+   "T001",
+   "T002",
+   "T002r1",
+   "T004",
+   "T006",
+   "T007",
+   "T009",
+   "T010",
+   "T012",
+   "T013",
+   "T018",
+   "T019",
+   "T021",
+   "T022",
+   "T024",
+   "T025",
+   "T027",
+   "T030",
+   "T036",
+   "T037",
+   "T039",
+   "T040",
+   "T041",
+   "T042",
+   "T043",
+   "T044",
+   "T045",
+   "T046",
+   "T047",
+   "T048",
+   "T049",
+   "T050",
+   "T051",
+   "T052",
+   "T053",
+   "T054",
+   "T055",
+   "T056",
+   "T057",
+   "T058",
+   "T059",
+   "T060",
+   "T061",
+   "T067",
+   "T068",
+   "T069",
+   "T070",
+   "T071",
+   "T072",
+   "T073",
+   "T074",
+   "T075",
+   "T076",
+   "T077",
+   "T080"
+  ],
+  "test": [
+   "T005",
+   "T008",
+   "T011",
+   "T014",
+   "T020",
+   "T023",
+   "T026",
+   "T029",
+   "T032",
+   "T038"
+  ]
+ },
+ "verdicts": {
+  "valid": [
+   "T002",
+   "T002r1",
+   "T004",
+   "T005",
+   "T006",
+   "T007",
+   "T008",
+   "T009",
+   "T010",
+   "T011",
+   "T012",
+   "T013",
+   "T014",
+   "T018",
+   "T019",
+   "T020",
+   "T021",
+   "T022",
+   "T023",
+   "T024",
+   "T025",
+   "T026",
+   "T027",
+   "T029",
+   "T030",
+   "T032",
+   "T036",
+   "T037",
+   "T038",
+   "T039",
+   "T040",
+   "T041",
+   "T042",
+   "T043",
+   "T044",
+   "T046",
+   "T047",
+   "T048",
+   "T053",
+   "T055",
+   "T056",
+   "T057",
+   "T058",
+   "T059",
+   "T060",
+   "T061",
+   "T067",
+   "T068",
+   "T069",
+   "T070",
+   "T071",
+   "T072",
+   "T073",
+   "T074",
+   "T075",
+   "T076",
+   "T077",
+   "T080"
+  ],
+  "questionable": [
+   "T001",
+   "T045",
+   "T049",
+   "T050",
+   "T051",
+   "T054"
+  ],
+  "invalid": [
+   "T052"
+  ]
+ },
+ "trials": [
+  {
+   "trial_id": "T001",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 0,
+   "participants": {},
+   "two_person_activity": null,
+   "activity": "empty_room",
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 11944561388000,
+   "end_mono_ns": 11950116833000,
+   "verdict": "questionable"
+  },
+  {
+   "trial_id": "T002",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 0,
+   "participants": {},
+   "two_person_activity": null,
+   "activity": "empty_room",
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 11957605266000,
+   "end_mono_ns": 12017704678000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T002r1",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 0,
+   "participants": {},
+   "two_person_activity": null,
+   "activity": "empty_room",
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12180689292000,
+   "end_mono_ns": 12194895999000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T004",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "sitting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12407963756000,
+   "end_mono_ns": 12444176816000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T005",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "sitting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12452850315000,
+   "end_mono_ns": 12507384041000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T006",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "standing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12519131040000,
+   "end_mono_ns": 12575732673000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T007",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "standing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12585349354000,
+   "end_mono_ns": 12643187205000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T008",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "standing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12664277532000,
+   "end_mono_ns": 12745634196000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T009",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12754321322000,
+   "end_mono_ns": 12820847372000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T010",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12830204609000,
+   "end_mono_ns": 12871713739000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T011",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12878889491000,
+   "end_mono_ns": 12951806494000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T012",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "fast_walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 12962563756000,
+   "end_mono_ns": 13022735239000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T013",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "fast_walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13030686734000,
+   "end_mono_ns": 13072183561000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T014",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "fast_walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13079962812000,
+   "end_mono_ns": 13117536526000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T015",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "typing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T016",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "typing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T017",
+   "status": "skipped",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "typing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T018",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "hand_waving"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13166062884000,
+   "end_mono_ns": 13201930496000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T019",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "hand_waving"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13208916004000,
+   "end_mono_ns": 13255273053000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T020",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "hand_waving"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13261276512000,
+   "end_mono_ns": 13358973548000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T021",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "sitting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13477847365000,
+   "end_mono_ns": 13555615057000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T022",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "sitting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13570477781000,
+   "end_mono_ns": 13631694067000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T023",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "sitting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13692706243000,
+   "end_mono_ns": 13834189186000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T024",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "standing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13863215253000,
+   "end_mono_ns": 13952636656000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T025",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "standing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 13959532114000,
+   "end_mono_ns": 13994553810000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T026",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "standing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14019751443000,
+   "end_mono_ns": 14099246724000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T027",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14106129938000,
+   "end_mono_ns": 14148480519000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T028",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T029",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14159743002000,
+   "end_mono_ns": 14186598971000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T030",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "fast_walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14193011818000,
+   "end_mono_ns": 14231939195000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T031",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "fast_walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T032",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "fast_walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14250706519000,
+   "end_mono_ns": 14282710941000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T033",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "typing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T034",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "typing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T035",
+   "status": "skipped",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "typing"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T036",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "hand_waving"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14310154783000,
+   "end_mono_ns": 14331906572000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T037",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "hand_waving"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14338188308000,
+   "end_mono_ns": 14375147051000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T038",
+   "status": "done",
+   "split": "test",
+   "occupant_count": 1,
+   "participants": {
+    "P2": "hand_waving"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14381092263000,
+   "end_mono_ns": 14401602142000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T039",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "raising_hand"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14408856672000,
+   "end_mono_ns": 14489040955000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T040",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "raising_hand"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14498248273000,
+   "end_mono_ns": 14546740082000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T041",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "bending"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14560379591000,
+   "end_mono_ns": 14598588352000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T042",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "bending"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14623143941000,
+   "end_mono_ns": 14664742768000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T043",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "squatting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14682468479000,
+   "end_mono_ns": 14728577295000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T044",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "squatting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14739556000000,
+   "end_mono_ns": 14789051589000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T045",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "entering"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14819816428000,
+   "end_mono_ns": 14827133651000,
+   "verdict": "questionable"
+  },
+  {
+   "trial_id": "T046",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "entering"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14845857418000,
+   "end_mono_ns": 14855324545000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T047",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "exiting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14866670378000,
+   "end_mono_ns": 14879959188000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T048",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "exiting"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14907483332000,
+   "end_mono_ns": 14920849476000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T049",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "sit_to_stand"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14942835426000,
+   "end_mono_ns": 14950266904000,
+   "verdict": "questionable"
+  },
+  {
+   "trial_id": "T050",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "sit_to_stand"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14959112541000,
+   "end_mono_ns": 14964831616000,
+   "verdict": "questionable"
+  },
+  {
+   "trial_id": "T051",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "stand_to_sit"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 14998084225000,
+   "end_mono_ns": 15003738802000,
+   "verdict": "questionable"
+  },
+  {
+   "trial_id": "T052",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "stand_to_sit"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15013965553000,
+   "end_mono_ns": 15017541035000,
+   "verdict": "invalid"
+  },
+  {
+   "trial_id": "T053",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_sitting",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15059132862000,
+   "end_mono_ns": 15093974545000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T054",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_sitting",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15103488053000,
+   "end_mono_ns": 15135415537000,
+   "verdict": "questionable"
+  },
+  {
+   "trial_id": "T055",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_standing",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15159952631000,
+   "end_mono_ns": 15198369880000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T056",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_standing",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15205503988000,
+   "end_mono_ns": 15252747707000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T057",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_walking",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15265864398000,
+   "end_mono_ns": 15353613146000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T058",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_walking",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15361091442000,
+   "end_mono_ns": 15425328233000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T059",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "one_sitting_one_walking",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15440974285000,
+   "end_mono_ns": 15479292728000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T060",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "one_sitting_one_walking",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15487200037000,
+   "end_mono_ns": 15513381913000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T061",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "one_standing_one_walking",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15522716706000,
+   "end_mono_ns": 15598680779000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T062",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "one_standing_one_walking",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T063",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "crossing_paths",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T064",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "crossing_paths",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T065",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "opposite_directions",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T066",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "opposite_directions",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T067",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "same_direction",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15860467598000,
+   "end_mono_ns": 15893185027000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T068",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "same_direction",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15899405689000,
+   "end_mono_ns": 15922686871000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T069",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_entering",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15936518234000,
+   "end_mono_ns": 15946871403000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T070",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_entering",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15962415482000,
+   "end_mono_ns": 15972938034000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T071",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_exiting",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 15980445601000,
+   "end_mono_ns": 15992682784000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T072",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "both_exiting",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 16011521695000,
+   "end_mono_ns": 16025023227000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T073",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "one_enters_one_stationary",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 16035306376000,
+   "end_mono_ns": 16048928271000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T074",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "one_enters_one_stationary",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 16058384190000,
+   "end_mono_ns": 16070904587000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T075",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "one_exits_one_stationary",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 16079020740000,
+   "end_mono_ns": 16094645120000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T076",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 2,
+   "participants": {},
+   "two_person_activity": "one_exits_one_stationary",
+   "activity": null,
+   "spatial_tag": "between_nodes",
+   "distance_m": null,
+   "start_mono_ns": 16101376067000,
+   "end_mono_ns": 16113870011000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T077",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "off_path",
+   "distance_m": null,
+   "start_mono_ns": 16124283928000,
+   "end_mono_ns": 16136131392000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T078",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "off_path",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T079",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "outside_mmwave",
+   "distance_m": null,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T080",
+   "status": "done",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "outside_mmwave",
+   "distance_m": null,
+   "start_mono_ns": 16157817006000,
+   "end_mono_ns": 16179285145000,
+   "verdict": "valid"
+  },
+  {
+   "trial_id": "T081",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "distance_variant",
+   "distance_m": 1.5,
+   "verdict": "skipped"
+  },
+  {
+   "trial_id": "T082",
+   "status": "skipped",
+   "split": "train",
+   "occupant_count": 1,
+   "participants": {
+    "P1": "walking"
+   },
+   "two_person_activity": null,
+   "activity": null,
+   "spatial_tag": "distance_variant",
+   "distance_m": 6.0,
+   "verdict": "skipped"
+  }
+ ]
+}
