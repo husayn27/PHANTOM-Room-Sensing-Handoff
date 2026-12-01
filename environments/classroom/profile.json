@@ -1,0 +1,15 @@
+{
+  "schema": "phantom-environment-v1",
+  "id": "classroom",
+  "name": "Classroom",
+  "created_utc": "20261201T012227Z",
+  "ground_truth": "TRIAL_CONDUCTOR_JOURNAL",
+  "geometry_status": "MEASURED_ON_SITE",
+  "calibration_status": "ORIGINAL_MODEL_UNCALIBRATED_IN_NEW_ROOM",
+  "training_environment": "original-room",
+  "deployment": "experiments/phase8-adaptive-20261128/run-01",
+  "recordings_root": "recordings/classroom",
+  "sessions_root": "experiments/classroom/live-sessions",
+  "active_acquisition": null,
+  "notes": "Two participants, guided trials via /trials conductor. Original calibration and model weights preserved; comparison predictions (wifi/radar/combined) journaled every decision. Trial labels in experiments/classroom/trials/<session>/trials.jsonl + manifest.json."
+}

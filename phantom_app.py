@@ -43,6 +43,7 @@ from phantom_live_session import LiveSession
 from phantom_modular_adapters import CrossEnvironmentManager
 from phantom_recording import encode, sha
 import phantom_sensing_modes as SM
+import phantom_trials as PT
 import phantom_spatial as S
 import phantom_spatial10 as SP
 import phantom_supervisor as V
@@ -366,8 +367,15 @@ class UnifiedApp(L9.Live9):
     """Unified application backend supporting complete replay transport and explainability."""
 
     def __init__(self, deployment_dir, recordings_dir, run9_dir=None, history_file=None, room_file=None,
-                 source=None, mode=None, baseline=None, session_dir=None, environment=None, **kw):
+                 source=None, mode=None, baseline=None, session_dir=None, environment=None,
+                 trials_dir=None, collector_url="http://localhost:8772", **kw):
         self.environment = dict(environment or {"id": "original-room", "name": "Original room"})
+        # Classroom data-collection conductor (phantom_trials). Named trial_conductor
+        # because Live9 already owns self.trials (the replay catalog). Created lazily
+        # on the first trial_* action so replay-only sessions pay nothing.
+        self.trial_conductor = None
+        self.trials_dir = Path(trials_dir) if trials_dir else None
+        self.collector_url = collector_url
         # Active decision engine. All three modality pipelines always run (see
         # _compare_modalities); this selects which one is routed to the tracker,
         # automation, supervisor and history. Default is the combined engine:
@@ -937,6 +945,42 @@ class UnifiedApp(L9.Live9):
             r["anchor"] = self.clock()
         r["speed"] = s
 
+    def _trial_conductor(self):
+        """Lazy TrialConductor: default prioritized sequence, collector health gate."""
+        if self.trial_conductor is None:
+            if not self.trials_dir:
+                raise ValueError("Trial collection not configured (launch with --trials-dir)")
+            self.trial_conductor = PT.TrialConductor(
+                str(self.trials_dir),
+                sequence=PT.default_sequence(),
+                health_fn=lambda: PT.default_health(f"{self.collector_url}/api/state"),
+                cue_fn=PT.default_cue,
+                countdown_s=5.0)
+        return self.trial_conductor
+
+    def _trial_action(self, op, body):
+        tc = self._trial_conductor()
+        if op == "state":
+            return {"trials": tc.state()}
+        if op == "setup":
+            return {"trials": tc.setup(
+                room=body.get("room", ""),
+                participants=body.get("participants"),
+                sensor_positions=body.get("sensor_positions", ""),
+                acquisition_dir=body.get("acquisition_dir", ""),
+                environment_notes=body.get("notes", ""))}
+        if op == "start":
+            return {"trials": tc.start()}
+        if op == "stop":
+            return {"trials": tc.stop(notes=body.get("notes", ""))}
+        if op == "skip":
+            return {"trials": tc.skip(reason=body.get("reason", ""))}
+        if op == "repeat":
+            return {"trials": tc.repeat()}
+        if op == "select":
+            return {"trials": tc.select(body.get("trial_id"))}
+        raise ValueError(f"Unknown trial operation {op!r}")
+
     def action(self, name, body):
         with self.lock:
             if name == "wifi_empty_reference":
@@ -1069,6 +1113,8 @@ class UnifiedApp(L9.Live9):
                 if self.uncertainty_report is None:
                     self.uncertainty_report = U.run_uncertainty_report(self)
                 return self.uncertainty_report
+            elif name.startswith("trial_"):
+                return self._trial_action(name[len("trial_"):], body)
             else:
                 return super().action(name, body)
 
@@ -1289,6 +1335,9 @@ class UnifiedApp(L9.Live9):
         base["failure_experiment_types"] = dict(B.FAILURE_TYPES)
         base["uncertainty_report"] = self.uncertainty_report
         base["live_session"] = self.session.summary(self.clock()) if self.session else None
+        # Classroom trial conductor (None until the first trial_* action creates it).
+        base["collection_trials"] = self.trial_conductor.state() if self.trial_conductor else None
+        base["trials_configured"] = bool(self.trials_dir)
         base["environment"] = self.environment if self.mode == "LIVE" and not self.sim_live else dict(id="original-room", name="Original-room replay")
         base["inference_mode"] = self.inference_mode
         base["comparison"] = self.comparison
@@ -1411,6 +1460,13 @@ def app_handler(app: UnifiedApp, token: str, html_path: Path):
                 self.end_headers()
                 return
 
+            if clean_path == "/trials":
+                try:
+                    html = html_path.with_name("phantom_trials.html").read_text(encoding="utf-8")
+                    return self.send(200, html.replace("__TOKEN__", token), "text/html")
+                except Exception as exc:
+                    return self.send(500, {"error": f"Failed reading trials page: {exc}"})
+
             if clean_path == "/api/state":
                 return self.send(200, app.state())
             if clean_path == "/wifi.js":
@@ -1499,6 +1555,10 @@ def main():
     p.add_argument("--http-port", type=int, default=8776, help="Port to serve the unified studio app")
     p.add_argument("--sessions", type=Path, default=HERE / "experiments" / "live-sessions",
                    help="Folder for continuous LIVE decision recordings")
+    p.add_argument("--trials-dir", type=Path,
+                   help="Classroom trial-conductor session folder (trials.jsonl + manifest.json)")
+    p.add_argument("--collector-url", default="http://localhost:8772",
+                   help="Collector base URL for the trial health gate")
     args = p.parse_args()
 
     # If --source not specified, check if active hardware acquisition exists
@@ -1521,6 +1581,8 @@ def main():
         session_dir=args.sessions,
         environment=json.loads(args.environment_profile.read_text()) if args.environment_profile else None,
         data=args.data,
+        trials_dir=args.trials_dir,
+        collector_url=args.collector_url,
     )
     token = secrets.token_hex(24)
     html_file = HERE / "phantom_app.html"
