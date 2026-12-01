@@ -10,6 +10,6 @@
   "deployment": "experiments/phase8-adaptive-20261128/run-01",
   "recordings_root": "recordings/classroom",
   "sessions_root": "experiments/classroom/live-sessions",
-  "active_acquisition": null,
+  "active_acquisition": "recordings/classroom/acquisition-20261201T014041Z-classroom",
   "notes": "Two participants, guided trials via /trials conductor. Original calibration and model weights preserved; comparison predictions (wifi/radar/combined) journaled every decision. Trial labels in experiments/classroom/trials/<session>/trials.jsonl + manifest.json."
 }

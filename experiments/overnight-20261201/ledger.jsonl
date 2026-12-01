@@ -1,0 +1,1 @@
+{"ts": "2026-12-01T06:07:52Z", "phase": "P0", "event": "mission_start", "detail": "Collection complete: 65 done / 17 skipped, 2575 s labeled. Stack finalized. Checkpoint backups/overnight-checkpoint-20261201 created and hashed. Bedroom/phase7 preserved in place (read-only research policy).", "commit": "9341ba8"}
