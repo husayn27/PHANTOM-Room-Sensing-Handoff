@@ -1,0 +1,304 @@
+{
+ "schema": "phantom-openset-classroom-v1",
+ "generated_utc": "2026-12-01T06:35:09Z",
+ "reps": [
+  "common_mode",
+  "norm_amp"
+ ],
+ "length_s": 4.0,
+ "class_group_counts": {
+  "sitting": 3,
+  "standing": 4,
+  "walking": 5,
+  "fast_walking": 3,
+  "hand_waving": 4,
+  "raising_hand": 2,
+  "bending": 2,
+  "squatting": 2,
+  "entering": 2,
+  "exiting": 2,
+  "sit_to_stand": 2,
+  "stand_to_sit": 1,
+  "two_person:both_sitting": 2,
+  "two_person:both_standing": 2,
+  "two_person:both_walking": 2,
+  "two_person:one_sitting_one_walking": 2,
+  "two_person:one_standing_one_walking": 1,
+  "two_person:same_direction": 2,
+  "two_person:both_entering": 2,
+  "two_person:both_exiting": 2,
+  "two_person:one_enters_one_stationary": 2,
+  "two_person:one_exits_one_stationary": 2
+ },
+ "note": "LAO on train split only; grouped by trial",
+ "lao_single_person": [
+  {
+   "unknown": "sitting",
+   "n_unknown_windows": 83,
+   "n_unknown_trials": 3,
+   "known_acc_retained": 0.4557,
+   "methods": {
+    "rf_maxprob": {
+     "auroc": 0.3253,
+     "ap": 0.1502,
+     "fpr_at_95tpr": 1.0
+    },
+    "rf_margin": {
+     "auroc": 0.3325,
+     "ap": 0.1552,
+     "fpr_at_95tpr": 1.0
+    },
+    "rf_entropy": {
+     "auroc": 0.3357,
+     "ap": 0.152,
+     "fpr_at_95tpr": 1.0
+    },
+    "isoforest": {
+     "auroc": 0.2602,
+     "ap": 0.1333,
+     "fpr_at_95tpr": 0.9541
+    },
+    "lof": {
+     "auroc": 0.8241,
+     "ap": 0.761,
+     "fpr_at_95tpr": 0.8746
+    },
+    "centroid": {
+     "auroc": 0.5169,
+     "ap": 0.1986,
+     "fpr_at_95tpr": 0.8226
+    },
+    "logreg_maxprob": {
+     "auroc": 0.497,
+     "ap": 0.2161,
+     "fpr_at_95tpr": 0.8593
+    }
+   }
+  },
+  {
+   "unknown": "standing",
+   "n_unknown_windows": 113,
+   "n_unknown_trials": 4,
+   "known_acc_retained": 0.7239,
+   "methods": {
+    "rf_maxprob": {
+     "auroc": 0.3512,
+     "ap": 0.2293,
+     "fpr_at_95tpr": 0.9024
+    },
+    "rf_margin": {
+     "auroc": 0.3433,
+     "ap": 0.2149,
+     "fpr_at_95tpr": 0.899
+    },
+    "rf_entropy": {
+     "auroc": 0.3514,
+     "ap": 0.2492,
+     "fpr_at_95tpr": 0.9158
+    },
+    "isoforest": {
+     "auroc": 0.4289,
+     "ap": 0.2456,
+     "fpr_at_95tpr": 0.936
+    },
+    "lof": {
+     "auroc": 0.8457,
+     "ap": 0.5895,
+     "fpr_at_95tpr": 0.431
+    },
+    "centroid": {
+     "auroc": 0.769,
+     "ap": 0.4551,
+     "fpr_at_95tpr": 0.5051
+    },
+    "logreg_maxprob": {
+     "auroc": 0.6479,
+     "ap": 0.3847,
+     "fpr_at_95tpr": 0.8114
+    }
+   }
+  },
+  {
+   "unknown": "walking",
+   "n_unknown_windows": 84,
+   "n_unknown_trials": 5,
+   "known_acc_retained": 0.4172,
+   "methods": {
+    "rf_maxprob": {
+     "auroc": 0.1639,
+     "ap": 0.157,
+     "fpr_at_95tpr": 0.9479
+    },
+    "rf_margin": {
+     "auroc": 0.159,
+     "ap": 0.1533,
+     "fpr_at_95tpr": 0.9479
+    },
+    "rf_entropy": {
+     "auroc": 0.171,
+     "ap": 0.1662,
+     "fpr_at_95tpr": 0.9479
+    },
+    "isoforest": {
+     "auroc": 0.8774,
+     "ap": 0.4864,
+     "fpr_at_95tpr": 0.2209
+    },
+    "lof": {
+     "auroc": 0.679,
+     "ap": 0.4472,
+     "fpr_at_95tpr": 0.8344
+    },
+    "centroid": {
+     "auroc": 0.5811,
+     "ap": 0.2822,
+     "fpr_at_95tpr": 0.9325
+    },
+    "logreg_maxprob": {
+     "auroc": 0.3459,
+     "ap": 0.2942,
+     "fpr_at_95tpr": 0.9908
+    }
+   }
+  },
+  {
+   "unknown": "fast_walking",
+   "n_unknown_windows": 66,
+   "n_unknown_trials": 3,
+   "known_acc_retained": 0.5698,
+   "methods": {
+    "rf_maxprob": {
+     "auroc": 0.0778,
+     "ap": 0.1518,
+     "fpr_at_95tpr": 0.9506
+    },
+    "rf_margin": {
+     "auroc": 0.077,
+     "ap": 0.1518,
+     "fpr_at_95tpr": 0.9506
+    },
+    "rf_entropy": {
+     "auroc": 0.0784,
+     "ap": 0.1518,
+     "fpr_at_95tpr": 0.9506
+    },
+    "isoforest": {
+     "auroc": 0.8533,
+     "ap": 0.3804,
+     "fpr_at_95tpr": 0.314
+    },
+    "lof": {
+     "auroc": 0.3476,
+     "ap": 0.1168,
+     "fpr_at_95tpr": 0.968
+    },
+    "centroid": {
+     "auroc": 0.4557,
+     "ap": 0.1423,
+     "fpr_at_95tpr": 0.9506
+    },
+    "logreg_maxprob": {
+     "auroc": 0.1069,
+     "ap": 0.0923,
+     "fpr_at_95tpr": 0.9884
+    }
+   }
+  },
+  {
+   "unknown": "hand_waving",
+   "n_unknown_windows": 64,
+   "n_unknown_trials": 4,
+   "known_acc_retained": 0.3642,
+   "methods": {
+    "rf_maxprob": {
+     "auroc": 0.418,
+     "ap": 0.1269,
+     "fpr_at_95tpr": 0.7832
+    },
+    "rf_margin": {
+     "auroc": 0.4209,
+     "ap": 0.1276,
+     "fpr_at_95tpr": 0.7832
+    },
+    "rf_entropy": {
+     "auroc": 0.424,
+     "ap": 0.1272,
+     "fpr_at_95tpr": 0.7919
+    },
+    "isoforest": {
+     "auroc": 0.4669,
+     "ap": 0.1447,
+     "fpr_at_95tpr": 0.9335
+    },
+    "lof": {
+     "auroc": 0.9192,
+     "ap": 0.7328,
+     "fpr_at_95tpr": 0.3555
+    },
+    "centroid": {
+     "auroc": 0.5765,
+     "ap": 0.281,
+     "fpr_at_95tpr": 0.9191
+    },
+    "logreg_maxprob": {
+     "auroc": 0.6462,
+     "ap": 0.3161,
+     "fpr_at_95tpr": 0.8064
+    }
+   }
+  }
+ ],
+ "lao_two_person_family": {
+  "unknown": "two_person:ALL",
+  "n_unknown_windows": 272,
+  "n_unknown_trials": 19,
+  "known_acc_retained": 0.5024,
+  "methods": {
+   "rf_maxprob": {
+    "auroc": 0.5789,
+    "ap": 0.4913,
+    "fpr_at_95tpr": 0.8683
+   },
+   "rf_margin": {
+    "auroc": 0.5994,
+    "ap": 0.4991,
+    "fpr_at_95tpr": 0.861
+   },
+   "rf_entropy": {
+    "auroc": 0.498,
+    "ap": 0.4313,
+    "fpr_at_95tpr": 0.8732
+   },
+   "isoforest": {
+    "auroc": 0.8496,
+    "ap": 0.7886,
+    "fpr_at_95tpr": 0.6171
+   },
+   "lof": {
+    "auroc": 0.9419,
+    "ap": 0.9162,
+    "fpr_at_95tpr": 0.3073
+   },
+   "centroid": {
+    "auroc": 0.796,
+    "ap": 0.7653,
+    "fpr_at_95tpr": 0.7317
+   },
+   "logreg_maxprob": {
+    "auroc": 0.6252,
+    "ap": 0.5752,
+    "fpr_at_95tpr": 0.9439
+   }
+  }
+ },
+ "summary_mean_auroc": {
+  "lof": 0.7231,
+  "centroid": 0.5798,
+  "isoforest": 0.5773,
+  "logreg_maxprob": 0.4488,
+  "rf_entropy": 0.2721,
+  "rf_maxprob": 0.2672,
+  "rf_margin": 0.2665
+ },
+ "elapsed_s": 13.4
+}
