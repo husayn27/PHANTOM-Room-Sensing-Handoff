@@ -130,6 +130,37 @@ network switch **last**, with the verification steps printed in advance; the
 user flips between networks to report. The Pi 5 path (below) removes this
 tradeoff permanently.
 
+**Update (deployed 2026-11-30):** the no-internet cost is *removed* when the
+laptop's internet comes over a second interface — the deployment uses iPhone
+USB tethering (`en7`), placed first in the macOS service order so the
+default route never touches Wi-Fi. Internet + PHANTOM-LOCAL are simultaneous.
+
+## 2b. Path B deployment verdict (2026-11-30, ACCEPT)
+
+Deployed and validated end-to-end:
+
+- TX hosts the AP (`wifi:mode sta+softAP`, AP MAC factory+1, sensing MAC
+  `1a:00:...` unchanged); DHCPS at 192.168.4.1; RX leases 192.168.4.2, rssi
+  -56..-61 dBm; laptop at manual 192.168.4.10. All five streams arrive over
+  PHW1 UDP: radar1 ~10.0 Hz, radar2 ~10.0 Hz, CSI ~19.8-20 Hz (CSI_B64),
+  accel+light ~10 Hz, health 5 s.
+- Two firmware bugs found only at live bring-up, both fixed and committed:
+  the netif-after-start replay must re-post the start *event* (the default
+  handler's `wifi_start` also registers the rxcb and netstack buffer
+  callbacks; calling `esp_netif_action_start` alone left the AP's DHCP
+  server deaf — stations associated, no leases), and `telemetry_enqueue`'s
+  2052-byte stack slot overflowed `csi_writer`'s 4096-byte stack on first
+  activation (heap-allocated now; telemetry task buffers static).
+- A/B harness vs the USB-serial baseline: **ACCEPT** — CSI 19.84 Hz, gap
+  fraction 0.78% (control 1.05%), CRC failures 0, phase coherence 0.9958
+  (control 0.9888), radar/aux 10.000 Hz, drops 0, latency p95 3.3 ms.
+  UDP datagram loss 0 over the first soak; RX reboot recovery < 20 s.
+- CSI integrity invariants hold: callback + pacing untouched, channel unity
+  (AP, ESP-NOW peer, set_channel all 11), MAC filter unaffected (beacon
+  BSSID is the factory+1 AP MAC), records schema stable (rssi honestly NA
+  on the AP host).
+- Deployment artifacts + collector command: `backups/wireless-pathb-20261130/manifest.json`.
+
 ## 3. Pi 5 evolution path (investigated, not built today)
 
 - Pi 5 hosts PHANTOM-LOCAL with `hostapd` on its Wi-Fi (ch 11) and keeps
