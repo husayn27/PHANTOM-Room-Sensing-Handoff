@@ -44,6 +44,10 @@ from phantom_modular_adapters import CrossEnvironmentManager
 from phantom_recording import encode, sha
 import phantom_sensing_modes as SM
 import phantom_trials as PT
+import device_registry as DREG
+import hdi_plan as HPLAN
+import hdi_room as HROOM
+import phantom_hdi as HDI
 import phantom_spatial as S
 import phantom_spatial10 as SP
 import phantom_supervisor as V
@@ -389,6 +393,13 @@ class UnifiedApp(L9.Live9):
         self.trial_conductor = None
         self.trials_dir = Path(trials_dir) if trials_dir else None
         self.collector_url = collector_url
+        # HDI (Human & Device Intelligence) guided-acquisition workspace.
+        # Same lazy pattern as trial_conductor; the /hdi page and hdi_*
+        # actions pay nothing until first used.
+        self.hdi_conductor = None
+        self.hdi_dir = Path(kw.pop("hdi_dir", HERE / "recordings" / "hdi"))
+        self.hdi_registry = None
+        self.hdi_room = None
         # Active decision engine. All three modality pipelines always run (see
         # _compare_modalities); this selects which one is routed to the tracker,
         # automation, supervisor and history. Default is the combined engine:
@@ -1032,6 +1043,151 @@ class UnifiedApp(L9.Live9):
             return {"trials": tc.select(body.get("trial_id"))}
         raise ValueError(f"Unknown trial operation {op!r}")
 
+    # ------------------------------------------------------------- HDI workspace
+    def _hdi_conductor(self):
+        if self.hdi_conductor is None:
+            self.hdi_dir.mkdir(parents=True, exist_ok=True)
+            self.hdi_conductor = HDI.HDIConductor(
+                str(self.hdi_dir),
+                health_fn=lambda: PT.default_health(f"{self.collector_url}/api/state"),
+                cue_fn=PT.default_cue, countdown_s=5.0, auto_stop=True)
+        return self.hdi_conductor
+
+    def _hdi_registry(self):
+        if self.hdi_registry is None:
+            self.hdi_dir.mkdir(parents=True, exist_ok=True)
+            self.hdi_registry = DREG.DeviceRegistry(str(self.hdi_dir / "devices.json"))
+        return self.hdi_registry
+
+    def _hdi_room(self):
+        if self.hdi_room is None:
+            path = self.hdi_dir / "room.json"
+            if path.exists():
+                self.hdi_room = HROOM.HDIRoom.load(str(path))
+            else:
+                self.hdi_room = HROOM.classroom_default()
+        return self.hdi_room
+
+    def _hdi_state(self):
+        """Full workspace snapshot for /api/hdi/state."""
+        hc = self._hdi_conductor()
+        room = self._hdi_room()
+        st = hc.state()
+        st["readiness"] = hc.readiness(
+            registry=self._hdi_registry(),
+            room_ok=bool(room.zones and room.sensors))
+        st["registry"] = self._hdi_registry().state()
+        st["plan_blocks"] = [{
+            "block": bk, "title": HPLAN.plan()["blocks"][bk]["title"],
+            "n_trials": len(HPLAN.plan()["blocks"][bk]["trials"]),
+            "note": HPLAN.plan()["blocks"][bk].get("note")}
+            for bk in "ABCDEFG"]
+        st["room"] = {"width_m": room.width_m, "length_m": room.length_m,
+                      "sensors": room.sensors,
+                      "zones": [{"name": z.name,
+                                 "label": HROOM.ZONE_LABELS.get(z.name, z.name),
+                                 "polygon": [list(p) for p in z.polygon]}
+                                for z in room.zones]}
+        st["compat_protocol"] = DREG.compatibility_check_protocol()
+        st["done"] = [{"trial_id": r["trial_id"], "status": r.get("status"),
+                       "split": r.get("split"), "blind": r.get("blind", False),
+                       "sealed": r.get("sealed", True),
+                       "duration_actual_s": r.get("duration_actual_s"),
+                       "n_annotations": len(r.get("annotations") or [])}
+                      for r in hc.done]
+        st["e_pending"] = [{"trial_id": t["trial_id"],
+                            "duration_s": t.get("duration_s"),
+                            "instruction": t.get("instruction")}
+                           for t in hc.e_phases]
+        return st
+
+    def _hdi_action(self, op, body):
+        hc = self._hdi_conductor()
+        reg = self._hdi_registry()
+        if op == "state":
+            return {"hdi": self._hdi_state()}
+        if op == "plan":
+            return {"hdi_plan": HPLAN.plan()}
+        if op == "setup":
+            kw = {}
+            if "room" in body:
+                kw["room"] = body["room"]
+            if "participants" in body:
+                kw["participants"] = body["participants"]
+            if "environment_notes" in body:
+                kw["environment_notes"] = body["environment_notes"]
+            if "acquisition_dir" in body:
+                kw["acquisition_dir"] = body["acquisition_dir"]
+            kw["sensors"] = [s["sensor_id"] for s in self._hdi_room().sensors]
+            kw["registry_summary"] = reg.state()["n_enrolled"]
+            return {"hdi": hc.setup(**kw)}
+        if op == "room":
+            room = self._hdi_room()
+            if "width_m" in body:
+                room.width_m = float(body["width_m"])
+                room.length_m = float(body["length_m"])
+            for s in body.get("sensors", []):
+                sid = s["sensor_id"]
+                existing = {x["sensor_id"]: x for x in room.sensors}
+                if sid in existing:
+                    existing[sid].update({k: s[k] for k in
+                                          ("x", "y", "z", "facing_deg") if k in s})
+                else:
+                    room.add_sensor(sid, s["kind"], s["x"], s["y"],
+                                    z=s.get("z", 1.0),
+                                    facing_deg=s.get("facing_deg", 0.0),
+                                    role=s.get("role"))
+            for z in body.get("zones", []):
+                if z["name"] not in room.zone_names():
+                    room.add_zone(z["name"], z["polygon"], label=z.get("label"))
+            room.save(str(self.hdi_dir / "room.json"))
+            return {"hdi": self._hdi_state()}
+        if op == "coverage":
+            room = self._hdi_room()
+            links = [(t["sensor_id"], r["sensor_id"])
+                     for t in room.sensors if t.get("role") == "tx"
+                     for r in room.sensors if r.get("role") == "rx"]
+            return {"coverage": room.zone_coverage(links)}
+        if op == "enroll":
+            return {"device": reg.enroll(body.get("device_id"),
+                                         body.get("device_type"),
+                                         consent=body.get("consent", False),
+                                         notes=body.get("notes", ""))}
+        if op == "compat":
+            return {"device": reg.set_compatibility(
+                body.get("device_id"), body.get("status"),
+                method=body.get("method"), detail=body.get("detail"))}
+        if op == "unenroll":
+            return {"device": reg.unenroll(body.get("device_id"))}
+        if op == "select":
+            return {"hdi": hc.select(body.get("trial_id"))}
+        if op == "start":
+            return {"hdi": hc.start(override_health=body.get("override_health", False))}
+        if op == "pause":
+            return {"hdi": hc.pause()}
+        if op == "resume":
+            return {"hdi": hc.resume()}
+        if op == "stop":
+            return {"hdi": hc.stop(notes=body.get("notes", ""))}
+        if op == "abort":
+            return {"hdi": hc.abort(reason=body.get("reason", ""))}
+        if op == "skip":
+            return {"hdi": hc.skip(reason=body.get("reason", ""))}
+        if op == "repeat":
+            return {"hdi": hc.repeat()}
+        if op == "annotate":
+            return {"hdi": hc.annotate(body.get("kind"), body.get("detail", ""))}
+        if op == "truth":
+            return {"hdi": hc.confirm_truth(**(body.get("fields") or {}))}
+        if op == "reveal":
+            rec = hc.reveal(body.get("trial_id"))
+            if self.blind_session is not None:
+                pass  # reveal logging is handled by the blind-replay flow
+            return {"hdi_reveal": {"trial_id": rec["trial_id"],
+                                   "revealed_utc": rec["revealed_utc"],
+                                   "truth": rec.get("truth", {})}}
+        raise ValueError(f"Unknown hdi operation {op!r}")
+
     def action(self, name, body):
         with self.lock:
             if name == "blind_reveal":
@@ -1218,6 +1374,8 @@ class UnifiedApp(L9.Live9):
                 return self.uncertainty_report
             elif name.startswith("trial_"):
                 return self._trial_action(name[len("trial_"):], body)
+            elif name.startswith("hdi_"):
+                return self._hdi_action(name[len("hdi_"):], body)
             else:
                 return super().action(name, body)
 
@@ -1630,6 +1788,17 @@ def app_handler(app: UnifiedApp, token: str, html_path: Path):
                     return self.send(500, {"error": f"Failed reading multilink page: {exc}"})
             if clean_path == "/api/multilink/state":
                 return self.send(200, app.multilink_state())
+            if clean_path == "/hdi":
+                try:
+                    html = html_path.with_name("phantom_hdi.html").read_text(encoding="utf-8")
+                    return self.send(200, html.replace("__TOKEN__", token), "text/html")
+                except Exception as exc:
+                    return self.send(500, {"error": f"Failed reading hdi page: {exc}"})
+            if clean_path == "/api/hdi/state":
+                try:
+                    return self.send(200, app._hdi_state())
+                except Exception as exc:
+                    return self.send(409, {"error": str(exc)})
             if clean_path == "/wifi.js":
                 return self.send(200, html_path.with_name("phantom_wifi_ui.js").read_text(), "application/javascript")
             if clean_path in ("/wifi-model-comparison.png", "/wifi-confusion-matrices.png") and app.wifi_research_dir:
@@ -1718,6 +1887,8 @@ def main():
                    help="Folder for continuous LIVE decision recordings")
     p.add_argument("--trials-dir", type=Path,
                    help="Classroom trial-conductor session folder (trials.jsonl + manifest.json)")
+    p.add_argument("--hdi-dir", type=Path, default=HERE / "recordings" / "hdi",
+                   help="HDI workspace folder (hdi-trials.jsonl, devices.json, room.json)")
     p.add_argument("--collector-url", default="http://localhost:8772",
                    help="Collector base URL for the trial health gate")
     p.add_argument("--multilink-registry", default=None,
@@ -1753,6 +1924,7 @@ def main():
         data=args.data,
         trials_dir=args.trials_dir,
         collector_url=args.collector_url,
+        hdi_dir=args.hdi_dir,
         multilink_registry=args.multilink_registry,
         activity_bundle=args.activity_bundle,
         blind_replay=args.blind_replay,

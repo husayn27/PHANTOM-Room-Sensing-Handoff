@@ -104,6 +104,17 @@ def test_block_e_continuous_session(tmp_path):
         c.repeat()
 
 
+def test_skip_journals_and_repeat_resurrects(tmp_path):
+    c = _mk(tmp_path)
+    c.select("A02")
+    c.skip(reason="participant not ready")
+    rec = c.done[-1]
+    assert rec["status"] == "skipped" and "start_ns" not in rec
+    assert c.state()["status"] == "idle"
+    c.repeat()
+    assert c.current["trial_id"].startswith("A02r")
+
+
 def test_blind_trial_sealed_and_reveal(tmp_path):
     c = _mk(tmp_path)
     c.select("G01")

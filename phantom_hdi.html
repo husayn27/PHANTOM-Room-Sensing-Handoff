@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PHANTOM HDI Studio - Guided Acquisition</title>
+<style>
+  :root { --bg:#0b0f14; --panel:#131a22; --line:#23303d; --fg:#dbe7f0; --dim:#7e93a6;
+          --ok:#2ecc71; --bad:#e74c3c; --warn:#f1c40f; --accent:#4aa3ff; --purp:#b07cff; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 -apple-system, "SF Pro Text", sans-serif; }
+  header { display:flex; align-items:center; gap:14px; padding:10px 20px; border-bottom:1px solid var(--line); flex-wrap:wrap; }
+  header h1 { font-size:16px; margin:0; letter-spacing:.4px; }
+  header a { color:var(--accent); text-decoration:none; font-size:13px; }
+  nav { display:flex; gap:4px; margin-left:8px; }
+  nav button { padding:7px 14px; font-size:13px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--dim); cursor:pointer; }
+  nav button.on { background:#1b2632; color:var(--fg); border-color:var(--accent); }
+  #health { margin-left:auto; font-weight:600; font-size:12px; padding:4px 12px; border-radius:12px; }
+  #health.ok { color:var(--ok); border:1px solid var(--ok); }
+  #health.bad { color:var(--bad); border:1px solid var(--bad); }
+  main { padding:14px 20px; max-width:1240px; margin:0 auto; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:14px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:14px; }
+  .card h2 { margin:0 0 10px; font-size:12px; text-transform:uppercase; letter-spacing:1px; color:var(--dim); }
+  #current { text-align:center; padding:20px; }
+  #instr { font-size:22px; font-weight:700; margin:6px auto 4px; max-width:820px; line-height:1.35; }
+  #sub { color:var(--dim); font-size:14px; }
+  .badge { font-size:11px; padding:3px 10px; border-radius:10px; border:1px solid var(--line); color:var(--dim); margin:0 3px; display:inline-block; }
+  .badge.train { color:var(--accent); border-color:var(--accent); }
+  .badge.dev { color:var(--ok); border-color:var(--ok); }
+  .badge.test { color:var(--warn); border-color:var(--warn); }
+  .badge.blind { color:var(--purp); border-color:var(--purp); }
+  .badge.waived { color:var(--bad); border-color:var(--bad); }
+  #timer { font-size:64px; font-weight:800; color:var(--warn); height:76px; line-height:76px; }
+  #timer.rec { color:var(--ok); }
+  #bar { height:8px; background:#0d141b; border-radius:4px; overflow:hidden; margin:8px auto; max-width:560px; }
+  #barfill { height:100%; background:var(--accent); width:0%; transition:width .5s; }
+  #controls { display:flex; gap:8px; justify-content:center; margin-top:10px; flex-wrap:wrap; }
+  button { font:600 14px -apple-system, sans-serif; padding:10px 18px; border-radius:8px; border:1px solid var(--line); background:#1b2632; color:var(--fg); cursor:pointer; }
+  button:disabled { opacity:.35; cursor:not-allowed; }
+  #start { background:var(--ok); border-color:var(--ok); color:#062; font-size:16px; padding:12px 36px; }
+  #stop { background:#5a2020; border-color:var(--bad); }
+  #abort { background:#4a1010; border-color:var(--bad); color:#ff9b9b; }
+  #skipb { background:#3a3320; border-color:var(--warn); }
+  .ann { font-size:12px; padding:7px 10px; }
+  .ann.f { border-color:var(--bad); color:#ff9b9b; }
+  .ann.d { border-color:var(--accent); }
+  .ann.p { border-color:var(--purp); color:#cfb0ff; }
+  label { display:block; color:var(--dim); font-size:11px; margin:7px 0 2px; }
+  input, select, textarea { width:100%; background:#0d141b; border:1px solid var(--line); color:var(--fg); border-radius:6px; padding:6px 8px; font:13px -apple-system, sans-serif; }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  td, th { text-align:left; padding:5px 7px; border-bottom:1px solid var(--line); }
+  th { color:var(--dim); font-weight:600; font-size:10.5px; text-transform:uppercase; }
+  tr.pick { cursor:pointer; } tr.pick:hover { background:#18222d; }
+  .ok { color:var(--ok); } .bad { color:var(--bad); } .warn { color:var(--warn); } .dim { color:var(--dim); }
+  #msg { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); background:#2a1414; border:1px solid var(--bad); color:#ffb3b3; padding:10px 18px; border-radius:8px; display:none; max-width:80%; z-index:9; }
+  .chk { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .chk .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+  .dot.ok { background:var(--ok); } .dot.bad { background:var(--bad); } .dot.warn { background:var(--warn); }
+  .blkhead { display:flex; align-items:center; gap:10px; cursor:pointer; padding:8px 10px; border:1px solid var(--line); border-radius:8px; margin-bottom:6px; background:#101720; }
+  .blkhead:hover { border-color:var(--accent); }
+  .blkbody { padding:4px 4px 10px; display:none; }
+  .blkbody.open { display:block; }
+  .prog { font-size:12px; color:var(--dim); margin-left:auto; }
+  .pill { font-size:10px; padding:1px 7px; border-radius:8px; border:1px solid var(--line); color:var(--dim); }
+  .hidden { display:none; }
+  .empty { color:var(--dim); font-style:italic; padding:12px; text-align:center; border:1px dashed var(--line); border-radius:8px; }
+  .small { font-size:12px; }
+  canvas { width:100%; background:#0d141b; border:1px solid var(--line); border-radius:8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>PHANTOM HDI Studio</h1>
+  <a href="/">&larr; Studio</a>
+  <nav>
+    <button data-tab="conduct" class="on">Conduct</button>
+    <button data-tab="blocks">Blocks A-G</button>
+    <button data-tab="devices">Devices</button>
+    <button data-tab="room">Room</button>
+    <button data-tab="dash">Dashboard</button>
+    <button data-tab="inventory">Inventory</button>
+  </nav>
+  <span id="health" class="bad">HEALTH -</span>
+</header>
+<main>
+  <!-- ============================== CONDUCT ============================== -->
+  <section id="tab-conduct">
+    <div class="card" id="current">
+      <h2>Current Trial <span id="curid" class="dim"></span></h2>
+      <div id="instr" class="dim">No trial selected - pick one from Blocks A-G or press START for the next queued trial.</div>
+      <div id="sub"></div>
+      <div id="badges" style="margin-top:8px"></div>
+      <div id="timer">--</div>
+      <div id="bar"><div id="barfill"></div></div>
+      <div id="controls">
+        <button id="start">START</button>
+        <button id="pause" disabled>PAUSE</button>
+        <button id="resume" disabled>RESUME</button>
+        <button id="stop" disabled>STOP</button>
+        <button id="repeat" disabled>REPEAT</button>
+        <button id="skipb" disabled>SKIP</button>
+        <button id="abort" disabled>ABORT</button>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Annotations (during recording)</h2>
+        <div id="annbtns">
+          <button class="ann d" data-k="doorway_enter">DOORWAY IN</button>
+          <button class="ann d" data-k="doorway_exit">DOORWAY OUT</button>
+          <button class="ann" data-k="count_mark">COUNT MARK</button>
+          <button class="ann" data-k="device_placed">DEV PLACED</button>
+          <button class="ann" data-k="device_picked_up">DEV PICKED UP</button>
+          <button class="ann" data-k="device_stopped_tx">DEV STOPPED TX</button>
+          <button class="ann f" data-k="failure_onset">FAIL ONSET</button>
+          <button class="ann f" data-k="failure_detected">FAIL DETECTED</button>
+          <button class="ann f" data-k="failure_recovered">FAIL RECOVERED</button>
+          <button class="ann p" data-k="phase_mark">NEXT PHASE</button>
+          <button class="ann p" data-k="unexpected_action">CORRECTION</button>
+        </div>
+        <label>Detail (optional, applies to the next annotation)</label>
+        <input id="anndetail" placeholder="e.g. P1 enters carrying PHONE-01">
+        <div id="annlog" class="small dim" style="margin-top:8px; max-height:140px; overflow:auto"></div>
+      </div>
+      <div class="card">
+        <h2>Confirmed Truth (operator-entered)</h2>
+        <div class="row3">
+          <div><label>Occupants</label><input id="t_occ" type="number" min="0" max="9"></div>
+          <div><label>Seated</label><input id="t_seat" type="number" min="0" max="9"></div>
+          <div><label>Moving</label><input id="t_move" type="number" min="0" max="9"></div>
+        </div>
+        <div class="row">
+          <div><label>Count pre-event</label><input id="t_pre" type="number" min="0" max="9"></div>
+          <div><label>Count post-event</label><input id="t_post" type="number" min="0" max="9"></div>
+        </div>
+        <label>Note (unexpected actions, corrections)</label>
+        <input id="t_note" placeholder="what actually happened, if different from the script">
+        <button id="savetruth" style="margin-top:8px">SAVE TRUTH</button>
+        <div class="small dim" style="margin-top:6px">Truth is journaled separately from the planned script. Predictions never appear here.</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Readiness Checklist</h2>
+        <div id="checks"></div>
+      </div>
+      <div class="card">
+        <h2>Live Diagnostics</h2>
+        <table id="diag"><tbody></tbody></table>
+        <div class="small dim" style="margin-top:6px">Sensor failures are expected and recorded in Block F; the health gate is advisory there.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== BLOCKS ============================== -->
+  <section id="tab-blocks" class="hidden">
+    <div id="blocklist"></div>
+  </section>
+
+  <!-- ============================== DEVICES ============================== -->
+  <section id="tab-devices" class="hidden">
+    <div class="grid2">
+      <div class="card">
+        <h2>Enrollment (opt-in, consent required)</h2>
+        <div class="row">
+          <div><label>Device ID</label><select id="e_id"></select></div>
+          <div><label>Type (operator-supplied, never inferred)</label><select id="e_type"><option>phone</option><option>laptop</option></select></div>
+        </div>
+        <label style="display:flex;gap:8px;align-items:center;color:var(--fg);font-size:13px">
+          <input id="e_consent" type="checkbox" style="width:auto"> The device owner explicitly consents to enrollment
+        </label>
+        <label>Notes</label><input id="e_notes" placeholder="e.g. Shivam's test phone, BLE advertiser installed">
+        <button id="enrollbtn" style="margin-top:8px">ENROLL</button>
+        <div class="small dim" style="margin-top:8px">
+          Pseudonymous IDs only; no names or MAC addresses are stored. BLE identity comes from the
+          opt-in advertised payload marker, never the rotating MAC. Unenrollment tombstones the
+          record; observation deletion is available on request.
+        </div>
+      </div>
+      <div class="card">
+        <h2>Compatibility Protocol</h2>
+        <div id="compatproto" class="small"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Enrolled Devices</h2>
+      <table id="devtable"><thead><tr><th>ID</th><th>Type</th><th>Compat</th><th>Method</th><th>Enrolled</th><th>Actions</th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <!-- ============================== ROOM ============================== -->
+  <section id="tab-room" class="hidden">
+    <div class="grid2">
+      <div class="card">
+        <h2>Dimensions + Participants</h2>
+        <div class="row">
+          <div><label>Width (m)</label><input id="r_w" type="number" step="0.1"></div>
+          <div><label>Length (m)</label><input id="r_l" type="number" step="0.1"></div>
+        </div>
+        <div class="row3">
+          <div><label>P1 (pseudonymous)</label><input id="r_p1" placeholder="P1"></div>
+          <div><label>P2</label><input id="r_p2" placeholder="P2"></div>
+          <div><label>P3</label><input id="r_p3" placeholder="P3"></div>
+        </div>
+        <label>Acquisition folder (collector raw output, read-only join)</label>
+        <input id="r_acq" placeholder="recordings/hdi/acquisition-01">
+        <label>Environment notes</label>
+        <input id="r_notes" placeholder="furniture, doors, interference sources">
+        <button id="saveroom" style="margin-top:8px">SAVE ROOM + SESSION</button>
+      </div>
+      <div class="card">
+        <h2>Sensor Placement (4 ESP32 + 2 radar)</h2>
+        <table id="sensortable"><thead><tr><th>ID</th><th>Kind</th><th>Role</th><th>X</th><th>Y</th><th>Z</th><th>Facing</th></tr></thead><tbody></tbody></table>
+        <div class="small dim" style="margin-top:6px">Edit X/Y/Z/facing in the table cells, then SAVE. Topology T1: N1 TX, N2-N4 RX.</div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Room Map + Zone Coverage <span class="dim small" id="covnote"></span></h2>
+      <canvas id="map" width="900" height="520"></canvas>
+      <div id="cov" class="small" style="margin-top:6px"></div>
+    </div>
+  </section>
+
+  <!-- ============================== DASHBOARD ============================== -->
+  <section id="tab-dash" class="hidden">
+    <div class="grid3">
+      <div class="card"><h2>Occupants</h2><div id="d_occ" class="empty">Awaiting trained pipeline + data (Phase 14). No human estimates are shown until validated.</div></div>
+      <div class="card"><h2>Registered Devices</h2><div id="d_dev" class="empty">Device presence requires enrolled, compatible devices and live observations.</div></div>
+      <div class="card"><h2>Arrivals / Departures</h2><div id="d_arr" class="empty">Group-event detection (>=2 people within 15 s) activates after Block E data + training.</div></div>
+    </div>
+    <div class="grid2">
+      <div class="card"><h2>Security Events</h2><div id="d_sec" class="empty">Failure/security event detection is defined (Block F) but not trained. Physical vs simulated failures are always distinguished.</div></div>
+      <div class="card"><h2>Sensor Health (live)</h2><table id="d_health"><tbody></tbody></table></div>
+    </div>
+    <div class="card"><h2>Occupancy Timeline</h2><div class="empty">Timeline renders after acquisition; nothing is back-filled or simulated here.</div></div>
+  </section>
+
+  <!-- ============================== INVENTORY ============================== -->
+  <section id="tab-inventory" class="hidden">
+    <div class="card">
+      <h2>Completed Trials <span id="invcount" class="dim"></span></h2>
+      <table id="invtable"><thead><tr><th>Trial</th><th>Status</th><th>Split</th><th>Duration</th><th>Annot.</th><th>Blind</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+</main>
+<div id="msg"></div>
+
+<script nonce="__TOKEN__">
+const TOKEN = "__TOKEN__";
+let ST = null, PLAN = null, TAB = "conduct";
+
+function msg(t){ const m=document.getElementById("msg"); m.textContent=t; m.style.display="block";
+  clearTimeout(m._t); m._t=setTimeout(()=>m.style.display="none", 4200); }
+
+async function api(op, body){
+  const r = await fetch("/api/hdi_"+op, {method:"POST",
+    headers:{"Content-Type":"application/json","X-Studio-Token":TOKEN},
+    body: JSON.stringify(body||{})});
+  const d = await r.json();
+  if(!r.ok){ msg(d.error||("error "+r.status)); throw new Error(d.error); }
+  return d;
+}
+async function poll(){
+  try{
+    const r = await fetch("/api/hdi/state");   // GETs are host-checked, not token-checked
+    ST = await r.json();
+    if(ST.error){ msg(ST.error); return; }
+    render();
+  }catch(e){ /* studio busy */ }
+}
+async function loadPlan(){
+  const d = await api("plan"); PLAN = d.hdi_plan; renderBlocks();
+}
+
+// ---------------------------------------------------------------- render
+function el(id){ return document.getElementById(id); }
+function fmtS(s){ if(s==null) return "--"; return Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"); }
+
+function render(){
+  if(!ST) return;
+  const h = ST.health, hk = h && (h.ok || h.gate_waived);
+  const hb = el("health");
+  hb.textContent = "HEALTH " + (h ? (h.ok ? "OK" : (h.gate_waived ? "WAIVED" : "FAIL")) : "-");
+  hb.className = hk ? "ok" : "bad";
+
+  // current trial
+  const cur = ST.current, status = ST.status;
+  el("curid").textContent = cur ? "  " + cur.trial_id : "";
+  if(cur){
+    el("instr").textContent = cur.instruction || (cur.planned && cur.planned.instruction) || "(no instruction)";
+    el("instr").classList.remove("dim");
+    let badges = "";
+    if(cur.split) badges += `<span class="badge ${cur.split}">${cur.split.toUpperCase()}</span>`;
+    if(cur.duration_s) badges += `<span class="badge">${cur.duration_s}s planned</span>`;
+    if(cur.blind) badges += `<span class="badge blind">BLIND</span>`;
+    if(cur.health_required === false) badges += `<span class="badge waived">HEALTH GATE WAIVED</span>`;
+    if(cur.continuous) badges += `<span class="badge">CONTINUOUS (Block E)</span>`;
+    el("badges").innerHTML = badges;
+    el("sub").textContent = cur.blind ? "Blind trial: scenario hidden from inference until delayed reveal." : "";
+  } else {
+    el("instr").textContent = "No trial selected - pick one from Blocks A-G or press START for the next queued trial.";
+    el("instr").classList.add("dim");
+    el("badges").innerHTML = ""; el("sub").textContent = "";
+  }
+  const timerEl = el("timer");
+  if(status === "countdown"){ timerEl.textContent = Math.ceil(ST.countdown_s||0); timerEl.className=""; }
+  else if(status === "recording" || status === "paused"){
+    timerEl.textContent = fmtS(ST.remaining_s); timerEl.className="rec";
+    const dur = cur && cur.duration_s || 0;
+    el("barfill").style.width = dur ? (100*(1-(ST.remaining_s||0)/dur))+"%" : "0%";
+  } else { timerEl.textContent = "--"; timerEl.className=""; el("barfill").style.width="0%"; }
+
+  el("start").disabled = status !== "idle";
+  el("pause").disabled = status !== "recording";
+  el("resume").disabled = status !== "paused";
+  el("stop").disabled = !(status === "recording" || status === "paused" || status === "countdown");
+  el("abort").disabled = status === "idle" && !cur;
+  el("skipb").disabled = !cur || status === "recording" || status === "paused";
+  el("repeat").disabled = status !== "idle" || !(ST.completed > 0);
+  const annOn = status === "recording" || status === "paused";
+  document.querySelectorAll("#annbtns button").forEach(b => b.disabled = !annOn);
+
+  // annotations log
+  if(cur && cur.annotations){
+    el("annlog").innerHTML = cur.annotations.slice().reverse().map(a =>
+      `<div>+${a.t_offset_s}s <b>${a.kind}</b> ${a.detail||""}</div>`).join("");
+  }
+
+  // readiness
+  el("checks").innerHTML = (ST.readiness ? ST.readiness.checks : []).map(c =>
+    `<div class="chk"><span class="dot ${c.ok?'ok':(c.required?'bad':'warn')}"></span>
+     <span style="flex:1">${c.id}${c.required?' <span class="dim">(required)</span>':''}</span>
+     <span class="dim small">${typeof c.detail==='object'?JSON.stringify(c.detail):c.detail??''}</span></div>`).join("");
+
+  // diagnostics
+  const d = (ST.health)||{};
+  const disk = ST.disk || {};
+  el("diag").querySelector("tbody").innerHTML = `
+    <tr><td>CSI</td><td>${d.csi_status??"-"} ${d.csi_hz?('@ '+d.csi_hz+' Hz'):''}</td></tr>
+    <tr><td>CSI age</td><td>${d.csi_age_s??"-"} s</td></tr>
+    <tr><td>Radar 1</td><td>${d.radar1??"-"}</td></tr>
+    <tr><td>Radar 2</td><td>${d.radar2??"-"}</td></tr>
+    <tr><td>Gate</td><td>${d.gate_waived?'<span class="warn">waived (failure experiment)</span>':'enforced'}</td></tr>
+    <tr><td>Disk free</td><td>${disk.free_gb??"-"} GB</td></tr>
+    <tr><td>Queued / done</td><td>${ST.remaining} / ${ST.completed}</td></tr>`;
+  el("d_health").querySelector("tbody").innerHTML = el("diag").querySelector("tbody").innerHTML;
+
+  if(TAB === "blocks") renderBlocks();
+  if(TAB === "devices") renderDevices();
+  if(TAB === "room") renderRoom();
+  if(TAB === "inventory") renderInventory();
+}
+
+// ---------------------------------------------------------------- blocks
+function renderBlocks(){
+  if(!PLAN || !ST) return;
+  const done = {}; (ST.done||[]).forEach(r => done[r.trial_id] = r);
+  const queued = new Set((ST.next_up_full||[]));
+  const cur = ST.current ? ST.current.trial_id : null;
+  let html = "";
+  for(const bk of ["A","B","C","D","E","F","G"]){
+    const b = PLAN.blocks[bk];
+    const nDone = b.trials.filter(t => done[t.trial_id] || (bk==="E" && done["E-SESSION"])).length;
+    html += `<div class="blkhead" onclick="this.nextElementSibling.classList.toggle('open')">
+      <b>Block ${bk}</b><span>${b.title}</span>
+      <span class="prog">${nDone}/${bk==="E"?1:b.trials.length}</span></div><div class="blkbody">`;
+    if(b.note) html += `<div class="small dim" style="padding:4px 6px">${b.note}</div>`;
+    if(bk === "E"){
+      const d = done["E-SESSION"];
+      html += `<table><tbody><tr class="pick">
+        <td>E-SESSION</td><td>Continuous lifecycle (12 phases)</td>
+        <td>${d ? d.status : '<button onclick="event.stopPropagation();sel(\'E-SESSION\')">SELECT</button>'}</td></tr></tbody></table>`;
+    } else {
+      html += "<table><tbody>" + b.trials.map(t => {
+        const d = done[t.trial_id];
+        const pill = t.blind ? ' <span class="pill">blind</span>' : (t.health_required===false ? ' <span class="pill">gate waived</span>' : "");
+        const status = d ? `<span class="${d.status==='done'?'ok':(d.status==='aborted'?'bad':'warn')}">${d.status}</span>`
+          : (cur === t.trial_id ? '<span class="warn">armed</span>'
+             : `<button onclick="event.stopPropagation();sel('${t.trial_id}')">SELECT</button>`);
+        return `<tr><td style="width:70px">${t.trial_id}</td>
+          <td>${t.instruction}${pill}</td>
+          <td style="width:60px">${t.duration_s}s</td>
+          <td style="width:110px">${status}</td></tr>`;
+      }).join("") + "</tbody></table>";
+    }
+    html += "</div>";
+  }
+  el("blocklist").innerHTML = html;
+}
+async function sel(id){ try{ await api("select",{trial_id:id}); await poll(); switchTab("conduct"); }catch(e){} }
+
+// ---------------------------------------------------------------- devices
+function renderDevices(){
+  if(!ST) return;
+  const reg = ST.registry || {devices:{}};
+  const ids = reg.expected_ids || [];
+  if(!el("e_id").options.length)
+    ids.forEach(i => { const o=document.createElement("option"); o.textContent=i; el("e_id").appendChild(o); });
+  el("devtable").querySelector("tbody").innerHTML = Object.values(reg.devices||{}).map(d =>
+    `<tr><td>${d.device_id}</td><td>${d.device_type}</td>
+     <td class="${d.compat_status==='supported'?'ok':(d.compat_status==='unsupported'?'bad':'warn')}">${d.compat_status}</td>
+     <td>${d.telemetry_method}</td>
+     <td class="dim">${d.unenrolled?'unenrolled':new Date(d.enrolled_at*1000).toLocaleTimeString()}</td>
+     <td>${d.unenrolled?'':`<button class="ann" onclick="compat('${d.device_id}','supported')">OK</button>
+        <button class="ann f" onclick="compat('${d.device_id}','unsupported')">UNSUP</button>
+        <button class="ann f" onclick="unenroll('${d.device_id}')">UNENROLL</button>`}</td></tr>`).join("")
+    || '<tr><td colspan="6" class="dim">No devices enrolled yet.</td></tr>';
+  const p = ST.compat_protocol;
+  if(p && !el("compatproto")._done){
+    el("compatproto").innerHTML = "<ol>" + p.steps.map(s =>
+      `<li><b>${s.id}</b> (${s.actor}${s.duration_s?', '+s.duration_s+'s':''}): ${s.instruction}<br>
+       <span class="dim">Pass: ${s.pass}</span></li>`).join("") + "</ol>" +
+      p.notes.map(n => `<div class="dim" style="margin-top:4px">${n}</div>`).join("");
+    el("compatproto")._done = true;
+  }
+}
+async function compat(id, st){
+  const method = st === "supported" ? (prompt("Telemetry method: ble_adv or wifi_client", "ble_adv") || "ble_adv") : "none";
+  try{ await api("compat",{device_id:id, status:st, method}); await poll(); }catch(e){}
+}
+async function unenroll(id){ if(confirm("Unenroll "+id+"? The record is tombstoned (auditable).")){ try{ await api("unenroll",{device_id:id}); await poll(); }catch(e){} } }
+
+// ---------------------------------------------------------------- room
+function renderRoom(){
+  if(!ST || !ST.room) return;
+  const r = ST.room;
+  if(!el("r_w").value){ el("r_w").value = r.width_m; el("r_l").value = r.length_m; }
+  el("sensortable").querySelector("tbody").innerHTML = r.sensors.map((s,i) =>
+    `<tr><td>${s.sensor_id}</td><td>${s.kind}</td><td>${s.role}</td>
+     <td contenteditable onblur="sens(${i},'x',this.textContent)">${s.x}</td>
+     <td contenteditable onblur="sens(${i},'y',this.textContent)">${s.y}</td>
+     <td contenteditable onblur="sens(${i},'z',this.textContent)">${s.z}</td>
+     <td contenteditable onblur="sens(${i},'facing_deg',this.textContent)">${s.facing_deg}</td></tr>`).join("");
+  drawMap(r);
+}
+let pendingSens = {};
+function sens(i, k, v){ pendingSens[i] = pendingSens[i] || {}; pendingSens[i][k] = parseFloat(v)||0; }
+function drawMap(r){
+  const cv = el("map"), ctx = cv.getContext("2d");
+  const sx = cv.width / r.width_m, sy = cv.height / r.length_m, s = Math.min(sx, sy);
+  ctx.clearRect(0,0,cv.width,cv.height);
+  ctx.strokeStyle = "#23303d"; ctx.strokeRect(4,4,r.width_m*s,r.length_m*s);
+  const cols = ["#4aa3ff","#2ecc71","#f1c40f","#b07cff","#e67e22"];
+  r.zones.forEach((z,i) => {
+    ctx.beginPath();
+    z.polygon.forEach((p,j) => j ? ctx.lineTo(4+p[0]*s, 4+p[1]*s) : ctx.moveTo(4+p[0]*s, 4+p[1]*s));
+    ctx.closePath();
+    ctx.fillStyle = cols[i%5]+"22"; ctx.fill();
+    ctx.strokeStyle = cols[i%5]; ctx.stroke();
+    const cx = z.polygon.reduce((a,p)=>a+p[0],0)/z.polygon.length;
+    const cy = z.polygon.reduce((a,p)=>a+p[1],0)/z.polygon.length;
+    ctx.fillStyle = cols[i%5]; ctx.font = "12px -apple-system"; ctx.fillText(z.label, 4+cx*s-30, 4+cy*s);
+  });
+  r.sensors.forEach(sn => {
+    ctx.beginPath(); ctx.arc(4+sn.x*s, 4+sn.y*s, 7, 0, 7);
+    ctx.fillStyle = sn.kind === "radar" ? "#e74c3c" : (sn.role === "tx" ? "#f1c40f" : "#4aa3ff");
+    ctx.fill();
+    ctx.fillStyle = "#dbe7f0"; ctx.font = "11px -apple-system";
+    ctx.fillText(sn.sensor_id, 4+sn.x*s+9, 4+sn.y*s+4);
+  });
+}
+async function saveRoom(){
+  try{
+    const body = {width_m:parseFloat(el("r_w").value), length_m:parseFloat(el("r_l").value),
+                  sensors:[]};
+    if(ST.room) ST.room.sensors.forEach((s,i) => {
+      const upd = Object.assign({}, s, pendingSens[i]||{}); body.sensors.push(upd); });
+    pendingSens = {};
+    await api("room", body);
+    await api("setup", {participants:{P1:el("r_p1").value||"P1", P2:el("r_p2").value||"P2", P3:el("r_p3").value||"P3"},
+      room:{width_m:body.width_m, length_m:body.length_m},
+      acquisition_dir:el("r_acq").value, environment_notes:el("r_notes").value});
+    msg("Saved."); await poll();
+  }catch(e){}
+}
+
+// ---------------------------------------------------------------- inventory
+function renderInventory(){
+  if(!ST) return;
+  el("invcount").textContent = `  ${ST.completed} recorded`;
+  el("invtable").querySelector("tbody").innerHTML = (ST.done||[]).slice().reverse().map(r =>
+    `<tr><td>${r.trial_id}</td>
+     <td class="${r.status==='done'?'ok':(r.status==='aborted'?'bad':'warn')}">${r.status}</td>
+     <td>${r.split||"-"}</td><td>${r.duration_actual_s??"-"}s</td><td>${r.n_annotations}</td>
+     <td>${r.blind ? (r.sealed===false?'<span class="ok">revealed</span>':'<span class="warn">sealed</span>') : "-"}</td>
+     <td>${r.blind && r.sealed!==false ? `<button class="ann p" onclick="reveal('${r.trial_id}')">REVEAL</button>`:""}</td></tr>`).join("")
+    || '<tr><td colspan="7" class="dim">Nothing recorded yet.</td></tr>';
+}
+async function reveal(id){
+  if(!confirm("Reveal sealed truth for "+id+"? This is logged.")) return;
+  try{ const d = await api("reveal",{trial_id:id}); msg("Revealed: "+JSON.stringify(d.hdi_reveal.truth)); await poll(); }catch(e){}
+}
+
+// ---------------------------------------------------------------- controls
+el("start").onclick = async () => { try{ await api("start"); }catch(e){} await poll(); };
+el("pause").onclick = async () => { try{ await api("pause"); }catch(e){} await poll(); };
+el("resume").onclick = async () => { try{ await api("resume"); }catch(e){} await poll(); };
+el("stop").onclick = async () => { try{ await api("stop",{}); }catch(e){} await poll(); };
+el("abort").onclick = async () => { const r = prompt("Abort reason (recorded):","operator abort"); if(r!==null){ try{ await api("abort",{reason:r}); }catch(e){} await poll(); } };
+el("skipb").onclick = async () => { const r = prompt("Skip reason (recorded):","deferred"); if(r!==null){ try{ await api("skip",{reason:r}); }catch(e){} await poll(); } };
+el("repeat").onclick = async () => { try{ await api("repeat"); }catch(e){} await poll(); };
+document.querySelectorAll("#annbtns button").forEach(b => b.onclick = async () => {
+  try{ await api("annotate",{kind:b.dataset.k, detail:el("anndetail").value}); el("anndetail").value=""; }catch(e){} await poll(); });
+el("savetruth").onclick = async () => {
+  const f = {};
+  if(el("t_occ").value!=="") f.occupants = +el("t_occ").value;
+  if(el("t_seat").value!=="") f.seated = +el("t_seat").value;
+  if(el("t_move").value!=="") f.moving = +el("t_move").value;
+  if(el("t_pre").value!=="") f.count_pre = +el("t_pre").value;
+  if(el("t_post").value!=="") f.count_post = +el("t_post").value;
+  if(el("t_note").value) f.note = el("t_note").value;
+  try{ await api("truth",{fields:f}); msg("Truth saved."); }catch(e){} await poll(); };
+el("enrollbtn").onclick = async () => {
+  try{ await api("enroll",{device_id:el("e_id").value, device_type:el("e_type").value,
+    consent:el("e_consent").checked, notes:el("e_notes").value}); }catch(e){} await poll(); };
+el("saveroom").onclick = saveRoom;
+
+// ---------------------------------------------------------------- tabs
+function switchTab(t){
+  TAB = t;
+  document.querySelectorAll("main > section").forEach(s => s.classList.add("hidden"));
+  el("tab-"+t).classList.remove("hidden");
+  document.querySelectorAll("nav button").forEach(b => b.classList.toggle("on", b.dataset.tab===t));
+  render();
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
+
+loadPlan().then(poll);
+setInterval(poll, 1000);
+poll();
+</script>
+</body>
+</html>

@@ -323,6 +323,27 @@ class HDIConductor:
             self._save_manifest()
             return self.state()
 
+    def skip(self, reason=""):
+        """Skip the armed or in-progress trial without data: journaled as
+        skipped so it counts as finished (repeat() can resurrect it)."""
+        with self.lock:
+            self._cancel_timers()
+            skipped = self.current
+            self.current = None
+            self.status = "idle"
+            if skipped is not None:
+                rec = dict(skipped, status="skipped", skip_reason=reason,
+                           end_utc=time.strftime("%Y-%m-%dT%H:%M:%SZ",
+                                                 time.gmtime()))
+                rec.pop("start_ns", None)
+                self._write_trial(rec)
+                self.done.append(rec)
+                if rec["trial_id"] == "E-SESSION":
+                    self.e_phases = []
+                self._save_manifest()
+            self.cue_fn("skip")
+            return self.state()
+
     def abort(self, reason=""):
         """Abort: stop the trial, mark aborted with reason. Raw data recorded
         so far is preserved (the record carries start/end timestamps for the
