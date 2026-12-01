@@ -398,6 +398,22 @@ class UnifiedApp(L9.Live9):
         self._disagreement_state = None
         # Per-tick CSI signal-quality timeline (native 20 Hz stream health).
         self.signal_history = deque(maxlen=720)
+        # Experimental activity intelligence engine (packaged overnight models).
+        # Independent of the deployed engines above; those stay untouched as the
+        # fallback path. Loads from models/activity-v1, never retrains.
+        self.activity = None
+        self.activity_error = None
+        try:
+            import phantom_activity_live as PAL
+            import phantom_activity_model as PAM
+            bundle_dir = HERE / "models" / "activity-v1"
+            if (bundle_dir / "checkpoint.json").is_file():
+                self.activity = PAL.ActivityEngine(
+                    PAM.load(str(bundle_dir)),
+                    events_dir=str(HERE / "experiments" / "unknown-events"))
+        except Exception as exc:  # never block the studio on the experimental engine
+            self.activity = None
+            self.activity_error = f"{type(exc).__name__}: {exc}"
         deployment = Path(deployment_dir)
         engine, dep = A.load_engine(deployment, "final")
         engines = {"final": engine}
@@ -640,6 +656,13 @@ class UnifiedApp(L9.Live9):
     def decide_once(self):
         super().decide_once()
         self._compare_modalities()
+        if self.activity is not None and self.last_end is not None:
+            try:
+                pts = self.window_points(self.last_end, L8.LOOKBACK_NS)
+                self.activity.tick(self.last_end, pts)
+                self.activity_error = None
+            except Exception as exc:
+                self.activity_error = f"{type(exc).__name__}: {exc}"
         if (self.baseline and self.result is not None and self.last_end is not None
                 and self.result.get("baseline") is None):
             try:
@@ -1078,6 +1101,29 @@ class UnifiedApp(L9.Live9):
                 blind = body.get("blind") or None
                 super().action("simulate", {"missing": missing, "csi_drop": drop, "blind": blind})
                 return self.state()
+            elif name == "free_movement":
+                if self.activity is None:
+                    raise ValueError("Activity engine unavailable: " + str(self.activity_error))
+                return self.activity.set_free_movement(body.get("enabled", True))
+            elif name == "activity_events":
+                if self.activity is None:
+                    raise ValueError("Activity engine unavailable")
+                return {"events": self.activity.recorder.list()}
+            elif name == "activity_label":
+                if self.activity is None:
+                    raise ValueError("Activity engine unavailable")
+                meta = self.activity.label_event(body.get("event_id"), body.get("label"),
+                                                 body.get("group"))
+                if meta is None:
+                    raise ValueError("Unknown event_id")
+                return meta
+            elif name == "activity_group":
+                if self.activity is None:
+                    raise ValueError("Activity engine unavailable")
+                meta = self.activity.group_event(body.get("event_id"), body.get("group"))
+                if meta is None:
+                    raise ValueError("Unknown event_id")
+                return meta
             elif name in ("simulation_clear", "simulate_clear"):
                 super().action("simulate", {"missing": [], "csi_drop": 0.0, "blind": None})
                 return self.state()
@@ -1346,6 +1392,12 @@ class UnifiedApp(L9.Live9):
         base["live_session"] = self.session.summary(self.clock()) if self.session else None
         # Classroom trial conductor (None until the first trial_* action creates it).
         base["collection_trials"] = self.trial_conductor.state() if self.trial_conductor else None
+        if self.activity is not None:
+            base["activity"] = self.activity.state()
+            if self.activity_error:
+                base["activity"]["error"] = self.activity_error
+        else:
+            base["activity"] = dict(available=False, error=self.activity_error)
         base["trials_configured"] = bool(self.trials_dir)
         base["environment"] = self.environment if self.mode == "LIVE" and not self.sim_live else dict(id="original-room", name="Original-room replay")
         base["inference_mode"] = self.inference_mode

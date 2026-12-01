@@ -15,7 +15,7 @@ of a fully frozen pipeline. Tag `overnight-20261201-start`, ledger
 | Empty-room false-occupied | .055 (wifi expert: 1.000) | **.0256** (train-CV .026; test has no empty trials) |
 | 3-class (empty/stationary/walking) | .843 | **.9961** |
 | Occupant count 0/1/2 | not supported | **.8770** test / .955 train-CV |
-| Movement state (4-way) | not supported | .737 train-CV |
+| Movement state (3-class: moderate/rapid/stationary) | not supported | .737 train-CV |
 | Unknown-activity rejection | not supported | LOF gate, mean AUROC .723 (two-person family .94) |
 
 Test-set occupancy agrees with the train-CV estimate (.973 vs .9716) - the
@@ -58,7 +58,7 @@ evaluation protocol predicted held-out performance, no tuning on test.
 | Empty-room detection (classroom) | ready (offline) | P3/P4 reports | AUROC .9994, false-occ .026 |
 | Occupant counting 0/1/2 | ready (fused) | P4 counting head | .955 CV / .877 test |
 | 3-class state | ready | P4 + replay test | .882 CV / .9961 test |
-| Movement state (4-way) | prototype | P4 | .737 CV |
+| Movement state (3-class) | prototype | P4 | .737 CV |
 | Fine activity (5-way) | research | P3 | .475 CV (hard at 20 Hz/4 s) |
 | Unknown-activity gate | ready (host) | P6 | LOF AUROC .72-.94 |
 | Replay engine + playground | ready | P12-14 | 50x replay, port 8777 |

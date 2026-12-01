@@ -1,0 +1,30 @@
+{
+ "schema": "phantom-bundle-eval-v1",
+ "generated_utc": "2026-12-01T07:45:44Z",
+ "bundle": "models/activity-v1",
+ "n_decisions": 3360,
+ "latency_ms": {
+  "p50": 91.925,
+  "p95": 147.26224999999994
+ },
+ "train": {
+  "n_decisions": 960,
+  "n_trials": 54,
+  "occ_acc": 1.0,
+  "false_occupied": 0.0,
+  "cls3_acc": 0.9876,
+  "count_acc": 0.9927,
+  "movement_acc": 0.9755
+ },
+ "test": {
+  "n_decisions": 318,
+  "n_trials": 10,
+  "occ_acc": 1.0,
+  "false_occupied": null,
+  "cls3_acc": 0.9961,
+  "count_acc": 0.8836,
+  "movement_acc": 0.6101
+ },
+ "note": "bundle evaluated AS SHIPPED; test split = frozen partition, single evaluation, no tuning. Train rows are in-sample.",
+ "elapsed_s": 345.4
+}

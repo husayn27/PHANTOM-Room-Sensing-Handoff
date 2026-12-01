@@ -1,0 +1,153 @@
+{
+ "schema": "phantom-activity-checkpoint-v1",
+ "file": "bundle.joblib",
+ "sha256": "36bb3a520731e383889b5918ddd34c0b635d45fa743ed8f87e55f7b2155dda7a",
+ "deployable": true,
+ "research_only": false,
+ "bundle_schema": "phantom-activity-bundle-v1",
+ "created_utc": "2026-12-01T07:28:30Z",
+ "seed": 42,
+ "provenance": {
+  "git": "ded0ad23cfbfc6b6c9f0682319d46e98861956b7",
+  "dataset_sha256": "49893b497db3108c79be49e3a1eee46a66957da17abc10f532f7700e7883f7da",
+  "dataset": "dataset.npz",
+  "training": "classroom train split, grouped-by-trial CV only; frozen test partition never loaded",
+  "archived_test_eval": "experiments/overnight-20261201/replay/replay-metrics-by-split.json"
+ },
+ "cv_metrics": {
+  "csi:occ": {
+   "balanced_acc": 0.9725,
+   "balanced_acc_std": 0.0311,
+   "macro_f1": 0.8079,
+   "n_windows": 881,
+   "n_splits": 3,
+   "arch": "logreg"
+  },
+  "csi:count": {
+   "balanced_acc": 0.9353,
+   "balanced_acc_std": 0.0407,
+   "macro_f1": 0.849,
+   "n_windows": 881,
+   "n_splits": 3,
+   "arch": "logreg"
+  },
+  "csi:cls3": {
+   "balanced_acc": 0.8771,
+   "balanced_acc_std": 0.155,
+   "macro_f1": 0.7457,
+   "n_windows": 451,
+   "n_splits": 3,
+   "arch": "svm_rbf"
+  },
+  "csi:movement": {
+   "balanced_acc": 0.7363,
+   "balanced_acc_std": 0.1154,
+   "macro_f1": 0.6047,
+   "n_windows": 714,
+   "n_splits": 3,
+   "arch": "histgb"
+  },
+  "radar:occ": {
+   "balanced_acc": 0.7732,
+   "balanced_acc_std": 0.2076,
+   "macro_f1": 0.5688,
+   "n_windows": 881,
+   "n_splits": 3,
+   "arch": "logreg"
+  },
+  "radar:count": {
+   "balanced_acc": 0.6662,
+   "balanced_acc_std": 0.1545,
+   "macro_f1": 0.6052,
+   "n_windows": 881,
+   "n_splits": 3,
+   "arch": "logreg"
+  },
+  "radar:cls3": {
+   "balanced_acc": 0.8347,
+   "balanced_acc_std": 0.1291,
+   "macro_f1": 0.7084,
+   "n_windows": 451,
+   "n_splits": 3,
+   "arch": "svm_rbf"
+  },
+  "radar:movement": {
+   "balanced_acc": 0.5914,
+   "balanced_acc_std": 0.1452,
+   "macro_f1": 0.4886,
+   "n_windows": 714,
+   "n_splits": 3,
+   "arch": "histgb"
+  },
+  "fused:occ": {
+   "balanced_acc": 0.9749,
+   "balanced_acc_std": 0.0328,
+   "macro_f1": 0.9807,
+   "n_windows": 881,
+   "n_splits": 3,
+   "arch": "logreg"
+  },
+  "fused:count": {
+   "balanced_acc": 0.9545,
+   "balanced_acc_std": 0.0259,
+   "macro_f1": 0.9526,
+   "n_windows": 881,
+   "n_splits": 3,
+   "arch": "logreg"
+  },
+  "fused:cls3": {
+   "balanced_acc": 0.882,
+   "balanced_acc_std": 0.1555,
+   "macro_f1": 0.8601,
+   "n_windows": 451,
+   "n_splits": 3,
+   "arch": "svm_rbf"
+  },
+  "fused:movement": {
+   "balanced_acc": 0.7087,
+   "balanced_acc_std": 0.1198,
+   "macro_f1": 0.5785,
+   "n_windows": 714,
+   "n_splits": 3,
+   "arch": "histgb"
+  }
+ },
+ "lof_thr": 1.3968735933303833,
+ "labels": {
+  "occ": [
+   "EMPTY",
+   "OCCUPIED"
+  ],
+  "count": [
+   "0",
+   "1",
+   "2"
+  ],
+  "cls3": [
+   "EMPTY",
+   "STATIONARY",
+   "WALKING"
+  ],
+  "movement": [
+   "moderate",
+   "rapid",
+   "stationary"
+  ]
+ },
+ "feature_spec": {
+  "reps": [
+   "common_mode",
+   "pca",
+   "norm_amp"
+  ],
+  "window_s": 4.0,
+  "hop_s": 2.0,
+  "fs": 20.0,
+  "dims": {
+   "csi": 240,
+   "radar": 28,
+   "fused": 274
+  }
+ },
+ "elapsed_s": 25.2
+}

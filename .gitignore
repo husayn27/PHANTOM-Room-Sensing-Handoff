@@ -26,6 +26,8 @@ build-*/
 # The deployed phase 8 experts and the phase 7 baseline they are compared against
 !experiments/phase8-adaptive-20261128/run-01/models/
 !experiments/phase7-prelim-20261128/run-02/models/
+# Activity bundle: binary is regenerable via phantom_activity_train.py (~25 s);
+# the checkpoint (metrics + sha256 provenance) is force-added for audit
 # Phase 8 evidence logs are small and are kept
 !experiments/phase8-adaptive-20261128/**/*.log
 # Phase 9 evidence logs too

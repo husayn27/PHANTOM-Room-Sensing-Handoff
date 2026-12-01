@@ -73,12 +73,15 @@ def aux_feats(t, x, lo, hi):
                      w[:, 3].max()], dtype=np.float32)
 
 
-def build_windows(meta, ds, rep_names, length_s=4.0, split="train"):
+def build_windows(meta, ds, rep_names, length_s=4.0, split="train", return_ctx=False):
     """-> list of dict(tid, label dict, X_csi, X_radar, X_aux, X_fused).
 
     pca/bgsub representations need fitted context: fit once on the full TRAIN
     window set (never test). Within-CV folds share this fit, which is mildly
     optimistic but identical for every architecture, so comparisons stay fair.
+    With return_ctx=True, returns (windows, ctx) so callers (model packaging)
+    can persist the EXACT context used at training time - refitting separately
+    is not safe (SVD sign/order changes shift the pca feature block).
     """
     trials = [t for t in meta["trials"] if t["status"] == "done"
               and t.get("split") == split and t["verdict"] in ("valid", "questionable")]
@@ -120,6 +123,8 @@ def build_windows(meta, ds, rep_names, length_s=4.0, split="train"):
         out.append(dict(tid=tid, labels=trial_labels(t), X_csi=csi, X_radar=rad,
                         X_aux=au, X_fused=np.concatenate([csi, rad, au]),
                         count=str(t["occupant_count"])))
+    if return_ctx:
+        return out, ctx
     return out
 
 

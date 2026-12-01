@@ -1,0 +1,86 @@
+{
+ "schema": "phantom-activity-verification-v1",
+ "generated_utc": "2026-12-01T07:11:48Z",
+ "verdict": "PASS",
+ "checks": [
+  {
+   "name": "split counts",
+   "ok": true,
+   "detail": "train=54 test=10 (expected 54/10)"
+  },
+  {
+   "name": "no empty trials in test",
+   "ok": true,
+   "detail": "test occupants: [1]"
+  },
+  {
+   "name": "empty trials in train",
+   "ok": true,
+   "detail": "3 empty trials, all in train"
+  },
+  {
+   "name": "heads window count",
+   "ok": true,
+   "detail": 881
+  },
+  {
+   "name": "occ logreg fused metric",
+   "ok": true,
+   "detail": 0.9749
+  },
+  {
+   "name": "occ confusion sums to windows",
+   "ok": true,
+   "detail": "881 == 881"
+  },
+  {
+   "name": "count logreg fused metric",
+   "ok": true,
+   "detail": 0.9545
+  },
+  {
+   "name": "cls3 svm fused metric",
+   "ok": true,
+   "detail": 0.882
+  },
+  {
+   "name": "movement metrics present",
+   "ok": true,
+   "detail": "rf=0.737 histgb(csi)=0.7363"
+  },
+  {
+   "name": "rep study cls3 common_mode",
+   "ok": true,
+   "detail": 0.8782
+  },
+  {
+   "name": "replay test trials == 10",
+   "ok": true,
+   "detail": 10
+  },
+  {
+   "name": "replay test occ",
+   "ok": true,
+   "detail": 0.9716
+  },
+  {
+   "name": "replay test has no empty",
+   "ok": true,
+   "detail": "empty-room false-occupied only measurable on train CV"
+  },
+  {
+   "name": "openset LOF best",
+   "ok": true,
+   "detail": {
+    "lof": 0.7231,
+    "centroid": 0.5798,
+    "isoforest": 0.5773,
+    "logreg_maxprob": 0.4488,
+    "rf_entropy": 0.2721,
+    "rf_maxprob": 0.2672,
+    "rf_margin": 0.2665
+   }
+  }
+ ],
+ "frozen_test_note": "test partition used only in the archived replay evaluation; no tuning is permitted against it"
+}
