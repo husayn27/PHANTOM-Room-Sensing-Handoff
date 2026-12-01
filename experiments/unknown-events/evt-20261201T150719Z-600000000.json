@@ -1,0 +1,1830 @@
+{
+ "schema": "phantom-unknown-event-v1",
+ "event_id": "evt-20261201T150719Z-600000000",
+ "created_utc": "2026-12-01T15:09:43Z",
+ "status": "unlabeled",
+ "label": null,
+ "group": null,
+ "start_ns": 56574600000000,
+ "end_ns": 56719200000000,
+ "duration_s": 144.6,
+ "n_windows": 300,
+ "pre_windows": 640,
+ "grid_rows": 80,
+ "grid_pad": "nan",
+ "first_status": "POSSIBLE_NOVEL",
+ "nearest_known": {
+  "cls3": "STATIONARY",
+  "distance": 37.2649,
+  "distances": {
+   "EMPTY": 38.9751,
+   "STATIONARY": 37.2649,
+   "WALKING": 43.5916
+  }
+ },
+ "scores": [
+  {
+   "t_ns": 56575000000000,
+   "novelty": 3.4143,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56575400000000,
+   "novelty": 3.4791,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56575800000000,
+   "novelty": 3.543,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56576200000000,
+   "novelty": 3.484,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56576600000000,
+   "novelty": 3.4784,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56577200000000,
+   "novelty": 3.5059,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56577600000000,
+   "novelty": 3.4548,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56578000000000,
+   "novelty": 3.5514,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56578600000000,
+   "novelty": 3.5481,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56579000000000,
+   "novelty": 3.6088,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56579400000000,
+   "novelty": 3.5991,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56579800000000,
+   "novelty": 3.5896,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56580600000000,
+   "novelty": 3.6915,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56581000000000,
+   "novelty": 3.6013,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56581600000000,
+   "novelty": 3.632,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56582400000000,
+   "novelty": 3.7843,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56582800000000,
+   "novelty": 3.781,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56583200000000,
+   "novelty": 3.7718,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56583600000000,
+   "novelty": 3.7743,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56584000000000,
+   "novelty": 3.7307,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56584400000000,
+   "novelty": 3.477,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56584800000000,
+   "novelty": 3.6309,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56585400000000,
+   "novelty": 3.5225,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56585400000000,
+   "novelty": 3.5225,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56586200000000,
+   "novelty": 3.4945,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56586600000000,
+   "novelty": 3.4126,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56587200000000,
+   "novelty": 3.4722,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56587600000000,
+   "novelty": 3.4652,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56588000000000,
+   "novelty": 3.4915,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56588400000000,
+   "novelty": 3.4317,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56589200000000,
+   "novelty": 3.4886,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56589600000000,
+   "novelty": 3.2668,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56590000000000,
+   "novelty": 3.451,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56590600000000,
+   "novelty": 3.5342,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56591000000000,
+   "novelty": 3.3677,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56591600000000,
+   "novelty": 3.3135,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56592000000000,
+   "novelty": 3.2978,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56592600000000,
+   "novelty": 3.3782,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56593000000000,
+   "novelty": 3.2627,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56593400000000,
+   "novelty": 3.419,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56593800000000,
+   "novelty": 3.3381,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56594200000000,
+   "novelty": 3.3792,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56594600000000,
+   "novelty": 3.377,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56595200000000,
+   "novelty": 3.3362,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56595600000000,
+   "novelty": 3.4662,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56596000000000,
+   "novelty": 3.5098,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56596600000000,
+   "novelty": 3.501,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56597000000000,
+   "novelty": 3.5044,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56597600000000,
+   "novelty": 3.3456,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56598000000000,
+   "novelty": 3.3246,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56598600000000,
+   "novelty": 3.3409,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56599000000000,
+   "novelty": 3.3226,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56599400000000,
+   "novelty": 3.4975,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56599800000000,
+   "novelty": 3.4921,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56600400000000,
+   "novelty": 3.4982,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56600800000000,
+   "novelty": 3.4927,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56601400000000,
+   "novelty": 3.3022,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56601800000000,
+   "novelty": 3.2096,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56602200000000,
+   "novelty": 3.3086,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56602800000000,
+   "novelty": 3.4621,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56603200000000,
+   "novelty": 3.4706,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56603600000000,
+   "novelty": 3.4999,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56604000000000,
+   "novelty": 3.4885,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56604400000000,
+   "novelty": 3.5064,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56604800000000,
+   "novelty": 3.4898,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56605200000000,
+   "novelty": 3.4743,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56605600000000,
+   "novelty": 3.3313,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56606000000000,
+   "novelty": 3.6293,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56606400000000,
+   "novelty": 3.5062,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56606800000000,
+   "novelty": 3.5033,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56607200000000,
+   "novelty": 3.2234,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56607600000000,
+   "novelty": 3.3442,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56608000000000,
+   "novelty": 3.5201,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56608400000000,
+   "novelty": 3.5128,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56608800000000,
+   "novelty": 3.5078,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56609200000000,
+   "novelty": 3.5239,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56609600000000,
+   "novelty": 3.5165,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56610000000000,
+   "novelty": 3.5102,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56610400000000,
+   "novelty": 3.5083,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56611000000000,
+   "novelty": 3.482,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56611000000000,
+   "novelty": 3.482,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56611600000000,
+   "novelty": 3.5026,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56612000000000,
+   "novelty": 3.4984,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56612400000000,
+   "novelty": 3.4818,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56612800000000,
+   "novelty": 3.4721,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56613200000000,
+   "novelty": 3.1421,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56613600000000,
+   "novelty": 3.4685,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56614000000000,
+   "novelty": 3.4731,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56614600000000,
+   "novelty": 3.3201,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56615000000000,
+   "novelty": 3.3091,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56615400000000,
+   "novelty": 3.2167,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56615800000000,
+   "novelty": 3.3263,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56616200000000,
+   "novelty": 3.4902,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56616600000000,
+   "novelty": 3.3294,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56617000000000,
+   "novelty": 3.3404,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56617400000000,
+   "novelty": 3.3684,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56618000000000,
+   "novelty": 3.3628,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56618400000000,
+   "novelty": 3.3648,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56618800000000,
+   "novelty": 3.5249,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56619200000000,
+   "novelty": 3.5055,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56619600000000,
+   "novelty": 3.3253,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56620000000000,
+   "novelty": 3.4875,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56620400000000,
+   "novelty": 3.4774,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56620800000000,
+   "novelty": 3.4882,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56621200000000,
+   "novelty": 3.4813,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56621600000000,
+   "novelty": 3.4823,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56622200000000,
+   "novelty": 3.3081,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56622600000000,
+   "novelty": 3.5073,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56623600000000,
+   "novelty": 3.4985,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56624000000000,
+   "novelty": 3.3462,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56624400000000,
+   "novelty": 3.4932,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56624800000000,
+   "novelty": 3.346,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56625200000000,
+   "novelty": 3.3222,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56625600000000,
+   "novelty": 3.3265,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56626000000000,
+   "novelty": 3.2278,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56626600000000,
+   "novelty": 3.3283,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56626600000000,
+   "novelty": 3.3283,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56627400000000,
+   "novelty": 3.3395,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56628000000000,
+   "novelty": 3.492,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56628600000000,
+   "novelty": 3.5083,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56629200000000,
+   "novelty": 3.527,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56629600000000,
+   "novelty": 3.5107,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56630000000000,
+   "novelty": 3.5093,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56630400000000,
+   "novelty": 3.2311,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56630400000000,
+   "novelty": 3.2311,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56630800000000,
+   "novelty": 3.5104,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56631200000000,
+   "novelty": 3.4924,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56631600000000,
+   "novelty": 3.571,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56632200000000,
+   "novelty": 3.6796,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56632600000000,
+   "novelty": 3.3333,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56633000000000,
+   "novelty": 3.4738,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56633400000000,
+   "novelty": 3.511,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56633800000000,
+   "novelty": 3.4731,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56634200000000,
+   "novelty": 3.3375,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56634600000000,
+   "novelty": 3.3699,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56635000000000,
+   "novelty": 3.3325,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56635400000000,
+   "novelty": 3.3477,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56635800000000,
+   "novelty": 3.3851,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56636200000000,
+   "novelty": 3.387,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56636600000000,
+   "novelty": 3.3367,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56637000000000,
+   "novelty": 3.3528,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56637400000000,
+   "novelty": 3.3621,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56637800000000,
+   "novelty": 3.3581,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56638200000000,
+   "novelty": 3.3361,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56638600000000,
+   "novelty": 3.3304,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56639000000000,
+   "novelty": 3.3355,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56639400000000,
+   "novelty": 3.3332,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56639800000000,
+   "novelty": 3.3363,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56640600000000,
+   "novelty": 3.3203,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56642000000000,
+   "novelty": 3.2704,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56642600000000,
+   "novelty": 3.2237,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56643400000000,
+   "novelty": 3.2314,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56643800000000,
+   "novelty": 3.2352,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56644400000000,
+   "novelty": 3.3305,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56644800000000,
+   "novelty": 3.1717,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56644800000000,
+   "novelty": 3.1717,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56645200000000,
+   "novelty": 3.3195,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56645600000000,
+   "novelty": 3.4798,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56646000000000,
+   "novelty": 3.189,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56646400000000,
+   "novelty": 3.4865,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56646800000000,
+   "novelty": 3.4838,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56647200000000,
+   "novelty": 3.4682,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56647200000000,
+   "novelty": 3.4682,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56647800000000,
+   "novelty": 3.472,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56648200000000,
+   "novelty": 3.4745,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56648200000000,
+   "novelty": 3.4745,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56648800000000,
+   "novelty": 3.4682,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56649200000000,
+   "novelty": 3.5084,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56649200000000,
+   "novelty": 3.5084,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56649600000000,
+   "novelty": 3.4731,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56650000000000,
+   "novelty": 3.4687,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56650400000000,
+   "novelty": 3.4661,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56651000000000,
+   "novelty": 3.4635,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56651600000000,
+   "novelty": 3.3069,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56652000000000,
+   "novelty": 3.3488,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56652800000000,
+   "novelty": 3.3396,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56653400000000,
+   "novelty": 3.3369,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56653800000000,
+   "novelty": 3.3321,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56654200000000,
+   "novelty": 3.3302,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56654600000000,
+   "novelty": 3.3318,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56655000000000,
+   "novelty": 3.5664,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56655400000000,
+   "novelty": 3.6411,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56656000000000,
+   "novelty": 3.2001,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56656400000000,
+   "novelty": 3.392,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56656800000000,
+   "novelty": 3.3491,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56657200000000,
+   "novelty": 3.3132,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56657600000000,
+   "novelty": 3.3088,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56658000000000,
+   "novelty": 3.1997,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56658400000000,
+   "novelty": 3.2756,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56658800000000,
+   "novelty": 3.3252,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56659200000000,
+   "novelty": 3.312,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56659600000000,
+   "novelty": 3.3134,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56660200000000,
+   "novelty": 4.2283,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56660200000000,
+   "novelty": 4.2283,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56660600000000,
+   "novelty": 3.4652,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56661200000000,
+   "novelty": 3.472,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56661600000000,
+   "novelty": 3.312,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56662000000000,
+   "novelty": 3.4671,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56662400000000,
+   "novelty": 3.4689,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56662800000000,
+   "novelty": 3.3086,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56663200000000,
+   "novelty": 3.3129,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56663600000000,
+   "novelty": 3.3372,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56664000000000,
+   "novelty": 3.5061,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56664000000000,
+   "novelty": 3.5061,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56664400000000,
+   "novelty": 3.3329,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56665000000000,
+   "novelty": 3.5067,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56665000000000,
+   "novelty": 3.5067,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56665400000000,
+   "novelty": 3.5181,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56665800000000,
+   "novelty": 3.5212,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56666200000000,
+   "novelty": 3.5233,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56666600000000,
+   "novelty": 3.2371,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56667000000000,
+   "novelty": 3.326,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56667400000000,
+   "novelty": 3.5193,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56667800000000,
+   "novelty": 3.5254,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56668200000000,
+   "novelty": 3.511,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56668600000000,
+   "novelty": 3.5067,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56669000000000,
+   "novelty": 3.5123,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56669600000000,
+   "novelty": 3.5082,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56670000000000,
+   "novelty": 3.5187,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56670600000000,
+   "novelty": 3.3591,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56671400000000,
+   "novelty": 3.3244,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56672000000000,
+   "novelty": 3.3519,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56672400000000,
+   "novelty": 3.3527,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56673000000000,
+   "novelty": 3.3511,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56673400000000,
+   "novelty": 3.3538,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56673800000000,
+   "novelty": 3.3364,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56674400000000,
+   "novelty": 3.724,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56675600000000,
+   "novelty": 3.2737,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56676600000000,
+   "novelty": 3.2491,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56677000000000,
+   "novelty": 3.2682,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56677600000000,
+   "novelty": 3.2608,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56678200000000,
+   "novelty": 3.2515,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56678800000000,
+   "novelty": 3.2786,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56679200000000,
+   "novelty": 3.3132,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56679800000000,
+   "novelty": 3.4665,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56680200000000,
+   "novelty": 3.311,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56680800000000,
+   "novelty": 3.3075,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56681200000000,
+   "novelty": 3.3282,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56681800000000,
+   "novelty": 3.3217,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56682200000000,
+   "novelty": 3.3121,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56682800000000,
+   "novelty": 3.2999,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56683200000000,
+   "novelty": 3.3011,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56683800000000,
+   "novelty": 3.338,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56684200000000,
+   "novelty": 3.3342,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56684600000000,
+   "novelty": 3.3293,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56685000000000,
+   "novelty": 3.3252,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56685400000000,
+   "novelty": 3.3451,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56686000000000,
+   "novelty": 3.3344,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56686400000000,
+   "novelty": 3.3441,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56687200000000,
+   "novelty": 3.3551,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56687600000000,
+   "novelty": 3.362,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56688600000000,
+   "novelty": 3.2349,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56689400000000,
+   "novelty": 3.2186,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56690000000000,
+   "novelty": 3.2739,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56690400000000,
+   "novelty": 3.2695,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56691000000000,
+   "novelty": 3.2643,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56691600000000,
+   "novelty": 3.2339,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56692000000000,
+   "novelty": 3.3361,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56692400000000,
+   "novelty": 3.5176,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56692800000000,
+   "novelty": 3.3436,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56693200000000,
+   "novelty": 3.5229,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56693600000000,
+   "novelty": 3.5238,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56694000000000,
+   "novelty": 3.3698,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56694400000000,
+   "novelty": 3.5175,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56695000000000,
+   "novelty": 3.3289,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56695600000000,
+   "novelty": 3.312,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56696000000000,
+   "novelty": 3.4949,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56696600000000,
+   "novelty": 3.3113,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56697400000000,
+   "novelty": 3.3253,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56698000000000,
+   "novelty": 3.305,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56698400000000,
+   "novelty": 3.326,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56699200000000,
+   "novelty": 3.3246,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56700200000000,
+   "novelty": 3.3581,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56701600000000,
+   "novelty": 3.3225,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56702200000000,
+   "novelty": 3.3169,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56703000000000,
+   "novelty": 3.3289,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56703600000000,
+   "novelty": 3.3204,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56704400000000,
+   "novelty": 3.337,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56705000000000,
+   "novelty": 3.2311,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56705800000000,
+   "novelty": 3.3417,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56706400000000,
+   "novelty": 3.2423,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56707600000000,
+   "novelty": 3.3863,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56708400000000,
+   "novelty": 3.3622,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56709200000000,
+   "novelty": 3.3599,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56709800000000,
+   "novelty": 3.3891,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56710600000000,
+   "novelty": 3.3419,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56711800000000,
+   "novelty": 3.4024,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56712400000000,
+   "novelty": 3.3842,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56713000000000,
+   "novelty": 3.2432,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56713600000000,
+   "novelty": 3.2469,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56714400000000,
+   "novelty": 3.3413,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56715000000000,
+   "novelty": 3.3847,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56715600000000,
+   "novelty": 3.3407,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56716200000000,
+   "novelty": 3.3448,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56716600000000,
+   "novelty": 3.3451,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56717200000000,
+   "novelty": 3.2233,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56717600000000,
+   "novelty": 3.3693,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56718200000000,
+   "novelty": 3.5497,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56718800000000,
+   "novelty": 3.6615,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  },
+  {
+   "t_ns": 56719200000000,
+   "novelty": 3.5704,
+   "status": "POSSIBLE_NOVEL",
+   "closest": "STATIONARY"
+  }
+ ],
+ "abort_reason": null,
+ "truncated": true,
+ "note": "user-assigned labels only; predictions are never ground truth"
+}

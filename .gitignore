@@ -46,3 +46,6 @@ logs/
 
 # regenerable dataset binaries (rebuilt from read-only recordings in seconds)
 experiments/*/dataset/dataset.npz
+
+# Unknown-event raw CSI payloads (large; preserved on disk, regenerated only by hardware)
+experiments/unknown-events/*.npz

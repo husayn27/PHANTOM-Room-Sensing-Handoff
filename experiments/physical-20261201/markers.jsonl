@@ -1,0 +1,3 @@
+{"exp": "01-empty-room", "phase": "start", "note": "user left sensing area", "t_wall": 1796137408.7676249, "t_mono_ns": 56344830677125, "iso": "2026-12-01T15:03:28Z"}
+{"exp": "01-empty-room", "phase": "end", "note": "60s empty; activity heads over-fired, LOF novel throughout, classic engine EMPTY throughout", "t_wall": 1796137491.888212, "t_mono_ns": 56427950584875, "iso": "2026-12-01T15:04:51Z"}
+{"exp": "session", "phase": "end", "note": "hardware access lost; physical session complete: P1-P3 verified, test 01 empty-room captured; pivoting to offline fine-grained activity mission", "t_wall": 1796144047.838287, "t_mono_ns": 62983906405000, "iso": "2026-12-01T16:54:07Z"}

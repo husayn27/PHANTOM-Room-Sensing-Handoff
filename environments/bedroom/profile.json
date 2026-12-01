@@ -10,6 +10,6 @@
   "deployment": "experiments/phase8-adaptive-20261128/run-01",
   "recordings_root": "recordings/bedroom",
   "sessions_root": "experiments/bedroom/live-sessions",
-  "active_acquisition": "recordings/bedroom/acquisition-20261130T013252Z-02",
-  "notes": "Separate environment. Original calibration and model weights preserved. No room occupancy assumed."
+  "active_acquisition": "recordings/bedroom/acquisition-20261201T145107Z-physical-validation",
+  "notes": "Physical validation session 2026-12-01: activity-v1 live on wireless Path B. Original calibration and model weights preserved."
 }
