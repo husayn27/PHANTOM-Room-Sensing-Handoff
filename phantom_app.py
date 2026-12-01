@@ -1130,6 +1130,22 @@ class UnifiedApp(L9.Live9):
                 if meta is None:
                     raise ValueError("Unknown event_id")
                 return meta
+            elif name == "activity_candidate_train":
+                if self.activity is None:
+                    raise ValueError("Activity engine unavailable")
+                import phantom_activity_learn as LEARN
+                return LEARN.train_candidate(
+                    str(HERE / "models" / "activity-v1"),
+                    str(HERE / "experiments" / "overnight-20261201" / "dataset" / "dataset-meta.json"),
+                    str(HERE / "experiments" / "overnight-20261201" / "dataset" / "dataset.npz"),
+                    self.activity.recorder.folder,
+                    note=body.get("note"))
+            elif name == "activity_candidates":
+                import phantom_activity_learn as LEARN
+                return {"candidates": LEARN.list_candidates()}
+            elif name == "activity_candidate_decide":
+                import phantom_activity_learn as LEARN
+                return LEARN.decide_candidate(body.get("candidate_id"), body.get("decision"))
             elif name in ("simulation_clear", "simulate_clear"):
                 super().action("simulate", {"missing": [], "csi_drop": 0.0, "blind": None})
                 return self.state()

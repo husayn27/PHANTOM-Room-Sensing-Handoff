@@ -1,0 +1,59 @@
+{
+ "schema": "phantom-learning-validation-v1",
+ "generated_utc": "2026-12-01T08:10:54Z",
+ "checks": [
+  {
+   "name": "event_opened",
+   "ok": true,
+   "detail": "evt-20261201T081045Z-200000000"
+  },
+  {
+   "name": "event_recorded",
+   "ok": true,
+   "detail": "windows=18"
+  },
+  {
+   "name": "event_labeled_new_class",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "candidate_train_returns",
+   "ok": true,
+   "detail": "candidate:  (0s)"
+  },
+  {
+   "name": "nonregression_gate_pass",
+   "ok": true,
+   "detail": "\"candidate original-class CV 0.8711 vs archived 0.8771 - 0.02\""
+  },
+  {
+   "name": "frozen_test_untouched",
+   "ok": true,
+   "detail": "candidate CV uses train split + events only"
+  },
+  {
+   "name": "artifact_written",
+   "ok": true,
+   "detail": "cand-20261201T081054Z"
+  },
+  {
+   "name": "approve_works",
+   "ok": true,
+   "detail": "approved"
+  },
+  {
+   "name": "registry_lists_decision",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "reject_unknown_id_errors",
+   "ok": true,
+   "detail": ""
+  }
+ ],
+ "passed": 10,
+ "total": 10,
+ "note": "Candidates are CSI-view only (events carry no radar/aux), use user labels only, never touch the frozen test split, and never auto-deploy. Evidence is sim-live replay."
+}

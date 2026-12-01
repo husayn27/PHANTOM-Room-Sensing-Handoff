@@ -582,6 +582,7 @@ header::after {
     <div class="card"><h3>Per-view predictions · CV badges</h3><p class="text-muted" style="font-size:.78rem;">Badges derive from grouped 3-fold CV on the train split only (checkpoint cv_metrics): VALIDATED ≥ .85, PROVISIONAL .70-.85, EXPERIMENTAL &lt; .70 balanced accuracy. The frozen test partition was evaluated once, after packaging.</p><div id="actViews"></div></div>
     <div class="card"><h3>Status history</h3><div class="text-muted" style="font-size:.75rem;margin-bottom:4px;">Last engine ticks (newest right)</div><canvas id="actHistory" width="900" height="46" style="width:100%;"></canvas></div>
     <div class="card"><h3>Unknown events (Free Movement)</h3><p class="text-muted" style="font-size:.78rem;">Recorded only while Free Movement is enabled and novelty sustains. User-assigned labels only — predictions are never ground truth.</p><div id="actEvents"></div></div>
+    <div class="card"><h3>Learning · candidate heads</h3><p class="text-muted" style="font-size:.78rem;">Trains a candidate CSI-view activity head from the original train split plus your labeled events (grouped CV, frozen test untouched). Gate: original-class CV must not regress beyond 0.02 vs the archived checkpoint. Candidates never auto-deploy — approving marks operator intent only; the live engine keeps running activity-v1 until a physically validated bundle replaces it.</p><button id="actTrainCandidate">Train candidate from labeled events</button> <span id="actCandidateStatus" class="text-muted" style="font-size:.8rem;"></span><div id="actCandidates" style="margin-top:10px;"></div></div>
     <div class="card"><h3>Provenance</h3><div id="actProvenance" style="font-size:.8rem;line-height:1.7;"></div></div>
   </div>
   <!-- 1. COMMAND CENTER -->
@@ -2135,12 +2136,57 @@ async function actGroup(eventId, group) {
   actEventsFetchedAt = 0;
 }
 
+let actCandidatesCache = null;
+async function refreshCandidates() {
+  const r = await request("activity_candidates", {});
+  if (r) { actCandidatesCache = r.candidates || []; renderActCandidates(); }
+}
+
+function renderActCandidates() {
+  const el = $("actCandidates");
+  if (!el) return;
+  if (!actCandidatesCache || !actCandidatesCache.length) {
+    el.innerHTML = '<p class="text-muted">No candidates yet.</p>';
+    return;
+  }
+  el.innerHTML = actCandidatesCache.slice().reverse().map(c => {
+    const cv = c.cv || {};
+    const cvo = c.cv_original_classes || {};
+    const nr = (c.nonregression || {}).passed;
+    const badge = c.status === "approved" ? '<span class="tag tag-sim">APPROVED</span>'
+      : c.status === "candidate" ? '<span class="tag" style="border:1px solid var(--warn);color:var(--warn);">CANDIDATE</span>'
+      : '<span class="tag tag-neutral">REJECTED</span>';
+    const btns = c.status === "candidate" ?
+      ` <button onclick="actDecideCandidate('${c.candidate_id}','approve')">Approve</button>
+        <button onclick="actDecideCandidate('${c.candidate_id}','reject')">Reject</button>` : "";
+    return `<div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.85rem;">
+      <strong class="text-mono">${c.candidate_id || "(no artifact)"}</strong> ${badge}${btns}<br>
+      <span class="text-muted">new classes: ${(c.new_classes || []).join(", ") || "-"} ·
+      CV bal-acc ${cv.balanced_acc != null ? (cv.balanced_acc * 100).toFixed(1) + "%" : "-"} ·
+      original-class CV ${cvo.balanced_acc != null ? (cvo.balanced_acc * 100).toFixed(1) + "%" : "-"} ·
+      non-regression ${nr ? "PASS" : "FAIL"}${c.reason ? " · " + c.reason : ""}</span></div>`;
+  }).join("");
+}
+
+async function actDecideCandidate(id, decision) {
+  await request("activity_candidate_decide", { candidate_id: id, decision });
+  refreshCandidates();
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   const fm = $("actFreeMovementBtn");
   if (fm) fm.addEventListener("click", async () => {
     const enable = fm.textContent.startsWith("Enable");
     await request("free_movement", { enabled: enable });
   });
+  const tc = $("actTrainCandidate");
+  if (tc) tc.addEventListener("click", async () => {
+    $("actCandidateStatus").textContent = "training (rebuilds train features, ~30-60 s)…";
+    const r = await request("activity_candidate_train", {});
+    $("actCandidateStatus").textContent = r ? `${r.status}: ${r.reason || (r.new_classes || []).join(", ")}` : "failed";
+    refreshCandidates();
+  });
+  refreshCandidates();
 });
 
 function renderSpatialIntelligence(s) {
