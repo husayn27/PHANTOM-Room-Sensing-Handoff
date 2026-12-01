@@ -1,0 +1,160 @@
+{
+ "schema": "phantom-crosscfg-classroom-v1",
+ "generated_utc": "2026-12-01T06:45:52Z",
+ "reps": [
+  "common_mode",
+  "norm_amp"
+ ],
+ "length_s": 4.0,
+ "outage": {
+  "start_min": 32,
+  "end_min": 52,
+  "minutes": 21
+ },
+ "epoch1_trials": [
+  "T001",
+  "T002",
+  "T002r1",
+  "T004",
+  "T006",
+  "T007",
+  "T009",
+  "T010",
+  "T012",
+  "T013",
+  "T018",
+  "T019",
+  "T021",
+  "T022",
+  "T024",
+  "T025",
+  "T027",
+  "T030",
+  "T036",
+  "T037",
+  "T039",
+  "T040",
+  "T041",
+  "T042",
+  "T043",
+  "T044",
+  "T045"
+ ],
+ "epoch2_trials": [
+  "T046",
+  "T047",
+  "T048",
+  "T049",
+  "T050",
+  "T051",
+  "T053",
+  "T054",
+  "T055",
+  "T056",
+  "T057",
+  "T058",
+  "T059",
+  "T060",
+  "T061",
+  "T067",
+  "T068",
+  "T069",
+  "T070",
+  "T071",
+  "T072",
+  "T073",
+  "T074",
+  "T075",
+  "T076",
+  "T077",
+  "T080"
+ ],
+ "skipped_overlap": [],
+ "note": "train split only; epochs from repositioning outage",
+ "occ": {
+  "ep1->ep2": {
+   "balanced_acc": 0.9934,
+   "macro_f1": 0.4983,
+   "n_train": 579,
+   "n_test": 302,
+   "classes": [
+    "EMPTY",
+    "OCCUPIED"
+   ]
+  },
+  "ep2->ep1": "skipped: class mismatch",
+  "ep1_within": {
+   "balanced_acc": 0.6658,
+   "balanced_acc_std": 0.2363,
+   "n": 579
+  },
+  "ep2_within": "skipped"
+ },
+ "cls3": {
+  "ep1->ep2": {
+   "balanced_acc": 0.8406,
+   "macro_f1": 0.4585,
+   "n_train": 369,
+   "n_test": 82,
+   "classes": [
+    "EMPTY",
+    "STATIONARY",
+    "WALKING"
+   ]
+  },
+  "ep2->ep1": {
+   "balanced_acc": 0.9745,
+   "macro_f1": 0.9781,
+   "n_train": 82,
+   "n_test": 333,
+   "classes": [
+    "STATIONARY",
+    "WALKING"
+   ]
+  },
+  "ep1_within": {
+   "balanced_acc": 0.7677,
+   "balanced_acc_std": 0.1643,
+   "n": 369
+  },
+  "ep2_within": {
+   "balanced_acc": 0.6736,
+   "balanced_acc_std": 0.0486,
+   "n": 82
+  }
+ },
+ "movement": {
+  "ep1->ep2": {
+   "balanced_acc": 0.8567,
+   "macro_f1": 0.5871,
+   "n_train": 517,
+   "n_test": 197,
+   "classes": [
+    "moderate",
+    "rapid",
+    "stationary"
+   ]
+  },
+  "ep2->ep1": {
+   "balanced_acc": 0.5927,
+   "macro_f1": 0.5056,
+   "n_train": 197,
+   "n_test": 451,
+   "classes": [
+    "moderate",
+    "stationary"
+   ]
+  },
+  "ep1_within": {
+   "balanced_acc": 0.5234,
+   "balanced_acc_std": 0.1496,
+   "n": 517
+  },
+  "ep2_within": {
+   "balanced_acc": 0.9419,
+   "balanced_acc_std": 0.0543,
+   "n": 197
+  }
+ },
+ "elapsed_s": 13.5
+}
