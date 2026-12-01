@@ -110,7 +110,7 @@ def cv_probs(X, yi, g, name, n_splits):
         clf = arch(name)
         clf.fit(X[tr], yi[tr])
         yp[te] = clf.predict(X[te])
-        P[te] = clf.predict_proba(X[te])
+        P[te][:, clf.classes_] = clf.predict_proba(X[te])
     return yp, P
 
 
