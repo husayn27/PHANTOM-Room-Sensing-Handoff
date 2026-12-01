@@ -1,0 +1,55 @@
+{
+ "schema": "phantom-activity-checkpoint-v1",
+ "file": "bundle.joblib",
+ "sha256": "d242ff5cb89b636f9032b7c09ac7057e85931550900297d11d11a77e281ecf07",
+ "deployable": false,
+ "research_only": true,
+ "bundle_schema": "phantom-finegrained-bundle-v1",
+ "created_utc": "2026-12-01T18:59:38Z",
+ "provenance": {
+  "dataset": "experiments/finegrained-20261201 streams, train split only",
+  "training": "grouped-by-trial discipline; frozen test never loaded",
+  "evaluation": "experiments/finegrained-20261201/eval/ph13-results.json"
+ },
+ "cv_metrics": {
+  "paired_seed_protocol": {
+   "mean_ba": 0.2599,
+   "std_ba": 0.1156,
+   "per_seed_ba": [
+    0.4595,
+    0.1424,
+    0.271,
+    0.1474,
+    0.2793
+   ],
+   "paired_delta_vs_1s_control": [
+    0.0645,
+    0.0619,
+    0.0075,
+    -0.0005,
+    0.0383
+   ],
+   "delta_mean": 0.0343,
+   "seeds_better_than_control": 4,
+   "note": "PRIMARY, honest estimate (Ph13 protocol)"
+  },
+  "deterministic_fold": {
+   "ba": 0.3709,
+   "note": "fold-composition-dependent; do not quote without the paired-seed numbers"
+  }
+ },
+ "labels": [
+  "bending",
+  "entering",
+  "exiting",
+  "fast_walking",
+  "hand_waving",
+  "raising_hand",
+  "sit_to_stand",
+  "sitting",
+  "squatting",
+  "standing",
+  "walking"
+ ],
+ "notes": "research bundle: task schema (fine-activity-11) differs from the studio activity-v1 engine (occ/count/cls3/movement); not wired into live inference. Selector: --activity-bundle only loads phantom-activity-bundle-v1 schema dirs."
+}

@@ -374,6 +374,15 @@ class UnifiedApp(L9.Live9):
         # NodeRegistry file exists - Phase-10). Never fabricates link data.
         self._multilink_provider = None
         self.multilink_registry_path = kw.pop("multilink_registry", None)
+        self.activity_bundle_dir = kw.pop("activity_bundle", None)
+        # Ph16: blind replay - truth redacted from all API responses until an
+        # explicit, logged reveal. Created only with --blind-replay.
+        self.blind_session = None
+        self._blind_last_trial = None
+        if kw.pop("blind_replay", False):
+            import phantom_blind_replay as PBR
+            self.blind_session = PBR.BlindSession(
+                str(HERE / "logs" / "blind-reveals.jsonl"))
         # Classroom data-collection conductor (phantom_trials). Named trial_conductor
         # because Live9 already owns self.trials (the replay catalog). Created lazily
         # on the first trial_* action so replay-only sessions pay nothing.
@@ -411,7 +420,11 @@ class UnifiedApp(L9.Live9):
         try:
             import phantom_activity_live as PAL
             import phantom_activity_model as PAM
-            bundle_dir = HERE / "models" / "activity-v1"
+            # Ph15: experimental selector. Default stays the stable activity-v1
+            # bundle; --activity-bundle picks an alternative checkpoint-verified
+            # bundle dir (same phantom-activity-bundle-v1 schema).
+            bundle_dir = Path(self.activity_bundle_dir) if getattr(
+                self, "activity_bundle_dir", None) else HERE / "models" / "activity-v1"
             if (bundle_dir / "checkpoint.json").is_file():
                 self.activity = PAL.ActivityEngine(
                     PAM.load(str(bundle_dir)),
@@ -1021,6 +1034,19 @@ class UnifiedApp(L9.Live9):
 
     def action(self, name, body):
         with self.lock:
+            if name == "blind_reveal":
+                if self.blind_session is None:
+                    raise ValueError("Blind replay is not active "
+                                     "(start the studio with --blind-replay)")
+                if self.blind_session.revealed:
+                    raise ValueError("This blind session was already revealed")
+                def truth(tid):
+                    t = self.trials.get(tid)
+                    if not t:
+                        return None
+                    return t.get("activity") or t.get("kind")
+                result = self.blind_session.reveal(truth)
+                return {"blind_reveal": result}
             if name == "wifi_empty_reference":
                 if (self.mode != "LIVE" or self.sim_live or self.simulated() or not self.data
                         or body.get("confirmed_empty") is not True):
@@ -1501,6 +1527,34 @@ class UnifiedApp(L9.Live9):
             note=SM.ADVISORY_NOTE,
             modes=SM.load_registry(HERE),
         )
+        # Ph16: blind replay. While active and unrevealed, truth-bearing fields
+        # are redacted from this response; predictions stay visible. Recording
+        # hooks off the replay trial id changing between polls.
+        if self.blind_session is not None:
+            if self.mode == "REPLAY" and not self.blind_session.revealed:
+                trial = ((self.replay or {}).get("trial") or {})
+                tid = trial.get("recording_id") or trial.get("id")
+                if tid and tid != self._blind_last_trial:
+                    track = base.get("track") or {}
+                    pred_occ = track.get("state") in ("ENTERING", "OCCUPIED") \
+                        if track.get("state") else None
+                    self.blind_session.record(tid, pred_occ)
+                    self._blind_last_trial = tid
+                import phantom_blind_replay as PBR
+                # category keys themselves are truth (activity names)
+                total = sum(len(v) for v in
+                            (base.get("trials_by_category") or {}).values())
+                base["trials_by_category"] = {
+                    "[hidden: blind replay]": [{"recording_id": "redacted",
+                                                "count": total}]}
+                base = PBR.sanitize(base)
+            base["blind_replay"] = {
+                "active": not self.blind_session.revealed,
+                "session_id": self.blind_session.session_id,
+                "n_recorded": len(self.blind_session.trials),
+                "note": ("Truth redacted until POST /api/blind_reveal; the "
+                         "reveal is logged and returns aggregate agreement "
+                         "only. Predictions are never ground truth.")}
         return base
 
 
@@ -1669,6 +1723,12 @@ def main():
     p.add_argument("--multilink-registry", default=None,
                    help="NodeRegistry JSON for the four-node /multilink panel "
                         "(NEW-I; panel reports Phase-10-pending when absent)")
+    p.add_argument("--activity-bundle", default=None,
+                   help="Experimental activity bundle dir (Ph15 selector; "
+                        "default keeps the stable models/activity-v1)")
+    p.add_argument("--blind-replay", action="store_true",
+                   help="Ph16: redact ground truth from API responses during "
+                        "REPLAY until an explicit logged /api/blind_reveal")
     args = p.parse_args()
 
     # If --source not specified, check if active hardware acquisition exists
@@ -1694,6 +1754,8 @@ def main():
         trials_dir=args.trials_dir,
         collector_url=args.collector_url,
         multilink_registry=args.multilink_registry,
+        activity_bundle=args.activity_bundle,
+        blind_replay=args.blind_replay,
     )
     token = secrets.token_hex(24)
     html_file = HERE / "phantom_app.html"
