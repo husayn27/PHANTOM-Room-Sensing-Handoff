@@ -209,17 +209,53 @@ def truth_at(t_ns, spans):
     return None
 
 
+def view_decisions(path, speed, port):
+    """Standalone playground: serve recorded decisions without models/acquisition."""
+    rows = [json.loads(l) for l in open(path)]
+    state = State()
+    state.data["source"] = "replay-view"
+    threading.Thread(target=serve, args=(state, port), daemon=True).start()
+    print(f"viewing {len(rows)} decisions on http://127.0.0.1:{port} at {speed}x")
+    t0 = time.time()
+    for d in rows:
+        want = d["t_rel_s"] / speed
+        dt = want - (time.time() - t0)
+        if dt > 0:
+            time.sleep(min(0.1, dt))
+        tr = d.get("truth")
+        state.update(t_s=d["t_rel_s"], prediction=d["pred"]["occ"],
+                     confidence=d["pred"].get("occ_conf", 0.0),
+                     truth=(tr["occ"] if tr else None),
+                     novelty_score=d["novelty"]["score"], novel=d["novelty"]["novel"],
+                     count_pred=d["pred"].get("count", "-"),
+                     movement_pred=d["pred"].get("movement"),
+                     amp_mean=0.0,
+                     recent_item=dict(t=d["t_rel_s"], pred=d["pred"]["occ"],
+                                      novel=d["novelty"]["novel"],
+                                      truth=(tr["occ"] if tr else None)))
+    print("view complete; server stays up. Ctrl-C to exit.")
+    try:
+        while True:
+            time.sleep(3600)
+    except KeyboardInterrupt:
+        pass
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--dataset", required=True)
-    ap.add_argument("--meta", required=True)
-    ap.add_argument("--manifest", required=True)
-    ap.add_argument("--acq", required=True)
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--dataset")
+    ap.add_argument("--meta")
+    ap.add_argument("--manifest")
+    ap.add_argument("--acq")
+    ap.add_argument("--out")
+    ap.add_argument("--view", help="serve recorded decisions.jsonl, no models needed")
     ap.add_argument("--speed", type=float, default=50.0, help="replay speed factor")
     ap.add_argument("--port", type=int, default=8777)
     ap.add_argument("--serve", action="store_true")
     args = ap.parse_args()
+    if args.view:
+        view_decisions(args.view, args.speed, args.port)
+        return
     os.makedirs(args.out, exist_ok=True)
 
     meta = json.load(open(args.meta))

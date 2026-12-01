@@ -37,15 +37,15 @@ This file is the durable resume anchor; append milestone state here and to
 - [x] P1 dataset audit (tool: phantom_trial_audit.py; report + manifest; test partition FROZEN) — 81cc9e4
 - [x] P2 frozen baseline — 9e81098 (experiments/overnight-20261201/baseline/)
 - [x] P3 representations — 1d0c62e; winners common_mode (cls3 .878), pca (occ AUROC .9994); report in rep-study/
-- [~] P4/P5 heads + architectures — running (reps common_mode,pca,norm_amp; CSI/radar/fused views; counting + cascade)
-- [~] P6 open-set (LAO) — running (7 novelty scores, single-person LAO + two-person family)
-- [~] P9 counting / two-person — counting head inside P4/P5 run
-- [~] P10/P11 cross-env + ablation — ablation inside P4/P5 run; cross-config harness committed, runs next
-- [ ] P12-14 live engine + playground + replay
-- [ ] P7/P8 novelty archive + continual workflow
-- [ ] P15 embedded
-- [ ] P16 reliability
-- [ ] P17-19 reporting
+- [x] P4/P5 heads + architectures — d5f6f5c; occ fused logreg .973/.9815 trial; cls3 svm_rbf .882; flat beats cascade
+- [x] P6 open-set (LAO) — 838e426; LOF .723 mean / two-person .94; softmax anti-informative (.267)
+- [x] P9 counting / two-person — fused logreg .955 CV / .877 test; radar cannot count (.63-.67)
+- [x] P10/P11 cross-env + ablation — e317db7; cls3 temporally stable .84/.97; repositioning unmeasurable (outage pre-trials)
+- [x] P12-14 live engine + playground + replay — 371dfe1; replay test split occ .9716 / cls3 .9961 / count .8770; playground 8777
+- [x] P7/P8 novelty archive + continual workflow — 1,177 windows archived, k=2 clusters; procedure encoded
+- [x] P15 embedded — docs/embedded/P15_EMBEDDED.md; occ+count logreg <5 KB on-device, LOF host-side
+- [x] P16 reliability — SIM banner root-caused + fixed (stop_sim_live clears injections); 9 new pipeline tests; suite 641+8 green
+- [x] P17-19 reporting — docs/OVERNIGHT_RESULTS.md (morning report + capabilities matrix)
 
 ## Resume procedure (if a new session picks this up)
 
