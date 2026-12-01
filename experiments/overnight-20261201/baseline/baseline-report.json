@@ -1,0 +1,587 @@
+{
+ "schema": "phantom-baseline-eval-v1",
+ "generated_utc": "2026-12-01T06:17:28Z",
+ "manifest": "experiments/overnight-20261201/audit/classroom/dataset-manifest.json",
+ "live_session": "experiments/classroom/live-sessions/session-20261130-204102.jsonl",
+ "decision_ticks": 19904,
+ "trials_scored": 64,
+ "note": "Predictions are the deployed stack's own recorded outputs; UNKNOWN -> abstain.",
+ "modalities": {
+  "wifi": {
+   "tick_occupancy": {
+    "n": 6398,
+    "abstain": 3,
+    "accuracy": 0.8904,
+    "false_occupied_rate": 1.0,
+    "false_vacant_rate": 0.0808,
+    "precision": 0.9661,
+    "recall": 0.9192,
+    "tp": 5697,
+    "tn": 0,
+    "fp": 200,
+    "fn": 501
+   },
+   "tick_3class": {
+    "n": 3712,
+    "accuracy": 0.8276,
+    "macro_f1": 0.6008,
+    "per_class": {
+     "EMPTY": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": null,
+      "support": 200
+     },
+     "STATIONARY": {
+      "precision": 0.9025,
+      "recall": 0.8154,
+      "f1": 0.8567,
+      "support": 2292
+     },
+     "WALKING": {
+      "precision": 0.9086,
+      "recall": 0.9861,
+      "f1": 0.9458,
+      "support": 1220
+     }
+    },
+    "confusion": {
+     "EMPTY": {
+      "EMPTY": 0,
+      "STATIONARY": 185,
+      "WALKING": 15
+     },
+     "STATIONARY": {
+      "EMPTY": 317,
+      "STATIONARY": 1869,
+      "WALKING": 106
+     },
+     "WALKING": {
+      "EMPTY": 0,
+      "STATIONARY": 17,
+      "WALKING": 1203
+     }
+    }
+   },
+   "trial_occupancy": {
+    "n": 64,
+    "abstain": 0,
+    "accuracy": 0.9219,
+    "false_occupied_rate": 1.0,
+    "false_vacant_rate": 0.0328,
+    "precision": 0.9516,
+    "recall": 0.9672,
+    "tp": 59,
+    "tn": 0,
+    "fp": 3,
+    "fn": 2
+   },
+   "stability": {
+    "mean_flip_rate": 0.0186
+   },
+   "calibration": {
+    "mean_p_occupied": 0.8623,
+    "n": 6398
+   }
+  },
+  "radar": {
+   "tick_occupancy": {
+    "n": 6401,
+    "abstain": 0,
+    "accuracy": 0.932,
+    "false_occupied_rate": 0.605,
+    "false_vacant_rate": 0.0506,
+    "precision": 0.9799,
+    "recall": 0.9494,
+    "tp": 5887,
+    "tn": 79,
+    "fp": 121,
+    "fn": 314
+   },
+   "tick_3class": {
+    "n": 3715,
+    "accuracy": 0.7995,
+    "macro_f1": 0.657,
+    "per_class": {
+     "EMPTY": {
+      "precision": 0.2394,
+      "recall": 0.395,
+      "f1": 0.2981,
+      "support": 200
+     },
+     "STATIONARY": {
+      "precision": 0.8391,
+      "recall": 0.8431,
+      "f1": 0.8411,
+      "support": 2295
+     },
+     "WALKING": {
+      "precision": 0.886,
+      "recall": 0.7836,
+      "f1": 0.8317,
+      "support": 1220
+     }
+    },
+    "confusion": {
+     "EMPTY": {
+      "EMPTY": 79,
+      "STATIONARY": 107,
+      "WALKING": 14
+     },
+     "STATIONARY": {
+      "EMPTY": 251,
+      "STATIONARY": 1935,
+      "WALKING": 109
+     },
+     "WALKING": {
+      "EMPTY": 0,
+      "STATIONARY": 264,
+      "WALKING": 956
+     }
+    }
+   },
+   "trial_occupancy": {
+    "n": 64,
+    "abstain": 0,
+    "accuracy": 0.9531,
+    "false_occupied_rate": 0.6667,
+    "false_vacant_rate": 0.0164,
+    "precision": 0.9677,
+    "recall": 0.9836,
+    "tp": 60,
+    "tn": 1,
+    "fp": 2,
+    "fn": 1
+   },
+   "stability": {
+    "mean_flip_rate": 0.0068
+   },
+   "calibration": {
+    "mean_p_occupied": 0.9242,
+    "n": 6401
+   }
+  },
+  "combined": {
+   "tick_occupancy": {
+    "n": 6401,
+    "abstain": 0,
+    "accuracy": 0.9292,
+    "false_occupied_rate": 0.57,
+    "false_vacant_rate": 0.0547,
+    "precision": 0.9809,
+    "recall": 0.9453,
+    "tp": 5862,
+    "tn": 86,
+    "fp": 114,
+    "fn": 339
+   },
+   "tick_3class": {
+    "n": 3715,
+    "accuracy": 0.8431,
+    "macro_f1": 0.698,
+    "per_class": {
+     "EMPTY": {
+      "precision": 0.2436,
+      "recall": 0.43,
+      "f1": 0.311,
+      "support": 200
+     },
+     "STATIONARY": {
+      "precision": 0.8844,
+      "recall": 0.8636,
+      "f1": 0.8739,
+      "support": 2295
+     },
+     "WALKING": {
+      "precision": 0.9492,
+      "recall": 0.8721,
+      "f1": 0.909,
+      "support": 1220
+     }
+    },
+    "confusion": {
+     "EMPTY": {
+      "EMPTY": 86,
+      "STATIONARY": 103,
+      "WALKING": 11
+     },
+     "STATIONARY": {
+      "EMPTY": 267,
+      "STATIONARY": 1982,
+      "WALKING": 46
+     },
+     "WALKING": {
+      "EMPTY": 0,
+      "STATIONARY": 156,
+      "WALKING": 1064
+     }
+    }
+   },
+   "trial_occupancy": {
+    "n": 64,
+    "abstain": 0,
+    "accuracy": 0.9375,
+    "false_occupied_rate": 0.6667,
+    "false_vacant_rate": 0.0328,
+    "precision": 0.9672,
+    "recall": 0.9672,
+    "tp": 59,
+    "tn": 1,
+    "fp": 2,
+    "fn": 2
+   },
+   "stability": {
+    "mean_flip_rate": 0.0086
+   },
+   "calibration": {
+    "mean_p_occupied": 0.9242,
+    "n": 6401
+   }
+  },
+  "radar1": {
+   "tick_occupancy": {
+    "n": 6401,
+    "abstain": 0,
+    "accuracy": 0.8611,
+    "false_occupied_rate": 0.295,
+    "false_vacant_rate": 0.1338,
+    "precision": 0.9891,
+    "recall": 0.8662,
+    "tp": 5371,
+    "tn": 141,
+    "fp": 59,
+    "fn": 830
+   },
+   "tick_3class": {
+    "n": 3715,
+    "accuracy": 0.5734,
+    "macro_f1": 0.5227,
+    "per_class": {
+     "EMPTY": {
+      "precision": 0.1314,
+      "recall": 0.76,
+      "f1": 0.224,
+      "support": 200
+     },
+     "STATIONARY": {
+      "precision": 0.7529,
+      "recall": 0.4767,
+      "f1": 0.5838,
+      "support": 2295
+     },
+     "WALKING": {
+      "precision": 0.8,
+      "recall": 0.7246,
+      "f1": 0.7604,
+      "support": 1220
+     }
+    },
+    "confusion": {
+     "EMPTY": {
+      "EMPTY": 152,
+      "STATIONARY": 37,
+      "WALKING": 11
+     },
+     "STATIONARY": {
+      "EMPTY": 991,
+      "STATIONARY": 1094,
+      "WALKING": 210
+     },
+     "WALKING": {
+      "EMPTY": 14,
+      "STATIONARY": 322,
+      "WALKING": 884
+     }
+    }
+   },
+   "trial_occupancy": {
+    "n": 64,
+    "abstain": 0,
+    "accuracy": 0.9375,
+    "false_occupied_rate": 0.6667,
+    "false_vacant_rate": 0.0328,
+    "precision": 0.9672,
+    "recall": 0.9672,
+    "tp": 59,
+    "tn": 1,
+    "fp": 2,
+    "fn": 2
+   },
+   "stability": {
+    "mean_flip_rate": 0.0184
+   },
+   "calibration": {
+    "mean_p_occupied": 0.7626,
+    "n": 6401
+   }
+  },
+  "radar2": {
+   "tick_occupancy": {
+    "n": 6401,
+    "abstain": 0,
+    "accuracy": 0.9072,
+    "false_occupied_rate": 0.445,
+    "false_vacant_rate": 0.0814,
+    "precision": 0.9846,
+    "recall": 0.9186,
+    "tp": 5696,
+    "tn": 111,
+    "fp": 89,
+    "fn": 505
+   },
+   "tick_3class": {
+    "n": 3715,
+    "accuracy": 0.8003,
+    "macro_f1": 0.6781,
+    "per_class": {
+     "EMPTY": {
+      "precision": 0.2581,
+      "recall": 0.56,
+      "f1": 0.3533,
+      "support": 200
+     },
+     "STATIONARY": {
+      "precision": 0.8282,
+      "recall": 0.8614,
+      "f1": 0.8445,
+      "support": 2295
+     },
+     "WALKING": {
+      "precision": 0.9888,
+      "recall": 0.7246,
+      "f1": 0.8363,
+      "support": 1220
+     }
+    },
+    "confusion": {
+     "EMPTY": {
+      "EMPTY": 112,
+      "STATIONARY": 81,
+      "WALKING": 7
+     },
+     "STATIONARY": {
+      "EMPTY": 315,
+      "STATIONARY": 1977,
+      "WALKING": 3
+     },
+     "WALKING": {
+      "EMPTY": 7,
+      "STATIONARY": 329,
+      "WALKING": 884
+     }
+    }
+   },
+   "trial_occupancy": {
+    "n": 64,
+    "abstain": 0,
+    "accuracy": 0.9375,
+    "false_occupied_rate": 0.3333,
+    "false_vacant_rate": 0.0492,
+    "precision": 0.9831,
+    "recall": 0.9508,
+    "tp": 58,
+    "tn": 2,
+    "fp": 1,
+    "fn": 3
+   },
+   "stability": {
+    "mean_flip_rate": 0.0163
+   },
+   "calibration": {
+    "mean_p_occupied": 0.8786,
+    "n": 6401
+   }
+  },
+  "csi1": {
+   "tick_occupancy": {
+    "n": 5076,
+    "abstain": 1325,
+    "accuracy": 0.9013,
+    "false_occupied_rate": null,
+    "false_vacant_rate": 0.0987,
+    "precision": 1.0,
+    "recall": 0.9013,
+    "tp": 4575,
+    "tn": 0,
+    "fp": 0,
+    "fn": 501
+   },
+   "tick_3class": {
+    "n": 2693,
+    "accuracy": 0.8329,
+    "macro_f1": 0.5928,
+    "per_class": {
+     "EMPTY": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": null,
+      "support": 0
+     },
+     "STATIONARY": {
+      "precision": 0.9902,
+      "recall": 0.7994,
+      "f1": 0.8846,
+      "support": 2158
+     },
+     "WALKING": {
+      "precision": 0.8301,
+      "recall": 0.9682,
+      "f1": 0.8939,
+      "support": 535
+     }
+    },
+    "confusion": {
+     "EMPTY": {
+      "EMPTY": 0,
+      "STATIONARY": 0,
+      "WALKING": 0
+     },
+     "STATIONARY": {
+      "EMPTY": 327,
+      "STATIONARY": 1725,
+      "WALKING": 106
+     },
+     "WALKING": {
+      "EMPTY": 0,
+      "STATIONARY": 17,
+      "WALKING": 518
+     }
+    }
+   },
+   "trial_occupancy": {
+    "n": 55,
+    "abstain": 0,
+    "accuracy": 0.9636,
+    "false_occupied_rate": null,
+    "false_vacant_rate": 0.0364,
+    "precision": 1.0,
+    "recall": 0.9636,
+    "tp": 53,
+    "tn": 0,
+    "fp": 0,
+    "fn": 2
+   },
+   "stability": {
+    "mean_flip_rate": 0.0189
+   },
+   "calibration": {
+    "mean_p_occupied": 0.8345,
+    "n": 5076
+   }
+  },
+  "cnn": {
+   "tick_occupancy": {
+    "n": 6401,
+    "abstain": 0,
+    "accuracy": 0.901,
+    "false_occupied_rate": 0.84,
+    "false_vacant_rate": 0.0751,
+    "precision": 0.9715,
+    "recall": 0.9249,
+    "tp": 5735,
+    "tn": 32,
+    "fp": 168,
+    "fn": 466
+   },
+   "tick_3class": {
+    "n": 3715,
+    "accuracy": 0.726,
+    "macro_f1": 0.558,
+    "per_class": {
+     "EMPTY": {
+      "precision": 0.0749,
+      "recall": 0.16,
+      "f1": 0.1021,
+      "support": 200
+     },
+     "STATIONARY": {
+      "precision": 0.8019,
+      "recall": 0.7551,
+      "f1": 0.7778,
+      "support": 2295
+     },
+     "WALKING": {
+      "precision": 0.827,
+      "recall": 0.7639,
+      "f1": 0.7942,
+      "support": 1220
+     }
+    },
+    "confusion": {
+     "EMPTY": {
+      "EMPTY": 32,
+      "STATIONARY": 140,
+      "WALKING": 28
+     },
+     "STATIONARY": {
+      "EMPTY": 395,
+      "STATIONARY": 1733,
+      "WALKING": 167
+     },
+     "WALKING": {
+      "EMPTY": 0,
+      "STATIONARY": 288,
+      "WALKING": 932
+     }
+    }
+   },
+   "trial_occupancy": {
+    "n": 64,
+    "abstain": 0,
+    "accuracy": 0.8906,
+    "false_occupied_rate": 1.0,
+    "false_vacant_rate": 0.0656,
+    "precision": 0.95,
+    "recall": 0.9344,
+    "tp": 57,
+    "tn": 0,
+    "fp": 3,
+    "fn": 4
+   },
+   "stability": {
+    "mean_flip_rate": 0.0072
+   },
+   "calibration": {
+    "mean_p_occupied": null,
+    "n": 0
+   }
+  }
+ },
+ "entry_detection_latency_s": {
+  "wifi": {
+   "n": 2,
+   "median": 0.8,
+   "max": 0.8
+  },
+  "radar": {
+   "n": 2,
+   "median": 4.0,
+   "max": 4.0
+  },
+  "combined": {
+   "n": 2,
+   "median": 4.4,
+   "max": 4.4
+  },
+  "radar1": {
+   "n": 2,
+   "median": 4.0,
+   "max": 4.0
+  },
+  "radar2": {
+   "n": 2,
+   "median": 6.0,
+   "max": 6.0
+  },
+  "csi1": {
+   "n": 2,
+   "median": 0.8,
+   "max": 0.8
+  },
+  "cnn": {
+   "n": 1,
+   "median": 0.8,
+   "max": 0.8
+  }
+ }
+}
