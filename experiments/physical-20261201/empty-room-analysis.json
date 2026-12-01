@@ -1,0 +1,253 @@
+{
+ "ticks": 62,
+ "replayed": 62,
+ "skipped": {},
+ "csi_decode": {
+  "crc_verified": 38800
+ },
+ "per_view_predictions": {
+  "csi": {
+   "occ": {
+    "OCCUPIED": 62
+   },
+   "count": {
+    "1": 3,
+    "2": 59
+   },
+   "cls3": {
+    "STATIONARY": 62
+   },
+   "movement": {
+    "moderate": 62
+   }
+  },
+  "radar": {
+   "occ": {
+    "OCCUPIED": 62
+   },
+   "count": {
+    "1": 62
+   },
+   "cls3": {
+    "STATIONARY": 62
+   },
+   "movement": {
+    "moderate": 62
+   }
+  },
+  "fused": {
+   "occ": {
+    "OCCUPIED": 62
+   },
+   "count": {
+    "2": 62
+   },
+   "cls3": {
+    "STATIONARY": 62
+   },
+   "movement": {
+    "moderate": 62
+   }
+  }
+ },
+ "replay_novelty": {
+  "threshold": 1.3968735933303833,
+  "med": 3.353,
+  "p90": 3.413,
+  "max": 3.578,
+  "false_novel_rate": 1.0
+ },
+ "blocks": {
+  "common_mode": [
+   0,
+   112
+  ],
+  "pca": [
+   112,
+   128
+  ],
+  "norm_amp": [
+   128,
+   240
+  ]
+ },
+ "standardized_shift_vs_class": {
+  "EMPTY": {
+   "common_mode": 0.641,
+   "pca": 1.008,
+   "norm_amp": 0.577,
+   "total": 0.635
+  },
+  "STATIONARY": {
+   "common_mode": 0.786,
+   "pca": 0.947,
+   "norm_amp": 0.73,
+   "total": 0.771
+  },
+  "WALKING": {
+   "common_mode": 1.569,
+   "pca": 1.743,
+   "norm_amp": 1.483,
+   "total": 1.541
+  }
+ },
+ "centroid_distance_csi_space": {
+  "EMPTY": 12.897,
+  "STATIONARY": 15.496,
+  "WALKING": 26.018
+ },
+ "top_shifted_carriers_vs_EMPTY": {
+  "common_mode": [
+   {
+    "carrier": 17,
+    "shift": 2.016
+   },
+   {
+    "carrier": 16,
+    "shift": 1.999
+   },
+   {
+    "carrier": 18,
+    "shift": 1.973
+   },
+   {
+    "carrier": 15,
+    "shift": 1.908
+   },
+   {
+    "carrier": 19,
+    "shift": 1.892
+   },
+   {
+    "carrier": 20,
+    "shift": 1.78
+   },
+   {
+    "carrier": 14,
+    "shift": 1.723
+   },
+   {
+    "carrier": 21,
+    "shift": 1.642
+   }
+  ],
+  "norm_amp": [
+   {
+    "carrier": 17,
+    "shift": 1.814
+   },
+   {
+    "carrier": 18,
+    "shift": 1.805
+   },
+   {
+    "carrier": 16,
+    "shift": 1.763
+   },
+   {
+    "carrier": 19,
+    "shift": 1.754
+   },
+   {
+    "carrier": 20,
+    "shift": 1.676
+   },
+   {
+    "carrier": 15,
+    "shift": 1.655
+   },
+   {
+    "carrier": 21,
+    "shift": 1.569
+   },
+   {
+    "carrier": 14,
+    "shift": 1.471
+   }
+  ]
+ },
+ "lof_attribution_real_fused": {
+  "real_fused_mean": 3.33,
+  "csi_replaced_with_classroom_empty": 3.332,
+  "note": "if replacing CSI with classroom-EMPTY drops the score below threshold, the CSI domain shift drives novelty; otherwise radar/aux patterns do",
+  "per_csi_block_replacement": {
+   "common_mode": 3.359,
+   "pca": 3.327,
+   "norm_amp": 3.447
+  },
+  "radar_aux_replaced_with_train_mean": 1.464,
+  "csi_replaced_with_train_mean": 3.329,
+  "group_abs_z_shift": {
+   "csi": 1.046,
+   "radar": 2.93,
+   "aux": 4.891
+  },
+  "top_shifted_dims": [
+   {
+    "feature": "radar2_f12",
+    "z": -19.24
+   },
+   {
+    "feature": "aux_0",
+    "z": -18.72
+   },
+   {
+    "feature": "radar2_f11",
+    "z": -13.99
+   },
+   {
+    "feature": "aux_2",
+    "z": -10.02
+   },
+   {
+    "feature": "radar2_f9",
+    "z": -6.75
+   },
+   {
+    "feature": "radar2_f7",
+    "z": -5.02
+   },
+   {
+    "feature": "radar1_f12",
+    "z": -4.2
+   },
+   {
+    "feature": "radar1_f11",
+    "z": -3.96
+   },
+   {
+    "feature": "radar1_f9",
+    "z": -2.85
+   },
+   {
+    "feature": "radar2_f3",
+    "z": -2.47
+   },
+   {
+    "feature": "csi_pca_6",
+    "z": -2.46
+   },
+   {
+    "feature": "radar2_f6",
+    "z": -2.39
+   }
+  ]
+ },
+ "radar_window_summary": {
+  "r1_presence": 0.0,
+  "r2_presence": 0.0,
+  "r1_mvE": 0.0,
+  "r2_mvE": 0.0,
+  "r1_stE": 8.492,
+  "r2_stE": 5.41,
+  "r1_dist": 3.53,
+  "r2_dist": 0.0
+ },
+ "occ_head_control": {
+  "classroom_empty_occ_predictions": {
+   "EMPTY": 36
+  },
+  "classroom_empty_occ_conf_mean": 0.996,
+  "classroom_empty_n": 36
+ }
+}
