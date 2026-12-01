@@ -74,10 +74,15 @@ def aux_feats(t, x, lo, hi):
 
 
 def build_windows(meta, ds, rep_names, length_s=4.0, split="train"):
-    """-> list of dict(tid, label dict, X_csi, X_radar, X_aux, X_fused)."""
+    """-> list of dict(tid, label dict, X_csi, X_radar, X_aux, X_fused).
+
+    pca/bgsub representations need fitted context: fit once on the full TRAIN
+    window set (never test). Within-CV folds share this fit, which is mildly
+    optimistic but identical for every architecture, so comparisons stay fair.
+    """
     trials = [t for t in meta["trials"] if t["status"] == "done"
               and t.get("split") == split and t["verdict"] in ("valid", "questionable")]
-    out = []
+    staged = []
     for t in trials:
         tid = t["trial_id"]
         z = ds[f"{tid}__csi_z"]; tt = ds[f"{tid}__csi_t"]
@@ -86,19 +91,35 @@ def build_windows(meta, ds, rep_names, length_s=4.0, split="train"):
         g, gz, mask = trial_grid(z, tt)
         if g is None:
             continue
+        for _tr, t0, zw in iter_windows(t, g, gz, mask, length_s):
+            staged.append((t, tid, int(t0), zw))
+
+    ctx = {}
+    if "pca" in rep_names:
+        A = np.concatenate([np.abs(zw) for *_x, zw in staged])
+        mu = A.mean(axis=0)
+        _u, _s, vt = np.linalg.svd((A - mu)[::max(1, len(A) // 6000)], full_matrices=False)
+        ctx["pca_mu"] = mu
+        ctx["pca_v"] = vt[:8]
+    if "bgsub" in rep_names:
+        empty = [np.abs(zw) for (t, _tid, _t0, zw) in staged if t["occupant_count"] == 0]
+        src = empty if empty else [np.abs(zw) for *_x, zw in staged]
+        ctx["bg"] = np.concatenate(src).mean(axis=0)
+
+    out = []
+    for t, tid, t0, zw in staged:
         r1t, r1x = ds[f"{tid}__radar1_t"], ds[f"{tid}__radar1_x"]
         r2t, r2x = ds[f"{tid}__radar2_t"], ds[f"{tid}__radar2_x"]
         at, ax = ds[f"{tid}__aux_t"], ds[f"{tid}__aux_x"]
-        for _tr, t0, zw in iter_windows(t, g, gz, mask, length_s):
-            lo = int(t0); hi = int(t0 + length_s * 1e9)
-            csi = np.concatenate([REPS[n](zw, {}) for n in rep_names])
-            r1 = radar_feats(r1t, r1x, lo, hi)
-            r2 = radar_feats(r2t, r2x, lo, hi)
-            au = aux_feats(at, ax, lo, hi)
-            rad = np.concatenate([r1, r2])
-            out.append(dict(tid=tid, labels=trial_labels(t), X_csi=csi, X_radar=rad,
-                            X_aux=au, X_fused=np.concatenate([csi, rad, au]),
-                            count=str(t["occupant_count"])))
+        lo = t0; hi = int(t0 + length_s * 1e9)
+        csi = np.concatenate([REPS[n](zw, ctx) for n in rep_names])
+        r1 = radar_feats(r1t, r1x, lo, hi)
+        r2 = radar_feats(r2t, r2x, lo, hi)
+        au = aux_feats(at, ax, lo, hi)
+        rad = np.concatenate([r1, r2])
+        out.append(dict(tid=tid, labels=trial_labels(t), X_csi=csi, X_radar=rad,
+                        X_aux=au, X_fused=np.concatenate([csi, rad, au]),
+                        count=str(t["occupant_count"])))
     return out
 
 
@@ -107,20 +128,22 @@ def cv_eval(X, y, groups, arch, seed):
     n_splits = _n_splits_grouped(y, groups)
     if n_splits < 2 or len(classes) < 2:
         return None
+    enc = {c: i for i, c in enumerate(classes)}
+    yi = np.array([enc[c] for c in y])
     gkf = GroupKFold(n_splits=n_splits)
     accs, f1s = [], []
     conf = np.zeros((len(classes), len(classes)), int)
-    for tr, te in gkf.split(X, y, groups):
+    for tr, te in gkf.split(X, yi, groups):
         model = make_pipeline(StandardScaler(), ARCHS[arch](seed))
-        if len(set(y[tr])) < 2:
-            pr = np.repeat(y[tr][0], len(te))
+        if len(set(yi[tr])) < 2:
+            pr = np.repeat(yi[tr][0], len(te))
         else:
-            model.fit(X[tr], y[tr])
+            model.fit(X[tr], yi[tr])
             pr = model.predict(X[te])
-        accs.append(balanced_accuracy_score(y[te], pr))
-        f1s.append(f1_score(y[te], pr, average="macro", zero_division=0))
-        for t, p in zip(y[te], pr):
-            conf[classes.index(t), classes.index(p)] += 1
+        accs.append(balanced_accuracy_score(yi[te], pr))
+        f1s.append(f1_score(yi[te], pr, average="macro", zero_division=0))
+        for t, p in zip(yi[te], pr):
+            conf[t, p] += 1
     return dict(arch=arch, classes=classes, n_windows=len(y), n_splits=n_splits,
                 balanced_acc=round(float(np.mean(accs)), 4),
                 balanced_acc_std=round(float(np.std(accs)), 4),
@@ -132,19 +155,21 @@ def trial_vote_eval(X, y, groups, arch, seed):
     n_splits = _n_splits_grouped(y, groups)
     if n_splits < 2:
         return None
+    enc = {c: i for i, c in enumerate(sorted(set(y)))}
+    yi = np.array([enc[c] for c in y])
     gkf = GroupKFold(n_splits=n_splits)
     trial_correct, trial_total = 0, 0
-    for tr, te in gkf.split(X, y, groups):
+    for tr, te in gkf.split(X, yi, groups):
         model = make_pipeline(StandardScaler(), ARCHS[arch](seed))
-        if len(set(y[tr])) < 2:
+        if len(set(yi[tr])) < 2:
             continue
-        model.fit(X[tr], y[tr])
+        model.fit(X[tr], yi[tr])
         pr = model.predict(X[te])
         per_trial = collections.defaultdict(list)
         truth = {}
         for i, p in zip(te, pr):
             per_trial[groups[i]].append(p)
-            truth[groups[i]] = y[i]
+            truth[groups[i]] = yi[i]
         for tid, votes in per_trial.items():
             maj = collections.Counter(votes).most_common(1)[0][0]
             trial_correct += int(maj == truth[tid])
