@@ -46,24 +46,47 @@ STATUS = ("KNOWN", "UNCERTAIN", "POSSIBLE_NOVEL", "ENV_SHIFT", "UNAVAILABLE")
 
 
 def decode_csi(raw_hex):
-    """Identical to phantom_classroom_dataset._decode_csi_z (CRC-verified)."""
+    """CSI_B64: identical to phantom_classroom_dataset._decode_csi_z (CRC-verified).
+    Legacy CSI_DATA rows (older bedroom recordings, no CRC) decode through the
+    same carrier selection math; they are unverified by construction and are
+    counted separately via decode_csi_format for honest health reporting."""
     try:
         text = bytes.fromhex(raw_hex).decode("ascii")
         fields = text.strip().split(",")
-        if fields[0] != "CSI_B64" or len(fields) != 16:
+        if fields[0] == "CSI_B64":
+            if len(fields) != 16:
+                return None, False
+            payload = base64.b64decode(fields[15], validate=True)
+            if len(payload) != int(fields[12]):
+                return None, False
+            head = text[:text.rindex(",", 0, text.rindex(",")) + 1].encode()
+            if zlib.crc32(payload, zlib.crc32(head)) != int(fields[14], 16):
+                return None, False
+            b = [v - 256 if v > 127 else v for v in payload]
+        elif fields[0] == "CSI_DATA":
+            import csv
+            row = next(csv.reader([text.strip()]))
+            payload = json.loads(row[-1])
+            if len(payload) != 256 or any(type(v) is not int or not -128 <= v <= 127
+                                          for v in payload):
+                return None, False
+            b = payload
+        else:
             return None, False
-        payload = base64.b64decode(fields[15], validate=True)
-        if len(payload) != int(fields[12]):
-            return None, False
-        head = text[:text.rindex(",", 0, text.rindex(",")) + 1].encode()
-        if zlib.crc32(payload, zlib.crc32(head)) != int(fields[14], 16):
-            return None, False
-        b = [v - 256 if v > 127 else v for v in payload]
         z = np.array([complex(b[2 * (64 + k % 64)], b[2 * (64 + k % 64) + 1])
                       for k in CARRIERS], dtype=np.complex64)
         return z, True
-    except (ValueError, binascii.Error, IndexError):
+    except (ValueError, binascii.Error, IndexError, json.JSONDecodeError, StopIteration):
         return None, False
+
+
+def decode_csi_format(raw_hex):
+    """'b64' (CRC-verified), 'legacy' (no CRC), or 'unknown'."""
+    if raw_hex.startswith("4353495f423634"):  # CSI_B64
+        return "b64"
+    if raw_hex.startswith("4353495f44415441"):  # CSI_DATA
+        return "legacy"
+    return "unknown"
 
 
 def radar_vec(values):
@@ -165,6 +188,7 @@ class ActivityEngine:
         self.cooldown_until = 0.0
         self.csi_crc_fail = 0
         self.csi_decoded = 0
+        self.csi_legacy = 0  # legacy CSI_DATA rows carry no CRC; counted separately
         self.ticks = 0
         self.infer_ms_ema = None
 
@@ -178,6 +202,8 @@ class ActivityEngine:
         for p in csi_pts:
             z, ok = decode_csi(p.get("raw_hex", ""))
             self.csi_decoded += 1
+            if decode_csi_format(p.get("raw_hex", "")) == "legacy":
+                self.csi_legacy += 1
             if ok:
                 ts.append(p["host_ns"]); zs.append(z)
             else:
@@ -343,6 +369,7 @@ class ActivityEngine:
                         ticks=self.ticks, infer_ms_ema=(round(self.infer_ms_ema, 2)
                                                         if self.infer_ms_ema else None),
                         crc_fail=self.csi_crc_fail, decoded=self.csi_decoded,
+                        legacy_rows=self.csi_legacy,
                         open_event=(self.open_event and self.open_event["event_id"]),
                         events_dir=self.recorder.folder)
 
