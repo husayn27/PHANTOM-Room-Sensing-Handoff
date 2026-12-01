@@ -1,16 +1,16 @@
 {
  "schema": "phantom-learning-validation-v1",
- "generated_utc": "2026-12-01T08:10:54Z",
+ "generated_utc": "2026-12-01T08:24:46Z",
  "checks": [
   {
    "name": "event_opened",
    "ok": true,
-   "detail": "evt-20261201T081045Z-200000000"
+   "detail": "evt-20261201T082437Z-000000000"
   },
   {
    "name": "event_recorded",
    "ok": true,
-   "detail": "windows=18"
+   "detail": "windows=15"
   },
   {
    "name": "event_labeled_new_class",
@@ -35,7 +35,7 @@
   {
    "name": "artifact_written",
    "ok": true,
-   "detail": "cand-20261201T081054Z"
+   "detail": "cand-20261201T082445Z"
   },
   {
    "name": "approve_works",

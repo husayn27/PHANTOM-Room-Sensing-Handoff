@@ -46,6 +46,9 @@ COOLDOWN_S = 10.0
 HISTORY = 150
 MAX_EVENTS = 200
 MAX_EVENT_BYTES = 500_000_000
+# A persistently novel stream must not grow one event forever: cap rows
+# (300 x 35 KB ~ 10 MB) and finalize so a new event can start after cooldown.
+MAX_EVENT_ROWS = 300
 
 STATUS = ("KNOWN", "UNCERTAIN", "POSSIBLE_NOVEL", "ENV_SHIFT", "UNAVAILABLE")
 
@@ -152,7 +155,10 @@ class EventRecorder:
                 json.dump(meta, fh, indent=1)
             os.replace(tmp, os.path.join(self.folder, event_id + ".json"))
             if arrays:
-                np.savez_compressed(os.path.join(self.folder, event_id + ".npz"), **arrays)
+                ntmp = os.path.join(self.folder, event_id + ".npz.tmp")
+                with open(ntmp, "wb") as fh:
+                    np.savez_compressed(fh, **arrays)
+                os.replace(ntmp, os.path.join(self.folder, event_id + ".npz"))
             self._enforce_bounds()
 
     def load_arrays(self, event_id):
@@ -318,7 +324,9 @@ class ActivityEngine:
             if entry["novelty"]["novel"]:
                 ev["last_novel_ns"] = int(end_ns)
             quiet = (end_ns - ev["last_novel_ns"]) / 1e9
-            if quiet >= POST_CONTEXT_S:
+            if quiet >= POST_CONTEXT_S or len(ev["rows"]) >= MAX_EVENT_ROWS:
+                if len(ev["rows"]) >= MAX_EVENT_ROWS:
+                    ev["truncated"] = True
                 self._finalize_event(ev)
                 self.cooldown_until = now + COOLDOWN_S
 
@@ -358,6 +366,7 @@ class ActivityEngine:
                     nearest_known=ev["nearest"],
                     scores=ev["scores"],
                     abort_reason=ev.get("abort_reason"),
+                    truncated=bool(ev.get("truncated")),
                     note="user-assigned labels only; predictions are never ground truth")
         self.recorder.save(ev["event_id"], meta,
                            arrays=dict(z=z, ts=ts, pre_z=pre_z, pre_t=pre_t))

@@ -1,6 +1,6 @@
 {
  "schema": "phantom-free-movement-validation-v1",
- "generated_utc": "2026-12-01T08:05:41Z",
+ "generated_utc": "2026-12-01T08:24:25Z",
  "recording": "B01-03-WALKING-A01",
  "checks": [
   {
@@ -11,7 +11,7 @@
   {
    "name": "event_opens_on_sustained_novelty",
    "ok": true,
-   "detail": "evt-20261201T080535Z-600000000"
+   "detail": "evt-20261201T082418Z-200000000"
   },
   {
    "name": "event_saved_after_disable",

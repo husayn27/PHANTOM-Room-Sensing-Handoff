@@ -1,6 +1,6 @@
 {
  "schema": "phantom-simlive-validation-v1",
- "generated_utc": "2026-12-01T08:02:16Z",
+ "generated_utc": "2026-12-01T08:24:06Z",
  "recording": "B01-01-EMPTY-A01",
  "checks": [
   {
@@ -11,7 +11,7 @@
   {
    "name": "clean_statuses_present",
    "ok": true,
-   "detail": "['ENV_SHIFT', 'POSSIBLE_NOVEL', 'UNAVAILABLE', 'UNCERTAIN']"
+   "detail": "['ENV_SHIFT', 'POSSIBLE_NOVEL', 'UNAVAILABLE']"
   },
   {
    "name": "clean_no_engine_error",
@@ -21,7 +21,7 @@
   {
    "name": "clean_predictions_flow",
    "ok": true,
-   "detail": "36/43 samples had fused predictions"
+   "detail": "35/43 samples had fused predictions"
   },
   {
    "name": "dropout_degrades_UNAVAILABLE",
@@ -36,7 +36,7 @@
   {
    "name": "legacy_csi_format_counted",
    "ok": true,
-   "detail": "legacy_rows=12760 (bedroom recordings predate CSI_B64; no CRC, counted separately)"
+   "detail": "legacy_rows=12146 (bedroom recordings predate CSI_B64; no CRC, counted separately)"
   },
   {
    "name": "action_activity_events",
@@ -58,7 +58,7 @@
  "total": 10,
  "clean_timeline": [
   {
-   "t": 1796112096.53,
+   "t": 1796113406.63,
    "tag": "clean",
    "status": "UNAVAILABLE",
    "occ": null,
@@ -69,7 +69,7 @@
    "error": null
   },
   {
-   "t": 1796112098.67,
+   "t": 1796113408.75,
    "tag": "clean",
    "status": "UNAVAILABLE",
    "occ": null,
@@ -80,247 +80,247 @@
    "error": null
   },
   {
-   "t": 1796112101.12,
+   "t": 1796113411.02,
    "tag": "clean",
-   "status": "UNCERTAIN",
+   "status": "ENV_SHIFT",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 355.7732,
-   "latency_ms": 300.783,
+   "novelty": 202.395,
+   "latency_ms": 394.326,
    "error": null
   },
   {
-   "t": 1796112103.32,
+   "t": 1796113413.42,
    "tag": "clean",
    "status": "POSSIBLE_NOVEL",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 310.4396,
-   "latency_ms": 105.86,
+   "novelty": 309.7475,
+   "latency_ms": 341.284,
    "error": null
   },
   {
-   "t": 1796112105.52,
+   "t": 1796113415.99,
+   "tag": "clean",
+   "status": "POSSIBLE_NOVEL",
+   "occ": "OCCUPIED",
+   "cls3": "STATIONARY",
+   "movement": "stationary",
+   "novelty": 272.7322,
+   "latency_ms": 279.666,
+   "error": null
+  },
+  {
+   "t": 1796113418.49,
+   "tag": "clean",
+   "status": "POSSIBLE_NOVEL",
+   "occ": "OCCUPIED",
+   "cls3": "STATIONARY",
+   "movement": "stationary",
+   "novelty": 314.1393,
+   "latency_ms": 283.185,
+   "error": null
+  },
+  {
+   "t": 1796113420.64,
+   "tag": "clean",
+   "status": "POSSIBLE_NOVEL",
+   "occ": "OCCUPIED",
+   "cls3": "STATIONARY",
+   "movement": "stationary",
+   "novelty": 295.4843,
+   "latency_ms": 331.339,
+   "error": null
+  },
+  {
+   "t": 1796113423.13,
+   "tag": "clean",
+   "status": "POSSIBLE_NOVEL",
+   "occ": "OCCUPIED",
+   "cls3": "STATIONARY",
+   "movement": "stationary",
+   "novelty": 367.8892,
+   "latency_ms": 342.571,
+   "error": null
+  },
+  {
+   "t": 1796113425.35,
+   "tag": "clean",
+   "status": "POSSIBLE_NOVEL",
+   "occ": "OCCUPIED",
+   "cls3": "STATIONARY",
+   "movement": "stationary",
+   "novelty": 305.212,
+   "latency_ms": 288.51,
+   "error": null
+  },
+  {
+   "t": 1796113427.9,
    "tag": "clean",
    "status": "POSSIBLE_NOVEL",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
    "novelty": 353.1915,
-   "latency_ms": 343.189,
+   "latency_ms": 344.317,
    "error": null
   },
   {
-   "t": 1796112107.74,
+   "t": 1796113430.43,
    "tag": "clean",
    "status": "POSSIBLE_NOVEL",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 311.8047,
-   "latency_ms": 304.776,
-   "error": null
-  },
-  {
-   "t": 1796112110.26,
-   "tag": "clean",
-   "status": "POSSIBLE_NOVEL",
-   "occ": "OCCUPIED",
-   "cls3": "STATIONARY",
-   "movement": "stationary",
-   "novelty": 282.0476,
-   "latency_ms": 359.845,
-   "error": null
-  },
-  {
-   "t": 1796112112.92,
-   "tag": "clean",
-   "status": "POSSIBLE_NOVEL",
-   "occ": "OCCUPIED",
-   "cls3": "STATIONARY",
-   "movement": "stationary",
-   "novelty": 3727395.5,
-   "latency_ms": 268.691,
-   "error": null
-  },
-  {
-   "t": 1796112115.47,
-   "tag": "clean",
-   "status": "POSSIBLE_NOVEL",
-   "occ": "OCCUPIED",
-   "cls3": "STATIONARY",
-   "movement": "stationary",
-   "novelty": 310.7354,
-   "latency_ms": 329.187,
-   "error": null
-  },
-  {
-   "t": 1796112117.67,
-   "tag": "clean",
-   "status": "POSSIBLE_NOVEL",
-   "occ": "OCCUPIED",
-   "cls3": "STATIONARY",
-   "movement": "stationary",
-   "novelty": 353.1915,
-   "latency_ms": 314.43,
-   "error": null
-  },
-  {
-   "t": 1796112120.27,
-   "tag": "clean",
-   "status": "POSSIBLE_NOVEL",
-   "occ": "OCCUPIED",
-   "cls3": "STATIONARY",
-   "movement": "stationary",
-   "novelty": 314.3587,
-   "latency_ms": 299.682,
+   "novelty": 314.081,
+   "latency_ms": 290.221,
    "error": null
   }
  ],
  "drop_timeline": [
   {
-   "t": 1796112122.41,
+   "t": 1796113432.21,
    "tag": "drop",
    "status": "POSSIBLE_NOVEL",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 290.4198,
-   "latency_ms": 341.018,
+   "novelty": 273.7268,
+   "latency_ms": 352.888,
    "error": null
   },
   {
-   "t": 1796112123.57,
+   "t": 1796113433.35,
    "tag": "drop",
    "status": "POSSIBLE_NOVEL",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 263.3616,
-   "latency_ms": 476.589,
+   "novelty": 297.6705,
+   "latency_ms": 326.554,
    "error": null
   },
   {
-   "t": 1796112124.65,
+   "t": 1796113434.6,
    "tag": "drop",
    "status": "POSSIBLE_NOVEL",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 278.1333,
-   "latency_ms": 344.774,
+   "novelty": 278.4088,
+   "latency_ms": 336.074,
    "error": null
   },
   {
-   "t": 1796112125.72,
+   "t": 1796113435.65,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 278.1333,
-   "latency_ms": 344.774,
+   "novelty": 278.4088,
+   "latency_ms": 336.074,
    "error": null
   },
   {
-   "t": 1796112126.78,
+   "t": 1796113436.76,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 278.1333,
-   "latency_ms": 344.774,
+   "novelty": 278.4088,
+   "latency_ms": 336.074,
    "error": null
   },
   {
-   "t": 1796112127.93,
+   "t": 1796113437.83,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 278.1333,
-   "latency_ms": 344.774,
+   "novelty": 278.4088,
+   "latency_ms": 336.074,
    "error": null
   },
   {
-   "t": 1796112129.25,
+   "t": 1796113438.98,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 315.341,
-   "latency_ms": 253.806,
+   "novelty": 315.4406,
+   "latency_ms": 338.092,
    "error": null
   },
   {
-   "t": 1796112130.31,
+   "t": 1796113440.12,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 315.341,
-   "latency_ms": 253.806,
+   "novelty": 315.4406,
+   "latency_ms": 338.092,
    "error": null
   },
   {
-   "t": 1796112131.42,
+   "t": 1796113441.2,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 315.341,
-   "latency_ms": 253.806,
+   "novelty": 315.4406,
+   "latency_ms": 338.092,
    "error": null
   },
   {
-   "t": 1796112132.56,
+   "t": 1796113442.6,
    "tag": "drop",
    "status": "POSSIBLE_NOVEL",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 314.954,
-   "latency_ms": 372.034,
+   "novelty": 315.3782,
+   "latency_ms": 308.547,
    "error": null
   },
   {
-   "t": 1796112133.63,
+   "t": 1796113443.66,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 314.9536,
-   "latency_ms": 252.562,
+   "novelty": 315.3782,
+   "latency_ms": 308.547,
    "error": null
   },
   {
-   "t": 1796112134.76,
+   "t": 1796113444.73,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 314.9536,
-   "latency_ms": 252.562,
+   "novelty": 315.3782,
+   "latency_ms": 308.547,
    "error": null
   },
   {
-   "t": 1796112135.82,
+   "t": 1796113445.79,
    "tag": "drop",
    "status": "UNAVAILABLE",
    "occ": "OCCUPIED",
    "cls3": "STATIONARY",
    "movement": "stationary",
-   "novelty": 314.9536,
-   "latency_ms": 252.562,
+   "novelty": 315.3782,
+   "latency_ms": 308.547,
    "error": null
   }
  ]
