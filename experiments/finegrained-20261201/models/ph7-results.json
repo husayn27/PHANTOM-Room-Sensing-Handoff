@@ -1,0 +1,24 @@
+{
+ "schema": "phantom-architectures-v1",
+ "results": {
+  "flat": {
+   "fine_pooled_ba": 0.3185
+  },
+  "hierarchical_macro": {
+   "fine_pooled_ba": 0.2932,
+   "gate_pooled_ba": 0.5269
+  },
+  "multitask_mlp": {
+   "fine_pooled_ba": 0.267,
+   "macro_pooled_ba": 0.453
+  },
+  "stacked_macro_feats": {
+   "fine_pooled_ba": 0.3185
+  },
+  "coherence_flat_vs_gate": 0.741
+ },
+ "dropped": [
+  "stand_to_sit"
+ ],
+ "n_windows": 2428
+}

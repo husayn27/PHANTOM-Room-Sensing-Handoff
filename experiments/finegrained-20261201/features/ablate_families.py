@@ -78,8 +78,9 @@ def task_labels(d, task):
     raise ValueError(task)
 
 
-def grouped_cv(X, y, g, arch_name, seed=0):
+def grouped_cv(X, y, g, arch_name, seed=0, arch_map=None):
     """Pooled out-of-fold BA (primary) + per-fold mean BA (historical)."""
+    factories = arch_map or archs()
     classes = np.unique(y)
     trial_counts = {c: len(set(g[y == c])) for c in classes}
     dropped = [c for c in classes if trial_counts[c] < 2]
@@ -89,16 +90,18 @@ def grouped_cv(X, y, g, arch_name, seed=0):
         return None, dropped
     n_splits = min(5, min(len(set(g[y == c])) for c in set(y)))
     skf = GroupKFold(n_splits=n_splits)
-    yp = np.empty_like(y)
+    enc = {c: i for i, c in enumerate(sorted(set(y)))}
+    yi = np.array([enc[c] for c in y])
+    yp = np.empty_like(yi)
     fold_bas = []
-    for tr, te in skf.split(X, y, g):
-        clf = archs()[arch_name]()
-        clf.fit(X[tr], y[tr])
+    for tr, te in skf.split(X, yi, g):
+        clf = factories[arch_name]()
+        clf.fit(X[tr], yi[tr])
         pr = clf.predict(X[te])
         yp[te] = pr
-        fold_bas.append(balanced_accuracy_score(y[te], pr))
-    ba = balanced_accuracy_score(y, yp)
-    mf = f1_score(y, yp, average="macro", zero_division=0)
+        fold_bas.append(balanced_accuracy_score(yi[te], pr))
+    ba = balanced_accuracy_score(yi, yp)
+    mf = f1_score(yi, yp, average="macro", zero_division=0)
     return {"balanced_acc": round(float(ba), 4),
             "balanced_acc_perfold": round(float(np.mean(fold_bas)), 4),
             "balanced_acc_perfold_std": round(float(np.std(fold_bas)), 4),

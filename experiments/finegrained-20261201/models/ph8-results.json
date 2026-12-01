@@ -1,0 +1,293 @@
+{
+ "schema": "phantom-multiperson-v1",
+ "results": {
+  "1s_ALL/count3": {
+   "balanced_acc": 0.929,
+   "balanced_acc_perfold": 0.9233,
+   "balanced_acc_perfold_std": 0.031,
+   "macro_f1": 0.9207,
+   "n_splits": 3,
+   "n_windows": 3763,
+   "classes": [
+    "0",
+    "1",
+    "2"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "1s_ALL/n_moving": {
+   "balanced_acc": 0.6009,
+   "balanced_acc_perfold": 0.7292,
+   "balanced_acc_perfold_std": 0.1146,
+   "macro_f1": 0.6003,
+   "n_splits": 4,
+   "n_windows": 3306,
+   "classes": [
+    "0",
+    "1",
+    "2"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "1s_ALL/n_stationary": {
+   "balanced_acc": 0.8016,
+   "balanced_acc_perfold": 0.7964,
+   "balanced_acc_perfold_std": 0.0989,
+   "macro_f1": 0.8018,
+   "n_splits": 4,
+   "n_windows": 3306,
+   "classes": [
+    "0",
+    "1",
+    "2"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "1s_ALL/two_person_fine": {
+   "balanced_acc": 0.2807,
+   "balanced_acc_perfold": 0.3209,
+   "balanced_acc_perfold_std": 0.0073,
+   "macro_f1": 0.2298,
+   "n_splits": 2,
+   "n_windows": 1019,
+   "classes": [
+    "both_entering",
+    "both_exiting",
+    "both_sitting",
+    "both_standing",
+    "both_walking",
+    "one_enters_one_stationary",
+    "one_exits_one_stationary",
+    "one_sitting_one_walking",
+    "same_direction"
+   ],
+   "dropped_lt2_trials": [
+    "one_standing_one_walking"
+   ]
+  },
+  "1s_ALL/one_vs_two_walking": {
+   "balanced_acc": 0.9118,
+   "balanced_acc_perfold": 0.9095,
+   "balanced_acc_perfold_std": 0.0486,
+   "macro_f1": 0.9101,
+   "n_splits": 2,
+   "n_windows": 659,
+   "classes": [
+    "one",
+    "two"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "1s_ALL/multilabel": {
+   "per_label_f1": {
+    "bending": {
+     "f1": 0.0,
+     "prevalence": 0.044,
+     "trials_pos": 2
+    },
+    "entering": {
+     "f1": 0.07,
+     "prevalence": 0.032,
+     "trials_pos": 6
+    },
+    "exiting": {
+     "f1": 0.0,
+     "prevalence": 0.042,
+     "trials_pos": 6
+    },
+    "fast_walking": {
+     "f1": 0.1,
+     "prevalence": 0.077,
+     "trials_pos": 3
+    },
+    "hand_waving": {
+     "f1": 0.364,
+     "prevalence": 0.076,
+     "trials_pos": 4
+    },
+    "raising_hand": {
+     "f1": 0.361,
+     "prevalence": 0.07,
+     "trials_pos": 2
+    },
+    "sit_to_stand": {
+     "f1": 0.0,
+     "prevalence": 0.006,
+     "trials_pos": 2
+    },
+    "sitting": {
+     "f1": 0.032,
+     "prevalence": 0.166,
+     "trials_pos": 7
+    },
+    "squatting": {
+     "f1": 0.0,
+     "prevalence": 0.052,
+     "trials_pos": 2
+    },
+    "standing": {
+     "f1": 0.352,
+     "prevalence": 0.219,
+     "trials_pos": 7
+    },
+    "stationary_unspecified": {
+     "f1": 0.31,
+     "prevalence": 0.028,
+     "trials_pos": 4
+    },
+    "walking": {
+     "f1": 0.687,
+     "prevalence": 0.289,
+     "trials_pos": 12
+    }
+   },
+   "exact_match": 0.164,
+   "n_windows": 3607,
+   "n_splits": 2
+  },
+  "4s_shipped/count3": {
+   "balanced_acc": 0.9579,
+   "balanced_acc_perfold": 0.9353,
+   "balanced_acc_perfold_std": 0.0407,
+   "macro_f1": 0.9392,
+   "n_splits": 3,
+   "n_windows": 881,
+   "classes": [
+    "0",
+    "1",
+    "2"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "4s_shipped/n_moving": {
+   "balanced_acc": 0.6524,
+   "balanced_acc_perfold": 0.7427,
+   "balanced_acc_perfold_std": 0.1124,
+   "macro_f1": 0.6505,
+   "n_splits": 4,
+   "n_windows": 787,
+   "classes": [
+    "0",
+    "1",
+    "2"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "4s_shipped/n_stationary": {
+   "balanced_acc": 0.6905,
+   "balanced_acc_perfold": 0.8006,
+   "balanced_acc_perfold_std": 0.0924,
+   "macro_f1": 0.7252,
+   "n_splits": 4,
+   "n_windows": 787,
+   "classes": [
+    "0",
+    "1",
+    "2"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "4s_shipped/two_person_fine": {
+   "balanced_acc": 0.2244,
+   "balanced_acc_perfold": 0.2823,
+   "balanced_acc_perfold_std": 0.0243,
+   "macro_f1": 0.1793,
+   "n_splits": 2,
+   "n_windows": 236,
+   "classes": [
+    "both_entering",
+    "both_exiting",
+    "both_sitting",
+    "both_standing",
+    "both_walking",
+    "one_enters_one_stationary",
+    "one_exits_one_stationary",
+    "one_sitting_one_walking",
+    "same_direction"
+   ],
+   "dropped_lt2_trials": [
+    "one_standing_one_walking"
+   ]
+  },
+  "4s_shipped/one_vs_two_walking": {
+   "balanced_acc": 0.8696,
+   "balanced_acc_perfold": 0.8674,
+   "balanced_acc_perfold_std": 0.1198,
+   "macro_f1": 0.8662,
+   "n_splits": 2,
+   "n_windows": 157,
+   "classes": [
+    "one",
+    "two"
+   ],
+   "dropped_lt2_trials": []
+  },
+  "4s_shipped/multilabel": {
+   "per_label_f1": {
+    "bending": {
+     "f1": 0.0,
+     "prevalence": 0.044,
+     "trials_pos": 2
+    },
+    "entering": {
+     "f1": 0.091,
+     "prevalence": 0.027,
+     "trials_pos": 6
+    },
+    "exiting": {
+     "f1": 0.129,
+     "prevalence": 0.037,
+     "trials_pos": 6
+    },
+    "fast_walking": {
+     "f1": 0.0,
+     "prevalence": 0.078,
+     "trials_pos": 3
+    },
+    "hand_waving": {
+     "f1": 0.128,
+     "prevalence": 0.076,
+     "trials_pos": 4
+    },
+    "raising_hand": {
+     "f1": 0.0,
+     "prevalence": 0.073,
+     "trials_pos": 2
+    },
+    "sit_to_stand": {
+     "f1": 0.031,
+     "prevalence": 0.004,
+     "trials_pos": 2
+    },
+    "sitting": {
+     "f1": 0.065,
+     "prevalence": 0.168,
+     "trials_pos": 7
+    },
+    "squatting": {
+     "f1": 0.731,
+     "prevalence": 0.053,
+     "trials_pos": 2
+    },
+    "standing": {
+     "f1": 0.265,
+     "prevalence": 0.224,
+     "trials_pos": 7
+    },
+    "stationary_unspecified": {
+     "f1": 0.627,
+     "prevalence": 0.025,
+     "trials_pos": 4
+    },
+    "walking": {
+     "f1": 0.726,
+     "prevalence": 0.293,
+     "trials_pos": 12
+    }
+   },
+   "exact_match": 0.142,
+   "n_windows": 845,
+   "n_splits": 2
+  }
+ }
+}

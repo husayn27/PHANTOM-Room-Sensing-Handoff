@@ -52,3 +52,6 @@ experiments/unknown-events/*.npz
 
 # streams dataset (large binary; regenerable via build_streams.py)
 experiments/finegrained-20261201/data/streams.npz
+
+# fine-grained mission model scripts + result JSONs (small; caches stay ignored)
+!experiments/finegrained-20261201/models/
