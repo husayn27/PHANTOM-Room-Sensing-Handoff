@@ -1696,7 +1696,16 @@ function render(s) {
   } else {
     $("simBanner").style.display = isSim ? "flex" : "none";
     if (isSim) {
-      $("simBannerText").textContent = "SIMULATION ACTIVE: Simulated sensor failure or anomaly injection in memory.";
+      const parts = [];
+      if (s.sim_detail) {
+        if (s.sim_detail.missing && s.sim_detail.missing.length) parts.push("missing=" + s.sim_detail.missing.join("+"));
+        if (s.sim_detail.csi_drop) parts.push("csi_drop=" + s.sim_detail.csi_drop);
+        if (s.sim_detail.blind) parts.push("blind=" + s.sim_detail.blind);
+        if (s.sim_detail.tamper) parts.push("tamper=" + s.sim_detail.tamper);
+      }
+      $("simBannerText").textContent = "SIMULATION ACTIVE: injection in memory" +
+        (parts.length ? " (" + parts.join(", ") + "). Clears via simulate_clear." :
+         ". No injection flags set; if this looks stale, reload the page.");
     }
   }
 

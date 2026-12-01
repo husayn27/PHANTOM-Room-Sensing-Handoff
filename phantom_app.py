@@ -618,6 +618,11 @@ class UnifiedApp(L9.Live9):
             feed.join(3)
         previous = self.sim_live
         self.sim_live = None
+        # The drill ends here: clear any injection flags so the follow-on
+        # replay/live view is not silently simulated (stale SIMULATION banner).
+        self.sim["missing"] = []
+        self.sim["csi_drop"] = 0.0
+        self.sim["blind"] = None
         if previous and to_replay:
             self.set_replay(previous["recording_id"], 1.0)
         return self.state()
@@ -1329,6 +1334,10 @@ class UnifiedApp(L9.Live9):
             base["input_source"] = "LIVE_HARDWARE" if self.mode == "LIVE" else "REPLAY"
             base["is_simulated"] = bool(self.simulated())
             base["sim_live"] = None
+        base["sim_detail"] = dict(missing=list(self.sim.get("missing", [])),
+                                  csi_drop=self.sim.get("csi_drop", 0.0),
+                                  blind=self.sim.get("blind"),
+                                  tamper=(getattr(self, "tamper", None) or {}).get("kind"))
         base["offline_studio_status"] = STATUS
         base["offline_studio_caveat"] = CAVEAT
         base["failure_experiments"] = {k: v for k, v in self.failure_experiments.items()}

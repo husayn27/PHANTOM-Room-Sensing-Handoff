@@ -304,6 +304,23 @@ def test_simulated_live_lifecycle(app_instance):
     assert st["mode"] == "REPLAY"
 
 
+def test_sim_live_stop_clears_injection(app_instance):
+    """Regression: stopping sim-live must clear injection flags, otherwise the
+    SIMULATION ACTIVE banner goes stale over the follow-on replay (cosmetic bug)."""
+    st = app_instance.action("sim_live_start", {"speed": 4.0})
+    assert st["input_source"] == "SIMULATED_LIVE"
+    app_instance.action("simulate", {"missing": ["radar1"], "csi_drop": 0.5})
+    st = app_instance.state()
+    assert st["is_simulated"] is True
+
+    st = app_instance.action("sim_live_stop", {})
+    assert st["input_source"] == "REPLAY"
+    assert st["is_simulated"] is False, "stale SIMULATION banner after sim-live stop"
+    assert st["sim_detail"]["missing"] == []
+    assert st["sim_detail"]["csi_drop"] == 0.0
+    assert st["sim_detail"]["blind"] is None
+
+
 def test_live_hardware_mode():
     """Verifies that UnifiedApp can tail a real/active hardware acquisition in LIVE mode."""
     source_dir = PA.HERE / "experiments" / "phase7-recovery-20261128" / "acquisition-03"
