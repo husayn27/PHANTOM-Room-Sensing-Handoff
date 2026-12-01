@@ -206,6 +206,26 @@ class TrialConductor:
         self._timer = None
         self._cue_timers = []
         assign_splits(self.queue)  # injected sequences get the same hygiene
+        self._resume()
+
+    def _resume(self):
+        """Restore done/queue from an existing journal (studio restart, transport).
+        Journal is append-only and the manifest is rebuilt from the file, so both
+        already survive; this also drops finished trials from the fresh queue and
+        re-enables repeat(). Skipped trials count as finished; repeat() can
+        resurrect one if it should be re-attempted."""
+        if not os.path.exists(self.trials_path):
+            return
+        with open(self.trials_path) as fh:
+            for line in fh:
+                try:
+                    rec = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                if "trial_id" in rec:
+                    self.done.append(rec)
+        finished = {r["trial_id"] for r in self.done}
+        self.queue = [t for t in self.queue if t["trial_id"] not in finished]
 
     def _cancel_timers(self):
         if self._timer:

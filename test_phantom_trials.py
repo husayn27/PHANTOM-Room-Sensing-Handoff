@@ -198,6 +198,28 @@ def test_select_requeues_displaced_current(tmp_path):
         c.select("T999")
 
 
+def test_resume_after_restart(tmp_path):
+    seq = [one_trial("T001"), one_trial("T002"), one_trial("T003")]
+    folder = tmp_path / "session"
+    c, _ = conductor(folder, sequence=seq)
+    c.start()
+    assert wait_for(lambda: c.state()["status"] == "recording")
+    c.stop()
+    c.start()
+    assert wait_for(lambda: c.state()["status"] == "recording")
+    c.skip(reason="bad take")
+    # Simulate a studio restart: new conductor, same folder + sequence.
+    c2, _ = conductor(folder, sequence=[one_trial("T001"), one_trial("T002"),
+                                        one_trial("T003")])
+    st = c2.state()
+    assert st["completed"] == 2            # journal fully restored
+    assert st["remaining"] == 1            # T003 is all that is left
+    assert st["next_up"][0]["trial_id"] == "T003"
+    c2.repeat()                            # resurrects the skipped T002
+    assert c2.current["trial_id"] == "T002r1"
+    assert c2.current["split"] == c2.done[-1]["split"]
+
+
 def test_manifest_integrity(tmp_path):
     c, _ = conductor(tmp_path, sequence=[one_trial("T001"), one_trial("T002")])
     c.setup(room="classroom-101", acquisition_dir="recordings/classroom/acq-x")
