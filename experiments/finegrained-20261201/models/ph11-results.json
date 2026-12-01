@@ -1,0 +1,32 @@
+{
+ "schema": "phantom-adaptation-v1",
+ "results": {
+  "none/1.0s/fine": 0.3503,
+  "none/1.0s/core5": 0.4923,
+  "none/6.0s/fine": 0.4295,
+  "trial_z/1.0s/fine": 0.2315,
+  "trial_z/1.0s/core5": 0.4902,
+  "trial_z/6.0s/fine": 0.2281,
+  "bg_align/1.0s/fine": 0.3101,
+  "bg_align/1.0s/core5": 0.4449,
+  "bg_align/6.0s/fine": 0.3652,
+  "first2s/1.0s/fine": 0.2505,
+  "first2s/1.0s/core5": 0.431,
+  "first2s/6.0s/fine": 0.2365,
+  "win_l2/1.0s/fine": 0.3709,
+  "win_l2/1.0s/core5": 0.4859,
+  "win_l2/6.0s/fine": 0.4493
+ },
+ "drift": {
+  "none/1.0s": 40.104,
+  "none/6.0s": 42.632,
+  "trial_z/1.0s": 893695553.395,
+  "trial_z/6.0s": 1008705675.644,
+  "bg_align/1.0s": 23133963176.425,
+  "bg_align/6.0s": 24763169582.312,
+  "first2s/1.0s": 11846435704.358,
+  "first2s/6.0s": 13372052761.125,
+  "win_l2/1.0s": 0.278,
+  "win_l2/6.0s": 0.296
+ }
+}

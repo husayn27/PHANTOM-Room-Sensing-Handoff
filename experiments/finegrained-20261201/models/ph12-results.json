@@ -1,0 +1,195 @@
+{
+ "schema": "phantom-unknown-v1",
+ "results": {
+  "6s/shipped": {
+   "per_class": {
+    "bending": {
+     "maxprob": 0.44,
+     "mahalanobis": 0.285,
+     "lof": 0.823
+    },
+    "entering": {
+     "maxprob": 0.752,
+     "mahalanobis": 0.46,
+     "lof": 0.893
+    },
+    "exiting": {
+     "maxprob": 0.315,
+     "mahalanobis": 0.522,
+     "lof": 0.788
+    },
+    "fast_walking": {
+     "maxprob": 0.054,
+     "mahalanobis": 0.912,
+     "lof": 0.32
+    },
+    "hand_waving": {
+     "maxprob": 0.507,
+     "mahalanobis": 0.638,
+     "lof": 0.929
+    },
+    "raising_hand": {
+     "maxprob": 0.756,
+     "mahalanobis": 0.601,
+     "lof": 0.984
+    },
+    "sitting": {
+     "maxprob": 0.558,
+     "mahalanobis": 0.915,
+     "lof": 0.977
+    },
+    "squatting": {
+     "maxprob": 0.78,
+     "mahalanobis": 0.634,
+     "lof": 0.939
+    },
+    "standing": {
+     "maxprob": 0.937,
+     "mahalanobis": 0.629,
+     "lof": 0.68
+    },
+    "walking": {
+     "maxprob": 0.315,
+     "mahalanobis": 0.971,
+     "lof": 0.72
+    }
+   },
+   "mean_auc": {
+    "maxprob": 0.541,
+    "mahalanobis": 0.657,
+    "lof": 0.805
+   },
+   "n_windows": 365
+  },
+  "1s/ALL": {
+   "per_class": {
+    "bending": {
+     "maxprob": 0.662,
+     "mahalanobis": 0.279,
+     "lof": 0.48
+    },
+    "entering": {
+     "maxprob": 0.652,
+     "mahalanobis": 0.432,
+     "lof": 0.652
+    },
+    "exiting": {
+     "maxprob": 0.843,
+     "mahalanobis": 0.438,
+     "lof": 0.66
+    },
+    "fast_walking": {
+     "maxprob": 0.209,
+     "mahalanobis": 0.904,
+     "lof": 0.682
+    },
+    "hand_waving": {
+     "maxprob": 0.727,
+     "mahalanobis": 0.544,
+     "lof": 0.809
+    },
+    "raising_hand": {
+     "maxprob": 0.879,
+     "mahalanobis": 0.401,
+     "lof": 0.766
+    },
+    "sit_to_stand": {
+     "maxprob": 0.922,
+     "mahalanobis": 0.439,
+     "lof": 0.695
+    },
+    "sitting": {
+     "maxprob": 0.76,
+     "mahalanobis": 0.668,
+     "lof": 0.879
+    },
+    "squatting": {
+     "maxprob": 0.82,
+     "mahalanobis": 0.461,
+     "lof": 0.648
+    },
+    "standing": {
+     "maxprob": 0.847,
+     "mahalanobis": 0.461,
+     "lof": 0.606
+    },
+    "walking": {
+     "maxprob": 0.411,
+     "mahalanobis": 0.836,
+     "lof": 0.789
+    }
+   },
+   "mean_auc": {
+    "maxprob": 0.703,
+    "mahalanobis": 0.533,
+    "lof": 0.697
+   },
+   "n_windows": 2428
+  },
+  "4s/shipped": {
+   "per_class": {
+    "bending": {
+     "maxprob": 0.409,
+     "mahalanobis": 0.288,
+     "lof": 0.877
+    },
+    "entering": {
+     "maxprob": 0.541,
+     "mahalanobis": 0.42,
+     "lof": 0.915
+    },
+    "exiting": {
+     "maxprob": 0.345,
+     "mahalanobis": 0.479,
+     "lof": 0.91
+    },
+    "fast_walking": {
+     "maxprob": 0.08,
+     "mahalanobis": 0.91,
+     "lof": 0.39
+    },
+    "hand_waving": {
+     "maxprob": 0.481,
+     "mahalanobis": 0.575,
+     "lof": 0.938
+    },
+    "raising_hand": {
+     "maxprob": 0.719,
+     "mahalanobis": 0.563,
+     "lof": 0.987
+    },
+    "sit_to_stand": {
+     "maxprob": 0.628,
+     "mahalanobis": 0.58,
+     "lof": 0.902
+    },
+    "sitting": {
+     "maxprob": 0.553,
+     "mahalanobis": 0.892,
+     "lof": 0.97
+    },
+    "squatting": {
+     "maxprob": 0.885,
+     "mahalanobis": 0.609,
+     "lof": 0.947
+    },
+    "standing": {
+     "maxprob": 0.851,
+     "mahalanobis": 0.508,
+     "lof": 0.826
+    },
+    "walking": {
+     "maxprob": 0.248,
+     "mahalanobis": 0.945,
+     "lof": 0.772
+    }
+   },
+   "mean_auc": {
+    "maxprob": 0.522,
+    "mahalanobis": 0.615,
+    "lof": 0.858
+   },
+   "n_windows": 572
+  }
+ }
+}

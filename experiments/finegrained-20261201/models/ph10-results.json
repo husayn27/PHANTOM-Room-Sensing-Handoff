@@ -1,0 +1,24 @@
+{
+ "schema": "phantom-data-v1",
+ "learning_curves": {
+  "core5_1s_ALL_logreg/k2": 0.5547,
+  "core5_1s_ALL_logreg/k3": 0.5113,
+  "core5_1s_ALL_logreg/k4": 0.5079,
+  "core5_1s_ALL_logreg/k5": 0.5079,
+  "core5_1s_ALL_logreg/kall": 0.5079
+ },
+ "augmentation": {
+  "core5/1s/ALL/logreg/none": 0.5079,
+  "core5/1s/ALL/logreg/jitter": 0.4958,
+  "core5/1s/ALL/logreg/mixup": 0.491,
+  "core5/1s/ALL/logreg/both": 0.4963,
+  "fine/1s/ALL/logreg/none": 0.3185,
+  "fine/1s/ALL/logreg/jitter": 0.3308,
+  "fine/1s/ALL/logreg/mixup": 0.3273,
+  "fine/1s/ALL/logreg/both": 0.3267,
+  "fine/6s/shipped/svm_rbf/none": 0.4295,
+  "fine/6s/shipped/svm_rbf/jitter": 0.444,
+  "fine/6s/shipped/svm_rbf/mixup": 0.4418,
+  "fine/6s/shipped/svm_rbf/both": 0.4199
+ }
+}
