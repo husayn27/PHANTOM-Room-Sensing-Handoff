@@ -370,6 +370,10 @@ class UnifiedApp(L9.Live9):
                  source=None, mode=None, baseline=None, session_dir=None, environment=None,
                  trials_dir=None, collector_url="http://localhost:8772", **kw):
         self.environment = dict(environment or {"id": "original-room", "name": "Original room"})
+        # NEW-I: four-node multilink panel (lazy provider; unavailable until a
+        # NodeRegistry file exists - Phase-10). Never fabricates link data.
+        self._multilink_provider = None
+        self.multilink_registry_path = kw.pop("multilink_registry", None)
         # Classroom data-collection conductor (phantom_trials). Named trial_conductor
         # because Live9 already owns self.trials (the replay catalog). Created lazily
         # on the first trial_* action so replay-only sessions pay nothing.
@@ -1365,6 +1369,17 @@ class UnifiedApp(L9.Live9):
             "decision": decision,
         }
 
+    def multilink_state(self):
+        """NEW-I: four-node topology/health snapshot for the /multilink page."""
+        if self._multilink_provider is None:
+            import phantom_multilink_ui as PMU
+            self._multilink_provider = PMU.MultilinkProvider(
+                registry_path=self.multilink_registry_path)
+        st = super().state()
+        return self._multilink_provider.snapshot(
+            input_source=st.get("input_source", "REPLAY"),
+            is_simulated=bool(st.get("is_simulated")))
+
     def state(self):
         base = super().state()
         # Add enriched playback and category metadata
@@ -1553,6 +1568,14 @@ def app_handler(app: UnifiedApp, token: str, html_path: Path):
 
             if clean_path == "/api/state":
                 return self.send(200, app.state())
+            if clean_path == "/multilink":
+                try:
+                    html = html_path.with_name("phantom_multilink.html").read_text(encoding="utf-8")
+                    return self.send(200, html.replace("__TOKEN__", token), "text/html")
+                except Exception as exc:
+                    return self.send(500, {"error": f"Failed reading multilink page: {exc}"})
+            if clean_path == "/api/multilink/state":
+                return self.send(200, app.multilink_state())
             if clean_path == "/wifi.js":
                 return self.send(200, html_path.with_name("phantom_wifi_ui.js").read_text(), "application/javascript")
             if clean_path in ("/wifi-model-comparison.png", "/wifi-confusion-matrices.png") and app.wifi_research_dir:
@@ -1643,6 +1666,9 @@ def main():
                    help="Classroom trial-conductor session folder (trials.jsonl + manifest.json)")
     p.add_argument("--collector-url", default="http://localhost:8772",
                    help="Collector base URL for the trial health gate")
+    p.add_argument("--multilink-registry", default=None,
+                   help="NodeRegistry JSON for the four-node /multilink panel "
+                        "(NEW-I; panel reports Phase-10-pending when absent)")
     args = p.parse_args()
 
     # If --source not specified, check if active hardware acquisition exists
@@ -1667,6 +1693,7 @@ def main():
         data=args.data,
         trials_dir=args.trials_dir,
         collector_url=args.collector_url,
+        multilink_registry=args.multilink_registry,
     )
     token = secrets.token_hex(24)
     html_file = HERE / "phantom_app.html"

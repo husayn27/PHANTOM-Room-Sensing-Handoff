@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Phantom Studio — Four-Node Links</title>
+<style>
+  :root { color-scheme: dark; }
+  body { background:#0d1117; color:#e6edf3; font:14px/1.45 -apple-system, "SF Mono", Menlo, monospace; margin:0; padding:20px; }
+  h1 { font-size:18px; margin:0 0 4px; }
+  .sub { color:#8b949e; margin-bottom:14px; }
+  .banner { display:inline-block; padding:3px 12px; border-radius:10px; font-weight:700; letter-spacing:.08em; margin-left:10px; }
+  .b-live { background:#1a7f37; color:#fff; }
+  .b-replay { background:#9e6a03; color:#fff; }
+  .b-simulated { background:#8250df; color:#fff; }
+  .b-none { background:#6e7681; color:#fff; }
+  #layout { display:flex; gap:24px; flex-wrap:wrap; }
+  canvas { background:#161b22; border:1px solid #30363d; border-radius:8px; }
+  table { border-collapse:collapse; min-width:560px; }
+  th, td { padding:4px 10px; border-bottom:1px solid #21262d; text-align:right; white-space:nowrap; }
+  th { color:#8b949e; font-weight:600; text-align:right; }
+  td.l { text-align:left; }
+  .ok { color:#3fb950; } .warn { color:#d29922; } .bad { color:#f85149; } .absent { color:#6e7681; }
+  #alarms { margin-top:14px; }
+  .alarm { background:#3d1214; border:1px solid #f85149; border-radius:6px; padding:8px 12px; margin:6px 0; }
+  #note { background:#1c2128; border:1px solid #30363d; border-radius:6px; padding:10px 14px; color:#8b949e; }
+</style>
+</head>
+<body>
+<h1>Four-Node Topology<span id="modeBanner" class="banner b-none">…</span></h1>
+<div class="sub">Multi-link CSI health · NEW-I · port 8777 · <span id="topo"></span></div>
+<div id="layout">
+  <canvas id="topoCanvas" width="520" height="420"></canvas>
+  <div>
+    <div id="note" style="display:none"></div>
+    <table id="linkTable">
+      <thead><tr><th class="l">link</th><th>status</th><th>quality</th><th>Hz</th>
+        <th>loss</th><th>dup</th><th>RSSI</th><th>CRC bad</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div id="alarms"></div>
+  </div>
+</div>
+<script>
+const TOKEN = "__TOKEN__";
+const COLOR = {ok:"#3fb950", warn:"#d29922", bad:"#f85149", absent:"#6e7681"};
+
+function banner(kind, simulated) {
+  const b = document.getElementById("modeBanner");
+  const map = {live:["LIVE","b-live"], replay:["REPLAY","b-replay"],
+               simulated:["SIMULATED","b-simulated"], none:["NO DATA","b-none"],
+               unknown:["UNKNOWN","b-none"]};
+  const [label, cls] = map[kind] || map.unknown;
+  b.textContent = simulated ? "SIMULATED" : label;
+  b.className = "banner " + (simulated ? "b-simulated" : cls);
+}
+
+function draw(snap) {
+  const cv = document.getElementById("topoCanvas"), ctx = cv.getContext("2d");
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  if (!snap.available) return;
+  // node positions: room xy if present, else corners of a default 6x8 room
+  const def = {1:[0,0], 2:[6,0], 3:[0,8], 4:[6,8]};
+  const pos = {};
+  for (const n of snap.nodes) {
+    const xy = n.xy || def[n.node_id] || [3,4];
+    pos[n.node_id] = [40 + xy[0]/6*440, 30 + xy[1]/8*360];
+  }
+  for (const l of snap.links) {
+    const [x1,y1] = pos[l.tx], [x2,y2] = pos[l.rx];
+    ctx.strokeStyle = COLOR[l.present ? l.status : "absent"];
+    ctx.lineWidth = l.present ? 2 : 1;
+    ctx.setLineDash(l.present ? [] : [4,4]);
+    ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    // arrowhead
+    const ang = Math.atan2(y2-y1, x2-x1), mx = x1+(x2-x1)*0.72, my = y1+(y2-y1)*0.72;
+    ctx.setLineDash([]); ctx.beginPath();
+    ctx.moveTo(mx, my);
+    ctx.lineTo(mx-8*Math.cos(ang-0.4), my-8*Math.sin(ang-0.4));
+    ctx.lineTo(mx-8*Math.cos(ang+0.4), my-8*Math.sin(ang+0.4));
+    ctx.closePath(); ctx.fillStyle = ctx.strokeStyle; ctx.fill();
+  }
+  for (const n of snap.nodes) {
+    const [x,y] = pos[n.node_id];
+    ctx.beginPath(); ctx.arc(x, y, 16, 0, 7); ctx.fillStyle = "#1f6feb"; ctx.fill();
+    ctx.fillStyle = "#fff"; ctx.font = "bold 13px Menlo"; ctx.textAlign = "center";
+    ctx.fillText("N"+n.node_id, x, y+4);
+    ctx.fillStyle = "#8b949e"; ctx.font = "10px Menlo";
+    ctx.fillText(n.role, x, y+30);
+  }
+}
+
+function table(snap) {
+  const tb = document.querySelector("#linkTable tbody");
+  tb.innerHTML = "";
+  for (const l of snap.links) {
+    const tr = tb.insertRow();
+    const st = l.present ? l.status : "absent";
+    tr.innerHTML = `<td class="l">${l.link_id}</td>
+      <td class="${st}">${st.toUpperCase()}</td>
+      <td>${l.present ? l.quality.toFixed(2) : "—"}</td>
+      <td>${l.present ? l.achieved_hz : "—"}</td>
+      <td>${l.present ? (100*l.loss_rate).toFixed(1)+"%" : "—"}</td>
+      <td>${l.present ? (100*l.dup_rate).toFixed(1)+"%" : "—"}</td>
+      <td>${l.present ? l.rssi_mean : "—"}</td>
+      <td>${l.present ? (100*l.crc_bad_frac).toFixed(1)+"%" : "—"}</td>`;
+  }
+}
+
+async function tick() {
+  try {
+    const r = await fetch("/api/multilink/state");
+    const snap = await r.json();
+    banner(snap.data_kind, snap.is_simulated);
+    document.getElementById("topo").textContent =
+      snap.available ? `${snap.topology} · ${snap.n_present}/${snap.n_links} links present` : "";
+    const note = document.getElementById("note");
+    if (!snap.available) { note.style.display = "block"; note.textContent = snap.note; }
+    else note.style.display = "none";
+    draw(snap);
+    if (snap.available) table(snap);
+    const al = document.getElementById("alarms");
+    al.innerHTML = "";
+    for (const a of (snap.alarms || [])) {
+      const d = document.createElement("div");
+      d.className = "alarm";
+      d.textContent = `⚠ reposition drift alarm: ${a.link} — re-measure node positions`;
+      al.appendChild(d);
+    }
+  } catch (e) { banner("none", false); }
+}
+tick(); setInterval(tick, 2000);
+</script>
+</body>
+</html>
