@@ -328,7 +328,11 @@ class Receiver:
                 continue
             except OSError:
                 break
-            host_ns = time.time_ns()
+            # Monotonic receipt stamp: journals live in the same clock domain as
+            # the serial Commission (time.monotonic_ns), which the live Studio
+            # tailer (phantom_live8.accept) requires. Wall clock here silently
+            # starved live inference (every event read as "in the future").
+            host_ns = time.monotonic_ns()
             if not dg:
                 continue
             self._handle(dg, host_ns)

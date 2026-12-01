@@ -23,7 +23,7 @@ from phantom_wireless import Receiver, ClockOffset, key_from_env
 
 
 class WirelessCommission(Commission):
-    def __init__(self, root, bind, port, key=None, clock=time.time_ns, **kwargs):
+    def __init__(self, root, bind, port, key=None, clock=time.monotonic_ns, **kwargs):
         self.bind = bind
         self.port = int(port)
         # Fail closed: no key, no commission. The error message names the env var.
@@ -33,8 +33,9 @@ class WirelessCommission(Commission):
         self._last_receiver_stats = {}
         self._gaps_journaled = 0
         self._fatal = None
-        # The wireless Receiver timestamps receipts with time.time_ns(); use the
-        # same host clock domain so status_now() staleness arithmetic is valid.
+        # The wireless Receiver stamps receipts with time.monotonic_ns(); use
+        # the same monotonic domain (serial Commission parity) so status_now()
+        # staleness arithmetic is valid and journals match the Studio tailer.
         super().__init__(root, f"udp:{bind}:{int(port)}", clock=clock,
                          transport="udp", **kwargs)
 

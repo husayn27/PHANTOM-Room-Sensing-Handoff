@@ -79,6 +79,16 @@ Then:
 - **Collector restart**: start a NEW acquisition folder and update the
   acquisition field in Session Setup so later trials point at it.
 
+## Journal clock domains (analysis caveat)
+
+Bedroom wireless acquisitions (through `acquisition-20261130T191200Z-wireless-pathb-b64`)
+stamp journal `host_ns` with the WALL clock (`time.time_ns`); that bug starved the
+live Studio tailer (all three engines UNKNOWN, "Source monotonic clock is
+incompatible") and skewed latency readouts. Fixed in `phantom_wireless` +
+`phantom_wireless_commission` (now `time.monotonic_ns`, serial-era parity), so
+classroom journals are monotonic. Offline tooling that mixes the two eras must
+key off `session.json:clock_domain` rather than assuming one domain.
+
 ## Housekeeping (from the bedroom deployment, still open)
 
 - Rotate the WhiteSky password (it was pasted in chat).
