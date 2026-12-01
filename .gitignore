@@ -49,3 +49,6 @@ experiments/*/dataset/dataset.npz
 
 # Unknown-event raw CSI payloads (large; preserved on disk, regenerated only by hardware)
 experiments/unknown-events/*.npz
+
+# streams dataset (large binary; regenerable via build_streams.py)
+experiments/finegrained-20261201/data/streams.npz
