@@ -1,0 +1,43 @@
+{
+ "windows_total": 881,
+ "occ": {
+  "EMPTY": 36,
+  "OCCUPIED": 845
+ },
+ "cls3": {
+  "EMPTY": 36,
+  "STATIONARY": 265,
+  "WALKING": 150
+ },
+ "movement": {
+  "stationary": 301,
+  "moderate": 347,
+  "rapid": 66
+ },
+ "fine_activity": {
+  "bending": 37,
+  "entering": 5,
+  "exiting": 10,
+  "fast_walking": 66,
+  "hand_waving": 64,
+  "raising_hand": 62,
+  "sit_to_stand": 3,
+  "sitting": 83,
+  "squatting": 45,
+  "stand_to_sit": 1,
+  "standing": 113,
+  "walking": 84
+ },
+ "two_person": {
+  "both_entering": 8,
+  "both_exiting": 10,
+  "both_sitting": 29,
+  "both_standing": 40,
+  "both_walking": 73,
+  "one_enters_one_stationary": 10,
+  "one_exits_one_stationary": 11,
+  "one_sitting_one_walking": 30,
+  "one_standing_one_walking": 36,
+  "same_direction": 25
+ }
+}
