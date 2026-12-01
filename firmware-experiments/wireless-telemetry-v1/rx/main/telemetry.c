@@ -11,6 +11,7 @@
  * - No association, PSK, or collector address -> lines stay UART-only.
  */
 #include <stdio.h>
+#include <stdlib.h>
 #include <string.h>
 #include <stdatomic.h>
 #include <inttypes.h>
@@ -75,12 +76,21 @@ void telemetry_enqueue(const char *line, size_t len)
         atomic_fetch_add(&s_dropped, 1);
         return;
     }
-    telemetry_slot_t slot;
-    slot.len = len;
-    memcpy(slot.bytes, line, len);
-    if (xQueueSend(s_queue, &slot, 0) != pdTRUE) {
+    /* The slot comes from the HEAP, not the caller's stack: emitters such as
+     * csi_writer already hold a 2052-byte message buffer on a 4096-byte task
+     * stack, and a stack-resident slot here overflowed csi_serial the moment
+     * telemetry first activated (bench: stack overflow on first GOT_IP). */
+    telemetry_slot_t *slot = (telemetry_slot_t *)malloc(sizeof(telemetry_slot_t));
+    if (!slot) {
+        atomic_fetch_add(&s_dropped, 1);
+        return;
+    }
+    slot->len = len;
+    memcpy(slot->bytes, line, len);
+    if (xQueueSend(s_queue, slot, 0) != pdTRUE) {
         atomic_fetch_add(&s_dropped, 1);
     }
+    free(slot);
 }
 
 void emit_line(const char *line, size_t len)
@@ -168,8 +178,12 @@ static void load_collector(void)
 static void telemetry_task(void *unused)
 {
     (void)unused;
-    uint8_t datagram[PHW1_MAX_DATAGRAM];
-    uint8_t payload[TELEMETRY_BATCH_BYTES];
+    /* Static: this task is a single instance, and these 5+ KB of working
+     * buffers must not sit on its 4096-byte stack. */
+    static uint8_t datagram[PHW1_MAX_DATAGRAM];
+    static uint8_t payload[TELEMETRY_BATCH_BYTES];
+    static telemetry_slot_t slot;
+    static telemetry_slot_t stale;
     uint32_t payload_seq = 0;
     int sock = -1;
 
@@ -181,7 +195,6 @@ static void telemetry_task(void *unused)
             }
             /* Drain queued lines while inactive so the queue stays bounded;
              * each drained record is a visible drop. */
-            telemetry_slot_t stale;
             bool drained = false;
             while (xQueueReceive(s_queue, &stale, 0) == pdTRUE) {
                 atomic_fetch_add(&s_dropped, 1);
@@ -202,7 +215,6 @@ static void telemetry_task(void *unused)
 
         /* Batch: wait up to FLUSH_MS for the first line, then keep adding
          * while the joined payload stays under TELEMETRY_BATCH_BYTES. */
-        telemetry_slot_t slot;
         size_t used = 0;
         uint8_t records = 0;
         TickType_t wait = pdMS_TO_TICKS(TELEMETRY_FLUSH_MS);

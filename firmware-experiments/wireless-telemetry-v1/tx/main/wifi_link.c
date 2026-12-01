@@ -248,8 +248,17 @@ void wifi_link_start(void)
             link_fault("netif_alloc");
             return;
         }
-        esp_netif_action_start(s_netif, WIFI_EVENT, WIFI_EVENT_AP_START, NULL);
-        ESP_LOGI(TAG, "AP netif start driven manually (created after wifi start)");
+        /* The netif is created after esp_wifi_start(), so the real AP_START
+         * event fired while s_wifi_netifs[WIFI_IF_AP] was still NULL and the
+         * default handler skipped it. Re-post the event: the default handler
+         * (attached during create) then runs the COMPLETE wifi_start path:
+         * rxcb registration (AP is ready-when-started), netstack buffer
+         * callbacks, netif start, and DHCP server start. Calling only
+         * esp_netif_action_start() skips the rxcb, which leaves the DHCP
+         * server deaf (observed on bench: stations associate, no leases). */
+        ESP_ERROR_CHECK(esp_event_post(WIFI_EVENT, WIFI_EVENT_AP_START,
+                                       NULL, 0, portMAX_DELAY));
+        ESP_LOGI(TAG, "AP_START re-posted (netif created after wifi start)");
         ESP_ERROR_CHECK(esp_event_handler_register(WIFI_EVENT, ESP_EVENT_ANY_ID,
                                                    wifi_event_handler, NULL));
         /* The AP is already up (AP_START fired during esp_wifi_start); the
@@ -290,10 +299,12 @@ void wifi_link_start(void)
      * WIFI_EVENT_STA_START event that normally triggers its lwIP bring-up.
      * The STA rxcb registers on CONNECT, and delivering a frame to a netif
      * whose lwIP input was never initialized crashes the CPU (observed on
-     * bench: InstrFetchProhibited in esp_netif_receive). Drive the start
-     * action manually, exactly as the default handler does on STA_START. */
-    esp_netif_action_start(s_netif, WIFI_EVENT, WIFI_EVENT_STA_START, NULL);
-    ESP_LOGI(TAG, "netif start driven manually (created after wifi start)");
+     * bench: InstrFetchProhibited in esp_netif_receive). Re-post the event
+     * so the default handler runs the complete wifi_start path (netstack
+     * buffer callbacks + action_start), exactly as on a real STA_START. */
+    ESP_ERROR_CHECK(esp_event_post(WIFI_EVENT, WIFI_EVENT_STA_START,
+                                   NULL, 0, portMAX_DELAY));
+    ESP_LOGI(TAG, "STA_START re-posted (netif created after wifi start)");
     if (have_static) {
         esp_netif_ip_info_t info = {0};
         if (esp_netif_str_to_ip4(ip_s, &info.ip) == ESP_OK &&
