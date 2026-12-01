@@ -1,0 +1,360 @@
+{
+ "schema": "phantom-scientific-evaluation-v1",
+ "control": {
+  "name": "P6 fused logreg 4s (historical pooled OOF)",
+  "per_class_recall": {
+   "bending": 0.514,
+   "entering": 0.0,
+   "exiting": 1.0,
+   "fast_walking": 0.606,
+   "hand_waving": 0.578,
+   "raising_hand": 0.677,
+   "sit_to_stand": 0.667,
+   "sitting": 0.277,
+   "squatting": 0.0,
+   "standing": 0.115,
+   "walking": 0.417
+  },
+  "balanced_acc_pooled": 0.4238
+ },
+ "candidates": {
+  "A": {
+   "ba": 0.4295,
+   "per_class_recall": {
+    "bending": 0.957,
+    "entering": 0.0,
+    "exiting": 0.833,
+    "fast_walking": 0.643,
+    "hand_waving": 0.0,
+    "raising_hand": 0.85,
+    "sitting": 0.074,
+    "squatting": 0.379,
+    "standing": 0.096,
+    "walking": 0.463
+   },
+   "delta_vs_control": {
+    "bending": 0.443,
+    "entering": 0.0,
+    "exiting": -0.167,
+    "fast_walking": 0.037,
+    "hand_waving": -0.578,
+    "raising_hand": 0.173,
+    "sit_to_stand": -0.667,
+    "sitting": -0.203,
+    "squatting": 0.379,
+    "standing": -0.019,
+    "walking": 0.046
+   },
+   "classes_up": 5,
+   "classes_down": 4
+  },
+  "C": {
+   "ba": 0.3188,
+   "per_class_recall": {
+    "bending": 0.567,
+    "entering": 0.0,
+    "exiting": 0.44,
+    "fast_walking": 0.46,
+    "hand_waving": 0.095,
+    "raising_hand": 0.0,
+    "sit_to_stand": 0.174,
+    "sitting": 0.442,
+    "squatting": 0.527,
+    "standing": 0.344,
+    "walking": 0.458
+   },
+   "delta_vs_control": {
+    "bending": 0.053,
+    "entering": 0.0,
+    "exiting": -0.56,
+    "fast_walking": -0.146,
+    "hand_waving": -0.483,
+    "raising_hand": -0.677,
+    "sit_to_stand": -0.493,
+    "sitting": 0.165,
+    "squatting": 0.527,
+    "standing": 0.229,
+    "walking": 0.041
+   },
+   "classes_up": 5,
+   "classes_down": 5
+  },
+  "E": {
+   "ba": 0.3313,
+   "per_class_recall": {
+    "bending": 0.599,
+    "entering": 0.0,
+    "exiting": 0.46,
+    "fast_walking": 0.471,
+    "hand_waving": 0.109,
+    "raising_hand": 0.0,
+    "sit_to_stand": 0.174,
+    "sitting": 0.436,
+    "squatting": 0.574,
+    "standing": 0.355,
+    "walking": 0.466
+   },
+   "delta_vs_control": {
+    "bending": 0.085,
+    "entering": 0.0,
+    "exiting": -0.54,
+    "fast_walking": -0.135,
+    "hand_waving": -0.469,
+    "raising_hand": -0.677,
+    "sit_to_stand": -0.493,
+    "sitting": 0.159,
+    "squatting": 0.574,
+    "standing": 0.24,
+    "walking": 0.049
+   },
+   "classes_up": 5,
+   "classes_down": 5
+  },
+  "D": {
+   "ba": 0.3431,
+   "per_class_recall": {
+    "bending": 0.631,
+    "entering": 0.0,
+    "exiting": 0.6,
+    "fast_walking": 0.489,
+    "hand_waving": 0.015,
+    "raising_hand": 0.0,
+    "sit_to_stand": 0.391,
+    "sitting": 0.46,
+    "squatting": 0.484,
+    "standing": 0.255,
+    "walking": 0.45
+   },
+   "delta_vs_control": {
+    "bending": 0.117,
+    "entering": 0.0,
+    "exiting": -0.4,
+    "fast_walking": -0.117,
+    "hand_waving": -0.563,
+    "raising_hand": -0.677,
+    "sit_to_stand": -0.276,
+    "sitting": 0.183,
+    "squatting": 0.484,
+    "standing": 0.14,
+    "walking": 0.033
+   },
+   "classes_up": 5,
+   "classes_down": 5
+  },
+  "B": {
+   "ba": 0.4493,
+   "per_class_recall": {
+    "bending": 0.87,
+    "entering": 0.0,
+    "exiting": 0.833,
+    "fast_walking": 0.595,
+    "hand_waving": 0.0,
+    "raising_hand": 0.7,
+    "sitting": 0.444,
+    "squatting": 0.414,
+    "standing": 0.137,
+    "walking": 0.5
+   },
+   "delta_vs_control": {
+    "bending": 0.356,
+    "entering": 0.0,
+    "exiting": -0.167,
+    "fast_walking": -0.011,
+    "hand_waving": -0.578,
+    "raising_hand": 0.023,
+    "sit_to_stand": -0.667,
+    "sitting": 0.167,
+    "squatting": 0.414,
+    "standing": 0.022,
+    "walking": 0.083
+   },
+   "classes_up": 6,
+   "classes_down": 3
+  },
+  "F": {
+   "ba": 0.3709,
+   "per_class_recall": {
+    "bending": 0.529,
+    "entering": 0.0,
+    "exiting": 0.7,
+    "fast_walking": 0.5,
+    "hand_waving": 0.029,
+    "raising_hand": 0.0,
+    "sit_to_stand": 0.522,
+    "sitting": 0.59,
+    "squatting": 0.537,
+    "standing": 0.274,
+    "walking": 0.399
+   },
+   "delta_vs_control": {
+    "bending": 0.015,
+    "entering": 0.0,
+    "exiting": -0.3,
+    "fast_walking": -0.106,
+    "hand_waving": -0.549,
+    "raising_hand": -0.677,
+    "sit_to_stand": -0.145,
+    "sitting": 0.313,
+    "squatting": 0.537,
+    "standing": 0.159,
+    "walking": -0.018
+   },
+   "classes_up": 3,
+   "classes_down": 5
+  }
+ },
+ "seed_replicates": {
+  "CTRL_6s_shipped_csi_logreg": {
+   "seeds": [
+    0.379,
+    0.1553,
+    0.2228,
+    0.2438,
+    0.3513
+   ],
+   "mean": 0.2704,
+   "std": 0.0831
+  },
+  "CTRL_1s_shipped_csi_logreg": {
+   "seeds": [
+    0.395,
+    0.0805,
+    0.2635,
+    0.1479,
+    0.241
+   ],
+   "mean": 0.2256,
+   "std": 0.1072
+  },
+  "A": {
+   "seeds": [
+    0.3358,
+    0.2013,
+    0.2187,
+    0.2439,
+    0.3321
+   ],
+   "mean": 0.2664,
+   "std": 0.0568,
+   "paired_delta_vs_ctrl": [
+    -0.0432,
+    0.046,
+    -0.0041,
+    0.0001,
+    -0.0192
+   ],
+   "delta_mean": -0.0041,
+   "delta_std": 0.0293,
+   "n_seeds_better": 2
+  },
+  "C": {
+   "seeds": [
+    0.3396,
+    0.0559,
+    0.2216,
+    0.1551,
+    0.2122
+   ],
+   "mean": 0.1969,
+   "std": 0.0926,
+   "paired_delta_vs_ctrl": [
+    -0.0554,
+    -0.0246,
+    -0.0419,
+    0.0072,
+    -0.0288
+   ],
+   "delta_mean": -0.0287,
+   "delta_std": 0.0209,
+   "n_seeds_better": 1
+  },
+  "E": {
+   "seeds": [
+    0.3498,
+    0.0537,
+    0.2309,
+    0.153,
+    0.2109
+   ],
+   "mean": 0.1997,
+   "std": 0.0971,
+   "paired_delta_vs_ctrl": [
+    -0.0452,
+    -0.0268,
+    -0.0326,
+    0.0051,
+    -0.0301
+   ],
+   "delta_mean": -0.0259,
+   "delta_std": 0.0167,
+   "n_seeds_better": 1
+  },
+  "D": {
+   "seeds": [
+    0.3928,
+    0.0799,
+    0.2636,
+    0.1481,
+    0.2411
+   ],
+   "mean": 0.2251,
+   "std": 0.1067,
+   "paired_delta_vs_ctrl": [
+    -0.0022,
+    -0.0006,
+    0.0001,
+    0.0002,
+    0.0001
+   ],
+   "delta_mean": -0.0005,
+   "delta_std": 0.0009,
+   "n_seeds_better": 3
+  },
+  "B": {
+   "seeds": [
+    0.3345,
+    0.2221,
+    0.2181,
+    0.2341,
+    0.3278
+   ],
+   "mean": 0.2673,
+   "std": 0.0524,
+   "paired_delta_vs_ctrl": [
+    -0.0445,
+    0.0668,
+    -0.0047,
+    -0.0097,
+    -0.0235
+   ],
+   "delta_mean": -0.0031,
+   "delta_std": 0.0376,
+   "n_seeds_better": 1
+  },
+  "F": {
+   "seeds": [
+    0.4595,
+    0.1424,
+    0.271,
+    0.1474,
+    0.2793
+   ],
+   "mean": 0.2599,
+   "std": 0.1156,
+   "paired_delta_vs_ctrl": [
+    0.0645,
+    0.0619,
+    0.0075,
+    -0.0005,
+    0.0383
+   ],
+   "delta_mean": 0.0343,
+   "delta_std": 0.0269,
+   "n_seeds_better": 4
+  }
+ },
+ "debiased": {
+  "method": "seed-replicated GroupKFold(shuffle) around the pooled-OOF point",
+  "interpretation": "candidate - control gap is supported if it exceeds ~2x the replicate std; H1/H2 selection-split was rejected: 1-trial classes make nested CV degenerate at 2-5 trials/class"
+ }
+}
