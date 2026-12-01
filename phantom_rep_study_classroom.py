@@ -273,11 +273,18 @@ REPS = dict(raw_amp=rep_raw_amp, norm_amp=rep_norm_amp, db=rep_db,
 
 
 # ------------------------------------------------------------- CV runner
+def _n_splits_grouped(y, groups):
+    """Splits limited by the smallest per-class GROUP count (not window count)."""
+    grp_class = {}
+    for g, c in zip(groups, y):
+        grp_class.setdefault(c, set()).add(g)
+    return min(5, min(len(s) for s in grp_class.values()))
+
+
 def run_cv(X, y, groups, seed=42):
     """GroupKFold CV; returns metrics dict. Fold-dependent reps handled outside."""
     classes = sorted(set(y))
-    min_count = min(collections.Counter(y).values())
-    n_splits = min(5, min_count)
+    n_splits = _n_splits_grouped(y, groups)
     if n_splits < 2 or len(classes) < 2:
         return None
     gkf = GroupKFold(n_splits=n_splits)
@@ -288,14 +295,18 @@ def run_cv(X, y, groups, seed=42):
         sc = StandardScaler().fit(X[tr])
         rf = RandomForestClassifier(n_estimators=300, class_weight="balanced_subsample",
                                     random_state=seed, n_jobs=4)
-        rf.fit(sc.transform(X[tr]), y[tr])
-        pr = rf.predict(sc.transform(X[te]))
+        if len(set(y[tr])) < 2:
+            pr = np.repeat(y[tr][0], len(te))
+            prob = None
+        else:
+            rf.fit(sc.transform(X[tr]), y[tr])
+            pr = rf.predict(sc.transform(X[te]))
+            prob = rf.predict_proba(sc.transform(X[te]))[:, 1] if len(classes) == 2 else None
         accs.append(balanced_accuracy_score(y[te], pr))
         f1s.append(f1_score(y[te], pr, average="macro", zero_division=0))
         for t, p in zip(y[te], pr):
             conf[classes.index(t), classes.index(p)] += 1
-        if len(classes) == 2:
-            prob = rf.predict_proba(sc.transform(X[te]))[:, 1]
+        if len(classes) == 2 and prob is not None and len(set(y[te])) == 2:
             aucs.append(roc_auc_score((np.array(y[te]) == classes[1]).astype(int), prob))
             pos = np.array(y[te]) == classes[1]
             fv.append(float((pr[pos] != classes[1]).mean()) if pos.any() else np.nan)
@@ -385,6 +396,17 @@ def main():
     rep_results = {}
     for task in ("occ", "cls3", "movement", "activity"):
         ZW, labels, groups = build_task(L0, FS, task)
+        if task == "activity":
+            # keep only classes with >=3 trial groups so grouped CV is viable
+            grp = collections.defaultdict(set)
+            for l, g in zip(labels, groups):
+                grp[l].add(g)
+            keep = {l for l, gs in grp.items() if len(gs) >= 3}
+            drop = sorted(set(labels) - keep)
+            m = np.array([l in keep for l in labels])
+            ZW = [z for z, k in zip(ZW, m) if k]
+            labels = labels[m]; groups = groups[m]
+            print(f"activity classes kept: {sorted(keep)}; dropped (<3 groups): {drop}")
         if len(set(labels)) < 2:
             rep_results[task] = "skipped: <2 classes after mapping"
             continue
@@ -421,6 +443,8 @@ def main():
         per_rep = rep_results.get(task) or {}
         top = sorted(per_rep.items(), key=lambda kv: -kv[1]["balanced_acc"])[:3]
         for name, _ in top:
+            if name == "rssi":
+                continue  # trial-level stat, rate-independent by construction
             ZW, labels, groups = build_task(L0, 5.0, task)
             if name in ("pca", "bgsub"):
                 r = run_cv_refit(ZW, labels, groups, name, task, trials, args.seed)
@@ -440,8 +464,7 @@ def main():
 def run_cv_refit(ZW, y, groups, rep_name, task, trials, seed):
     """CV with per-fold refit of PCA / background on train windows only."""
     classes = sorted(set(y))
-    min_count = min(collections.Counter(y).values())
-    n_splits = min(5, min_count)
+    n_splits = _n_splits_grouped(y, groups)
     if n_splits < 2 or len(classes) < 2:
         return None
     gkf = GroupKFold(n_splits=n_splits)
@@ -471,14 +494,18 @@ def run_cv_refit(ZW, y, groups, rep_name, task, trials, seed):
         sc = StandardScaler().fit(Xtr)
         rf = RandomForestClassifier(n_estimators=300, class_weight="balanced_subsample",
                                     random_state=seed, n_jobs=4)
-        rf.fit(sc.transform(Xtr), y[tr])
-        pr = rf.predict(sc.transform(Xte))
+        if len(set(y[tr])) < 2:
+            pr = np.repeat(y[tr][0], len(te))
+            prob = None
+        else:
+            rf.fit(sc.transform(Xtr), y[tr])
+            pr = rf.predict(sc.transform(Xte))
+            prob = rf.predict_proba(sc.transform(Xte))[:, 1] if len(classes) == 2 else None
         accs.append(balanced_accuracy_score(y[te], pr))
         f1s.append(f1_score(y[te], pr, average="macro", zero_division=0))
         for t, p in zip(y[te], pr):
             conf[classes.index(t), classes.index(p)] += 1
-        if len(classes) == 2:
-            prob = rf.predict_proba(sc.transform(Xte))[:, 1]
+        if len(classes) == 2 and prob is not None and len(set(y[te])) == 2:
             aucs.append(roc_auc_score((y[te] == classes[1]).astype(int), prob))
             pos = y[te] == classes[1]
             fv.append(float((pr[pos] != classes[1]).mean()) if pos.any() else np.nan)

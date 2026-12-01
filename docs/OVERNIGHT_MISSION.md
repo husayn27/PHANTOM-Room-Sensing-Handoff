@@ -34,9 +34,9 @@ This file is the durable resume anchor; append milestone state here and to
 ## Milestone state (updated as phases complete)
 
 - [x] P0 preservation: checkpoint + hashes + ledger + tag. Stack stopped cleanly.
-- [ ] P1 dataset audit (tool: phantom_trial_audit.py; report + manifest; test partition FROZEN)
-- [ ] P2 frozen baseline
-- [ ] P3 representations
+- [x] P1 dataset audit (tool: phantom_trial_audit.py; report + manifest; test partition FROZEN) — 81cc9e4
+- [x] P2 frozen baseline — 9e81098 (experiments/overnight-20261201/baseline/)
+- [~] P3 representations — dataset built (5da508e, 49,888 CRC-verified packets); study running
 - [ ] P4/P5 heads + architectures
 - [ ] P6 open-set (LAO)
 - [ ] P9 counting / two-person
