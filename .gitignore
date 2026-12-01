@@ -41,3 +41,6 @@ managed_components/
 experiments/collection-monitor/
 # Detached launcher logs (collector/Studio/monitor stdout)
 logs/
+
+# regenerable dataset binaries (rebuilt from read-only recordings in seconds)
+experiments/*/dataset/dataset.npz
