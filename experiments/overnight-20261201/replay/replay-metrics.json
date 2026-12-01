@@ -1,0 +1,13 @@
+{
+ "n_decisions": 3353,
+ "n_labeled": 1271,
+ "occ_acc": 0.9921,
+ "false_occupied": 0.0256,
+ "false_vacant": 0.0073,
+ "cls3_acc": 0.9905,
+ "movement_acc": 0.8724,
+ "count_acc": 0.9654,
+ "novelty_rate_on_unlabeled": 0.5653,
+ "replay_seconds": 8092.1,
+ "wall_seconds": 161.9
+}

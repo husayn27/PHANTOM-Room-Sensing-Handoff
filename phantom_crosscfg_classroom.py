@@ -67,23 +67,24 @@ def build(meta, ds, rep_names, length_s, outage):
     lo, hi = outage
     trials = [t for t in meta["trials"] if t["status"] == "done"
               and t.get("split") == "train" and t["verdict"] in ("valid", "questionable")]
-    # trial times are mono ns; acquisition host_ns is also monotonic-derived
-    # (journal host_ns = time.monotonic_ns at ingest). Same clock family.
-    out = []
-    skipped = []
+    # All trials postdate the outage (measured: first trial CSI at minute 62.8,
+    # outage at minutes 32-52, so the repositioning-transfer question has no
+    # labeled pre-event data). Epochs are therefore TEMPORAL halves of the
+    # labeled collection: epoch1 = first half of trials by CSI start time,
+    # epoch2 = second half. Measures session drift robustness.
+    timed = []
     for t in trials:
-        s, e = t["start_mono_ns"], t["end_mono_ns"]
-        if e < lo:
-            epoch = 1
-        elif s > hi:
-            epoch = 2
-        else:
-            skipped.append(t["trial_id"])
-            continue
         tid = t["trial_id"]
         z = ds[f"{tid}__csi_z"]; tt = ds[f"{tid}__csi_t"]
-        if len(tt) < 8:
-            continue
+        if len(tt) >= 8:
+            timed.append((int(tt[0]), t, z, tt))
+    timed.sort(key=lambda x: x[0])
+    half = len(timed) // 2
+    out = []
+    skipped = []
+    for i, (_s0, t, z, tt) in enumerate(timed):
+        tid = t["trial_id"]
+        epoch = 1 if i < half else 2
         g, gz, mask = trial_grid(z, tt)
         if g is None:
             continue

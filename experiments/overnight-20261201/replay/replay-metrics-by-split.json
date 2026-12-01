@@ -1,0 +1,20 @@
+{
+ "note": "replay scored per split; test = frozen partition, first and only touch, final eval",
+ "leakage_warning": "train rows are in-sample (engine trains on train trials); test rows are held-out",
+ "train": {
+  "n_decisions": 954,
+  "n_trials": 54,
+  "occ_acc": 0.999,
+  "false_occupied": 0.0256,
+  "cls3_acc": 0.9876,
+  "count_acc": 0.9948
+ },
+ "test": {
+  "n_decisions": 317,
+  "n_trials": 10,
+  "occ_acc": 0.9716,
+  "false_occupied": null,
+  "cls3_acc": 0.9961,
+  "count_acc": 0.877
+ }
+}
