@@ -36,11 +36,11 @@ This file is the durable resume anchor; append milestone state here and to
 - [x] P0 preservation: checkpoint + hashes + ledger + tag. Stack stopped cleanly.
 - [x] P1 dataset audit (tool: phantom_trial_audit.py; report + manifest; test partition FROZEN) — 81cc9e4
 - [x] P2 frozen baseline — 9e81098 (experiments/overnight-20261201/baseline/)
-- [~] P3 representations — dataset built (5da508e, 49,888 CRC-verified packets); study running
-- [ ] P4/P5 heads + architectures
-- [ ] P6 open-set (LAO)
-- [ ] P9 counting / two-person
-- [ ] P10/P11 cross-env + ablation
+- [x] P3 representations — 1d0c62e; winners common_mode (cls3 .878), pca (occ AUROC .9994); report in rep-study/
+- [~] P4/P5 heads + architectures — running (reps common_mode,pca,norm_amp; CSI/radar/fused views; counting + cascade)
+- [~] P6 open-set (LAO) — running (7 novelty scores, single-person LAO + two-person family)
+- [~] P9 counting / two-person — counting head inside P4/P5 run
+- [~] P10/P11 cross-env + ablation — ablation inside P4/P5 run; cross-config harness committed, runs next
 - [ ] P12-14 live engine + playground + replay
 - [ ] P7/P8 novelty archive + continual workflow
 - [ ] P15 embedded

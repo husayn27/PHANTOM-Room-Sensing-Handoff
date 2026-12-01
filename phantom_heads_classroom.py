@@ -260,20 +260,19 @@ def main():
         for tr, te in gkf.split(np.zeros(len(W)), yocc, gtid):
             trW = [W[i] for i in tr]; teW = [W[i] for i in te]
             occ_model = train_stage(trW, "occ", arch)
-            # stage accuracies recorded per fold
+            # fit the movement stage ONCE per fold on occupied train windows
+            sel = [s for s in trW if s["labels"]["movement"] is not None
+                   and s["labels"]["occ"] == "OCCUPIED"]
+            mvm = train_stage(sel, "movement", arch) if sel else None
             Xte = np.stack([w["X_fused"] for w in teW])
             p_occ = occ_model.predict(Xte)
             for w, po in zip(teW, p_occ):
                 if w["labels"]["movement"] is None:
                     continue
                 leaf_ok = (po == w["labels"]["occ"])
-                if po != "EMPTY":
-                    sel = [s for s in trW if s["labels"]["movement"] is not None
-                           and s["labels"]["occ"] == "OCCUPIED"]
-                    if sel:
-                        mvm = train_stage(sel, "movement", arch)
-                        pm = mvm.predict(np.stack([w["X_fused"]]))
-                        leaf_ok = leaf_ok and (pm[0] == w["labels"]["movement"])
+                if po != "EMPTY" and mvm is not None:
+                    pm = mvm.predict(np.stack([w["X_fused"]]))
+                    leaf_ok = leaf_ok and (pm[0] == w["labels"]["movement"])
                 leaf_correct += int(leaf_ok)
                 tot += 1
         casc[arch] = dict(end_to_end_occ_movement_acc=round(leaf_correct / max(1, tot), 4),
