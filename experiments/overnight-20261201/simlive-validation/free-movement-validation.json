@@ -1,0 +1,50 @@
+{
+ "schema": "phantom-free-movement-validation-v1",
+ "generated_utc": "2026-12-01T08:05:41Z",
+ "recording": "B01-03-WALKING-A01",
+ "checks": [
+  {
+   "name": "free_movement_enabled",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "event_opens_on_sustained_novelty",
+   "ok": true,
+   "detail": "evt-20261201T080535Z-600000000"
+  },
+  {
+   "name": "event_saved_after_disable",
+   "ok": true,
+   "detail": "1 events"
+  },
+  {
+   "name": "event_has_context_windows",
+   "ok": true,
+   "detail": "n_windows=11, pre=640"
+  },
+  {
+   "name": "event_arrays_persisted",
+   "ok": true,
+   "detail": "z(11, 80, 56) pre_z(640, 56) (per-window 4 s grids x 56 carriers)"
+  },
+  {
+   "name": "label_applied",
+   "ok": true,
+   "detail": "labeled"
+  },
+  {
+   "name": "group_applied",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "survives_restart",
+   "ok": true,
+   "detail": "1 events after restart"
+  }
+ ],
+ "passed": 8,
+ "total": 8,
+ "note": "Free Movement records sustained-novelty windows with pre/post context; labels/groups are user-assigned; predictions never become ground truth. Evidence here is sim-live replay."
+}

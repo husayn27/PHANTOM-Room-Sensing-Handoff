@@ -333,7 +333,17 @@ class ActivityEngine:
         self.open_event = None
         if len(ev["rows"]) < 2:
             return  # too short to be useful; not an event
-        z = np.stack([r[1] for r in ev["rows"]])
+        # Window grids vary +-2 rows (78-80) with span jitter; pad short grids
+        # with NaN (honest, maskable downstream) so the stack is rectangular.
+        target = int(WIN_S * FS)
+        rows_z = []
+        for _t, g in ev["rows"]:
+            if len(g) >= target:
+                rows_z.append(g[:target])
+            else:
+                pad = np.full((target - len(g), g.shape[1]), np.nan, dtype=np.complex64)
+                rows_z.append(np.concatenate([g, pad]))
+        z = np.stack(rows_z)
         ts = np.array([r[0] for r in ev["rows"]], dtype=np.int64)
         pre_t = np.array([t for t, _z in ev["pre"]], dtype=np.int64) if ev["pre"] else np.array([], dtype=np.int64)
         pre_z = np.stack([_z for _t, _z in ev["pre"]]) if ev["pre"] else np.zeros((0, 56), np.complex64)
@@ -343,6 +353,7 @@ class ActivityEngine:
                     start_ns=ev["start_ns"], end_ns=int(ts[-1]),
                     duration_s=round((ts[-1] - ev["start_ns"]) / 1e9, 2),
                     n_windows=len(ts), pre_windows=len(pre_t),
+                    grid_rows=int(WIN_S * FS), grid_pad="nan",
                     first_status=ev["first"]["status"],
                     nearest_known=ev["nearest"],
                     scores=ev["scores"],
