@@ -1,0 +1,32 @@
+{
+ "schema": "phantom-novelty-archive-v1",
+ "generated_utc": "2026-12-01T06:47:47Z",
+ "n_novel_decisions": 1177,
+ "n_featurized": 1177,
+ "k": 2,
+ "silhouette": 0.4596,
+ "clusters": [
+  {
+   "cluster": 0,
+   "n": 967,
+   "t_min": 4.0,
+   "t_max": 8069.9,
+   "span_s": 8065.9
+  },
+  {
+   "cluster": 1,
+   "n": 210,
+   "t_min": 3362.0,
+   "t_max": 8086.0,
+   "span_s": 4724.0
+  }
+ ],
+ "workflow": [
+  "replay new acquisition through frozen engine",
+  "cluster novel windows; label cluster representatives",
+  "extend trials; re-run dataset extractor (manifest v2)",
+  "refit; grouped CV non-regression gate (<2pt drop)",
+  "promote or quarantine"
+ ],
+ "elapsed_s": 7.9
+}
