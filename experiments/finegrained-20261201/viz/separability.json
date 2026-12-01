@@ -1,0 +1,157 @@
+{
+ "schema": "phantom-separability-v1",
+ "split": "train",
+ "probe": "logistic regression on 23-d window signatures, grouped-by-trial CV AUC",
+ "pairs": {
+  "Walking vs hand waving": {
+   "classes": [
+    "walking",
+    "hand_waving"
+   ],
+   "probe_auc": 0.9869791666666667,
+   "windows": [
+    84,
+    64
+   ],
+   "trials": [
+    5,
+    4
+   ],
+   "reading": "separable"
+  },
+  "Walking vs fast walking": {
+   "classes": [
+    "walking",
+    "fast_walking"
+   ],
+   "probe_auc": 0.6461038961038961,
+   "windows": [
+    84,
+    66
+   ],
+   "trials": [
+    5,
+    3
+   ],
+   "reading": "weak"
+  },
+  "Sitting vs standing": {
+   "classes": [
+    "sitting",
+    "standing"
+   ],
+   "probe_auc": 0.7370721825354516,
+   "windows": [
+    83,
+    113
+   ],
+   "trials": [
+    3,
+    4
+   ],
+   "reading": "weak"
+  },
+  "One vs two walking": {
+   "classes": [
+    "walking",
+    "both_walking"
+   ],
+   "probe_auc": 0.3155577299412916,
+   "windows": [
+    84,
+    73
+   ],
+   "trials": [
+    5,
+    2
+   ],
+   "reading": "weak"
+  },
+  "One vs two standing": {
+   "classes": [
+    "standing",
+    "both_standing"
+   ],
+   "probe_auc": 0.5252212389380531,
+   "windows": [
+    113,
+    40
+   ],
+   "trials": [
+    4,
+    2
+   ],
+   "reading": "weak"
+  },
+  "Both static vs mixed": {
+   "classes": [
+    "both_standing",
+    "one_standing_one_walking"
+   ],
+   "probe_auc": null,
+   "windows": [
+    40,
+    36
+   ],
+   "trials": [
+    2,
+    1
+   ],
+   "reading": "insufficient trials"
+  },
+  "Bending vs squatting": {
+   "classes": [
+    "bending",
+    "squatting"
+   ],
+   "probe_auc": null,
+   "windows": [
+    37,
+    45
+   ],
+   "trials": [
+    2,
+    2
+   ],
+   "reading": "insufficient trials"
+  },
+  "Entering vs exiting": {
+   "classes": [
+    "entering",
+    "exiting"
+   ],
+   "probe_auc": null,
+   "windows": [
+    5,
+    10
+   ],
+   "trials": [
+    2,
+    2
+   ],
+   "reading": "insufficient trials"
+  },
+  "Sit-to-stand vs stand-to-sit": {
+   "classes": [
+    "sit_to_stand",
+    "stand_to_sit"
+   ],
+   "probe_auc": null,
+   "windows": [
+    3,
+    1
+   ],
+   "trials": [
+    2,
+    1
+   ],
+   "reading": "insufficient trials"
+  }
+ },
+ "matrix_note": "AUC 0.5 = inseparable by this probe",
+ "repeat_consistency": {
+  "within_class_corr_mean": 0.9881945578891399,
+  "between_class_corr_mean": 0.9394001236033974,
+  "separation_margin": 0.04879443428574248
+ }
+}
