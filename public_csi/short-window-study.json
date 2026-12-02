@@ -1,0 +1,98 @@
+[
+  {
+    "feature": "CSI shape",
+    "seconds": 0.5,
+    "threshold": 0.492786500637362,
+    "confusion": [
+      [
+        146,
+        54
+      ],
+      [
+        0,
+        149
+      ]
+    ],
+    "empty_calibration_windows": 50
+  },
+  {
+    "feature": "RSSI",
+    "seconds": 0.5,
+    "threshold": 0.0,
+    "confusion": [
+      [
+        139,
+        61
+      ],
+      [
+        0,
+        149
+      ]
+    ],
+    "empty_calibration_windows": 50
+  },
+  {
+    "feature": "CSI shape",
+    "seconds": 1.0,
+    "threshold": 0.49290803641183206,
+    "confusion": [
+      [
+        52,
+        48
+      ],
+      [
+        0,
+        75
+      ]
+    ],
+    "empty_calibration_windows": 25
+  },
+  {
+    "feature": "RSSI",
+    "seconds": 1.0,
+    "threshold": 0.0,
+    "confusion": [
+      [
+        59,
+        41
+      ],
+      [
+        0,
+        75
+      ]
+    ],
+    "empty_calibration_windows": 25
+  },
+  {
+    "feature": "CSI shape",
+    "seconds": 2.0,
+    "threshold": 0.5129141142062879,
+    "confusion": [
+      [
+        20,
+        28
+      ],
+      [
+        0,
+        36
+      ]
+    ],
+    "empty_calibration_windows": 12
+  },
+  {
+    "feature": "RSSI",
+    "seconds": 2.0,
+    "threshold": 0.0,
+    "confusion": [
+      [
+        23,
+        25
+      ],
+      [
+        0,
+        36
+      ]
+    ],
+    "empty_calibration_windows": 12
+  }
+]

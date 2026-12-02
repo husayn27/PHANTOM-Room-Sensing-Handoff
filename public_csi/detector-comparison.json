@@ -1,0 +1,66 @@
+[
+  {
+    "trial": "Empty baseline",
+    "expected": "empty",
+    "both_moving": 0,
+    "only_fast": 0,
+    "only_primary": 0,
+    "both_quiet": 21
+  },
+  {
+    "trial": "One sitting",
+    "expected": "static",
+    "both_moving": 0,
+    "only_fast": 0,
+    "only_primary": 0,
+    "both_quiet": 21
+  },
+  {
+    "trial": "One standing",
+    "expected": "static",
+    "both_moving": 0,
+    "only_fast": 0,
+    "only_primary": 0,
+    "both_quiet": 21
+  },
+  {
+    "trial": "One walking",
+    "expected": "moving",
+    "both_moving": 18,
+    "only_fast": 0,
+    "only_primary": 3,
+    "both_quiet": 0
+  },
+  {
+    "trial": "Two sitting",
+    "expected": "static",
+    "both_moving": 0,
+    "only_fast": 0,
+    "only_primary": 0,
+    "both_quiet": 21
+  },
+  {
+    "trial": "Two walking",
+    "expected": "moving",
+    "both_moving": 20,
+    "only_fast": 0,
+    "only_primary": 1,
+    "both_quiet": 0
+  },
+  {
+    "trial": "One sitting and one walking",
+    "expected": "moving",
+    "both_moving": 3,
+    "only_fast": 1,
+    "only_primary": 7,
+    "both_quiet": 10
+  },
+  {
+    "trial": "Empty again",
+    "expected": "empty",
+    "both_moving": 0,
+    "only_fast": 0,
+    "only_primary": 0,
+    "both_quiet": 21
+  }
+]

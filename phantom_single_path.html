@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PHANTOM · Single path</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:900px;padding:clamp(14px,4vw,40px);background:#101c22;color:#eef5f4;font:16px/1.45 Inter,system-ui,sans-serif}h1{font-size:24px}h2{font-size:18px}section{padding:16px;margin:12px 0;background:#1a3038;border-radius:8px}strong{font-size:24px;color:#9de5cf}canvas{width:100%;height:76px;background:#11242b}button{background:#9de5cf;color:#11242b;font:inherit;border:0;border-radius:5px;padding:9px;margin:3px}button:disabled{opacity:.45}p{margin:8px 0}
+@media(min-width:820px){body{max-width:1200px;padding:18px}main{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}main>h1,main>p{grid-column:1/-1;margin:0}section{margin:0}section:last-child{grid-column:1/-1}}
+</style><main><h1>Study room · Board 1 → Board 3</h1><p>Transmitter across the room from the far-wall receiver behind the table.</p><section>
+<strong id="status">Connecting</strong><p id="reading"></p><canvas width="800" height="80" aria-label="Last 40 seconds of CSI variation"></canvas><small>CSI variation over 40 seconds · dashed line shows the quiet threshold</small></section>
+<section><h2>Test the path</h2><p>Keep everyone still for the reference. For a walk trial, start beside the path and have someone click as you begin crossing. For a still control, stay in place.</p>
+<button disabled data-mode="baseline">Quiet reference · 30 s</button><button disabled data-mode="walk">Walk across · 8 s</button><button disabled data-mode="still">Stay still · 8 s</button>
+<p id="result" role="status"></p></section><p><a style="color:#9de5cf" href="/cloud" target="_blank" rel="noopener">Open live CSI point cloud</a></p><section><h2>Chair position experiment</h2>
+<p>A = beside the table. B = in the sensing path. Place the chair, return to the same spot, then select its position. Stay still for eight seconds.</p>
+<button id="newSeries" disabled>Start a fresh series</button> <button disabled data-chair="A">Record A</button><button disabled data-chair="B">Record B</button> <button id="exportChair">Export saved series</button>
+<p id="chairStatus" role="status"></p><small id="chairHistory"></small><details><summary>Placement scores and replay</summary><pre id="chairDistances" style="white-space:pre-wrap"></pre></details></section></main><script>
+const el=id=>document.getElementById(id),buttons=[...document.querySelectorAll('[data-mode]')];
+for(const button of buttons)button.onclick=async()=>{
+ if(chairBusy)return;
+ buttons.forEach(b=>b.disabled=true);
+ try{const r=await fetch('/'+button.dataset.mode,{method:'POST'});if(!r.ok)throw Error(await r.text())}
+ catch(e){el('result').textContent=e.message}
+};
+const chairButtons=[...document.querySelectorAll('[data-chair]')];
+let chairKey='';
+let baseKey='';
+function selectSeries(){
+ const slot=baseKey+'-active-series';
+ let id=localStorage.getItem(slot);
+ if(!id){id=crypto.randomUUID();localStorage.setItem(slot,id)}
+ const key=baseKey+'-'+id;
+ if(key!==chairKey){
+  chairKey=key;chairRuns=JSON.parse(localStorage.getItem(key)||'[]');
+  el('chairStatus').textContent='Use the same two chair spots throughout this series.';
+  chairHistory()
+ }
+}
+el('newSeries').onclick=()=>{
+ if(chairBusy||!baseKey)return;
+ localStorage.setItem(baseKey+'-active-series',crypto.randomUUID());selectSeries()
+};
+let chairRuns=[],chairBusy=false;
+
+el('exportChair').onclick=()=>{
+ const series={};
+ for(const key of Object.keys(localStorage)){
+  if(key.startsWith('phantom-chair-profiles-v2-')&&!key.endsWith('-active-series')){
+   const rows=JSON.parse(localStorage.getItem(key));
+   if(Array.isArray(rows))series[key]=rows
+  }
+ }
+ const url=URL.createObjectURL(new Blob([JSON.stringify({version:1,series})],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='phantom-chair-series.json';link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+function median(values){
+ const x=values.slice().sort((a,b)=>a-b),mid=Math.floor(x.length/2);
+ return x.length%2?x[mid]:(x[mid-1]+x[mid])/2
+}
+function profileDistance(a,b){
+ return median(a.map((v,i)=>Math.abs(v-b[i])))
+}
+function assessPlacement(profile,prior){
+ const groups=['A','B'].map(label=>prior.filter(r=>r.label===label).slice(0,2).map(r=>r.profile));
+ if(groups.some(group=>group.length<2))return {verdict:'Reference'};
+ const centers=groups.map(([a,b])=>a.map((v,i)=>(v+b[i])/2));
+ const distances=centers.map(center=>profileDistance(profile,center));
+ const radii=groups.map(([a,b])=>profileDistance(a,b)/2);
+ const winner=distances[0]<=distances[1]?0:1, other=1-winner;
+ // Conservative repeatability checks, in dB. The floor is the cloud's rounding precision.
+ const resolution=0.01;
+ let reason='';
+ if(profileDistance(...centers)<=radii[0]+radii[1]+resolution)reason='Calibration placements overlap';
+ else if(distances[winner]>2*radii[winner]+resolution)reason='Outside observed repeatability';
+ else if(distances[other]-distances[winner]<=radii[0]+radii[1]+resolution)reason='Too close to call';
+ return {verdict:reason?'Uncertain':['A','B'][winner],reason,distances}
+}
+function chairHistory(){
+ const tests=[],lines=[];
+ chairRuns.forEach((run,i)=>{
+  const score=assessPlacement(run.profile,chairRuns.slice(0,i));
+  if(!score.distances)return;
+  const original=run.decision||run.prediction||'Tie';
+  tests.push({actual:run.label,original,replay:score.verdict});
+  lines.push('Trial '+(i+1)+' · actual '+run.label+' · recorded '+original+' · replay '+score.verdict+
+   ' · A / B '+score.distances.map(d=>d.toFixed(2)).join(' / ')+' dB'+(score.reason?' · '+score.reason:''))
+ });
+ const called=tests.filter(t=>['A','B'].includes(t.original));
+ const correct=called.filter(t=>t.original===t.actual).length;
+ const counts=['A','B'].map(l=>Math.min(2,chairRuns.filter(r=>r.label===l).length));
+ const calibration=counts.every(n=>n===2)?'References fixed.':'References A '+counts[0]+'/2 · B '+counts[1]+'/2.';
+ el('chairHistory').textContent=calibration+' '+chairRuns.length+' placements · '+correct+' correct · '+(called.length-correct)+' wrong · '+(tests.length-called.length)+' undecided.';
+ const replayCalls=tests.filter(t=>t.replay!=='Uncertain');
+ const replaySummary=replayCalls.filter(t=>t.replay===t.actual).length+' correct, '+replayCalls.filter(t=>t.replay!==t.actual).length+' wrong, '+(tests.length-replayCalls.length)+' uncertain';
+ if(tests.length)el('chairHistory').textContent+=' Current rule replay: '+replaySummary+'.';
+ if(chairKey)document.title='PHANTOM · '+chairRuns.length+' placements · '+correct+'/'+tests.length+' correct · replay '+replaySummary;
+ el('chairDistances').textContent=lines.join('\n');
+}
+chairHistory();
+for(const b of chairButtons)b.onclick=async()=>{
+ if(chairBusy||!chairKey)return;
+ chairBusy=true;
+ const label=b.dataset.chair,keyAtStart=chairKey;
+ try{
+  const start=performance.now();
+  while(performance.now()-start<8100){
+   el('chairStatus').textContent='Stay still · '+Math.ceil((8100-performance.now()+start)/1000)+' s';
+   await new Promise(resolve=>setTimeout(resolve,250))
+  }
+  const response=await fetch('/cloud/state',{cache:'no-store',signal:AbortSignal.timeout(2500)});
+  if(!response.ok)throw Error('Live cloud unavailable');
+  const frame=await response.json(),bands=new Map(),times=new Set();
+  for(const [time,k,v] of frame.points){
+   if(!Number.isFinite(v)||!Number.isInteger(k)||k===0||Math.abs(k)>28||!Number.isFinite(time))throw Error('Invalid CSI frame. Repeat placement.');
+   times.add(time);
+   if(!bands.has(k))bands.set(k,[]);
+   bands.get(k).push(v)
+  }
+  const t=[...times].sort((a,b)=>a-b);
+  if(bands.size!==56||[...bands.values()].some(rows=>rows.length!==t.length)||t.length<28||t[0]>.65||t.at(-1)<7.55||t.some((v,i)=>i&&v-t[i-1]>.65))throw Error('Incomplete signal coverage. Repeat this placement.');
+  const profile=[...bands.keys()].sort((a,b)=>a-b).map(k=>median(bands.get(k)));
+  if(frame.reference_id && baseKey!=='phantom-chair-profiles-v2-'+frame.reference_id)throw Error('Reference changed. Repeat placement.');
+  const score=assessPlacement(profile,chairRuns);
+  if(keyAtStart!==chairKey || localStorage.getItem(baseKey+'-active-series')!==chairKey.slice(baseKey.length+1))throw Error('Series changed. Repeat placement.');
+  if(JSON.stringify(chairRuns)!==(localStorage.getItem(chairKey)||'[]'))throw Error('Another tab saved a placement. Reload this tab.');
+  const prediction=['A','B'].includes(score.verdict)?score.verdict:null;
+  const next=[...chairRuns,{label,profile,prediction,decision:score.verdict,time:Date.now()}];
+  localStorage.setItem(chairKey,JSON.stringify(next));chairRuns=next;
+  el('chairStatus').textContent=score.verdict==='Reference'?'Saved '+label+' as a reference.':score.verdict+' · actual '+label+(score.reason?' · '+score.reason:'');
+  chairHistory()
+ }catch(e){el('chairStatus').textContent=e.message}finally{chairBusy=false}
+};
+async function refresh(){
+ try{
+ const r=await fetch('/state',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(!r.ok)throw Error();
+ const s=await r.json(),fmt=v=>v==null?'—':v.toFixed(2);
+ baseKey='phantom-chair-profiles-v2-'+(s.reference_id||s.threshold);
+ selectSeries();
+ el('newSeries').disabled=chairBusy||!!s.mode||!s.fresh||s.threshold==null;
+ el('status').textContent=!s.fresh?'Waiting for receiver':s.mode?s.mode+' · '+s.remaining+' s':s.threshold==null?'Ready for quiet reference':s.variation>s.threshold?'Above quiet threshold':'Within quiet range';
+ el('reading').textContent=s.rate.toFixed(1)+' packets/s · '+fmt(s.variation)+' dB variation · '+fmt(s.threshold)+' dB threshold';
+ el('result').textContent=s.error||s.result||'';
+ chairButtons.forEach(b=>b.disabled=chairBusy||!!s.mode||!s.fresh||s.threshold==null);
+ buttons.forEach(b=>b.disabled=chairBusy||!!s.mode||!s.fresh||(b.dataset.mode!=='baseline'&&s.threshold==null));
+ const c=document.querySelector('canvas').getContext('2d'),top=Math.max(2,s.threshold||0,...s.history.map(p=>p[1]))*1.1,y=v=>78-v/top*76;
+ c.clearRect(0,0,800,80);c.strokeStyle='#8de4ca';c.beginPath();
+ s.history.forEach(([age,v],i)=>{const x=800-age*20;if(!i||s.history[i-1][0]-age>1.5)c.moveTo(x,y(v));else c.lineTo(x,y(v))});c.stroke();
+ if(s.threshold!=null){c.save();c.strokeStyle='#ffbe72';c.setLineDash([5,5]);c.beginPath();c.moveTo(0,y(s.threshold));c.lineTo(800,y(s.threshold));c.stroke();c.restore()}
+ }catch{chairButtons.forEach(b=>b.disabled=true);el('status').textContent='Collector disconnected';el('reading').textContent='';buttons.forEach(b=>b.disabled=true)}
+ finally{setTimeout(refresh,500)}
+}refresh();
+</script></html>

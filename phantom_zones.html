@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PHANTOM · Room zones</title><style>
+*{box-sizing:border-box}body{margin:0;background:#111b22;color:#f1f4f2;font:16px/1.5 system-ui}main{max-width:960px;margin:3vh auto;padding:24px}h1{font-size:2.5rem;margin:0}h2{font-size:1.15rem}section{border-top:1px solid #43535a;padding:12px 0}a{color:#93dfc6}small,p{color:#c2d2d7}.room{display:grid;grid-template-columns:1fr 1fr;gap:5px;border:2px solid #869aa3;padding:10px;border-radius:8px}.area{background:#24343c;padding:24px 8px;text-align:center}.lit{background:#226354;color:white}.tx{text-align:center;grid-column:span 2}.cols{display:grid;gap:20px;grid-template-columns:1fr 1fr}canvas{width:100%;height:72px;background:#1d2a31}button,select{font:inherit;margin:3px;padding:6px 10px}table{border-collapse:collapse}td,th{text-align:left;padding:5px 10px;border-bottom:1px solid #43535a}#prediction{font-size:1.5rem;color:#9ae6ce}#error{color:#ffbd83}@media(max-width:600px){main{padding:12px}.cols{grid-template-columns:1fr}}
+</style><main><h1>Room zones</h1><a href="/">Original monitor &amp; motion sentry</a>
+<section><h2>Estimated activity zone</h2><b id="prediction">Connecting</b><div class="room" aria-label="Schematic room layout"><div class="tx">Board 1 · transmitter</div><div class="area" id="tableArea">Table side<br>Board 2</div><div class="area" id="doorArea">Door side<br>Board 3</div></div><small>Schematic for this placement. A highlight is a zone estimate.</small></section>
+<section><h2>Live CSI variation</h2><div class="cols"><div>1 → 2 · table link <b id="v0"></b><canvas id="c0" width="400" height="72"></canvas></div><div>1 → 3 · door link <b id="v1"></b><canvas id="c1" width="400" height="72"></canvas></div></div><small>Last 60 seconds, shared vertical scale in dB. Gaps mean missing data. Board 2 reports within-second variation; board 3 reports changes between packets.</small></section>
+<section><h2>Record a walk-through</h2><p>Choose the activity you will perform. After the preparation countdown, hold that activity for 20 seconds. For Quiet, keep the room still. Save only if the label matched.</p>
+<label>Purpose <select id="mode"><option>Train</option><option>Test</option></select></label>
+<label>Activity <select id="label"><option>Quiet</option><option>Table side</option><option>Door side</option></select></label>
+<button id="start">Start recording</button><button id="save" hidden>Confirm and save</button><button id="discard" hidden>Discard</button>
+<p id="phase" aria-live="polite"></p><p id="error" role="alert"></p><small id="counts"></small></section>
+<section><h2>Independent test walk-throughs</h2><p>Correct / usable paired seconds. Uncertain predictions count as misses. Each test uses the models trained before that recording.</p><table><thead><tr><th>Observed</th><th>Both links</th><th>Table only</th><th>Door only</th></tr></thead><tbody id="scores"></tbody></table></section></main>
+<script>
+const el=id=>document.getElementById(id);
+function render(s){
+ el('prediction').textContent=s.prediction;
+ el('tableArea').classList.toggle('lit',s.prediction==='Table side');el('doorArea').classList.toggle('lit',s.prediction==='Door side');
+ const top=Math.max(1,...s.trace.flat().filter(Number.isFinite));
+ for(let i=0;i<2;i++){
+ const v=s.trace.at(-1)?.[i];el('v'+i).textContent=Number.isFinite(v)?v.toFixed(2)+' dB':'Waiting';
+ const c=el('c'+i).getContext('2d');c.clearRect(0,0,400,72);c.strokeStyle=i?'#ffc477':'#91e4c6';c.lineWidth=2;c.beginPath();let gap=true;
+ s.trace.forEach((r,j)=>{const x=(60-s.trace.length+j)*6.7;if(r[i]===null){gap=true;return}const y=69-64*r[i]/top;if(gap)c.moveTo(x,y);else c.lineTo(x,y);c.fillStyle=c.strokeStyle;c.fillRect(x,y,2,2);gap=false});c.stroke()}
+ const t=s.trial;el('start').disabled=!!t;el('save').hidden=!t?.done;el('save').disabled=(t?.usable??0)<12;el('discard').hidden=!t;
+ el('phase').textContent=!t?'Ready':t.mode+' · '+t.label+' · '+(t.done?'Review':t.prepare?'Prepare '+t.prepare+' s':'Recording '+t.left+' s')+' · '+t.usable+' usable seconds';
+ el('counts').textContent='Saved training recordings: '+Object.entries(s.training).map(([k,v])=>k+' '+v).join(' · ');
+ const body=el('scores');body.replaceChildren();for(const r of s.tests){let tr=body.insertRow();for(const v of [r.label,...['Both links','Table link','Door link'].map(k=>r.scores[k]+' / '+r.total)])tr.insertCell().textContent=v}
+}
+async function act(action){try{const r=await fetch('/zones/action',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,mode:el('mode').value,label:el('label').value})});if(!r.ok)throw Error(await r.text());render(await r.json());el('error').textContent=''}catch(e){el('error').textContent=e.message}}
+for(const name of ['start','save','discard'])el(name).onclick=()=>act(name);
+async function update(){try{const r=await fetch('/zones/state',{cache:'no-store'});if(!r.ok)throw Error();render(await r.json())}catch{el('prediction').textContent='Dashboard disconnected';for(const id of ['tableArea','doorArea'])el(id).classList.remove('lit');el('start').disabled=true;for(let i=0;i<2;i++)el('v'+i).textContent='Offline'}finally{setTimeout(update,800)}}update();
+</script></html>

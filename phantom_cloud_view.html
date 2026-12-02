@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PHANTOM · Point cloud explorer</title>
+<style>*{box-sizing:border-box}body{background:#0d1b22;color:#edf8f5;font:16px/1.5 Inter,system-ui;margin:auto;max-width:1080px;padding:2vw}header{display:flex;align-items:center;justify-content:space-between;gap:1em}h1{font-size:24px}select,button,input{font:inherit}select,button{color:inherit;background:#253e48;padding:6px;border:1px solid #72928f;border-radius:6px}canvas{width:100%;height:55vh;background:#142832;border-radius:8px;touch-action:none}p{color:#c9d9de}label{margin-right:1em}</style>
+<header><h1>PHANTOM · Point cloud explorer</h1><label>Capture <select id="sel"></select></label></header><label id="modeLabel">Signal view <select id="mode"><option value="reference">Change from quiet reference</option><option value="swing">Variation within each second</option></select></label><p id="info"></p><canvas id="plot" aria-label="Rotatable point cloud"></canvas><p id="legend"></p><label>Rotation <input id="angle" type="range" min="-180" max="180" value="-30"></label><label>Tilt <input id="tilt" type="range" min="-85" max="85" value="25"></label><button id="reset">Reset view</button><script>
+const runs=/*DATA*/null,el=id=>document.getElementById(id),canvas=el('plot'),ctx=canvas.getContext('2d');
+for(const r of runs)el('sel').add(new Option(r.label));
+let points=[],labels=[];
+function swingPoints(rows){
+ const groups=new Map();
+ for(const [time,carrier,value] of rows){
+  const second=Math.floor(time),key=second+':'+carrier;
+  if(!groups.has(key))groups.set(key,{second,carrier,samples:[],first:time,last:time});
+  const g=groups.get(key);g.samples.push(value);g.last=time
+ }
+ const output=[];
+ for(const g of groups.values()){
+  if(g.samples.length<4||g.last-g.first<.55)continue;
+  const sorted=g.samples.sort((a,b)=>a-b);
+  function quantile(q){const i=q*(sorted.length-1),j=Math.floor(i);return sorted[j]+(i-j)*(sorted[Math.ceil(i)]-sorted[j])}
+  output.push([g.second+.5,g.carrier,quantile(.9)-quantile(.1)])
+ }
+ return output
+}
+function select(){const r=runs[el('sel').selectedIndex];
+el('modeLabel').hidden=r.spatial;
+const swing=!r.spatial&&el('mode').value==='swing';
+const p=swing?swingPoints(r.points):r.points;
+el('info').textContent=r.source;
+el('legend').textContent=r.spatial?'Estimated room state from a previously measured scan. Axes are in metres.':'Signal coordinates: time since trial start (s), Wi-Fi subcarrier, deviation from quiet reference (dB). Orange is above reference and blue is below. Drag to rotate.';
+labels=r.spatial?['X (m)','Y (m)','Z (m)']:['Time (s)','Subcarrier','Change (dB)'];
+if(swing){
+ el('legend').textContent='Each point shows the middle 80% amplitude range of one subcarrier within one second. Taller points mean more variation during that second. Sparse intervals are omitted.';
+ labels[2]='Swing (dB)'
+}
+if(!p.length){points=[];draw();return}
+const lo=[Infinity,Infinity,Infinity],hi=[-Infinity,-Infinity,-Infinity];for(const row of p)row.forEach((v,i)=>{lo[i]=Math.min(lo[i],v);hi[i]=Math.max(hi[i],v)});
+if(!r.spatial){lo[0]=0;hi[0]=Math.max(8,hi[0]);lo[2]=swing?0:-8;hi[2]=8}
+const span=hi.map((v,i)=>Math.max(.001,v-lo[i]));
+points=p.map(row=>[...row.map((v,i)=>(v-(lo[i]+hi[i])/2)/(r.spatial?Math.max(...span):span[i])),row[2]]);
+draw()}
+function draw(){const w=canvas.width=canvas.clientWidth,h=canvas.height=canvas.clientHeight;
+const a=el('angle').value*Math.PI/180,b=el('tilt').value*Math.PI/180,k=Math.min(w*.6,h*.63);
+function project(x,y,z){const d=x*Math.sin(a)+y*Math.cos(a);return [w/2+k*(x*Math.cos(a)-y*Math.sin(a)),h/2+k*(d*Math.sin(b)-z*Math.cos(b))]}
+const spatial=runs[el('sel').selectedIndex]?.spatial;
+for(const [x,y,z,v] of points){const [u,t]=project(x,y,z);ctx.fillStyle=spatial?'#90ddcd':v>=0?'#ffb06e':'#72cbed';ctx.globalAlpha=spatial?.7:Math.min(.9,.13+Math.abs(v)*.19);ctx.fillRect(u,t,2,2)}
+ctx.globalAlpha=1;ctx.font='13px system-ui';const origin=[-.5,-.5,-.5];for(let i=0;i<3;i++){const end=[...origin];end[i]=.5;ctx.strokeStyle='#759199';ctx.fillStyle='#eef6fa';ctx.beginPath();ctx.moveTo(...project(...origin));ctx.lineTo(...project(...end));ctx.stroke();ctx.fillText(labels[i],...project(...end))}}
+el('mode').onchange=()=>{if(runs.length)select()};el('sel').onchange=select;el('angle').oninput=el('tilt').oninput=draw;el('reset').onclick=()=>{el('angle').value=-30;el('tilt').value=25;draw()};
+canvas.onpointerdown=e=>canvas.setPointerCapture(e.pointerId);canvas.onpointermove=e=>{if(canvas.hasPointerCapture(e.pointerId)){el('angle').value=Number(el('angle').value)+e.movementX;el('tilt').value=Number(el('tilt').value)+e.movementY;draw()}};window.onresize=draw;
+async function live(){try{const response=await fetch('/cloud/state',{cache:'no-store',signal:AbortSignal.timeout(2500)});if(!response.ok)throw Error();
+runs[0]=await response.json();if(!el('sel').options.length)el('sel').add(new Option('Live CSI'));select()}catch{points=[];draw();el('info').textContent='Collector unavailable'}finally{setTimeout(live,500)}}
+if(runs.length)select();else live();
+</script></html>

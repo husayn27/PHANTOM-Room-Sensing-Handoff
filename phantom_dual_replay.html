@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PHANTOM · Two-link replay</title>
+<style>body{background:#102127;color:#edf4ef;font:17px/1.5 system-ui;max-width:880px;margin:auto;padding:5vh 5vw}canvas,input{width:100%}canvas{background:#182f36}button{padding:8px 16px}output{display:block;margin:12px 0}small{color:#c4d3d3}</style>
+<h1>Two-link room replay</h1><p id="info"></p><canvas width="900" height="235" aria-label="CSI variation on both links across the recording"></canvas><small>Green · 1 → 2 door side &nbsp; Orange · 1 → 3 bed side. Both lines use the same dB scale.</small>
+<label><input id="time" type="range" step="1" min="0" value="0">Recording position</label> <button id="play">Play</button><output></output><p>Activity labels below the graph are model predictions. This recording has no verified activity labels.</p>
+<h2>Subcarrier changes</h2><p>Each horizontal row tracks one Wi-Fi subcarrier. Orange indicates amplitude above its median for this recording, blue below. Colors saturate at ±6 dB. Gray marks missing samples.</p>
+<div id="heatmaps"></div>
+<script>
+const data=CAPTURE_DATA,rows=data.rows,q=s=>document.querySelector(s),c=q('canvas'),g=c.getContext('2d'),slider=q('#time');
+slider.max=Math.max(0,rows.length-1);
+const top=Math.max(1,...rows.flatMap(r=>r.variation).filter(Number.isFinite));let timer;
+q('#info').textContent=data.summary.seconds+' seconds · '+Object.values(data.summary.links).map(l=>l.records+' receiver records').join(' / ');
+function draw(){if(!rows.length)return;const i=+slider.value,r=rows[i];g.clearRect(0,0,c.width,c.height);
+for(let k=0;k<2;k++){g.beginPath();g.strokeStyle=['#82e5bf','#ffae5c'][k];let gap=true;rows.forEach((v,j)=>{const a=v.variation[k];if(a==null){gap=true;return}const x=j*895/Math.max(1,rows.length-1),y=225-a/top*211;if(gap)g.moveTo(x,y);else g.lineTo(x,y);gap=false});g.stroke()}
+g.fillStyle='#fff';g.fillRect(i*895/Math.max(1,rows.length-1),0,2,235);q('output').textContent=r.t.toFixed(1)+' s · '+r.motion.map((m,k)=>'1 → '+(k+2)+' '+m+' (fast: '+r.fast[k]+') · '+r.rate[k]+' packets/s').join(' | ')}
+for (const [index,columns] of data.heatmaps.entries()){
+ const label=document.createElement('p');label.textContent=index?'1 → 3 · Bed side':'1 → 2 · Door side';
+ const heat=document.createElement('canvas');heat.width=Math.max(1,columns.length);heat.height=56;
+ const h=heat.getContext('2d');columns.forEach((column,x)=>{
+ if(!column){h.fillStyle='#777';h.fillRect(x,0,1,56);return}
+ column.forEach((v,y)=>{const strength=Math.min(1,Math.abs(v)/6);h.fillStyle=v>=0?'rgb('+Math.round(26+221*strength)+','+Math.round(46+104*strength)+',56)':'rgb(26,'+Math.round(46+114*strength)+','+Math.round(56+165*strength)+')';h.fillRect(x,y,1,1)})
+ });q('#heatmaps').append(label,heat)
+}
+function stop(){clearInterval(timer);timer=null;q('#play').textContent='Play'}
+q('#play').onclick=()=>{if(timer)return stop();if(+slider.value===+slider.max)slider.value=0;q('#play').textContent='Pause';timer=setInterval(()=>{slider.value=+slider.value+1;draw();if(+slider.value===+slider.max)stop()},500)};slider.oninput=draw;draw()
+</script></html>

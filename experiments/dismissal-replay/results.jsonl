@@ -1,0 +1,12 @@
+{"sensors": "both", "hold_seconds": 1, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "both", "hold_seconds": 2, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "both", "hold_seconds": 3, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "both", "hold_seconds": 5, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "radar1", "hold_seconds": 1, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "radar1", "hold_seconds": 2, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "radar1", "hold_seconds": 3, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "radar1", "hold_seconds": 5, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "radar2", "hold_seconds": 1, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "radar2", "hold_seconds": 2, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "radar2", "hold_seconds": 3, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}
+{"sensors": "radar2", "hold_seconds": 5, "requests_per_scenario": {"both_exiting": [0, 2], "one_exits_one_stationary": [0, 2]}, "seconds_from_clip_start": {"T071": null, "T072": null, "T075": null, "T076": null}}

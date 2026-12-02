@@ -1,0 +1,175 @@
+{
+  "T005": {
+    "actual": "static",
+    "predictions": [
+      "static",
+      "static",
+      "static"
+    ]
+  },
+  "T008": {
+    "actual": "static",
+    "predictions": [
+      "static",
+      "static",
+      "empty",
+      "static",
+      "static",
+      "static",
+      "static",
+      "static",
+      "static",
+      "static",
+      "static",
+      "static",
+      "static"
+    ]
+  },
+  "T011": {
+    "actual": "moving",
+    "predictions": [
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving"
+    ]
+  },
+  "T014": {
+    "actual": "moving",
+    "predictions": [
+      "moving",
+      "moving",
+      "moving"
+    ]
+  },
+  "T023": {
+    "actual": "static",
+    "predictions": [
+      "static",
+      "static",
+      "static",
+      "static",
+      "static",
+      "static",
+      "static",
+      "empty",
+      "static",
+      "static",
+      "static",
+      "static"
+    ]
+  },
+  "T026": {
+    "actual": "static",
+    "predictions": [
+      "static",
+      "static",
+      "empty",
+      "empty",
+      "static",
+      "empty",
+      "static",
+      "empty",
+      "static",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty",
+      "empty"
+    ]
+  },
+  "T029": {
+    "actual": "moving",
+    "predictions": [
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving"
+    ]
+  },
+  "T032": {
+    "actual": "moving",
+    "predictions": [
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving"
+    ]
+  },
+  "empty.txt": {
+    "valid_packets": 518,
+    "rejected_packets": 1,
+    "predictions": [
+      "static",
+      "static",
+      "static",
+      "static",
+      "static"
+    ],
+    "actual": "static",
+    "public_model_predictions": [
+      "static",
+      "static",
+      "static",
+      "static",
+      "static"
+    ]
+  },
+  "moving.txt": {
+    "valid_packets": 535,
+    "rejected_packets": 0,
+    "predictions": [
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "empty"
+    ],
+    "actual": "moving",
+    "public_model_predictions": [
+      "moving",
+      "moving",
+      "moving",
+      "moving",
+      "moving"
+    ]
+  },
+  "static.txt": {
+    "valid_packets": 532,
+    "rejected_packets": 1,
+    "predictions": [
+      "moving",
+      "static",
+      "empty",
+      "static",
+      "static"
+    ],
+    "actual": "static",
+    "public_model_predictions": [
+      "moving",
+      "static",
+      "moving",
+      "moving",
+      "moving"
+    ]
+  }
+}

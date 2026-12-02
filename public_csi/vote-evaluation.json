@@ -1,0 +1,170 @@
+{
+  "BUET val": [
+    {
+      "cutoff": 0.5,
+      "usable": 148,
+      "total": 148,
+      "correct": 142,
+      "missed_motion": 6,
+      "rejected_motion": 0
+    },
+    {
+      "cutoff": 0.6,
+      "usable": 146,
+      "total": 148,
+      "correct": 140,
+      "missed_motion": 6,
+      "rejected_motion": 1
+    },
+    {
+      "cutoff": 0.7,
+      "usable": 134,
+      "total": 148,
+      "correct": 129,
+      "missed_motion": 5,
+      "rejected_motion": 12
+    },
+    {
+      "cutoff": 0.8,
+      "usable": 127,
+      "total": 148,
+      "correct": 122,
+      "missed_motion": 5,
+      "rejected_motion": 19
+    },
+    {
+      "cutoff": 0.9,
+      "usable": 119,
+      "total": 148,
+      "correct": 116,
+      "missed_motion": 3,
+      "rejected_motion": 27
+    }
+  ],
+  "BUET test": [
+    {
+      "cutoff": 0.5,
+      "usable": 144,
+      "total": 144,
+      "correct": 133,
+      "missed_motion": 3,
+      "rejected_motion": 0
+    },
+    {
+      "cutoff": 0.6,
+      "usable": 131,
+      "total": 144,
+      "correct": 125,
+      "missed_motion": 2,
+      "rejected_motion": 5
+    },
+    {
+      "cutoff": 0.7,
+      "usable": 110,
+      "total": 144,
+      "correct": 106,
+      "missed_motion": 2,
+      "rejected_motion": 21
+    },
+    {
+      "cutoff": 0.8,
+      "usable": 100,
+      "total": 144,
+      "correct": 99,
+      "missed_motion": 1,
+      "rejected_motion": 27
+    },
+    {
+      "cutoff": 0.9,
+      "usable": 91,
+      "total": 144,
+      "correct": 90,
+      "missed_motion": 1,
+      "rejected_motion": 31
+    }
+  ],
+  "Classroom test": [
+    {
+      "cutoff": 0.5,
+      "usable": 76,
+      "total": 76,
+      "correct": 72,
+      "missed_motion": 0,
+      "rejected_motion": 0
+    },
+    {
+      "cutoff": 0.6,
+      "usable": 76,
+      "total": 76,
+      "correct": 72,
+      "missed_motion": 0,
+      "rejected_motion": 0
+    },
+    {
+      "cutoff": 0.7,
+      "usable": 73,
+      "total": 76,
+      "correct": 70,
+      "missed_motion": 0,
+      "rejected_motion": 0
+    },
+    {
+      "cutoff": 0.8,
+      "usable": 59,
+      "total": 76,
+      "correct": 58,
+      "missed_motion": 0,
+      "rejected_motion": 0
+    },
+    {
+      "cutoff": 0.9,
+      "usable": 51,
+      "total": 76,
+      "correct": 50,
+      "missed_motion": 0,
+      "rejected_motion": 1
+    }
+  ],
+  "Room test": [
+    {
+      "cutoff": 0.5,
+      "usable": 48,
+      "total": 48,
+      "correct": 45,
+      "missed_motion": 3,
+      "rejected_motion": 0
+    },
+    {
+      "cutoff": 0.6,
+      "usable": 46,
+      "total": 48,
+      "correct": 44,
+      "missed_motion": 2,
+      "rejected_motion": 2
+    },
+    {
+      "cutoff": 0.7,
+      "usable": 46,
+      "total": 48,
+      "correct": 44,
+      "missed_motion": 2,
+      "rejected_motion": 2
+    },
+    {
+      "cutoff": 0.8,
+      "usable": 45,
+      "total": 48,
+      "correct": 43,
+      "missed_motion": 2,
+      "rejected_motion": 3
+    },
+    {
+      "cutoff": 0.9,
+      "usable": 21,
+      "total": 48,
+      "correct": 20,
+      "missed_motion": 1,
+      "rejected_motion": 11
+    }
+  ]
+}

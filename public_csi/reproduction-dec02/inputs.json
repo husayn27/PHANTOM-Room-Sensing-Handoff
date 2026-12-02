@@ -1,0 +1,10 @@
+{
+  "esp32-based-presence-and-motion-detection-using-wifi-csi-main.zip": {
+    "sha256": "c198eea58270d635b4c4ccd736db1c952eb6111cd6f8c0d7df33073a15382f7a",
+    "commit": "adc39ac0c05b493e3ecd4c75447b528d120d6d1e"
+  },
+  "ESP32-WiFi-Sensing-master.zip": {
+    "sha256": "079d731b1bae966d4e5506b6351889f008369c572d606d27e89fe4363075bec8",
+    "commit": "9ebd9204cd695e9772a78f466532a7a99c790a67"
+  }
+}

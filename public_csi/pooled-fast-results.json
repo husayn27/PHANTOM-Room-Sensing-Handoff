@@ -1,0 +1,121 @@
+{
+  "selected": "forest",
+  "metrics": {
+    "forest": {
+      "buet-val": {
+        "balanced_accuracy": 0.9392361111111112,
+        "confusion": [
+          [
+            950,
+            10
+          ],
+          [
+            71,
+            568
+          ]
+        ],
+        "trials": 10
+      },
+      "buet-test": {
+        "balanced_accuracy": 0.8729166666666666,
+        "confusion": [
+          [
+            854,
+            106
+          ],
+          [
+            92,
+            548
+          ]
+        ],
+        "trials": 10
+      },
+      "test": {
+        "balanced_accuracy": 0.9381929877135151,
+        "confusion": [
+          [
+            445,
+            25
+          ],
+          [
+            15,
+            198
+          ]
+        ],
+        "trials": 8
+      },
+      "room": {
+        "balanced_accuracy": 0.8737373737373737,
+        "confusion": [
+          [
+            165,
+            0
+          ],
+          [
+            25,
+            74
+          ]
+        ],
+        "trials": 8
+      }
+    },
+    "boost": {
+      "buet-val": {
+        "balanced_accuracy": 0.9350669992175273,
+        "confusion": [
+          [
+            945,
+            15
+          ],
+          [
+            73,
+            566
+          ]
+        ],
+        "trials": 10
+      },
+      "buet-test": {
+        "balanced_accuracy": 0.8828125,
+        "confusion": [
+          [
+            855,
+            105
+          ],
+          [
+            80,
+            560
+          ]
+        ],
+        "trials": 10
+      },
+      "test": {
+        "balanced_accuracy": 0.9275546898411746,
+        "confusion": [
+          [
+            435,
+            35
+          ],
+          [
+            15,
+            198
+          ]
+        ],
+        "trials": 8
+      },
+      "room": {
+        "balanced_accuracy": 0.8535353535353536,
+        "confusion": [
+          [
+            165,
+            0
+          ],
+          [
+            29,
+            70
+          ]
+        ],
+        "trials": 8
+      }
+    }
+  }
+}

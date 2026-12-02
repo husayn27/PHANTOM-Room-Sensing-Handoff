@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PHANTOM · BLE zones</title>
+<style>
+*{box-sizing:border-box}body{background:#10212a;color:#e6f3ee;font:18px system-ui;margin:5vh auto;padding:20px;max-width:760px}h1{font-size:2rem}h2{color:#9de7cb}section{background:#19323d;border-radius:16px;display:grid;grid-template-columns:1fr 1fr;gap:45px 14px;padding:28px;text-align:center}article{padding:15px;border:2px solid #78959c;border-radius:10px}article:first-child{grid-column:span 2;justify-self:center;width:49%}article.on{background:#a7efd5;color:#10212a;border-color:white}small{display:block;margin-top:5px}code{overflow-wrap:anywhere}li{margin:.35rem}
+</style><h1>Phone signal map</h1><h2 id="status" aria-live="polite">Connecting…</h2>
+<section aria-label="Board placement schematic"><article>Board 1<small></small></article><article>Board 2<small></small></article><article>Board 3<small></small></article></section>
+<p>Arrange the boards as shown. A highlight marks the strongest receiver over the past three seconds. Similar readings leave the zone uncertain.</p>
+<details><summary>Phone advertisement UUID</summary><p><code>8e301701-b315-42bd-8017-8c2b54f47aa1</code></p></details>
+<h3>Recent zone changes</h3><ol id="events"></ol>
+<script>
+const cards=[...document.querySelectorAll('article')],statusBox=document.querySelector('#status'),events=document.querySelector('#events');
+async function refresh(){
+  try{
+    const response=await fetch('/state',{cache:'no-store',signal:AbortSignal.timeout(2500)});
+    const s=await response.json();
+    if(statusBox.textContent!==s.status){
+      const item=document.createElement('li');item.textContent=new Date().toLocaleTimeString()+' · '+s.status;
+      events.prepend(item);if(events.children.length>10)events.lastChild.remove();
+    }
+    statusBox.textContent=s.status;
+    cards.forEach((c,i)=>{c.classList.toggle('on',s.zone===i+1);c.querySelector('small').textContent=!s.online[i]?'Scanner offline':s.levels[i]===null?'Scanning · no phone':s.levels[i]+' dBm';});
+  }catch{statusBox.textContent='Dashboard disconnected';cards.forEach(c=>{c.classList.remove('on');c.querySelector('small').textContent='Unavailable';});}
+  setTimeout(refresh,500);
+}
+refresh();
+</script></html>

@@ -1,0 +1,131 @@
+{
+  "selected_by_BUET_validation": "random forest",
+  "training_windows": 291,
+  "training_trials": 35,
+  "scores": {
+    "logistic regression": {
+      "BUET val": {
+        "balanced_accuracy": 0.9,
+        "confusion": [
+          [
+            88,
+            0
+          ],
+          [
+            12,
+            48
+          ]
+        ],
+        "windows": 148,
+        "trials": 10
+      },
+      "BUET test": {
+        "balanced_accuracy": 0.8923169993950393,
+        "confusion": [
+          [
+            82,
+            5
+          ],
+          [
+            9,
+            48
+          ]
+        ],
+        "windows": 144,
+        "trials": 10
+      },
+      "Classroom test": {
+        "balanced_accuracy": 0.9680851063829787,
+        "confusion": [
+          [
+            44,
+            3
+          ],
+          [
+            0,
+            29
+          ]
+        ],
+        "windows": 76,
+        "trials": 8
+      },
+      "Room test": {
+        "balanced_accuracy": 0.8611111111111112,
+        "confusion": [
+          [
+            30,
+            0
+          ],
+          [
+            5,
+            13
+          ]
+        ],
+        "windows": 48,
+        "trials": 8
+      }
+    },
+    "random forest": {
+      "BUET val": {
+        "balanced_accuracy": 0.95,
+        "confusion": [
+          [
+            88,
+            0
+          ],
+          [
+            6,
+            54
+          ]
+        ],
+        "windows": 148,
+        "trials": 10
+      },
+      "BUET test": {
+        "balanced_accuracy": 0.9277071990320629,
+        "confusion": [
+          [
+            79,
+            8
+          ],
+          [
+            3,
+            54
+          ]
+        ],
+        "windows": 144,
+        "trials": 10
+      },
+      "Classroom test": {
+        "balanced_accuracy": 0.9574468085106382,
+        "confusion": [
+          [
+            43,
+            4
+          ],
+          [
+            0,
+            29
+          ]
+        ],
+        "windows": 76,
+        "trials": 8
+      },
+      "Room test": {
+        "balanced_accuracy": 0.9166666666666667,
+        "confusion": [
+          [
+            30,
+            0
+          ],
+          [
+            3,
+            15
+          ]
+        ],
+        "windows": 48,
+        "trials": 8
+      }
+    }
+  }
+}

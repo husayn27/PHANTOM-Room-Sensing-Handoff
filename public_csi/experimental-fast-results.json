@@ -1,0 +1,38 @@
+{
+  "grouped_training_cv": {
+    "forest": 0.9459681178200521,
+    "svm": 0.9462278622027189,
+    "boost": 0.9388424635888881
+  },
+  "selected": "svm",
+  "training_trials": 27,
+  "window_s": 0.75,
+  "test": {
+    "trials": 8,
+    "confusion": [
+      [
+        457,
+        13
+      ],
+      [
+        18,
+        195
+      ]
+    ],
+    "balanced_accuracy": 0.9439166916391969
+  },
+  "room": {
+    "trials": 8,
+    "confusion": [
+      [
+        165,
+        0
+      ],
+      [
+        39,
+        60
+      ]
+    ],
+    "balanced_accuracy": 0.803030303030303
+  }
+}

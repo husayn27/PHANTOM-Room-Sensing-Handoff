@@ -1,0 +1,360 @@
+{
+  "val": {
+    "paired_trials": 10,
+    "metrics": {
+      "receiver1": {
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 1.0
+      },
+      "receiver2": {
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 1.0
+      },
+      "average": {
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 1.0
+      },
+      "maximum": {
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 1.0
+      }
+    },
+    "trials": [
+      {
+        "trial": "empty_02",
+        "label": 0,
+        "scores": [
+          0.0006629585407657195,
+          0.008232629460513894
+        ],
+        "windows": [
+          14,
+          15
+        ]
+      },
+      {
+        "trial": "empty_07",
+        "label": 0,
+        "scores": [
+          0.002125382446021314,
+          0.025362326740976597
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S02_stand_center",
+        "label": 0,
+        "scores": [
+          0.05719224616665455,
+          0.004554521262668115
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S02_sit_center",
+        "label": 0,
+        "scores": [
+          0.0027046534331662663,
+          0.008875253330547901
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S02_stand_left",
+        "label": 0,
+        "scores": [
+          0.0033667111140213432,
+          0.006225718064526711
+        ],
+        "windows": [
+          14,
+          14
+        ]
+      },
+      {
+        "trial": "S02_stand_right",
+        "label": 0,
+        "scores": [
+          0.0010792196068582813,
+          0.0039190424378845535
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S02_normal_walk",
+        "label": 1,
+        "scores": [
+          0.5677637560138067,
+          0.7097768956667265
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S02_slow_walk",
+        "label": 1,
+        "scores": [
+          0.8904075376360553,
+          0.9557660146605773
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S02_walk_left_right",
+        "label": 1,
+        "scores": [
+          1.0,
+          0.9991641469018139
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S02_walk_tx_rx",
+        "label": 1,
+        "scores": [
+          0.9554518816320444,
+          0.9960204331029966
+        ],
+        "windows": [
+          15,
+          14
+        ]
+      }
+    ]
+  },
+  "test": {
+    "paired_trials": 10,
+    "metrics": {
+      "receiver1": {
+        "confusion": [
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.9166666666666667
+      },
+      "receiver2": {
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            1,
+            3
+          ]
+        ],
+        "balanced_accuracy": 0.875
+      },
+      "average": {
+        "confusion": [
+          [
+            6,
+            0
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 1.0
+      },
+      "maximum": {
+        "confusion": [
+          [
+            5,
+            1
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "balanced_accuracy": 0.9166666666666667
+      }
+    },
+    "trials": [
+      {
+        "trial": "empty_04",
+        "label": 0,
+        "scores": [
+          0.0001536602817496159,
+          0.08490841992990071
+        ],
+        "windows": [
+          14,
+          15
+        ]
+      },
+      {
+        "trial": "empty_09",
+        "label": 0,
+        "scores": [
+          0.005695082709638475,
+          0.05482851781777849
+        ],
+        "windows": [
+          14,
+          14
+        ]
+      },
+      {
+        "trial": "S03_stand_center",
+        "label": 0,
+        "scores": [
+          0.7025425381539111,
+          0.1827967852535437
+        ],
+        "windows": [
+          14,
+          14
+        ]
+      },
+      {
+        "trial": "S03_sit_center",
+        "label": 0,
+        "scores": [
+          0.009370216007765055,
+          0.03969740662703622
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S03_stand_left",
+        "label": 0,
+        "scores": [
+          0.0036343825789490014,
+          0.014741871298111364
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S03_stand_right",
+        "label": 0,
+        "scores": [
+          0.1357994372851018,
+          0.09562165155363478
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S03_normal_walk",
+        "label": 1,
+        "scores": [
+          0.6555177189843223,
+          0.4224406463320201
+        ],
+        "windows": [
+          15,
+          15
+        ]
+      },
+      {
+        "trial": "S03_slow_walk",
+        "label": 1,
+        "scores": [
+          0.9296600874569725,
+          0.9015147693910653
+        ],
+        "windows": [
+          14,
+          15
+        ]
+      },
+      {
+        "trial": "S03_walk_left_right",
+        "label": 1,
+        "scores": [
+          0.9868912685426501,
+          0.9400963036517993
+        ],
+        "windows": [
+          14,
+          14
+        ]
+      },
+      {
+        "trial": "S03_walk_tx_rx",
+        "label": 1,
+        "scores": [
+          0.9063878928805849,
+          0.9840325752911669
+        ],
+        "windows": [
+          14,
+          14
+        ]
+      }
+    ]
+  }
+}

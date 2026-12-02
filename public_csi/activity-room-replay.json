@@ -1,0 +1,51 @@
+[
+  {
+    "scenario": "Empty baseline",
+    "counts": {
+      "exiting": 24
+    }
+  },
+  {
+    "scenario": "One sitting",
+    "counts": {
+      "exiting": 24
+    }
+  },
+  {
+    "scenario": "One standing",
+    "counts": {
+      "exiting": 24
+    }
+  },
+  {
+    "scenario": "One walking",
+    "counts": {
+      "exiting": 25
+    }
+  },
+  {
+    "scenario": "Two sitting",
+    "counts": {
+      "exiting": 25
+    }
+  },
+  {
+    "scenario": "Two walking",
+    "counts": {
+      "exiting": 20,
+      "one_sitting_one_walking": 5
+    }
+  },
+  {
+    "scenario": "One sitting and one walking",
+    "counts": {
+      "exiting": 25
+    }
+  },
+  {
+    "scenario": "Empty again",
+    "counts": {
+      "exiting": 24
+    }
+  }
+]

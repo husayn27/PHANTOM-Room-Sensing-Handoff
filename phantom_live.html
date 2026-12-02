@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- crossing-sync --><title>PHANTOM · Live motion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0d181e;color:#edf5f3;font:15px/1.4 "Inter",system-ui,sans-serif}
+main{max-width:1380px;margin:auto;padding:clamp(12px,2vw,28px)}header,.bar,.links{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1,h2,p{margin:0}h1{font-size:20px}h2{font-size:17px}p,small,li{color:#c4d4d7}p:empty{display:none}a{color:#83ded3}
+.overview{margin:12px 0;padding:12px 16px;border-left:4px solid #63ccb3;background:#162a30}#room{font-size:clamp(21px,3vw,34px);color:#a6eed8}#summary,#occupancy{display:inline-block;margin-right:10px}
+.grid{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:14px;align-items:start}
+.panel{min-width:0;background:#17262e;border:1px solid #304550;border-radius:10px;padding:14px}
+canvas{display:block;width:100%;background:#192b33}#map{height:auto;max-height:24vh;object-fit:contain;margin:7px 0}
+.links{margin-top:9px;align-items:stretch}.links article{min-width:0;flex:1}.links h2{font-size:14px}.links b{font-size:18px}.links canvas{height:clamp(32px,6vh,60px)}
+button,select{border:1px solid #54727c;background:#243f49;color:#f2faf8;border-radius:6px;padding:8px 10px;font:inherit}button:not(:disabled),select,summary{cursor:pointer}button:disabled{opacity:.5}button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid #8ce0c8}button[data-gap]{display:block;width:100%;text-align:left;margin:5px 0}summary{color:#9fdcd2}
+.tool{max-height:60vh;overflow:auto}.tool section>*+*,.tool details>*+*{margin-top:8px}.tool .bar{margin-bottom:12px}.tool select{max-width:72%}li{margin:4px 0}ul,ol{padding-left:20px}#diag canvas{height:45px}pre{white-space:pre-wrap}
+@media(max-width:650px){main{padding:9px}.grid{grid-template-columns:1fr;gap:8px}.overview,.panel{padding:8px 10px}.overview{margin:6px 0}#map{max-height:14vh}.tool{max-height:none}.links canvas{height:24px}.links{margin-top:4px}.tool .bar{margin-bottom:5px}header a{font-size:13px}}
+</style><main>
+<header><h1>PHANTOM · Study room</h1><a href="/zones">Calibrate zones</a></header>
+<div class="overview"><strong id="room">Connecting</strong><p id="roomInterpretation"></p><div><small id="summary">Waiting for receivers.</small><small id="occupancy"></small></div><p id="rate"></p></div>
+<div class="grid"><section class="panel"><div class="bar"><h2>Study-room activity</h2><small id="confirmedRoom" role="status"></small></div>
+<canvas id="map" width="800" height="240" aria-label="Room sketch with left-wall and right-wall sensing paths"></canvas>
+<p id="mapReading"></p><div class="links"></div><details><summary>How to read the map</summary><p>Approximate layout from your study-room photo. Board positions are assumed from your markings. Each path shows one second of CSI variation. Blue is 0 dB, orange is 6 dB or more, and gray means unavailable. A quiet path can include a stationary person.</p></details></section>
+<div class="panel tool"><div class="bar"><label for="tool">Test or inspect</label><select id="tool">
+<option value="cross">Cross a path</option><option value="guided">Guided recording</option><option value="empty">Empty-room check</option><option value="receiver">Receiver diagnostics</option><option value="fingerprint">Reflection fingerprint</option><option value="history">Recent activity</option></select></div>
+<section id="cross"><h2>Crossing test</h2><p>Select where you will cross, then walk across once. Results appear after eight seconds.</p>
+<button data-gap="1 → 2 midpoint" disabled>Left wall · cross halfway (1 → 2)</button><button data-gap="1 → 2 near board 2" disabled>Left wall · cross near board 2</button><button data-gap="1 → 3 midpoint" disabled>Right wall · cross halfway (1 → 3)</button>
+<p id="crossReady"></p><p id="crossStatus" role="status"></p><p id="crossTotals"></p><details><summary>Trial history and export</summary><button id="downloadTrials">Download crossing data</button><ul id="crossLog"></ul></details></section>
+<section id="guided" hidden><h2>Guided room recording</h2><button id="guide">Start timed session</button> <!-- capture-controls --><p id="cue" role="status"></p><button id="mark" disabled>Mark motion onset</button><p>Tap the marker when movement starts or stops.</p></section>
+<section id="empty" hidden><h2>Empty-room check</h2><button id="emptyStart">Record 45 minutes</button> <button id="emptyExport" disabled>Export readings</button><p id="emptyStatus"></p><details><summary>Study-room empty results</summary><pre id="emptyResults"></pre></details></section>
+<section id="receiver" hidden><h2>Receiver diagnostics</h2><p id="soakStatus"></p><button id="soakStart">Start one-hour receiver check</button> <button id="soakExport" disabled>Download receiver check</button><p id="gapNote"></p><div id="diag"></div><!-- health-report --></section>
+<section id="fingerprint" hidden><h2>Room reflection fingerprint</h2><div id="refValues"></div><button id="refReset">Learn current room again</button><p>Keep both paths quiet for 30 seconds to learn a reference. Moving a board can also change its readings.</p></section>
+<section id="history" hidden><h2>Recent activity</h2><ul id="log"></ul><!-- event-history --></section>
+</div></div></main>
+<script>
+const names=['Table receiver','Door receiver'],labels=['Board 1 → 2','Board 1 → 3'],cards=labels.map(label=>{const a=document.createElement('article');a.innerHTML='<h2></h2><b>Waiting</b><canvas width="420" height="80"></canvas>';a.querySelector('h2').textContent=label+(label===labels[0]?' · Left wall':' · Right wall');document.querySelector('.links').append(a);return a});
+const toolPicker=document.querySelector('#tool');
+toolPicker.onchange=()=>{
+ for(const option of toolPicker.options)document.getElementById(option.value).hidden=option.value!==toolPicker.value;
+};
+let previous='';
+const buttons = [...document.querySelectorAll('[data-gap]')];
+const statusLine = document.querySelector('#crossStatus');
+const storageKey = 'phantom-crossings-study-room-v1';
+let crossings = [];
+try { crossings = JSON.parse(localStorage.getItem(storageKey) || '[]'); } catch {}
+let trial = null;
+const synced=new Set();
+let syncing=false;
+async function syncCrossings(){
+ if(syncing || !document.querySelector('meta[name="crossing-sync"]'))return;
+ syncing=true;
+ try{
+  for(const r of crossings){
+   const key=r.start+'|'+r.gap;if(synced.has(key))continue;
+   const response=await fetch('/crossings/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(r)});
+   if(!response.ok)break;
+   synced.add(key);
+  }
+ }catch{}finally{syncing=false}
+}
+document.querySelector('#downloadTrials').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(crossings,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');link.href=url;link.download='phantom-study-room-crossings.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+function renderCrossings() {
+ const counts={correct:0,other:0,both:0,miss:0,incomplete:0};
+ for(const r of crossings){
+  const expected=r.gap.startsWith('1 → 2')?labels[0]:r.gap.startsWith('1 → 3')?labels[1]:null;
+  if(!expected)continue;
+  if(r.result==='Incomplete coverage')counts.incomplete++;
+  else if(r.result==='No motion detected')counts.miss++;
+  else if(r.result==='Both links together')counts.both++;
+  else if(r.result===expected+' first')counts.correct++;
+  else counts.other++;
+ }
+ document.querySelector('#downloadTrials').disabled=!crossings.length;
+ document.querySelector('#crossTotals').textContent=crossings.length?
+  'Expected link first '+counts.correct+' · Other link first '+counts.other+' · Both together '+counts.both+' · Missed '+counts.miss+' · Incomplete '+counts.incomplete:'';
+ syncCrossings();
+ const list = document.querySelector('#crossLog');
+ list.replaceChildren(...crossings.slice(-8).reverse().map(record => {
+   const item = document.createElement('li');
+   item.textContent = new Date(record.start).toLocaleTimeString() + ' · ' + record.gap + ' · ' + record.result + (record.peaks ? ' · peak 1→2 / 1→3: '+record.peaks.map(v=>v===null?'—':v.toFixed(2)).join(' / ')+' dB' : '');
+   return item;
+ }));
+}
+renderCrossings();
+for (const button of buttons) button.onclick = () => {
+ trial = {gap: button.dataset.gap, start: Date.now(), last: Date.now(), first: '', missing: false, peaks: [null,null]};
+ buttons.forEach(b => b.disabled = true);
+ statusLine.textContent = 'Cross now · measuring for eight seconds';
+};
+function observeCrossing(values,row) {
+ const usable = values.every(v => v === 'Quiet' || v === 'Moving');
+ if (trial) {
+   const now = Date.now();
+   if (!usable || now - trial.last > 2500) trial.missing = true;
+   trial.last = now;
+   if (now-trial.start>=2000 && now-trial.start<=8000)
+     row.forEach((value,i)=>{if(Number.isFinite(value))trial.peaks[i]=Math.max(trial.peaks[i]??0,value)});
+   const moving = labels.filter((_, i) => values[i] === 'Moving');
+   if (usable && moving.length && !trial.first && now - trial.start <= 8000)
+     trial.first = moving.length === 2 ? 'Both links together' : moving[0] + ' first';
+   if (now - trial.start >= 8000) {
+     const result = trial.missing ? 'Incomplete coverage' : trial.first || 'No motion detected';
+     crossings.push({gap: trial.gap, start: trial.start, peaks:trial.peaks, result});
+     trial = null;
+     renderCrossings();
+     statusLine.textContent = result;
+     try { localStorage.setItem(storageKey, JSON.stringify(crossings)); }
+     catch { statusLine.textContent += ' · browser storage unavailable'; }
+   }
+ }
+ const ready=values.every(v=>v==='Quiet');
+ document.querySelector('#crossReady').textContent=trial?'Trial in progress':ready?'Ready · choose a crossing above':usable?'Wait for both paths to settle':'Waiting for two current receiver predictions';
+ buttons.forEach(b => b.disabled = !!trial || !ready);
+}
+function middle(values){
+ const sorted=[...values].sort((a,b)=>a-b),i=Math.floor(sorted.length/2);
+ return sorted.length%2?sorted[i]:(sorted[i-1]+sorted[i])/2
+}
+function spectralShape(amp){
+ if(!Array.isArray(amp)||amp.length!==56||!amp.every(v=>Number.isFinite(v)&&v>=0))return null;
+ const db=amp.map(v=>20*Math.log10(Math.max(1,v))),level=middle(db);
+ return db.map(v=>v-level)
+}
+function spectralDistance(a,b){return middle(a.map((v,i)=>Math.abs(v-b[i])))}
+function referenceFor(samples){
+ const center=samples[0].map((_,i)=>middle(samples.map(s=>s[i])));
+ const errors=samples.map(s=>spectralDistance(s,center)).sort((a,b)=>a-b);
+ return {center,limit:Math.max(1,2*errors[Math.floor(.95*(errors.length-1))])}
+}
+function roomFingerprint(){
+ let start=null,last=null,reference=null,above=null,samples=[];
+ return (t,amp,quiet)=>{
+  const shape=spectralShape(amp);
+  if(last!==null&&(t<=last||t-last>2500)){above=null;if(!reference){start=null;samples=[]}}
+  last=t;
+  if(!shape||!quiet){
+   above=null;if(!reference){samples=[];start=null}
+   return !shape?'Signal unavailable':'Waiting for quiet'
+  }
+  if(!reference){
+   if(start===null)start=t;
+   samples.push(shape);
+   if(t-start<30000||samples.length<20)return 'Learning quiet reference · '+Math.min(30,Math.floor((t-start)/1000))+'/30 s';
+   reference=referenceFor(samples);samples=[]
+  }
+  const distance=spectralDistance(shape,reference.center);
+  if(distance>reference.limit){if(above===null)above=t}else above=null;
+  const changed=above!==null&&t-above>=5000;
+  return (changed?'Sustained signal change':above!==null?'Checking change':'Within reference range')+' · '+distance.toFixed(2)+' dB from reference'
+ }
+}
+
+let fingerprints=names.map(()=>roomFingerprint());
+document.querySelector('#refReset').onclick=()=>{fingerprints=names.map(()=>roomFingerprint())};
+function updateRef(state){
+ const now=performance.now();
+ document.querySelector('#refValues').replaceChildren(...names.map((name,i)=>{
+  const p=document.createElement('p');
+  const amp=state?.diagnostics?.[name]?.spectrum;
+  p.textContent=(i?'Right wall':'Left wall')+' · '+fingerprints[i](now,amp,state?.motion?.[name]==='Quiet');return p
+ }))
+}
+function drawMap(row) {
+ const canvas = document.querySelector('#map');
+ const ctx = canvas.getContext('2d');
+ ctx.clearRect(0,0,800,240);
+ ctx.fillStyle='#17292e';ctx.fillRect(12,10,776,218);
+ ctx.strokeStyle='#627477';ctx.lineWidth=2;ctx.strokeRect(12,10,776,218);
+ ctx.font='15px system-ui';ctx.fillStyle='#33484d';
+ ctx.fillRect(420,20,240,55);
+ ctx.fillStyle='#c8d4d5';ctx.fillText('Shared table',470,52);
+ ctx.fillText('Glass partition',45,45);
+ ctx.lineCap = 'round';
+ ctx.textAlign = 'center';
+ ctx.font = '18px system-ui';
+ for (const [i,[x,y]] of [[290,80],[674,171]].entries()) {
+   const value = row[i];
+   const fraction = Math.min(1, Math.max(0, value / 6));
+   ctx.strokeStyle = Number.isFinite(value) ? 'hsl('+ (205-180*fraction) +' 78% 56%)' : '#617078';
+   ctx.save();
+   ctx.globalAlpha=.17;ctx.lineWidth=30;
+   ctx.beginPath();ctx.moveTo(118,171);ctx.lineTo(x,y);ctx.stroke();
+   ctx.restore();
+   ctx.lineWidth = 8;
+   ctx.beginPath(); ctx.moveTo(118,171); ctx.lineTo(x,y); ctx.stroke();
+   ctx.fillStyle = '#f1f5f3';
+   ctx.fillText(i?'3 · Right wall':'2 · Left wall',x,y-20);
+ }
+ ctx.fillStyle = '#f1f5f3';
+ ctx.fillText('1 · Transmitter',118,211);
+ document.querySelector('#mapReading').textContent = row.map((v,i) =>
+   '1 → '+(i+2)+' · '+(Number.isFinite(v) ? v.toFixed(2)+' dB' : 'Waiting')).join('     |     ');
+}
+const confirmLeft=makeAlertFilter(2000),confirmRight=makeAlertFilter(2000);
+const confirmRoom=(t,left,right)=>confirmLeft(t,'Quiet',left)|confirmRight(t,'Quiet',right);
+function show(values,trace,disconnected=false,usbDown=false){
+ const alert=confirmRoom(performance.now(),values[0],values[1]);
+ const coverage=values.filter(v=>v==='Moving'||v==='Quiet').length;
+ const status=alert?'Room alert · movement':!coverage?'Room alert unavailable':
+  values.includes('Moving')?'Confirming movement…':coverage===1?'Partial alert coverage':'No active room alert';
+ document.querySelector('#confirmedRoom').textContent=status;
+ drawMap(trace.at(-1) || [null,null]);
+ observeCrossing(values,trace.at(-1)||[]);
+ const moving=values.filter(x=>x==='Moving').length,quiet=values.filter(x=>x==='Quiet').length;
+ const paths=['left-wall path (1 → 2)','right-wall path (1 → 3)'];
+ const activeIndex=values.indexOf('Moving');
+ const reading=moving===2?'Both paths show motion. The location is ambiguous.':
+   moving===1?'Motion on the '+paths[activeIndex]+'.':
+   quiet===2?'Both paths are quiet. A stationary occupant is possible.':
+   quiet===1?'One path is quiet. Room coverage is incomplete.':'Waiting for usable measurements.';
+ document.querySelector('#roomInterpretation').textContent=reading;
+ const state=disconnected?'Dashboard disconnected':usbDown?'USB receivers disconnected':moving?'Motion detected':quiet===2?'Quiet on both links':quiet?'Partial coverage':'Waiting for model windows';
+ document.querySelector('#room').textContent=state;
+ document.querySelector('#summary').textContent=disconnected?'USB collector unavailable.':usbDown?'Reconnect the USB data cables and restart Run-Three-USB.command.':moving+' of 2 links report movement · '+(moving+quiet)+' of 2 have a current prediction';
+ const top=Math.max(1,...trace.flat().filter(Number.isFinite));
+ cards.forEach((a,i)=>{a.querySelector('b').textContent=values[i];const c=a.querySelector('canvas').getContext('2d');c.clearRect(0,0,420,80);c.beginPath();c.strokeStyle=i?'#ffc477':'#8fe0c3';c.lineWidth=2;let gap=true;trace.forEach((r,j)=>{const x=(60-trace.length+j)*7;if(r[i]==null){gap=true;return}const y=77-r[i]/top*74;if(gap)c.moveTo(x,y);else c.lineTo(x,y);gap=false});c.stroke()});
+ const active=labels.filter((_,i)=>values[i]==='Moving');
+ const message=active.length?'Motion detected · '+active.join(' and '):state;
+ if(previous!==message){const li=document.createElement('li');li.textContent=new Date().toLocaleTimeString()+' · '+message;const log=document.querySelector('#log');log.prepend(li);while(log.children.length>8)log.lastChild.remove();previous=message}
+}
+async function startCapture(mode){
+ try{const r=await fetch('/guided/start',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({mode})});if(!r.ok)throw Error(await r.text())}
+ catch(e){alert(e.message)}
+};
+document.querySelector('#guide').onclick=()=>startCapture('guided');
+const passive=document.querySelector('#passive');
+if(passive)passive.onclick=()=>startCapture('passive');
+document.querySelector('#mark').onclick=async e=>{
+ const moving=e.currentTarget.dataset.next==='true';
+ try{const r=await fetch('/guided/mark',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({moving})});if(!r.ok)throw Error(await r.text())}
+ catch(err){alert(err.message)}
+};
+const soakKey='phantom-one-hour-check-study-room-v1';
+let soak;
+try{soak=JSON.parse(localStorage.getItem(soakKey))}catch{}
+function displaySoak(){
+ const active=soak && !soak.finished;
+ document.querySelector('#soakStart').disabled=!!active;
+ document.querySelector('#soakExport').disabled=!soak;
+ if(!soak)return;
+ const gaps=soak.samples.filter((row,i)=>row.elapsed-(soak.samples[i-1]?.elapsed??0)>10).length;
+ document.querySelector('#gapNote').textContent=gaps?gaps+' intervals exceeded 10 seconds. Receiver behavior between snapshots is unknown.':'';
+ const duration=((soak.finished||Date.now())-soak.start)/60000;
+ document.querySelector('#soakStatus').textContent=(active?'Recording':'Finished')+' · '+duration.toFixed(1)+' min · '+soak.samples.length+' snapshots · '+soak.missing+' missing or zero-rate snapshots · longest interval '+soak.maxGap.toFixed(1)+' s';
+}
+function storeSoak(){try{localStorage.setItem(soakKey,JSON.stringify(soak))}catch{}displaySoak()}
+function updateSharedCheck(change){
+ const update=()=>{
+  try{const latest=localStorage.getItem(soakKey);if(latest)soak=JSON.parse(latest)}catch{}
+  change();
+  displaySoak()
+ };
+ if(navigator.locks)return navigator.locks.request(soakKey,update);
+ update()
+}
+window.addEventListener('storage',event=>{
+ if(event.key===soakKey && event.newValue){
+  try{soak=JSON.parse(event.newValue);displaySoak()}catch{}
+ }
+});
+document.querySelector('#soakStart').onclick=()=>updateSharedCheck(()=>{
+ if(soak && !soak.finished)return;
+ soak={start:Date.now(),last:0,maxGap:0,missing:0,samples:[]};storeSoak()
+});
+document.querySelector('#soakExport').onclick=()=>{
+ const url=URL.createObjectURL(new Blob([JSON.stringify(soak)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download='phantom-receiver-check.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+function sampleSoak(state){
+ if(!soak || soak.finished)return;
+ if(Date.now()-soak.last<5000)return;
+ return updateSharedCheck(()=>{
+ if(!soak || soak.finished)return;
+ const now=Date.now();if(now-soak.last<5000)return;
+ const rates=names.map(n=>state?.rate?.[n]??null);
+ soak.maxGap=Math.max(soak.maxGap,(now-(soak.last||soak.start))/1000);soak.last=now;
+ if(rates.some(v=>v===null||v<=0))soak.missing++;
+ soak.samples.push({elapsed:(now-soak.start)/1000,rates,rejected:state?.rejected??null});
+ if(now-soak.start>=3600000)soak.finished=now;
+ storeSoak()
+ });
+}
+displaySoak();
+const emptyKey='phantom-empty-check-study-room-v1';
+// Confirm isolated right-wall alerts only after sustained observed movement.
+function makeAlertFilter(holdMs){
+ let onset=null,last=null;
+ return function(t,door,bed){
+  if(last===null || t-last>2000 || t<=last || bed!=='Moving')onset=null;
+  last=t;
+  if(bed==='Moving' && onset===null)onset=t;
+  return door==='Moving' || (onset!==null && t-onset>=holdMs)
+ }
+}
+function countAlertRuns(rows,holdMs){
+ const filter=makeAlertFilter(holdMs);
+ let previous=false,last=null,count=0;
+ for(const [t,door,bed] of rows){
+  const active=filter(t,door,bed);
+  if(active && (!previous || t-last>2000))count++;
+  previous=active;last=t
+ }
+ return count
+}
+function reviewEmpty(){
+ const run=JSON.parse(localStorage.getItem(emptyKey)||'null');
+ if(!run?.done)return;
+ const a=Date.parse('2026-12-02T13:36:00-05:00'), b=Date.parse('2026-12-02T14:14:45-05:00');
+ const rows=run.samples.filter(r=>a<=r[0]&&r[0]<b);
+ if(!rows.length)return;
+ const fmt=t=>new Date(t).toLocaleTimeString();
+ const result=[];
+ for(const j of [1,2]){
+ let times=[],last=0,active=false,usable=0,coverage=0;
+ for(const r of rows){
+ const valid=['Quiet','Moving'].includes(r[j])&&r[j+4]>0;
+ const on=valid&&r[j]==='Moving';
+ if(on&&(!active||r[0]-last>3000))times.push(fmt(r[0]));
+ if(valid){usable++;if(last&&r[0]-last<=3000)coverage+=(r[0]-last)/1000;last=r[0]}else last=0;
+ active=on;
+ }
+ result.push('1→'+(j+1)+' usable '+usable+'; covered seconds '+Math.round(coverage)+'; moving runs '+times.length+'; '+times.slice(-12).join(', '));
+ }
+ const post=run.samples.filter(r=>r[0]>=b);
+ result.push('First movement after return marker: '+[1,2].map(j=>{const r=post.find(r=>r[j]==='Moving');return r?fmt(r[0]):'none'}).join(' / '));
+ result.push('Largest interval between empty-period snapshots (s): '+Math.max(...rows.slice(1).map((r,i)=>(r[0]-rows[i][0])/1000)));
+ result.push('Snapshots near return: '+run.samples.filter(r=>Math.abs(r[0]-b)<6500).map(r=>[fmt(r[0]),r[1],r[2]].join(' ')).join('; '));
+ const interior=rows.filter(r=>r[0]>=a+30000 && r[0]<b-30000);
+ result.push('Interior apparent alarm runs, with zero / two / four seconds of right-wall confirmation: '+[0,2000,4000].map(ms=>countAlertRuns(interior,ms)).join(' / '));
+ document.querySelector('#emptyResults').textContent=result.join('\n')
+}
+
+let emptyRun=null;
+function emptyStatus(){
+ if(!emptyRun)return;
+ document.querySelector('#emptyExport').disabled=false;
+ document.querySelector('#emptyStart').disabled=!emptyRun.done;
+ document.querySelector('#emptyStatus').textContent=(emptyRun.done?'Complete':'Recording')+' · started '+new Date(emptyRun.start).toLocaleTimeString()+' · '+emptyRun.samples.length+' readings';
+}
+document.querySelector('#emptyStart').onclick=()=>{
+ emptyRun={start:Date.now(),samples:[]};emptyStatus()
+};
+document.querySelector('#emptyExport').onclick=()=>{
+ const a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(emptyRun)],{type:'application/json'}));
+ a.href=u;a.download='phantom-empty-room.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)
+};
+function recordEmpty(state){
+ if(!emptyRun||emptyRun.done)return;
+ const now=Date.now();
+ emptyRun.samples.push([now,...names.map(n=>state?.motion?.[n]||'Waiting'),...(state?.trace?.at(-1)||[null,null]),...names.map(n=>state?.rate?.[n]??null)]);
+ if(now-emptyRun.start>=2700000)emptyRun.done=true;
+ if(emptyRun.done||emptyRun.samples.length%10===1){
+ try{localStorage.setItem(emptyKey,JSON.stringify(emptyRun))}catch{}
+ }
+ emptyStatus()
+}
+async function update(){try{const r=await fetch('/zones/state',{cache:'no-store',signal:AbortSignal.timeout(3000)});if(!r.ok)throw Error();const s=await r.json();sampleSoak(s);recordEmpty(s);updateRef(s);
+ const diag=document.querySelector('#diag');diag.replaceChildren();
+ for(const name of names){const d=s.diagnostics?.[name];const item=document.createElement('p');
+ const physical=name===names[0]?'1 → 2 left wall':'1 → 3 right wall';item.textContent=d?physical+' · channel '+d.channel+' · RSSI '+d.rssi+' dBm · '+d.counter_gaps+' missing receiver records · '+s.rejected[name]+' rejected frames':physical+' · no fresh CSI';
+ if(s.fast_motion)item.textContent+=' · experimental 0.75 s detector: '+(s.fast_motion[name]||'Waiting');
+ diag.append(item);if(d){const plot=document.createElement('canvas');plot.width=480;plot.height=70;plot.setAttribute('aria-label','HT-LTF amplitude by active subcarrier');diag.append(plot);
+ const ctx=plot.getContext('2d');ctx.strokeStyle='#8fe0c3';ctx.beginPath();const peak=Math.max(1,...d.spectrum);d.spectrum.forEach((v,i)=>{const x=i*479/(d.spectrum.length-1),y=68-v/peak*65;i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke()}}
+ if(passive)passive.disabled=!!s.recording;const mark=document.querySelector('#mark');mark.disabled=!s.recording;mark.dataset.next=String(!s.marked_moving);mark.textContent=s.marked_moving?'Mark motion end':'Mark motion onset';document.querySelector('#cue').textContent=s.guided.replaceAll('the table link','1 → 2 (left wall)').replaceAll('the door link','1 → 3 (right wall)');document.querySelector('#guide').disabled=!['Ready','Recording closed'].includes(s.guided);document.querySelector('#occupancy').textContent=s.occupancy;document.querySelector('#rate').textContent=names.map(n=>labels[names.indexOf(n)]+' · '+(s.rate?.[n]??0).toFixed(1)+' valid packets/s').join(' | ');show(names.map(n=>s.motion?.[n]||'Waiting'),s.trace,false,s.usb.filter(line=>line.includes('receiver: USB disconnected')).length===2)}catch{sampleSoak(null);recordEmpty(null);updateRef(null);document.querySelector('#diag').replaceChildren();document.querySelector('#occupancy').textContent='Sensor unreliable';document.querySelector('#rate').textContent='';show(['Offline','Offline'],[],true)}finally{setTimeout(update,900)}}update();
+</script></html>

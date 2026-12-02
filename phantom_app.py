@@ -1875,7 +1875,7 @@ def main():
     p.add_argument("--deployment", type=Path, default=HERE / "experiments" / "phase8-adaptive-20261128" / "run-01")
     p.add_argument("--recordings", type=Path, default=HERE / "recordings" / "phase7" / "P7-S01")
     p.add_argument("--source", type=Path, help="Running collector acquisition folder (read-only tail)")
-    p.add_argument("--mode", choices=("LIVE", "REPLAY"), help="Initial mode (LIVE or REPLAY)")
+    p.add_argument("--mode", choices=("LIVE", "REPLAY", "PUBLIC"), help="Initial mode (LIVE, REPLAY or public CSI results)")
     p.add_argument("--baseline", type=Path, default=HERE / "experiments" / "phase7-prelim-20261128" / "run-02", help="Phase 7 preliminary baseline model folder")
     p.add_argument("--run", type=Path, default=HERE / "experiments" / "phase9-intelligence-20261129" / "run-01")
     p.add_argument("--history", type=Path, default=HERE / "experiments" / "phase9-intelligence-20261129" / "run-01" / "history" / "acquisition-01-history.json")
@@ -1901,6 +1901,11 @@ def main():
                    help="Ph16: redact ground truth from API responses during "
                         "REPLAY until an explicit logged /api/blind_reveal")
     args = p.parse_args()
+
+    if args.mode == "PUBLIC":
+        from public_csi.serve import serve
+        serve(args.http_port)
+        return
 
     # If --source not specified, check if active hardware acquisition exists
     source_dir = args.source
